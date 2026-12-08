@@ -1,0 +1,52 @@
+name: Julia tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Julia ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    # The suite trains models. In a fresh checkout on a desktop, with one BLAS thread,
+    # Pkg.test() took 37 minutes on Julia 1.12 (measured on 1.12.4); GitHub's runners
+    # may be slower, so the limit is three times that.
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # 1.12 is the version the suite has been run on. The package allows 1.11 too,
+        # which has not been run through this suite.
+        version: ['1.12']
+    env:
+      # One BLAS thread per process: the work is many small forward passes.
+      OPENBLAS_NUM_THREADS: 1
+      VECLIB_MAXIMUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      # The RDKit tests are opt-in (GFLOWNET_TEST_RDKIT=true). Without them no Python is
+      # needed, and this stops CondaPkg from building an environment on first import.
+      # Quoted because an unquoted Null reads as an empty value in YAML.
+      JULIA_CONDAPKG_BACKEND: "Null"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The pack is large and the history is not needed. Never fetch full history.
+          fetch-depth: 1
+
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.version }}
+
+      - uses: julia-actions/cache@v2
+
+      # The two commands CONTRIBUTING.md documents for running the suite.
+      - name: Instantiate
+        run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
+
+      - name: Run the test suite
+        run: julia --project=. -e 'using Pkg; Pkg.test()'

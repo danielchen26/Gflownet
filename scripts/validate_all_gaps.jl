@@ -268,11 +268,13 @@ function validate_gap2(molecules::Vector{String})
         normalized = RDKitBridge.sigmoid_normalize(score)
         println("    Vina $score kcal/mol → $(round(normalized, digits=4))")
     end
-    # sigmoid maps Vina's negative scale: -6 center → 0.5, values spread around center
+    # Vina's scale: the more negative the score, the stronger the binder, so it maps HIGHER.
+    # (These two assertions used to demand the opposite, the contract before 180c3a74, and
+    # aborted this script at this point on the corrected function.)
     @assert abs(RDKitBridge.sigmoid_normalize(-6.0) - 0.5) < 0.01 "Center should be ~0.5"
-    # Verify monotonic: more negative → lower sigmoid output
-    @assert RDKitBridge.sigmoid_normalize(-12.0) < RDKitBridge.sigmoid_normalize(-6.0) "More negative should map lower"
-    @assert RDKitBridge.sigmoid_normalize(0.0) > RDKitBridge.sigmoid_normalize(-6.0) "Less negative should map higher"
+    # Verify monotonic: more negative → higher score
+    @assert RDKitBridge.sigmoid_normalize(-12.0) > RDKitBridge.sigmoid_normalize(-6.0) "More negative should map higher"
+    @assert RDKitBridge.sigmoid_normalize(0.0) < RDKitBridge.sigmoid_normalize(-6.0) "Less negative should map lower"
     println("    Normalization range check: ✅")
     gap2_results["sigmoid_correct"] = true
 
@@ -464,21 +466,30 @@ function validate_gap4()
     end
     gap4_results["rascore_computed"] = true
 
-    # 4.6: create_reaction_gflownet model
-    println("\n  [4.6] Reaction GFlowNet model creation...")
-    # state_dim is deliberately NOT passed: it now derives from n_reactions via
-    # GFlowNet.reaction_state_dim. Passing the old literal 1049 alongside
-    # n_reactions=length(templates) mis-sized the input layer whenever the
-    # template count was not 17.
-    reaction_model = create_reaction_gflownet(
-        n_reactions=length(templates),
-        hidden_dim=256,
-    )
-    println("    ✅ Model created with $(length(templates)) reaction templates")
-    println("    Forward policy type: $(typeof(reaction_model.forward_policy))")
-    gap4_results["model_created"] = true
+    # 4.6: create_reaction_gflownet refuses to build a model without a domain
+    #
+    # GFlowNet.jl ships no reaction domain: the reaction types live only in the web
+    # server and carry no action space, so there is no model to build here. The factory
+    # used to return a placeholder -- a grid state with a single Terminate action -- and
+    # this step printed "Model created" for it. Without a domain, what can be checked is
+    # the refusal and its reason.
+    println("\n  [4.6] create_reaction_gflownet without a domain...")
+    refused = try
+        create_reaction_gflownet(n_reactions = length(templates), hidden_dim = 256)
+        nothing
+    catch e
+        e
+    end
+    refused_ok = refused isa ArgumentError && occursin("initial_state", refused.msg)
+    if refused_ok
+        println("    ✅ Refused without a domain (ArgumentError naming initial_state and all_actions)")
+    else
+        println("    ❌ Expected an ArgumentError naming the missing domain, got: ",
+                refused === nothing ? "a model" : sprint(showerror, refused))
+    end
+    gap4_results["factory_refuses_without_domain"] = refused_ok
 
-    passed = engine_ok && template_success >= 3 && gap4_results["model_created"]
+    passed = engine_ok && template_success >= 3 && gap4_results["factory_refuses_without_domain"]
     gap4_results["passed"] = passed
     println("\n  GAP 4: $(passed ? "✅ PASSED" : "❌ FAILED")")
     return gap4_results
@@ -714,14 +725,14 @@ gap_names = [
     ("gap5", "MOGFN-PC Multi-Objective Pareto"),
 ]
 
-overall_pass = true
+# Computed outside the loop: an assignment to a global from a top-level `for` body is
+# ambiguous and becomes a fresh local, which is how an earlier version of this report
+# announced success after a failed gap.
+overall_pass = all(get(results[key], "passed", false) for (key, _) in gap_names)
 for (key, name) in gap_names
     passed = get(results[key], "passed", false)
     status = passed ? "✅ PASSED" : "❌ FAILED"
     println("  Gap $(key[end]): $(rpad(name, 42)) $status")
-    if !passed
-        overall_pass = false
-    end
 end
 
 println("\n  Additional Metrics:")
@@ -743,3 +754,5 @@ else
     println("  ⚠️  SOME GAPS DID NOT PASS — SEE DETAILS ABOVE")
 end
 println("="^70)
+# A failed gap is a failed run: the exit code says so as well as the banner.
+overall_pass || exit(1)
