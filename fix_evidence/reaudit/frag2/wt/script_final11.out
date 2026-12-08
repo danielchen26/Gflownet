@@ -1,0 +1,15 @@
+--- script
+START 2026-12-07 22:16:13  command: julia --startup-file=no --project=. test/runtests.jl  GFLOWNET_TEST_RDKIT=true
+exit=0 END 2026-12-07 23:30:35
+--- Test Summary
+313739:Test Summary:          | Pass  Total      Time
+313740-GFlowNet.jl Test Suite | 4753   4753  74m20.1s
+313741-
+313742-============================================================
+--- failure lines: 0
+copied: 460 files; Manifest.toml kept: 1
+working tree: 57e75c2e ci: run the two documented commands on every push, and add the checks the audit used; uncommitted lines in git status: 0
+reaudit_script_final11: 132 files, sha256 of the list e5695429f80bd8ee, dir /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_script_final11/copy
+recorded 22:16:13
+--- src/test files changed in the working tree since launch: 0
+END 2026-12-07 23:30:36

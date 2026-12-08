@@ -7,12 +7,12 @@ script, plot and intermediate source tree, except for the files listed under
 
 The code this evidence supports is
 [`fix/reaudit-2026-12`](https://github.com/danielchen26/Gflownet/compare/main...fix/reaudit-2026-12):
-seven commits on `main` (50c6a458), 175 files, +15687/-6840. The first five are grouped
-by kind, not by time: nothing was committed while the work went on. The last two
-(00312e71, 8b01fa80) correct quoted durations and record what had not been run; they
-change documentation only. The `CHANGELOG.md` of that branch,
+eight commits on `main` (50c6a458), 175 files, +15693/-6840. The first five are grouped
+by kind, not by time: nothing was committed while the work went on. The last three
+(00312e71, 8b01fa80, d1f64f4d) correct quoted durations, record what had not been run, and
+name this branch; they change documentation only. The `CHANGELOG.md` of that branch,
 section *Unreleased*, states what was found, what was changed and the numbers measured before
-and after. This branch is where those numbers come from. In all: 2407 files, 301.4 MB. By kind: logs (1027 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (599 files), notes and drafts (173 files).
+and after. This branch is where those numbers come from. In all: 2425 files, 320.0 MB. By kind: logs (1028 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (599 files), notes and drafts (173 files).
 
 - **First pass, 2026-12-05 to 12-06.** The published code was read, and a claim about it was
   not called a problem until it had been reproduced. The first two runs of the suite were
@@ -25,6 +25,14 @@ and after. This branch is where those numbers come from. In all: 2407 files, 301
   to R-G) and then repaired in a fixed order (W1 to W9); see `.zcode/plans/`.
 
 ## Start here
+
+To read offline (about 15 MB compressed; several logs are too large for the web view):
+
+```
+git clone --single-branch --branch evidence/reaudit-2026-12 https://github.com/danielchen26/Gflownet.git evidence
+```
+
+or, in a clone that already exists, `git fetch origin evidence/reaudit-2026-12:refs/heads/evidence/reaudit-2026-12`.
 
 1. `CHANGELOG.md` on the code branch, section *Unreleased*: *Fixed*, *Changed*, *Removed*
    and *Known issues*.
@@ -165,7 +173,7 @@ no longer exist.
 | `fix_evidence/reaudit_ci_final9/` | CI | exit 0: 3918 passed, 38 broken | 16:32 to 17:48, 76 min |
 | `fix_evidence/reaudit_ci_final9_rdkit/` | CI, chemistry on | exit 0: 4753 passed | 16:32 to 18:03, 91 min |
 | `fix_evidence/reaudit_ci_final10_githubclone/` | CI, in a clone of the pushed branch made from GitHub (57e75c2e, 466 files) | exit 0: 3918 passed, 38 broken, no failure line; `Pkg.instantiate()` exit 0 in 12 s | 21:45 to 23:07, 83 min: for about three minutes 36 training jobs of another check were running as well, and for twenty minutes six |
-| `fix_evidence/reaudit_script_final11/` | script | still running when this branch was first pushed (started 22:16 on 2026-12-07); its result is in the commit that follows on this branch | 22:16 |
+| `fix_evidence/reaudit_script_final11/` | script | exit 0: 4753 passed, no failure line | 22:16 to 23:30, 74 min: for about three minutes 36 training jobs of another check were running as well, and for about twenty minutes six |
 
 - **The three failures of `full_suite_final3.log`.** Two in "MULTI_OBJECTIVE_TB needs a
   preference-scalarised reward" (the check was written after that run started) and the
@@ -188,10 +196,10 @@ no longer exist.
 copies, for the working tree, for a clone of the local repository, for the clone from GitHub
 (`final10`), for the script copy (`final11`) and for the copies the scripts and the
 ablation ran in (`final12` to `final14`).
-The two commits that follow on the code branch (00312e71, 8b01fa80) change
+The three commits that follow on the code branch (00312e71, 8b01fa80, d1f64f4d) change
 `CONTRIBUTING.md`, `CHANGELOG.md`, the comment and the limit of the workflow, and four
 example READMEs. No test reads those files and `src/` and `test/` are unchanged (the same
-hash, recorded as `head_after_corrections`), so the runs above stand for them.
+hash, recorded as `head_final`), so the runs above stand for them.
 
 Other checks made on that tree:
 
@@ -229,10 +237,20 @@ not repeated here; `MANIFEST-EXCLUDED.tsv` gives its git blob hash. To rebuild o
 python3 restore_tree.py fix_evidence/reaudit/baseline <destination> <clone of the repository>
 ```
 
-The clone must hold `main` and `fix/reaudit-2026-12`. Files that are neither here nor tracked
+Run these from a directory that holds the clone of this branch under `evidence/`. The
+repository clone must be a full one: some copies hold files as they were at 57e75c2e.
+
+```
+git clone https://github.com/danielchen26/Gflownet.git repo
+git -C repo fetch origin fix/reaudit-2026-12:refs/heads/fix/reaudit-2026-12
+python3 evidence/restore_tree.py fix_evidence/reaudit/baseline restored repo
+```
+
+Files that are neither here nor tracked
 (a `.git` directory, built documentation, `data/gflownet_molecules.db`) are listed and not
-restored. Tested on this branch's contents: `reaudit/baseline` rebuilt to 188 files, identical
-one by one; `reaudit_ci_final9/copy` to 445 of 447, the two left out being an empty
+restored. Tested on 2026-12-07 with clones made from GitHub, exactly as above:
+`reaudit/baseline` rebuilt to 188 files, identical one by one; `reaudit_ci_final9/copy` and
+`reaudit_ci_final8/copy` to 445 of 447 each, the two left out being an empty
 `data/.gitkeep` and the database the package creates on demand.
 
 ## Weak points
@@ -275,7 +293,8 @@ Statements made during the passes that were wrong, and what replaced them:
 
 - **Duration of the suite.** `CONTRIBUTING.md`, a comment in the workflow and two CHANGELOG
   entries said 25 to 37 minutes. Those are the first pass's suite (2395 tests). The suite on
-  this branch takes 76 minutes in the CI configuration and 91 with the chemistry tests on.
+  this branch takes 76 minutes in the CI configuration, 91 with the chemistry tests on
+  through `Pkg.test()` and 74 as a script with them on.
   Corrected on the code branch; the workflow's limit went from 120 to 240 minutes.
 - **Durations in four example READMEs** (`grid_world`, `causal_discovery`,
   `active_learning`, `feature_acquisition`) were runs of the first pass. The READMEs now
@@ -302,14 +321,13 @@ Statements made during the passes that were wrong, and what replaced them:
 
 ## Not included
 
-`MANIFEST-EXCLUDED.tsv` lists the 17750 files of the working evidence that are not here, each with its size, its git blob hash and the reason:
+`MANIFEST-EXCLUDED.tsv` lists the 17733 files of the working evidence that are not here, each with its size, its git blob hash and the reason:
 
-- 16581 files are byte-identical to a file the repository tracks, in the copies of the tree that the evidence holds (953.3 MB). The hash is all that is needed to get one back.
+- 17025 files are byte-identical to a file the repository tracks, in the copies of the tree that the evidence holds (976.0 MB). The hash is all that is needed to get one back.
 - 552 files belong to `.git` directories of those copies (104.6 MB).
 - 67 files are built documentation (`docbuild/`), rebuildable with `docs/make.jl` (4.1 MB).
-- 17 files are databases and caches (`.db`, `.pyc`, `.pack`, `.idx`), which a run recreates (0.6 MB).
+- 18 files are databases and caches (`.db`, `.pyc`, `.pack`, `.idx`), which a run recreates (0.6 MB).
 - 71 files are empty.
-- Other: left out while its run was still going; a later commit adds it: 462 files.
 
 Never copied into the evidence at all: the RDKit Python environment, the reaction templates
 file (it belongs to another checkout of the owner), and the TDC oracles (not used; stand-in

@@ -7059,7 +7059,6 @@ fix_evidence/reaudit/frag2/wt/reaudit_ci_final8_start.stamp	0	-	empty file
 fix_evidence/reaudit/frag2/wt/reaudit_ci_final9_rdkit_start.stamp	0	-	empty file
 fix_evidence/reaudit/frag2/wt/reaudit_ci_final9_start.stamp	0	-	empty file
 fix_evidence/reaudit/frag2/wt/reaudit_script_final11_start.stamp	0	-	empty file
-fix_evidence/reaudit/frag2/wt/script_final11.out	0	-	empty file
 fix_evidence/reaudit/frag2/wt/smoke2_status_after.txt	0	-	empty file
 fix_evidence/reaudit/frag2/wt/smoke2_status_before.txt	0	-	empty file
 fix_evidence/reaudit/frag2/wt/viz_server_status_before.txt	0	-	empty file
@@ -16841,468 +16840,452 @@ fix_evidence/reaudit_grid_ablation_final14/copy/test/visualization/test_domain_a
 fix_evidence/reaudit_grid_ablation_final14/copy/test/visualization/test_mogfn_session.jl	12385	ee1ea3044dc10dea237dd1fd9d7d58b0aca8df09	byte-identical to a tracked file of the repository (test/visualization/test_mogfn_session.jl)
 fix_evidence/reaudit_grid_ablation_final14/copy/test/visualization/test_real_training_viz.jl	13225	382c063dead99ac0e96bf61e45003a7a19180fbe	byte-identical to a tracked file of the repository (test/visualization/test_real_training_viz.jl)
 fix_evidence/reaudit_grid_ablation_final14/copy/test/visualization/test_subtb_vs_tb_hard_problem.jl	10098	4f49deed3c068da1dee0991e72609db968abac76	byte-identical to a tracked file of the repository (test/visualization/test_subtb_vs_tb_hard_problem.jl)
-fix_evidence/reaudit_script_final11/copy/.claude/agents/README.md	5268	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-architecture-analyzer.md	5376	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-debugger.md	10732	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-documentation.md	15077	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-domain-implementer.md	13705	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-master-orchestrator.md	10335	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-mathematician.md	10252	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-performance-optimizer.md	13752	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-testing-validator.md	17286	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-training-expert.md	22433	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/critical_context/high_level_api.md	6640	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/critical_context/zygote_compatibility.md	8933	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/development_session.md	13772	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/docs/CONVERSATION_PERSISTENCE.md	3464	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/docs/INTELLIGENCE_COORDINATION_EXAMPLES.md	14161	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/sessions/README.md	696	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/sessions/archive/session_2025-08-03_afternoon.md	3970	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/sessions/archive/session_2025-08-03_complete.md	6812	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/sessions/current_context.md	11400	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/skills/README.md	3622	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/skills/code-review.md	16861	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/skills/domain-implementation.md	17159	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/skills/systematic-debugging.md	8679	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/skills/testing-strategy.md	22714	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/system_design/AGENT_SYSTEM_DESIGN.md	14006	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/system_design/AGENT_SYSTEM_EXAMPLES.md	12896	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.claude/system_design/README.md	4167	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.dockerignore	737	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.github/workflows/frontend.yml	860	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.github/workflows/julia_tests.yml	1731	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/.gitignore	1999	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/CHANGELOG.md	82140	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/CITATION.cff	1357	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/CLAUDE.md	36761	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/CONTRIBUTING.md	5367	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/CondaPkg.toml	2376	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/Dockerfile	1625	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/LICENSE	1076	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/Manifest.toml	86774	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/Project.toml	2677	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/README.md	22335	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/data/.gitkeep	0	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/data/gflownet_molecules.db	36864	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/Manifest.toml	86350	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/Project.toml	415	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/make.jl	2651	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/core_types.md	1317	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/dag.md	6	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/directed_acyclic_graph.md	8053	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/flow_computation.md	460	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/flow_networks.md	834	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/partition_function.md	1402	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/policies.md	5344	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/training.md	6689	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/types.md	8	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/api/utils.md	1365	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/applications/active_learning.md	4795	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/applications/causal_discovery.md	6067	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/applications/grid_world.md	5092	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/applications/molecular_design.md	7509	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/extensions/continuous.md	13	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/extensions/information.md	14	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/extensions/non_acyclic.md	1124	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/LEARNABLE_ESTIMATION_SUMMARY.md	6036	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/core_concepts.md	5326	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/examples.md	7418	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/getting_started.md	3681	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/learnable_partition_function.md	2698	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/mathematical_background.md	1898	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/training_objectives.md	9630	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/visualization/CHANGELOG.md	6220	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/visualization/README.md	7084	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md	11368	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/index.md	3681	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/README.md	2879	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/architecture/architecture.md	8373	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/architecture/design_decisions.md	9502	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/architecture/web_visualization_architecture.md	16355	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/development_guides/comprehensive_gflownet_rules.md	21036	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/development_guides/known_limitations.md	4883	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/development_guides/roadmap.md	9038	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/detailed_balance_implementation.md	4698	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/epsilon_exploration.md	6224	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/flow_functions_multistart.md	5766	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/flow_matching_implementation.md	3501	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/mode_collapse_test_results.md	2835	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/multi_start_gflownets.md	4390	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/reward_shaping_results.md	9128	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/manual/backward_policy.md	10152	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/manual/developer_guide.md	10174	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/manual/migration.md	9281	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/manual/objectives.md	4874	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/manual/overview.md	3243	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/manual/training_system.md	7777	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/reference/architecture.md	9765	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/reference/core_concepts.md	10302	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/reference/module_structure.md	8910	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/reference/project_structure.md	13104	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/reference/quick_reference.md	2421	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/theory/flow_consistency.md	5153	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/src/theory/partition_function.md	13598	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/superpowers/plans/2026-08-25-repo-consolidation.md	115991	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md	29429	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/README.md	12065	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/active_learning/DOCUMENTATION.md	15299	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/active_learning/Manifest.toml	84980	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/active_learning/Project.toml	1190	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/active_learning/README.md	4332	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/active_learning/active_learning.jl	17267	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/causal_discovery/DOCUMENTATION.md	12109	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/causal_discovery/Manifest.toml	84274	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/causal_discovery/Project.toml	1089	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/causal_discovery/README.md	3526	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/causal_discovery/causal_discovery.jl	22754	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/comprehensive_training_example.jl	19257	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/convergence_assertions.jl	17051	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/Manifest.toml	87603	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/Project.toml	1053	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/README.md	1766	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/direct_flow/Manifest.toml	83968	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/direct_flow/Project.toml	632	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/direct_flow/direct_flow_demo.jl	9667	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/extreme_mode_collapse_full_features.jl	18483	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/extreme_mode_collapse_test.jl	17134	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/flow_matching/Manifest.toml	84124	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/flow_matching/Project.toml	679	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/flow_matching/README.md	1630	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/flow_matching/flow_matching_demo.jl	6531	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md	4917	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/learnable_partition_function/README.md	7003	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/learnable_partition_function/learnable_z_comprehensive_demo.jl	39921	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/literature_methods_comparison.jl	28760	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/mode_collapse_verification.jl	12539	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/multi_start/Manifest.toml	84124	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/multi_start/Project.toml	679	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/multi_start/README.md	2194	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/multi_start/multi_start_demo.jl	5157	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/objective_comparison/Manifest.toml	84124	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/objective_comparison/Project.toml	776	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/objective_comparison/README.md	2576	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/objective_comparison/objective_comparison.jl	12364	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/objective_comparison/simple_comparison.jl	2143	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/reward_shaping_8x8_tuning.jl	16002	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/reward_shaping_comprehensive_test.jl	18419	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/reward_shaping_test.jl	10926	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/sub_trajectory_balance/Manifest.toml	84124	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/sub_trajectory_balance/Project.toml	679	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/sub_trajectory_balance/domain_agnostic_stb_demo.jl	11084	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/sub_trajectory_balance/sub_trajectory_balance_comparison.png	94616	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/sub_trajectory_balance/sub_trajectory_balance_demo.jl	15579	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/tlm_larger_grid_test.jl	16458	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/tlm_mode_collapse_test.jl	21999	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/tlm_quick_test.jl	3342	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/DEMO_RESULTS.md	8286	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/Manifest.toml	83968	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/Project.toml	868	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/README.md	4473	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/demo_extended_training.jl	8168	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/demo_real_training.jl	11158	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/demo_successful_training.jl	8205	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/show_visualization.jl	3725	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/cycle_problem_demo.jl	12698	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/DOCUMENTATION.md	7206	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/Manifest.toml	88071	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/Project.toml	2073	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/README.md	4133	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/ARCHIVE_README.md	5016	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/README.md	2058	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/VERSION_DIFFERENCES.md	4539	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/cleanup.jl	1021	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/feature_acquisition_metrics.csv	5992	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl	17677	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/fix_summary.md	2882	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/report_generation.jl	20269	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/visualization.jl	48441	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/feature_acquisition_report.html	11608	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/feature_acquisition_report.md	8327	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/feature_selection.png	218387	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/ground_truth_comparison.png	187981	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/key_findings.png	286326	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_comparison.pdf	80069	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_comparison.png	324551	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_effectiveness.png	290392	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_metrics.csv	572	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_performance_data.csv	585	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/training_progress.png	200535	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/run_both.jl	607	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/run_both_versions.jl	3033	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/main_v1.jl	27672	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/run_v1.jl	1179	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/feature_acquisition_report.html	11417	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/feature_acquisition_report.md	8136	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/feature_selection.png	197757	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/ground_truth_comparison.png	189281	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/key_findings.png	286326	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_comparison.pdf	66810	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_comparison.png	269385	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_effectiveness.png	291165	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_metrics.csv	521	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_performance_data.csv	399	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/training_progress.png	200535	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/main_v2.jl	33597	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/run_v2.jl	1522	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/run_v2_direct.jl	926	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/feature_acquisition_report.html	11608	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/feature_acquisition_report.md	8327	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/feature_selection.png	65021	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/ground_truth_comparison.png	187981	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/key_findings.png	286326	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_comparison.pdf	80069	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_comparison.png	324551	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_effectiveness.png	290392	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_metrics.csv	572	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_performance_data.csv	585	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/training_progress.png	200535	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/main_v3.jl	33094	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/run_v3.jl	1591	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/run_v3_direct.jl	979	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_output.log	3120	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/feature_acquisition_report.html	11608	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/feature_acquisition_report.md	8327	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/feature_selection.png	197209	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/ground_truth_comparison.png	187981	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/key_findings.png	286326	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_comparison.pdf	80069	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_comparison.png	324551	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_effectiveness.png	290392	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_metrics.csv	572	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_performance_data.csv	585	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/training_progress.png	200535	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/main.jl	73955	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/gflownet_training_comparison.png	47771	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/gflownet_training_comparison_progress.png	60811	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/grid_world/Manifest.toml	84121	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/grid_world/Project.toml	1333	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/grid_world/README.md	7128	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/grid_world/grid_world.jl	16852	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/grid_world/report_generation.jl	56622	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/molecule_design/DOCUMENTATION.md	8169	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/molecule_design/Manifest.toml	84121	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/molecule_design/Project.toml	783	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/molecule_design/README.md	918	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/molecule_design/molecule_design_loss.png	24056	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/molecule_design/molecule_design_rewards.png	15472	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/molecule_design/molecule_example.jl	9617	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/examples/setup_examples.jl	5075	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/experiments/objective_comparison_drd2.jl	15866	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/railway.toml	162	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/reports/2026-03-01_molecular_generation_benchmark_report.md	16823	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/reports/README.md	556	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/scripts/estimate_tv_noise_floor.jl	1940	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/scripts/fragment_exact_table_budget.jl	2970	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/scripts/fragment_law_series.jl	8779	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/scripts/fragment_path_count.jl	5316	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/scripts/fragment_rejected_joins.jl	2336	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/scripts/generate_brics_library.py	20464	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/scripts/server_smoke.jl	7429	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/scripts/validate_all_gaps.jl	30894	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/GFlowNet.jl	18406	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/applications/active_learning.jl	11368	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/applications/causal_discovery.jl	19374	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/applications/grid_world.jl	18052	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/applications/molecular_design.jl	23794	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/applications/molecular_generation.jl	45959	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/core/balance.jl	57847	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/core/flows.jl	34246	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/core/graphs.jl	10328	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/core/initial_state_check.jl	10581	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/core/interface.jl	45611	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/core/multi_start.jl	30669	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/core/policies.jl	53789	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/core/sampling.jl	11438	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/core/types.jl	12054	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/extensions/continuous.jl	3724	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/extensions/information.jl	15073	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/extensions/non_acyclic.jl	4008	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/training/checkpoint.jl	11500	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/training/configuration.jl	61654	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/training/losses.jl	52425	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/training/multi_start_training.jl	27419	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/training/objectives.jl	29341	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/training/replay_buffer.jl	8590	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/training/training.jl	26499	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/training/utils.jl	3121	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/logging.jl	9442	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/report.jl	16599	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/validation.jl	16239	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization.jl	9256	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/api/unified_server.jl	78239	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/adapters.jl	4819	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/database.jl	13379	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/domain_registry.jl	9505	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/metrics.jl	2384	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/oracle_manager.jl	7745	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/pmo_benchmark.jl	10270	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/training_session.jl	25433	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/domains/grid_world.jl	15149	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/domains/molecular.jl	10341	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/domains/reaction_molecular.jl	17777	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/python/oracle_bridge.jl	8314	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/python/rdkit_bridge.jl	50953	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/index.html	833	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/package-lock.json	258072	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/package.json	1513	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/postcss.config.js	79	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/public/RDKit_minimal.js	128073	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/public/RDKit_minimal.wasm	6914823	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/App.tsx	7613	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/AIAssistant.tsx	18551	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/BentoGrid.tsx	3399	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/CommandPalette.tsx	4423	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DiversityMatrix.tsx	6040	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DiversityStats.tsx	4859	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DockingPanel.tsx	8380	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DomainConfigPanel.tsx	15978	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DomainSelector.tsx	13986	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ErrorBoundary.tsx	1640	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ErrorPanel.tsx	4245	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/FragmentBrowser.tsx	10696	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/GFlowNetTrainingDashboard.tsx	18800	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/InfoTooltip.tsx	8166	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/MolecularConfigPanel.tsx	23430	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/MoleculeCard.tsx	6567	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/MoleculeViewer2D.tsx	6685	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/MonitoringDashboard.tsx	45278	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/OraclePanel.tsx	15757	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ParetoFrontExplorer.tsx	14365	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/PreferenceSliders.tsx	9603	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ProblemSetup.tsx	70897	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/PropertyRadarChart.tsx	3095	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/PropertySliderRange.tsx	3276	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/RealtimeMetrics.tsx	8585	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/SMILESInput.tsx	4143	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/Sidebar.tsx	7928	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/StatusBar.tsx	3559	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/SynthesisRoute.tsx	6840	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ThemeSelector.tsx	3456	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/TrainingControls.tsx	4064	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/contexts/ThemeContext.tsx	7415	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/hooks/useBackendHealth.ts	1226	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/lib/axios.ts	191	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/main.tsx	720	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/BenchmarkPage.tsx	15892	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/ChemicalSpaceExplorer.tsx	16639	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/FormulatePage.tsx	13479	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/Home.tsx	19983	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/InterpretabilityPanel.tsx	25765	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/MolecularToolkit.tsx	8429	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/MolecularViewer3D.tsx	16191	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/ResultsHub.tsx	23245	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/services/api.ts	19042	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/services/mockData.ts	14093	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/styles/globals.css	23650	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/utils/colors.ts	4387	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/visualizations/GFlowNet2DTrajectory.tsx	19690	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/visualizations/GFlowNetDistribution3D.tsx	45985	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/visualizations/GFlowNetFlowField.tsx	27104	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/vite-env.d.ts	155	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/tailwind.config.js	4606	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/templates/theme_examples/cream.png	1527735	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/templates/theme_examples/cyberpunk.png	1386814	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/templates/theme_examples/glass.png	1396795	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/templates/theme_examples/midnight.png	1453755	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/tsconfig.json	695	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/tsconfig.node.json	212	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/vite.config.ts	795	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/start_server.jl	691	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/README.md	12234	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/TEST_STRUCTURE.md	2934	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/active_learning/test_experiment_parents.jl	5688	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/causal_discovery/test_bic_reward.jl	5631	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/causal_discovery/test_dag_parents.jl	6265	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/grid_world/test_grid_world.jl	7586	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/grid_world/test_grid_world_versions.jl	4878	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_action_masking.jl	2965	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_diversity.jl	7249	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_docking.jl	9431	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_enumerated_parents_hook.jl	6443	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_dag_is_tree.jl	34816	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_join_defects.jl	8135	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_joining.jl	3732	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_law.jl	19974	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_library.jl	6041	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_integration.jl	2425	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_mogfn.jl	10115	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_oracles.jl	9866	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_pmo.jl	9918	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_reaction_constraints.jl	16100	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_reaction_factory.jl	10562	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_reward_function.jl	3726	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_setup.jl	1645	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_state_dim_consistency.jl	2154	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_state_features.jl	2629	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/applications/test_molecular_design_parents.jl	11704	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/detailed_balance/test_detailed_balance.jl	7163	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/detailed_balance/test_detailed_balance_comprehensive.jl	6020	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/detailed_balance/test_detailed_balance_summary.jl	4393	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/flow_computation/test_flow_functions.jl	5701	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/multi_start/test_multi_start.jl	12616	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/multi_start/test_multi_start_union.jl	23591	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/neural_networks/test_neural_networks.jl	6152	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/policies/test_backward_contracts.jl	10049	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/policies/test_backward_policy.jl	3915	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/policies/test_parallel_edges_hook.jl	9982	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/test_core_functions.jl	31444	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/test_core_interface.jl	9486	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/test_cyclic_unexported.jl	2358	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/test_exports.jl	620	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/test_mogfn_backward_term.jl	11962	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/test_objective_matrix.jl	11829	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/core/test_subtb_logflow.jl	5188	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/debugging/diagnostics/test_detailed_balance_debug.jl	2428	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/debugging/diagnostics/test_feature_status.jl	6278	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/debugging/zygote_issues/test_mutation_trace.jl	3669	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/debugging/zygote_issues/test_zygote_compatibility.jl	1958	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/exploration/test_exploration_improvements.jl	6105	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/exploration/test_z_learning_rate_multiplier.jl	8901	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/extensions/test_information.jl	15070	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/fixtures/molecular.jl	3601	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/fixtures/simple_domain.jl	5023	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/integration/test_training.jl	7051	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/objectives/detailed_balance/test_training.jl	1087	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/objectives/direct_flow/test_direct_flow.jl	6932	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/objectives/flow_matching/test_flow_matching.jl	9574	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/objectives/flow_matching/test_flow_matching_comprehensive.jl	11022	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/objectives/learnable_z/test_learnable_z.jl	17823	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/objectives/learnable_z/test_perfect_z_learning.jl	12674	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/objectives/sub_trajectory_balance/test_sub_trajectory_balance.jl	6320	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/reorganization/test_training_reorganization.jl	8783	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/runtests.jl	21213	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/theory/enumerate.jl	10418	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/theory/test_mogfn_law.jl	11174	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/theory/test_multistart_law.jl	9651	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/theory/test_objective_health.jl	4834	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/theory/test_parallel_edges.jl	35422	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/theory/test_reward_proportionality.jl	9346	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/theory/test_samples_proportional_to_reward.jl	9508	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/training/test_checkpoint_migration.jl	18941	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/training/test_estimate_training_time.jl	4704	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/training/test_inert_config_fields.jl	7570	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/training/test_objective_gradients.jl	19456	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/training/test_replay_parity.jl	5490	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/utils/test_summarize_performance.jl	4722	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/TEST_RESULTS.md	14548	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/README.md	3661	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/manual_integration_test.jl	9050	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/quick_subtb_test.jl	3913	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_comprehensive_visualization.jl	13398	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_db_vs_tb_exploration.jl	5789	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_epsilon_aggressive.jl	4917	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_epsilon_balanced.jl	5696	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_epsilon_exploration.jl	5481	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_epsilon_extended.jl	4808	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_high_epsilon.jl	2935	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_tb_comprehensive.jl	9179	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_tb_pure_peaks.jl	5044	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/test_domain_availability.jl	2996	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/test_mogfn_session.jl	12385	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/test_real_training_viz.jl	13225	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/copy/test/visualization/test_subtb_vs_tb_hard_problem.jl	10098	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/info.txt	399	-	left out while its run was still going; a later commit adds it
-fix_evidence/reaudit_script_final11/script.log	15993721	-	left out while its run was still going; a later commit adds it
+fix_evidence/reaudit_script_final11/copy/.claude/agents/README.md	5268	1ea77bce75378c84bac1969b073a796ed45f05ea	byte-identical to a tracked file of the repository (.claude/agents/README.md)
+fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-architecture-analyzer.md	5376	c77766cdfe90b5074c3f80c45ede89477b1460fe	byte-identical to a tracked file of the repository (.claude/agents/gflownet-architecture-analyzer.md)
+fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-debugger.md	10732	33e73dd3b372b8a1d5001f1a48ebf7835a163b26	byte-identical to a tracked file of the repository (.claude/agents/gflownet-debugger.md)
+fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-documentation.md	15077	c221793dbb6044a8d8c1045dcea98e888244b8a7	byte-identical to a tracked file of the repository (.claude/agents/gflownet-documentation.md)
+fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-domain-implementer.md	13705	8efd2fd3073ebcb618e2fabf36eedbfcb94e51d6	byte-identical to a tracked file of the repository (.claude/agents/gflownet-domain-implementer.md)
+fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-master-orchestrator.md	10335	4bae57eeae10ad896305e81202e9eab2d433030a	byte-identical to a tracked file of the repository (.claude/agents/gflownet-master-orchestrator.md)
+fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-mathematician.md	10252	9438547ab78fcc2fbec53ba75cc8504947c08ba9	byte-identical to a tracked file of the repository (.claude/agents/gflownet-mathematician.md)
+fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-performance-optimizer.md	13752	3287740281473c9b61118d3f32c4d3b711486c95	byte-identical to a tracked file of the repository (.claude/agents/gflownet-performance-optimizer.md)
+fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-testing-validator.md	17286	4803e34430c09d8eb81783be324c266c15301792	byte-identical to a tracked file of the repository (.claude/agents/gflownet-testing-validator.md)
+fix_evidence/reaudit_script_final11/copy/.claude/agents/gflownet-training-expert.md	22433	4dbc95071fe47c3e255cbeb94a5d71d24634bc43	byte-identical to a tracked file of the repository (.claude/agents/gflownet-training-expert.md)
+fix_evidence/reaudit_script_final11/copy/.claude/critical_context/high_level_api.md	6640	8ebec1c1203a96b1538b8626460aff35b14cc8f1	byte-identical to a tracked file of the repository (.claude/critical_context/high_level_api.md)
+fix_evidence/reaudit_script_final11/copy/.claude/critical_context/zygote_compatibility.md	8933	865b488bab4422fa0be25c20cc01d92f6692c074	byte-identical to a tracked file of the repository (.claude/critical_context/zygote_compatibility.md)
+fix_evidence/reaudit_script_final11/copy/.claude/development_session.md	13772	c7d276e59cb70374ac322cfab765381012450458	byte-identical to a tracked file of the repository (.claude/development_session.md)
+fix_evidence/reaudit_script_final11/copy/.claude/docs/CONVERSATION_PERSISTENCE.md	3464	c0739135ae55743bb3abc7430b26db242678d482	byte-identical to a tracked file of the repository (.claude/docs/CONVERSATION_PERSISTENCE.md)
+fix_evidence/reaudit_script_final11/copy/.claude/docs/INTELLIGENCE_COORDINATION_EXAMPLES.md	14161	fdea96e8fd5587de51668cc40fa591795ab88664	byte-identical to a tracked file of the repository (.claude/docs/INTELLIGENCE_COORDINATION_EXAMPLES.md)
+fix_evidence/reaudit_script_final11/copy/.claude/sessions/README.md	696	b82d76ebc295982075fc9a648d08f1d454d15c88	byte-identical to a tracked file of the repository (.claude/sessions/README.md)
+fix_evidence/reaudit_script_final11/copy/.claude/sessions/archive/session_2025-08-03_afternoon.md	3970	e6b622ae0c36d6799a81cab7b93daee530d93cb6	byte-identical to a tracked file of the repository (.claude/sessions/archive/session_2025-08-03_afternoon.md)
+fix_evidence/reaudit_script_final11/copy/.claude/sessions/archive/session_2025-08-03_complete.md	6812	2612965799cbcf3586247fec2c38352b9ba013e0	byte-identical to a tracked file of the repository (.claude/sessions/archive/session_2025-08-03_complete.md)
+fix_evidence/reaudit_script_final11/copy/.claude/sessions/current_context.md	11400	53cd43a4d8841837c7ad7284574bf4a6a76bb8dc	byte-identical to a tracked file of the repository (.claude/sessions/current_context.md)
+fix_evidence/reaudit_script_final11/copy/.claude/skills/README.md	3622	4ccfe7c2ec3a9497d99b48901270dae13d8e8033	byte-identical to a tracked file of the repository (.claude/skills/README.md)
+fix_evidence/reaudit_script_final11/copy/.claude/skills/code-review.md	16861	7e77c2837825ec34f217ee316656fa3bc96988e2	byte-identical to a tracked file of the repository (.claude/skills/code-review.md)
+fix_evidence/reaudit_script_final11/copy/.claude/skills/domain-implementation.md	17159	5256a0101b88f42927daf9c6ae6a70514d3fb237	byte-identical to a tracked file of the repository (.claude/skills/domain-implementation.md)
+fix_evidence/reaudit_script_final11/copy/.claude/skills/systematic-debugging.md	8679	7018c9e9ebd720de6c0780ee20f469ae4d8e7565	byte-identical to a tracked file of the repository (.claude/skills/systematic-debugging.md)
+fix_evidence/reaudit_script_final11/copy/.claude/skills/testing-strategy.md	22714	c6c4b3b701381c8f02182fddf7e934fdd8b3a34b	byte-identical to a tracked file of the repository (.claude/skills/testing-strategy.md)
+fix_evidence/reaudit_script_final11/copy/.claude/system_design/AGENT_SYSTEM_DESIGN.md	14006	778ed103e0d4f6ddd27c6fcba462a23a0d72c37f	byte-identical to a tracked file of the repository (.claude/system_design/AGENT_SYSTEM_DESIGN.md)
+fix_evidence/reaudit_script_final11/copy/.claude/system_design/AGENT_SYSTEM_EXAMPLES.md	12896	9389fc6b113ac213cd4d65443f29bda1f729b3b3	byte-identical to a tracked file of the repository (.claude/system_design/AGENT_SYSTEM_EXAMPLES.md)
+fix_evidence/reaudit_script_final11/copy/.claude/system_design/README.md	4167	4c56b78e790a39f992793a076801485207a5f603	byte-identical to a tracked file of the repository (.claude/system_design/README.md)
+fix_evidence/reaudit_script_final11/copy/.dockerignore	737	b1c7ee79763eb98e3f8619a02178c26a0a970e87	byte-identical to a tracked file of the repository (.dockerignore)
+fix_evidence/reaudit_script_final11/copy/.github/workflows/frontend.yml	860	f494d82823e23cd72f94b07e606b61b52e7ed893	byte-identical to a tracked file of the repository (.github/workflows/frontend.yml)
+fix_evidence/reaudit_script_final11/copy/.github/workflows/julia_tests.yml	1731	911448dca5f7c8e34e8a49732438c59236499d35	byte-identical to a tracked file of the repository (.github/workflows/julia_tests.yml)
+fix_evidence/reaudit_script_final11/copy/.gitignore	1999	72661029501cc5b7d6fc2907ce073623736c005d	byte-identical to a tracked file of the repository (.gitignore)
+fix_evidence/reaudit_script_final11/copy/CHANGELOG.md	82140	59aaa87b934f7b9589569a7c67bbd7f5e9b93ad1	byte-identical to a tracked file of the repository (CHANGELOG.md)
+fix_evidence/reaudit_script_final11/copy/CITATION.cff	1357	c5fbfce92b4843ba709fb68fcf6093b052a4d33b	byte-identical to a tracked file of the repository (CITATION.cff)
+fix_evidence/reaudit_script_final11/copy/CLAUDE.md	36761	c9a6e0326036e3847008fb73c6d160cc392158ca	byte-identical to a tracked file of the repository (CLAUDE.md)
+fix_evidence/reaudit_script_final11/copy/CONTRIBUTING.md	5367	c69d289fcb77d906b1f5021aec4f2c69fddc6411	byte-identical to a tracked file of the repository (CONTRIBUTING.md)
+fix_evidence/reaudit_script_final11/copy/CondaPkg.toml	2376	f75f748c7c5c394590903271f55966ba15775475	byte-identical to a tracked file of the repository (CondaPkg.toml)
+fix_evidence/reaudit_script_final11/copy/Dockerfile	1625	0abdbc0ca9b824995ed60a044b033b8ace12d87d	byte-identical to a tracked file of the repository (Dockerfile)
+fix_evidence/reaudit_script_final11/copy/LICENSE	1076	104f3f9d782761eae937ec29458922a221904002	byte-identical to a tracked file of the repository (LICENSE)
+fix_evidence/reaudit_script_final11/copy/Project.toml	2677	cffc27af806c3121afe35c52eac2bdc025bb3e01	byte-identical to a tracked file of the repository (Project.toml)
+fix_evidence/reaudit_script_final11/copy/README.md	22335	e854bdbe84da728c971262cb01466f92c02a45d9	byte-identical to a tracked file of the repository (README.md)
+fix_evidence/reaudit_script_final11/copy/data/.gitkeep	0	-	empty file
+fix_evidence/reaudit_script_final11/copy/data/gflownet_molecules.db	36864	2bf451c137d26c68e80ba20a478e209b1bce2455	binary asset or build output (.db)
+fix_evidence/reaudit_script_final11/copy/docs/Project.toml	415	0246b7e5aa0ece8c303a2693c82a38edab82ebd1	byte-identical to a tracked file of the repository (docs/Project.toml)
+fix_evidence/reaudit_script_final11/copy/docs/make.jl	2651	294be99fc351ffc8555f0825bb2ea9d5ec1b5c01	byte-identical to a tracked file of the repository (docs/make.jl)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/core_types.md	1317	639bf0962c4fc4e993aa0f9ff1dd6a4f8211fd0a	byte-identical to a tracked file of the repository (docs/src/api/core_types.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/dag.md	6	6fe40a1031886f8b04d3804f05f6cd8f84061121	byte-identical to a tracked file of the repository (docs/src/api/dag.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/directed_acyclic_graph.md	8053	cb2762d8c1580adbd5dccd6cbaff548638e28835	byte-identical to a tracked file of the repository (docs/src/api/directed_acyclic_graph.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/flow_computation.md	460	0defbe0e19487e51cc7b3b754b1433bfebdc2e4c	byte-identical to a tracked file of the repository (docs/src/api/flow_computation.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/flow_networks.md	834	f1b1013fe7e7142fbe824d5174284bbc3fe3d1f4	byte-identical to a tracked file of the repository (docs/src/api/flow_networks.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/partition_function.md	1402	0ec59cea38dbc210f2d5e115cf0b80a8be9166a8	byte-identical to a tracked file of the repository (docs/src/api/partition_function.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/policies.md	5344	69ec4203aee785466ab47b6face1da4ea1abb6c0	byte-identical to a tracked file of the repository (docs/src/api/policies.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/training.md	6689	2fd08adce7bd4574aa84418e2ea32264d2ee4d74	byte-identical to a tracked file of the repository (docs/src/api/training.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/types.md	8	63ba973bba9399dbbc3788aa8d88f0e737d2a7d9	byte-identical to a tracked file of the repository (docs/src/api/types.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/api/utils.md	1365	e7fd5c7b6c2a949da9693288c489c0e5324a712a	byte-identical to a tracked file of the repository (docs/src/api/utils.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/applications/active_learning.md	4795	aebded5b03be0e2a3e374e34f7c12a2aee9cd178	byte-identical to a tracked file of the repository (docs/src/applications/active_learning.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/applications/causal_discovery.md	6067	1cec530d814c5f716ef4c96c31163d1a998f69d2	byte-identical to a tracked file of the repository (docs/src/applications/causal_discovery.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/applications/grid_world.md	5092	d81ed0ce65dc149781d028c51c58a0a839d8cc17	byte-identical to a tracked file of the repository (docs/src/applications/grid_world.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/applications/molecular_design.md	7509	0c847e21d52823e58bbd420752ba954103a36bc8	byte-identical to a tracked file of the repository (docs/src/applications/molecular_design.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/extensions/continuous.md	13	44c269be59d3ee8438aa414023c2a79f8f16508b	byte-identical to a tracked file of the repository (docs/src/extensions/continuous.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/extensions/information.md	14	2d404bb840c92353453e05bf15befa721addd734	byte-identical to a tracked file of the repository (docs/src/extensions/information.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/extensions/non_acyclic.md	1124	fd74f2da29b6a4f06fcef545c62d3b2a0e343890	byte-identical to a tracked file of the repository (docs/src/extensions/non_acyclic.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/LEARNABLE_ESTIMATION_SUMMARY.md	6036	860be8553954818e6e01666dada00e0d0298ebcc	byte-identical to a tracked file of the repository (docs/src/guide/LEARNABLE_ESTIMATION_SUMMARY.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/core_concepts.md	5326	8ff2cd597feb39e796158c65ede9c0eb502ffa15	byte-identical to a tracked file of the repository (docs/src/guide/core_concepts.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/examples.md	7418	a3211dacde182aa9b2ff41c5f1295392be212393	byte-identical to a tracked file of the repository (docs/src/guide/examples.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/getting_started.md	3681	bbbffd30633c0d68c071d00a8d4a4ca21b55f51f	byte-identical to a tracked file of the repository (docs/src/guide/getting_started.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/learnable_partition_function.md	2698	0ebff127085bf56cec65f3274430073b9195aed6	byte-identical to a tracked file of the repository (docs/src/guide/learnable_partition_function.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/mathematical_background.md	1898	06db9ff339fb250bc6df293dfa4dec9246721817	byte-identical to a tracked file of the repository (docs/src/guide/mathematical_background.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/training_objectives.md	9630	0fa0ac5ec6f62adc6059b5acaab706f063057809	byte-identical to a tracked file of the repository (docs/src/guide/training_objectives.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/visualization/CHANGELOG.md	6220	448e39a8a2deee1e23633740802fee3a7a300275	byte-identical to a tracked file of the repository (docs/src/guide/visualization/CHANGELOG.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/visualization/README.md	7084	a52fe1af22d03efb827c9b3ae38ed3f731629a15	byte-identical to a tracked file of the repository (docs/src/guide/visualization/README.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md	11368	d0bf9a512bd7dc49dc1bb4a33dc996a96c915dee	byte-identical to a tracked file of the repository (docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/index.md	3681	2d66d73a184cfac326682433a22de35dc2961d54	byte-identical to a tracked file of the repository (docs/src/index.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/README.md	2879	92ff8e0e616bb25def9c44d76e39e9ffe6d011ec	byte-identical to a tracked file of the repository (docs/src/internals/README.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/architecture/architecture.md	8373	0d5118fcb411fb448f4e3ef044e2b229e0501df9	byte-identical to a tracked file of the repository (docs/src/internals/architecture/architecture.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/architecture/design_decisions.md	9502	274d602fc389a41881bfeba2e849469fb2e273dc	byte-identical to a tracked file of the repository (docs/src/internals/architecture/design_decisions.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/architecture/web_visualization_architecture.md	16355	01fea73427ec8e578a30bf5aa4db1554e3bcece5	byte-identical to a tracked file of the repository (docs/src/internals/architecture/web_visualization_architecture.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/development_guides/comprehensive_gflownet_rules.md	21036	4e8cf8c1fe197dbf516493e2e6208c39503f212e	byte-identical to a tracked file of the repository (docs/src/internals/development_guides/comprehensive_gflownet_rules.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/development_guides/known_limitations.md	4883	120b6c0f880969442c8b7f1e332a5593dc7cdd5a	byte-identical to a tracked file of the repository (docs/src/internals/development_guides/known_limitations.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/development_guides/roadmap.md	9038	451a5fe95c8df92dc2d18b76afcf8077552e7950	byte-identical to a tracked file of the repository (docs/src/internals/development_guides/roadmap.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/detailed_balance_implementation.md	4698	2fc01e7bf6478b3513c93dfa9795b2f0fdcc5b47	byte-identical to a tracked file of the repository (docs/src/internals/implementation_notes/detailed_balance_implementation.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/epsilon_exploration.md	6224	ac5fd6e650953188c1725a81d31140bf4f4c40f2	byte-identical to a tracked file of the repository (docs/src/internals/implementation_notes/epsilon_exploration.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/flow_functions_multistart.md	5766	221d956f508edf4a83d5750ffba460a783202260	byte-identical to a tracked file of the repository (docs/src/internals/implementation_notes/flow_functions_multistart.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/flow_matching_implementation.md	3501	b530102e377559cb70364bb60972323d042ddd92	byte-identical to a tracked file of the repository (docs/src/internals/implementation_notes/flow_matching_implementation.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/mode_collapse_test_results.md	2835	266316646b7792b8a2567188f3d04bddf5370fca	byte-identical to a tracked file of the repository (docs/src/internals/implementation_notes/mode_collapse_test_results.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/multi_start_gflownets.md	4390	72e3bfcd241dc3460b0301f0709ed28a57a25d4c	byte-identical to a tracked file of the repository (docs/src/internals/implementation_notes/multi_start_gflownets.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/internals/implementation_notes/reward_shaping_results.md	9128	1b017c0f7b62678df7812bd5e6d7bbb5a2c5f5fa	byte-identical to a tracked file of the repository (docs/src/internals/implementation_notes/reward_shaping_results.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/manual/backward_policy.md	10152	abcf98897cfb5c6f172a3d7cdb3d1f53b7c4479c	byte-identical to a tracked file of the repository (docs/src/manual/backward_policy.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/manual/developer_guide.md	10174	c7f2a942a58b979e4945e4db8244ca38c2594744	byte-identical to a tracked file of the repository (docs/src/manual/developer_guide.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/manual/migration.md	9281	8e5bb8e7595b5a9c50e5b157bd2fbb4b599a417a	byte-identical to a tracked file of the repository (docs/src/manual/migration.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/manual/objectives.md	4874	a6206a7de67aa77dbb54bd8c5843dd1a7b350e55	byte-identical to a tracked file of the repository (docs/src/manual/objectives.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/manual/overview.md	3243	7b4e53fd1951a15ac495983077fc505f3cda843d	byte-identical to a tracked file of the repository (docs/src/manual/overview.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/manual/training_system.md	7777	5e0ee7fefa4d2d2853cbea8a7f9588c7ca6b128c	byte-identical to a tracked file of the repository (docs/src/manual/training_system.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/reference/architecture.md	9765	66922be1e2fc88da4d68e1e5fd785e7764cacac2	byte-identical to a tracked file of the repository (docs/src/reference/architecture.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/reference/core_concepts.md	10302	17dab21c031c178b4f52f8bfe31dd9155e31056c	byte-identical to a tracked file of the repository (docs/src/reference/core_concepts.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/reference/module_structure.md	8910	9e1e211276ad70e172d86d8c6a79878c0eff7505	byte-identical to a tracked file of the repository (docs/src/reference/module_structure.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/reference/project_structure.md	13104	7baae0418bc2e4d50adc81deb6575839a852d4ef	byte-identical to a tracked file of the repository (docs/src/reference/project_structure.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/reference/quick_reference.md	2421	7960f5ea0d52b6e6752a1e89cdc16ec82f68971c	byte-identical to a tracked file of the repository (docs/src/reference/quick_reference.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/theory/flow_consistency.md	5153	0a053a139a6ab498b765ab6b2cac19efc238bfb1	byte-identical to a tracked file of the repository (docs/src/theory/flow_consistency.md)
+fix_evidence/reaudit_script_final11/copy/docs/src/theory/partition_function.md	13598	9f60b8efc776732121ac8b06fcd9905ce1e60df4	byte-identical to a tracked file of the repository (docs/src/theory/partition_function.md)
+fix_evidence/reaudit_script_final11/copy/docs/superpowers/plans/2026-08-25-repo-consolidation.md	115991	f752569ace833a4108257d9c045b7a2f9df64842	byte-identical to a tracked file of the repository (docs/superpowers/plans/2026-08-25-repo-consolidation.md)
+fix_evidence/reaudit_script_final11/copy/docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md	29429	280ec2797b245f786c84c70ccea820f2707b0753	byte-identical to a tracked file of the repository (docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md)
+fix_evidence/reaudit_script_final11/copy/examples/README.md	12065	9acae440c7736ee76866e88cf62b5f0c82337baa	byte-identical to a tracked file of the repository (examples/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/active_learning/DOCUMENTATION.md	15299	134ce8d0e923fb743b93e875ea4b7223fb744d06	byte-identical to a tracked file of the repository (examples/active_learning/DOCUMENTATION.md)
+fix_evidence/reaudit_script_final11/copy/examples/active_learning/Project.toml	1190	cd0d3e393164bcbbfa8d7faf2fbe917ccc06e435	byte-identical to a tracked file of the repository (examples/active_learning/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/active_learning/README.md	4332	62e86dd46aa31182d2ffaec2784bccd6d17f10b2	byte-identical to a tracked file of the repository (examples/active_learning/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/active_learning/active_learning.jl	17267	7d0144cf31bf193319f3e6679082ac30a770fb36	byte-identical to a tracked file of the repository (examples/active_learning/active_learning.jl)
+fix_evidence/reaudit_script_final11/copy/examples/causal_discovery/DOCUMENTATION.md	12109	8d04f71823b813ff1bb234536740e82698070cbd	byte-identical to a tracked file of the repository (examples/causal_discovery/DOCUMENTATION.md)
+fix_evidence/reaudit_script_final11/copy/examples/causal_discovery/Project.toml	1089	8c2fc499d861a8b74fcb22d6e60388b58fc765cf	byte-identical to a tracked file of the repository (examples/causal_discovery/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/causal_discovery/README.md	3526	3116159b50d330a9581ec7d6d6a24ad257f648ad	byte-identical to a tracked file of the repository (examples/causal_discovery/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/causal_discovery/causal_discovery.jl	22754	2ee0ac2896c3930d5c9a080f76b6646e25a51da0	byte-identical to a tracked file of the repository (examples/causal_discovery/causal_discovery.jl)
+fix_evidence/reaudit_script_final11/copy/examples/comprehensive_training_example.jl	19257	a7ab3b03ee046dd48ac57444483ece1ff97480af	byte-identical to a tracked file of the repository (examples/comprehensive_training_example.jl)
+fix_evidence/reaudit_script_final11/copy/examples/convergence_assertions.jl	17051	b421b10f37fde8322f1e3a01ea9dca8b72617252	byte-identical to a tracked file of the repository (examples/convergence_assertions.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/Project.toml	1053	659deee2ace3ca9b4b35fa32d28f022382dbed12	byte-identical to a tracked file of the repository (examples/core_features/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/README.md	1766	5e4a7338fee61ee7a560870a91a30a44615ddf4f	byte-identical to a tracked file of the repository (examples/core_features/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/direct_flow/Project.toml	632	4e53c493ecdb8c9b5d63a1b075acbc246d366d28	byte-identical to a tracked file of the repository (examples/core_features/direct_flow/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/direct_flow/direct_flow_demo.jl	9667	d2803276c0bfd888a094a5e634c2ab941a925383	byte-identical to a tracked file of the repository (examples/core_features/direct_flow/direct_flow_demo.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/extreme_mode_collapse_full_features.jl	18483	f2b4eecdc113a02ff6f46f54a790b11e7198cf1a	byte-identical to a tracked file of the repository (examples/core_features/extreme_mode_collapse_full_features.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/extreme_mode_collapse_test.jl	17134	b7ba8dcc1b61fd71aa08cc71a28f4fb65ab520a3	byte-identical to a tracked file of the repository (examples/core_features/extreme_mode_collapse_test.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/flow_matching/Project.toml	679	aefd7f99558dff3bb7d616455f01fd64185ff39f	byte-identical to a tracked file of the repository (examples/core_features/multi_start/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/flow_matching/README.md	1630	b88ba5a86efe548f66f24418a02f4bcd4f433a14	byte-identical to a tracked file of the repository (examples/core_features/flow_matching/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/flow_matching/flow_matching_demo.jl	6531	59caa79c21b21ab6ae5ccf113a6ded27a9ac7830	byte-identical to a tracked file of the repository (examples/core_features/flow_matching/flow_matching_demo.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md	4917	80de57f44c82e67a066a1c6034b6b00625582ee9	byte-identical to a tracked file of the repository (examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/learnable_partition_function/README.md	7003	f4024d4d58be7e23144419391296dcd2e932fd29	byte-identical to a tracked file of the repository (examples/core_features/learnable_partition_function/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/learnable_partition_function/learnable_z_comprehensive_demo.jl	39921	6cd43d482f732571fb3e3eb9621a156ad81456a6	byte-identical to a tracked file of the repository (examples/core_features/learnable_partition_function/learnable_z_comprehensive_demo.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/literature_methods_comparison.jl	28760	16e606d81aa93e9fccdae44110af75a8974da830	byte-identical to a tracked file of the repository (examples/core_features/literature_methods_comparison.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/mode_collapse_verification.jl	12539	747c1b61e60d7e6e7829f764c31ef86cba9985a0	byte-identical to a tracked file of the repository (examples/core_features/mode_collapse_verification.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/multi_start/Project.toml	679	aefd7f99558dff3bb7d616455f01fd64185ff39f	byte-identical to a tracked file of the repository (examples/core_features/multi_start/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/multi_start/README.md	2194	f2310d2b73f825dc4f93ab75fb0e8d10e6791f43	byte-identical to a tracked file of the repository (examples/core_features/multi_start/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/multi_start/multi_start_demo.jl	5157	e0761752997710d43bf36bbb4ff520a734c7e58f	byte-identical to a tracked file of the repository (examples/core_features/multi_start/multi_start_demo.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/objective_comparison/Project.toml	776	60e469420f7c97cbbaec8b586d6b9ffd9a53e54e	byte-identical to a tracked file of the repository (examples/core_features/objective_comparison/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/objective_comparison/README.md	2576	4a344fc4dc98d2dc2a7be43539b7572583c13cea	byte-identical to a tracked file of the repository (examples/core_features/objective_comparison/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/objective_comparison/objective_comparison.jl	12364	07edfb5bf0c8d40ffd5fc93a3e58e46e1944c2cf	byte-identical to a tracked file of the repository (examples/core_features/objective_comparison/objective_comparison.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/objective_comparison/simple_comparison.jl	2143	8deaff907d726560e407347a9285be65accc26ce	byte-identical to a tracked file of the repository (examples/core_features/objective_comparison/simple_comparison.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/reward_shaping_8x8_tuning.jl	16002	3e62f0df7f9e5c0447cb71d934e54ba5b82a772c	byte-identical to a tracked file of the repository (examples/core_features/reward_shaping_8x8_tuning.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/reward_shaping_comprehensive_test.jl	18419	6313c7e165e74fd74e1b820ad7134c06795f80b1	byte-identical to a tracked file of the repository (examples/core_features/reward_shaping_comprehensive_test.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/reward_shaping_test.jl	10926	a32a00ec023b50937c7f416045f6263113dca248	byte-identical to a tracked file of the repository (examples/core_features/reward_shaping_test.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/sub_trajectory_balance/Project.toml	679	61105c3813c600a84560dd5ff55ef72c3ad96cbe	byte-identical to a tracked file of the repository (examples/core_features/sub_trajectory_balance/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/sub_trajectory_balance/domain_agnostic_stb_demo.jl	11084	881c7e5ea4769b4e181b6b0d428635a434d1e991	byte-identical to a tracked file of the repository (examples/core_features/sub_trajectory_balance/domain_agnostic_stb_demo.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/sub_trajectory_balance/sub_trajectory_balance_comparison.png	94616	e84e219ade29ab9f80aceadb27ae0eae0b5890c4	byte-identical to a tracked file of the repository (examples/core_features/sub_trajectory_balance/sub_trajectory_balance_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/sub_trajectory_balance/sub_trajectory_balance_demo.jl	15579	17de637d76cecb4c944dd8e83d34421956e5404a	byte-identical to a tracked file of the repository (examples/core_features/sub_trajectory_balance/sub_trajectory_balance_demo.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/tlm_larger_grid_test.jl	16458	bb8e22f674ddecfc377893c23b76bb727b0ccafb	byte-identical to a tracked file of the repository (examples/core_features/tlm_larger_grid_test.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/tlm_mode_collapse_test.jl	21999	02d50e1f9459b52088776ab6eeaf79bc95583990	byte-identical to a tracked file of the repository (examples/core_features/tlm_mode_collapse_test.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/tlm_quick_test.jl	3342	20952b3e231ea9e511e1bf8a5b361778f7fd6841	byte-identical to a tracked file of the repository (examples/core_features/tlm_quick_test.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/DEMO_RESULTS.md	8286	f60a40c9d9734353e3a2408b73c6553eb9aa6078	byte-identical to a tracked file of the repository (examples/core_features/visualization/DEMO_RESULTS.md)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/Project.toml	868	e57113f34ebc0472875aee596036718e9081d78b	byte-identical to a tracked file of the repository (examples/core_features/visualization/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/README.md	4473	0f3f99226b17eb87e7c3ec42ebfdf2cfe6ffa367	byte-identical to a tracked file of the repository (examples/core_features/visualization/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/demo_extended_training.jl	8168	64be764fa7d9c65489e8d22847d12bc3fd839308	byte-identical to a tracked file of the repository (examples/core_features/visualization/demo_extended_training.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/demo_real_training.jl	11158	8c512c6016ca7b1ddc527371d6aa3029d1dc14ba	byte-identical to a tracked file of the repository (examples/core_features/visualization/demo_real_training.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/demo_successful_training.jl	8205	8ee846fb19d8ae17fd422dffae849bd172fce0d5	byte-identical to a tracked file of the repository (examples/core_features/visualization/demo_successful_training.jl)
+fix_evidence/reaudit_script_final11/copy/examples/core_features/visualization/show_visualization.jl	3725	e6203f3464c9d2a2927e385d56e17c021e0c7f3c	byte-identical to a tracked file of the repository (examples/core_features/visualization/show_visualization.jl)
+fix_evidence/reaudit_script_final11/copy/examples/cycle_problem_demo.jl	12698	55f0e5428b7b29ea3293c4bbed3eb31af3093cad	byte-identical to a tracked file of the repository (examples/cycle_problem_demo.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/DOCUMENTATION.md	7206	b95179afc3c2e32a7b49cdfe9925e594dd86a9b9	byte-identical to a tracked file of the repository (examples/feature_acquisition/DOCUMENTATION.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/Project.toml	2073	61dc8edccb4bed10f9a742c03e7e13e5079871a4	byte-identical to a tracked file of the repository (examples/feature_acquisition/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/README.md	4133	e49f0b878a5bcdeab8b85b3ae35cc2baf3e2e95a	byte-identical to a tracked file of the repository (examples/feature_acquisition/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/ARCHIVE_README.md	5016	7aaf79296c553e541de8395cf70e6e5b8e1112ad	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/ARCHIVE_README.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/README.md	2058	f767fd9b43ef75fda17e3307775b59c38e1b0167	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/development_files/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/VERSION_DIFFERENCES.md	4539	e90853eda5318024b1e7e36788014f9f0ab276e3	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/development_files/VERSION_DIFFERENCES.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/cleanup.jl	1021	1130e5e458a7c945dbddc3cffdb7983fad349b41	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/development_files/cleanup.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/feature_acquisition_metrics.csv	5992	ef44c4e0b465416b91350ac5d698000f9f3c8084	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/development_files/feature_acquisition_metrics.csv)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl	17677	fdb5cdbe93d1d89e3629f899e7d95dc763a79065	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/fix_summary.md	2882	886e34bf98a90ff6239e1874230e9ddef24634ba	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/development_files/fix_summary.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/report_generation.jl	20269	556d8359e9a86e328d87333783469d6ecddd9577	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/development_files/report_generation.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/development_files/visualization.jl	48441	dd6a616f81c3f4e1ecf42ca31957e8106cbe5886	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/development_files/visualization.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/feature_acquisition_report.html	11608	7f38b0e733f4758febb7a47e0390f9ed3d67711f	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/legacy_figs/feature_acquisition_report.html)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/feature_acquisition_report.md	8327	007068a54f91c71ec834dfea8af29b534802b678	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/legacy_figs/feature_acquisition_report.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/feature_selection.png	218387	376eba0eaff2a1960f78fdaad651669b7867a66f	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/legacy_figs/feature_selection.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/ground_truth_comparison.png	187981	04cf9aa23f4be343e0817fc6f719b96a726ca971	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/ground_truth_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/key_findings.png	286326	c429553ca63285bf1d01fa6f97a6e51aeeb26c67	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/key_findings.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_comparison.pdf	80069	7a7a19f394de13b32f04813341a54950679c939b	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/legacy_figs/strategy_comparison.pdf)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_comparison.png	324551	8638753a5682efa76a74fbbb59db4bb94ad2e791	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_effectiveness.png	290392	7f88a2a149bf33b8867177c8d3919505c2ea9115	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_effectiveness.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_metrics.csv	572	c034e1cd243b8c382841d1efd15f3233f17b5636	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_metrics.csv)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/strategy_performance_data.csv	585	fc1fe39d68a76298ef7c80049e86d57d0d42177b	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_performance_data.csv)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/legacy_figs/training_progress.png	200535	d7dd651e14ba0093bdae23b3c87080d1bfe05db4	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/training_progress.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/run_both.jl	607	72d5d461c7c816f20cf82f595dcfdc3a1e4cdfe8	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/run_both.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/run_both_versions.jl	3033	22531ccd377f287085a684cadc433d9bc32e0297	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/run_both_versions.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/main_v1.jl	27672	52df93d78732f60738187ffdc679c763a4cd7c5b	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/main_v1.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/run_v1.jl	1179	ca68098149c6fe10b1eff913958aeb3f65a12e44	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/run_v1.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/feature_acquisition_report.html	11417	614509d7abafd05e8e502f175ff8e1716af48081	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/v1_results/feature_acquisition_report.html)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/feature_acquisition_report.md	8136	cc7bb767cd188326b1d0d0dcda957c16e510d3af	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/v1_results/feature_acquisition_report.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/feature_selection.png	197757	938a98c7b5291f34cc08387d4358996fc4fb597d	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/v1_results/feature_selection.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/ground_truth_comparison.png	189281	d09ddb0ddad6453892c41b4d256b09fab96202fa	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/v1_results/ground_truth_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/key_findings.png	286326	c429553ca63285bf1d01fa6f97a6e51aeeb26c67	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/key_findings.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_comparison.pdf	66810	5398ef5fd43df718edcc42baab06c92266de020c	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/v1_results/strategy_comparison.pdf)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_comparison.png	269385	a48c39f22aac6cf26976c9ad2d00d09a2567749a	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/v1_results/strategy_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_effectiveness.png	291165	07a84953d59ae559c74548fec3718f9bd5479f53	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/v1_results/strategy_effectiveness.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_metrics.csv	521	1f4dd8d433f697f072a51e8df6cf06b30fb82cae	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/v1_results/strategy_metrics.csv)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/strategy_performance_data.csv	399	d7b3cc196ea0fd1d59e77d4ac8bc500b8bf10960	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v1/v1_results/strategy_performance_data.csv)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v1/v1_results/training_progress.png	200535	d7dd651e14ba0093bdae23b3c87080d1bfe05db4	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/training_progress.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/main_v2.jl	33597	e7d806ca95bd6ad3d151b62e1d193299deeb0697	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v2/main_v2.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/run_v2.jl	1522	ad5670dd4e662a57c46a5c38cd85db9717375762	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v2/run_v2.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/run_v2_direct.jl	926	1c9cc251655e30fbe891307d5245d419481a9ef2	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v2/run_v2_direct.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/feature_acquisition_report.html	11608	114a40ae3f3644040e3ddc04f5931cf9fadf98e1	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v2/v2_results/feature_acquisition_report.html)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/feature_acquisition_report.md	8327	5262e94090a38f52dea28c9cd07f41384cd05630	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v2/v2_results/feature_acquisition_report.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/feature_selection.png	65021	61deb73cc5c196cf6d05e19b7157311c205ee0a0	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v2/v2_results/feature_selection.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/ground_truth_comparison.png	187981	04cf9aa23f4be343e0817fc6f719b96a726ca971	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/ground_truth_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/key_findings.png	286326	c429553ca63285bf1d01fa6f97a6e51aeeb26c67	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/key_findings.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_comparison.pdf	80069	38c4e77078c63c87bc442518b8b2b438f14bc544	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v2/v2_results/strategy_comparison.pdf)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_comparison.png	324551	8638753a5682efa76a74fbbb59db4bb94ad2e791	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_effectiveness.png	290392	7f88a2a149bf33b8867177c8d3919505c2ea9115	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_effectiveness.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_metrics.csv	572	c034e1cd243b8c382841d1efd15f3233f17b5636	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_metrics.csv)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/strategy_performance_data.csv	585	fc1fe39d68a76298ef7c80049e86d57d0d42177b	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_performance_data.csv)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v2/v2_results/training_progress.png	200535	d7dd651e14ba0093bdae23b3c87080d1bfe05db4	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/training_progress.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/main_v3.jl	33094	b7857840032aab06912243e5b6c0a0705f7c86b4	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/main_v3.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/run_v3.jl	1591	df48976c31400144f5d7f16ffa2086f3cbc66d19	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/run_v3.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/run_v3_direct.jl	979	947882c0483de03a094b181c921df27f5b4d6abd	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/run_v3_direct.jl)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_output.log	3120	e89677eea329a06951e20f82e2ffea803275b550	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_output.log)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/feature_acquisition_report.html	11608	f5c1ec293a0bf0acbd50fed27202b9f24457ba5e	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/feature_acquisition_report.html)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/feature_acquisition_report.md	8327	e1a9aded25a54d27baf52116035254eafc51f228	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/feature_acquisition_report.md)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/feature_selection.png	197209	a5d5acb1526a0b046d81d2a3bc5456a6089adb5a	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/feature_selection.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/ground_truth_comparison.png	187981	04cf9aa23f4be343e0817fc6f719b96a726ca971	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/ground_truth_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/key_findings.png	286326	c429553ca63285bf1d01fa6f97a6e51aeeb26c67	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/key_findings.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_comparison.pdf	80069	e1862e6d4b0c9667d90629d6e2b4ef301e7e5343	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_comparison.pdf)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_comparison.png	324551	8638753a5682efa76a74fbbb59db4bb94ad2e791	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_effectiveness.png	290392	7f88a2a149bf33b8867177c8d3919505c2ea9115	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_effectiveness.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_metrics.csv	572	c034e1cd243b8c382841d1efd15f3233f17b5636	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_metrics.csv)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/strategy_performance_data.csv	585	fc1fe39d68a76298ef7c80049e86d57d0d42177b	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/strategy_performance_data.csv)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/archive/v3/v3_results/training_progress.png	200535	d7dd651e14ba0093bdae23b3c87080d1bfe05db4	byte-identical to a tracked file of the repository (examples/feature_acquisition/archive/v3/v3_results/training_progress.png)
+fix_evidence/reaudit_script_final11/copy/examples/feature_acquisition/main.jl	73955	a6fbccd0bf7255e58a75a9af8a94d3ddf930a85d	byte-identical to a tracked file of the repository (examples/feature_acquisition/main.jl)
+fix_evidence/reaudit_script_final11/copy/examples/gflownet_training_comparison.png	47771	df7eb73959eeefa5ec4538e63058420e6402ea7e	byte-identical to a tracked file of the repository (examples/gflownet_training_comparison.png)
+fix_evidence/reaudit_script_final11/copy/examples/gflownet_training_comparison_progress.png	60811	1aae9fda63a9a04c26ec0f9d69c72c8e84a26dcd	byte-identical to a tracked file of the repository (examples/gflownet_training_comparison_progress.png)
+fix_evidence/reaudit_script_final11/copy/examples/grid_world/Project.toml	1333	a244faaf86a7e74ed3cba342a8688cecfc1768e1	byte-identical to a tracked file of the repository (examples/grid_world/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/grid_world/README.md	7128	7af933f731fb0cb8fcda4f8bf886107fd995e990	byte-identical to a tracked file of the repository (examples/grid_world/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/grid_world/grid_world.jl	16852	d9071f833c27c153ebbd62be829fd7ae492228f3	byte-identical to a tracked file of the repository (examples/grid_world/grid_world.jl)
+fix_evidence/reaudit_script_final11/copy/examples/grid_world/report_generation.jl	56622	e4ccb4889ebc250f5d2350eb9ab70f7aba9198b1	byte-identical to a tracked file of the repository (examples/grid_world/report_generation.jl)
+fix_evidence/reaudit_script_final11/copy/examples/molecule_design/DOCUMENTATION.md	8169	3ce228e5504a970537972a41f6a136910e682fde	byte-identical to a tracked file of the repository (examples/molecule_design/DOCUMENTATION.md)
+fix_evidence/reaudit_script_final11/copy/examples/molecule_design/Project.toml	783	a8192c908b774806bbca343971befe9b1e30554b	byte-identical to a tracked file of the repository (examples/molecule_design/Project.toml)
+fix_evidence/reaudit_script_final11/copy/examples/molecule_design/README.md	918	73e674495df7990dec7fbb10f0617acad90cb97b	byte-identical to a tracked file of the repository (examples/molecule_design/README.md)
+fix_evidence/reaudit_script_final11/copy/examples/molecule_design/molecule_design_loss.png	24056	b279db1d6897db9069ae6a14d0a27032ea395307	byte-identical to a tracked file of the repository (examples/molecule_design/molecule_design_loss.png)
+fix_evidence/reaudit_script_final11/copy/examples/molecule_design/molecule_design_rewards.png	15472	8e1000fb11fb9b4e722bc359f8ec72a774cdd324	byte-identical to a tracked file of the repository (examples/molecule_design/molecule_design_rewards.png)
+fix_evidence/reaudit_script_final11/copy/examples/molecule_design/molecule_example.jl	9617	0df4a781d6d5c0cd91ba6888f90995df7d55a39c	byte-identical to a tracked file of the repository (examples/molecule_design/molecule_example.jl)
+fix_evidence/reaudit_script_final11/copy/examples/setup_examples.jl	5075	4d166891674abbcc3438a5bd7f68826af93116ee	byte-identical to a tracked file of the repository (examples/setup_examples.jl)
+fix_evidence/reaudit_script_final11/copy/experiments/objective_comparison_drd2.jl	15866	503e432750a78c46fe3f9f6e4670022884c1de36	byte-identical to a tracked file of the repository (experiments/objective_comparison_drd2.jl)
+fix_evidence/reaudit_script_final11/copy/railway.toml	162	fde8d883da5048c51e39b8a3f54e02cf7dbdc72e	byte-identical to a tracked file of the repository (railway.toml)
+fix_evidence/reaudit_script_final11/copy/reports/2026-03-01_molecular_generation_benchmark_report.md	16823	6775bd1a6d254d89bc0b816cc26c148f830e8d36	byte-identical to a tracked file of the repository (reports/2026-03-01_molecular_generation_benchmark_report.md)
+fix_evidence/reaudit_script_final11/copy/reports/README.md	556	6d417498529f258a920aadeeaa9089af021fd58e	byte-identical to a tracked file of the repository (reports/README.md)
+fix_evidence/reaudit_script_final11/copy/scripts/estimate_tv_noise_floor.jl	1940	0b56e396308d835c714ca393f0e90823bb6f9097	byte-identical to a tracked file of the repository (scripts/estimate_tv_noise_floor.jl)
+fix_evidence/reaudit_script_final11/copy/scripts/fragment_exact_table_budget.jl	2970	c381b9c426436ee1db2d7d096550d47eb75fbaae	byte-identical to a tracked file of the repository (scripts/fragment_exact_table_budget.jl)
+fix_evidence/reaudit_script_final11/copy/scripts/fragment_law_series.jl	8779	f4ef88e4685061ab00e7cbc9259002f0b30dcde3	byte-identical to a tracked file of the repository (scripts/fragment_law_series.jl)
+fix_evidence/reaudit_script_final11/copy/scripts/fragment_path_count.jl	5316	392b992f2882e894373ffa64e30df1f70a6c85e1	byte-identical to a tracked file of the repository (scripts/fragment_path_count.jl)
+fix_evidence/reaudit_script_final11/copy/scripts/fragment_rejected_joins.jl	2336	2dc3541dfb592bd28fe9f00bcdadad00bfc571e6	byte-identical to a tracked file of the repository (scripts/fragment_rejected_joins.jl)
+fix_evidence/reaudit_script_final11/copy/scripts/generate_brics_library.py	20464	bcc6221725655eb969e09f4c414874b37acb65c3	byte-identical to a tracked file of the repository (scripts/generate_brics_library.py)
+fix_evidence/reaudit_script_final11/copy/scripts/server_smoke.jl	7429	212cb6b0e29b61eef170bd2ea414a64ce6e9ae5b	byte-identical to a tracked file of the repository (scripts/server_smoke.jl)
+fix_evidence/reaudit_script_final11/copy/scripts/validate_all_gaps.jl	30894	06677081f1de49b9c8671ed1441234abc51efb0c	byte-identical to a tracked file of the repository (scripts/validate_all_gaps.jl)
+fix_evidence/reaudit_script_final11/copy/src/GFlowNet.jl	18406	435278a0b2e4d52542396ea645b2c013e0cd7d31	byte-identical to a tracked file of the repository (src/GFlowNet.jl)
+fix_evidence/reaudit_script_final11/copy/src/applications/active_learning.jl	11368	18d99469b9689c196e747db3c47f4ecb94638f5c	byte-identical to a tracked file of the repository (src/applications/active_learning.jl)
+fix_evidence/reaudit_script_final11/copy/src/applications/causal_discovery.jl	19374	ec6889559bfb31084d3d90de5ac0c8d5fb602a03	byte-identical to a tracked file of the repository (src/applications/causal_discovery.jl)
+fix_evidence/reaudit_script_final11/copy/src/applications/grid_world.jl	18052	3700422772ea60b314c6a28e156b9733ba9d35fb	byte-identical to a tracked file of the repository (src/applications/grid_world.jl)
+fix_evidence/reaudit_script_final11/copy/src/applications/molecular_design.jl	23794	fbf2090739c48a706657eb94118071445c41e75a	byte-identical to a tracked file of the repository (src/applications/molecular_design.jl)
+fix_evidence/reaudit_script_final11/copy/src/applications/molecular_generation.jl	45959	6342ecc4cefccc76d5f164b834e9dc5ba772637f	byte-identical to a tracked file of the repository (src/applications/molecular_generation.jl)
+fix_evidence/reaudit_script_final11/copy/src/core/balance.jl	57847	f7ece190beb55161270072fc0503817df2947c83	byte-identical to a tracked file of the repository (src/core/balance.jl)
+fix_evidence/reaudit_script_final11/copy/src/core/flows.jl	34246	81aa4da694771394cebb0fdfe55c88f63585914f	byte-identical to a tracked file of the repository (src/core/flows.jl)
+fix_evidence/reaudit_script_final11/copy/src/core/graphs.jl	10328	e60eaf28c1ea5d2636daa0090df21b04ea1f056a	byte-identical to a tracked file of the repository (src/core/graphs.jl)
+fix_evidence/reaudit_script_final11/copy/src/core/initial_state_check.jl	10581	69a0087bc779a426ed4549ec79891b664cc7397e	byte-identical to a tracked file of the repository (src/core/initial_state_check.jl)
+fix_evidence/reaudit_script_final11/copy/src/core/interface.jl	45611	dbe8d330e24915aef587a08da111f0f401a44d0d	byte-identical to a tracked file of the repository (src/core/interface.jl)
+fix_evidence/reaudit_script_final11/copy/src/core/multi_start.jl	30669	b9a2814645e21f88aeb93e971f7f03b8e596ca84	byte-identical to a tracked file of the repository (src/core/multi_start.jl)
+fix_evidence/reaudit_script_final11/copy/src/core/policies.jl	53789	131b17908f3e615eef2616a6027875934c618d47	byte-identical to a tracked file of the repository (src/core/policies.jl)
+fix_evidence/reaudit_script_final11/copy/src/core/sampling.jl	11438	03e1664075f9765685e51196c62c9d86668b3b63	byte-identical to a tracked file of the repository (src/core/sampling.jl)
+fix_evidence/reaudit_script_final11/copy/src/core/types.jl	12054	29ceacbe54ed1afee05535cf392cb9825733229f	byte-identical to a tracked file of the repository (src/core/types.jl)
+fix_evidence/reaudit_script_final11/copy/src/extensions/continuous.jl	3724	b4937f06abd53750862f2c22954b632bcd22e802	byte-identical to a tracked file of the repository (src/extensions/continuous.jl)
+fix_evidence/reaudit_script_final11/copy/src/extensions/information.jl	15073	25eee20b2e6eaa34ee48cb92082ded6691b6ea7f	byte-identical to a tracked file of the repository (src/extensions/information.jl)
+fix_evidence/reaudit_script_final11/copy/src/extensions/non_acyclic.jl	4008	9a61d4f587e9adc30ac4e619e0e1c8d1a0a5e367	byte-identical to a tracked file of the repository (src/extensions/non_acyclic.jl)
+fix_evidence/reaudit_script_final11/copy/src/training/checkpoint.jl	11500	1586a9531c740246a2d0184f7b0f9b9845059305	byte-identical to a tracked file of the repository (src/training/checkpoint.jl)
+fix_evidence/reaudit_script_final11/copy/src/training/configuration.jl	61654	082eeee1484e4b783dae6e2b20b0d045196e54c4	byte-identical to a tracked file of the repository (src/training/configuration.jl)
+fix_evidence/reaudit_script_final11/copy/src/training/losses.jl	52425	36e49c22b0ae8cf81e42dbd9537587e877963019	byte-identical to a tracked file of the repository (src/training/losses.jl)
+fix_evidence/reaudit_script_final11/copy/src/training/multi_start_training.jl	27419	dcf32af33a0bc910b43dec3e91703141a186a792	byte-identical to a tracked file of the repository (src/training/multi_start_training.jl)
+fix_evidence/reaudit_script_final11/copy/src/training/objectives.jl	29341	f57d42558129697855ac285a8effc4e5f41625c6	byte-identical to a tracked file of the repository (src/training/objectives.jl)
+fix_evidence/reaudit_script_final11/copy/src/training/replay_buffer.jl	8590	0c1e6c5fc036d72ba287069698b87adb06754a3a	byte-identical to a tracked file of the repository (src/training/replay_buffer.jl)
+fix_evidence/reaudit_script_final11/copy/src/training/training.jl	26499	351f4a58deb75d77b80bf386e3276eb7bac3f2ce	byte-identical to a tracked file of the repository (src/training/training.jl)
+fix_evidence/reaudit_script_final11/copy/src/training/utils.jl	3121	92d1dee2a005354556f3d61425da733b3796623e	byte-identical to a tracked file of the repository (src/training/utils.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/logging.jl	9442	a1ce163a310e8c1846317d2a907e60d4d3ef5d41	byte-identical to a tracked file of the repository (src/utils/logging.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/report.jl	16599	22c6a9e8f2dededbe1f584349258530aa033ae63	byte-identical to a tracked file of the repository (src/utils/report.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/validation.jl	16239	8f88adab960ee14690e8600796abb9adba947606	byte-identical to a tracked file of the repository (src/utils/validation.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization.jl	9256	a55e9ecb1baa5af1f66c990ed3475c790373a338	byte-identical to a tracked file of the repository (src/utils/visualization.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/api/unified_server.jl	78239	d29a02165e3923da2ba0cf601c8ca2e5e10d1b3b	byte-identical to a tracked file of the repository (src/utils/visualization/api/unified_server.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/adapters.jl	4819	bd01ff8f4b2cb4b953a1df8664c87ba65574ffce	byte-identical to a tracked file of the repository (src/utils/visualization/core/adapters.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/database.jl	13379	964239a311196001f14cd767f42a05853edb83a7	byte-identical to a tracked file of the repository (src/utils/visualization/core/database.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/domain_registry.jl	9505	5d233bad46f9cc53910c1ffb389476df3d0447d8	byte-identical to a tracked file of the repository (src/utils/visualization/core/domain_registry.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/metrics.jl	2384	2724d4630eb04b358d6a93a91a89b190f7591f8d	byte-identical to a tracked file of the repository (src/utils/visualization/core/metrics.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/oracle_manager.jl	7745	d8c5e7cb2511f26031471fb0e1d2c41c5a2baf9a	byte-identical to a tracked file of the repository (src/utils/visualization/core/oracle_manager.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/pmo_benchmark.jl	10270	d42ad71ddf29fe04e8bfde13780982a1c225cfcf	byte-identical to a tracked file of the repository (src/utils/visualization/core/pmo_benchmark.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/core/training_session.jl	25433	40b614e5d0d6b16a3d974a29cf42ee92cf3805a8	byte-identical to a tracked file of the repository (src/utils/visualization/core/training_session.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/domains/grid_world.jl	15149	c59dbfc3cf4db25241358bb2068113d4dd41ba7c	byte-identical to a tracked file of the repository (src/utils/visualization/domains/grid_world.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/domains/molecular.jl	10341	c850d28ea352d2ccac24015c6aa8b5735d9099b8	byte-identical to a tracked file of the repository (src/utils/visualization/domains/molecular.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/domains/reaction_molecular.jl	17777	98917084cc664003c546a6f7397ad871bbc8cf6c	byte-identical to a tracked file of the repository (src/utils/visualization/domains/reaction_molecular.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/python/oracle_bridge.jl	8314	826bfe1282d684575e320ae179534125d1e618e8	byte-identical to a tracked file of the repository (src/utils/visualization/python/oracle_bridge.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/python/rdkit_bridge.jl	50953	b2f8304ff3ccce8e2560eb4991f8734c0e38b188	byte-identical to a tracked file of the repository (src/utils/visualization/python/rdkit_bridge.jl)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/index.html	833	a03a11aba01da9e39b82596048c4e5a16604f40f	byte-identical to a tracked file of the repository (src/utils/visualization/web/index.html)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/package-lock.json	258072	a49f03d2eba45833827546911ecd6964a560f963	byte-identical to a tracked file of the repository (src/utils/visualization/web/package-lock.json)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/package.json	1513	d9f6b25c5c76726f2afde5e72a065ff1054dad6d	byte-identical to a tracked file of the repository (src/utils/visualization/web/package.json)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/postcss.config.js	79	e99ebc2c0e00cc37de4cefee2bf2a332abb73d8d	byte-identical to a tracked file of the repository (src/utils/visualization/web/postcss.config.js)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/public/RDKit_minimal.js	128073	d9b7b4c63312e46789e3c7be05e3d25974db9bf9	byte-identical to a tracked file of the repository (src/utils/visualization/web/public/RDKit_minimal.js)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/public/RDKit_minimal.wasm	6914823	4293422395b5e9eb752e996369dd4360b313e69b	byte-identical to a tracked file of the repository (src/utils/visualization/web/public/RDKit_minimal.wasm)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/App.tsx	7613	003c5f571781a48c15d1b55d61a768f488812102	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/App.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/AIAssistant.tsx	18551	d23592f4fb730ef602f4fc2c3916a88296486ccf	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/AIAssistant.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/BentoGrid.tsx	3399	f7cb493007f1b1977a9eed9054866aa1fc4e2397	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/BentoGrid.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/CommandPalette.tsx	4423	9a9a53da94a81af4f8997822ae3ac8236a6764c6	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/CommandPalette.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DiversityMatrix.tsx	6040	2896b3ba3b6a7b0efd0fcd80f1befea3b47197c4	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/DiversityMatrix.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DiversityStats.tsx	4859	2f879729270cfbcbd183c783f8f00af09e00b317	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/DiversityStats.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DockingPanel.tsx	8380	54be2bd8d70a0f2fa95b706262cfb5b37afc5acb	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/DockingPanel.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DomainConfigPanel.tsx	15978	c0452c742e18a8aa9229e53134c5c01396fee53d	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/DomainConfigPanel.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/DomainSelector.tsx	13986	11dc1055f8686c750f8c57d676e0523682b489fc	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/DomainSelector.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ErrorBoundary.tsx	1640	e3cb16a3dbc8a72aa5733944e39f667f0d9e3900	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/ErrorBoundary.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ErrorPanel.tsx	4245	190ec41a1bf9cb440cc613bbd74550fcf564f503	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/ErrorPanel.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/FragmentBrowser.tsx	10696	dd92e4f189181214653fde4ed1fb81035b3fdc2b	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/FragmentBrowser.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/GFlowNetTrainingDashboard.tsx	18800	474424b1421289a59d8ff8eddc2cd7b8cd98ca27	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/GFlowNetTrainingDashboard.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/InfoTooltip.tsx	8166	3b6aba21bd602074f621e834cd147a2d56c9b672	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/InfoTooltip.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/MolecularConfigPanel.tsx	23430	08e85294c9505f8c216e0d768f8932133841452e	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/MolecularConfigPanel.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/MoleculeCard.tsx	6567	37f02e534f4350bcd0d62bbe9ad7850e8b2d9428	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/MoleculeCard.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/MoleculeViewer2D.tsx	6685	bb9288b8bd767ff01c03a5d3d6c38ce9a0fe1ead	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/MoleculeViewer2D.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/MonitoringDashboard.tsx	45278	446324e8556dcbe373161b0db2ebbf0f056886e8	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/MonitoringDashboard.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/OraclePanel.tsx	15757	7323b9c63b59926164f9b67c371c88df59cc4c0a	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/OraclePanel.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ParetoFrontExplorer.tsx	14365	65d302f40a49f8bbc135ceb3f735988d2ca0d89f	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/ParetoFrontExplorer.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/PreferenceSliders.tsx	9603	e580a61c102a7ad4bcfbc5839db890e32456d2bc	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/PreferenceSliders.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ProblemSetup.tsx	70897	b5846377228d9f70be23c94153a7e683c7cb0697	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/ProblemSetup.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/PropertyRadarChart.tsx	3095	7adb5e50d1d80a2ed480624dfc8ad06e0aa4ecb9	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/PropertyRadarChart.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/PropertySliderRange.tsx	3276	4ec5061d7dcf551106b9bc03018b6008a84c1271	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/PropertySliderRange.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/RealtimeMetrics.tsx	8585	cca65876050616309fe428f3313d7aaad95cae04	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/RealtimeMetrics.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/SMILESInput.tsx	4143	e9af517029b97cb5845ac020a7270c92d51e81a4	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/SMILESInput.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/Sidebar.tsx	7928	397a54540c9ec3add365bc98a0e77a3843ca1da8	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/Sidebar.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/StatusBar.tsx	3559	6495a71a5f9fefca9ad8a8eefc7dc55c14f32689	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/StatusBar.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/SynthesisRoute.tsx	6840	deafea620e9fbc6437e7750ae4dea6e39148f1f3	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/SynthesisRoute.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/ThemeSelector.tsx	3456	b03877ace0868a12cd716e0b4fe04bd79226c30f	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/ThemeSelector.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/components/TrainingControls.tsx	4064	b716a9ed744dc656933a900609fb8e6bd7c5dadf	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/components/TrainingControls.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/contexts/ThemeContext.tsx	7415	12bb2abba24c7e31c17ff10b7d9a9cd0108250fd	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/contexts/ThemeContext.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/hooks/useBackendHealth.ts	1226	5d00eee878c5e4062490afea90bc88fea1c7f891	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/hooks/useBackendHealth.ts)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/lib/axios.ts	191	221c289abc90d28c963ba1433faaf6fd3898d4ed	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/lib/axios.ts)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/main.tsx	720	fad63be15745ffe57ddb8f36b3239ca52d195ee1	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/main.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/BenchmarkPage.tsx	15892	8646b5dc61460c04f4444a90dbef2f78b93a0b3b	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/pages/BenchmarkPage.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/ChemicalSpaceExplorer.tsx	16639	41aecea5691424fea96424aec8b5836ceb9b40c9	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/pages/ChemicalSpaceExplorer.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/FormulatePage.tsx	13479	550249d3198376b2b0576244e9a72edb6417e519	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/pages/FormulatePage.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/Home.tsx	19983	b5f57f6ce2bb9149d462fdf57d48408c29fb0a70	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/pages/Home.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/InterpretabilityPanel.tsx	25765	16a8722c1c5ac25ae07bd08fde956ff5c3123522	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/pages/InterpretabilityPanel.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/MolecularToolkit.tsx	8429	1cdbd2188aaa10b64d9bb4206333859669d620c8	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/pages/MolecularToolkit.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/MolecularViewer3D.tsx	16191	66f5de7cadb70e87252f127156cf665ce218ca54	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/pages/MolecularViewer3D.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/pages/ResultsHub.tsx	23245	394d894258ac3e57b2526a3ba45fc5f948bab45c	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/pages/ResultsHub.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/services/api.ts	19042	79c0c7d33f4aea665ad5b01ed426cf6bb94ee553	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/services/api.ts)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/services/mockData.ts	14093	afe70bf78341fc0a2a597daea6c8b32929a64383	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/services/mockData.ts)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/styles/globals.css	23650	eb4f990a804b37bbf0a8f2893d3368ccdb974cf1	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/styles/globals.css)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/utils/colors.ts	4387	c049ed68715802b11fb3d2a5b0e0019423a05475	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/utils/colors.ts)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/visualizations/GFlowNet2DTrajectory.tsx	19690	40b1bfc3e1e982f72bdc41d369e32ee9c4f26e25	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/visualizations/GFlowNet2DTrajectory.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/visualizations/GFlowNetDistribution3D.tsx	45985	60ab412374bee62f266c32df52b4063b5336ea9b	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/visualizations/GFlowNetDistribution3D.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/visualizations/GFlowNetFlowField.tsx	27104	d8ee08b1d4267b13f1530482f542283e4eac46de	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/visualizations/GFlowNetFlowField.tsx)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/src/vite-env.d.ts	155	b54b4c9828041fb637462a87f5b67d20fa035c2a	byte-identical to a tracked file of the repository (src/utils/visualization/web/src/vite-env.d.ts)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/tailwind.config.js	4606	7ac8a0816c88cad80c16fa4f301457ab08c20812	byte-identical to a tracked file of the repository (src/utils/visualization/web/tailwind.config.js)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/templates/theme_examples/cream.png	1527735	10157203739859f0a10cb2b14d5c5b8495e5501c	byte-identical to a tracked file of the repository (src/utils/visualization/web/templates/theme_examples/cream.png)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/templates/theme_examples/cyberpunk.png	1386814	1c53e8e88ffd9fc8a105da62f44f7bd6d5c65dec	byte-identical to a tracked file of the repository (src/utils/visualization/web/templates/theme_examples/cyberpunk.png)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/templates/theme_examples/glass.png	1396795	08b1db1cb07f7437c93202e27b1630ab4449da68	byte-identical to a tracked file of the repository (src/utils/visualization/web/templates/theme_examples/glass.png)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/templates/theme_examples/midnight.png	1453755	cf4edf9fbbf64aaa216e7f68142fc41d94719c9f	byte-identical to a tracked file of the repository (src/utils/visualization/web/templates/theme_examples/midnight.png)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/tsconfig.json	695	d27cc2b4f763ff5f14f85f8b786719b5dec7d228	byte-identical to a tracked file of the repository (src/utils/visualization/web/tsconfig.json)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/tsconfig.node.json	212	099658cf3d29c0c21bc9b61d0a8b02652ddb92a9	byte-identical to a tracked file of the repository (src/utils/visualization/web/tsconfig.node.json)
+fix_evidence/reaudit_script_final11/copy/src/utils/visualization/web/vite.config.ts	795	981c13a90519c49944211e092b4d3fa1ff4d6d6d	byte-identical to a tracked file of the repository (src/utils/visualization/web/vite.config.ts)
+fix_evidence/reaudit_script_final11/copy/start_server.jl	691	a083e1e5a3c81bc6bab9cccc435cf058f9f79948	byte-identical to a tracked file of the repository (start_server.jl)
+fix_evidence/reaudit_script_final11/copy/test/README.md	12234	f7477270ba1d38ac51255cbb830027647bb82ec1	byte-identical to a tracked file of the repository (test/README.md)
+fix_evidence/reaudit_script_final11/copy/test/TEST_STRUCTURE.md	2934	234d7438ae6c26d040437606d7d393abdc155376	byte-identical to a tracked file of the repository (test/TEST_STRUCTURE.md)
+fix_evidence/reaudit_script_final11/copy/test/applications/active_learning/test_experiment_parents.jl	5688	05d586cb0136e9dead82626c5acebf92d6506216	byte-identical to a tracked file of the repository (test/applications/active_learning/test_experiment_parents.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/causal_discovery/test_bic_reward.jl	5631	96e28fa2524533871b9bced0fb12bf91a2c95b8c	byte-identical to a tracked file of the repository (test/applications/causal_discovery/test_bic_reward.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/causal_discovery/test_dag_parents.jl	6265	f90ead198d3b899519c7672c92deee77a6bb4ffd	byte-identical to a tracked file of the repository (test/applications/causal_discovery/test_dag_parents.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/grid_world/test_grid_world.jl	7586	373a088dcfaf27e9ecd7c946e8ae1319bfbb94ef	byte-identical to a tracked file of the repository (test/applications/grid_world/test_grid_world.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/grid_world/test_grid_world_versions.jl	4878	7b2b95aa000cdfa638c35216799ea9debbd97a1b	byte-identical to a tracked file of the repository (test/applications/grid_world/test_grid_world_versions.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_action_masking.jl	2965	1b5ac4234c2a30826f1431168e94a8e660099a51	byte-identical to a tracked file of the repository (test/applications/molecular/test_action_masking.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_diversity.jl	7249	85801d8d58a45ddab5da4499ec84fc6449330697	byte-identical to a tracked file of the repository (test/applications/molecular/test_diversity.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_docking.jl	9431	03a399292e8b82b5939918d36ae1899fcdc2148a	byte-identical to a tracked file of the repository (test/applications/molecular/test_docking.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_enumerated_parents_hook.jl	6443	29bbf3fb4e9515977453745840f184d683abda58	byte-identical to a tracked file of the repository (test/applications/molecular/test_enumerated_parents_hook.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_dag_is_tree.jl	34816	3bcee253ff743c961cf1c587307c21f238be84cd	byte-identical to a tracked file of the repository (test/applications/molecular/test_fragment_dag_is_tree.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_join_defects.jl	8135	e0b97362ce6f48f1d7a52cc4de201eede20a0c3a	byte-identical to a tracked file of the repository (test/applications/molecular/test_fragment_join_defects.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_joining.jl	3732	c790005d4befbf914f86bbdcf81eca05bcf6bb73	byte-identical to a tracked file of the repository (test/applications/molecular/test_fragment_joining.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_law.jl	19974	77ff5fba905b504efcdbf3c74aa4355106ce9c1b	byte-identical to a tracked file of the repository (test/applications/molecular/test_fragment_law.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_fragment_library.jl	6041	33b29a7d5d2b878d14fffdc6bf5a2f3c900402b0	byte-identical to a tracked file of the repository (test/applications/molecular/test_fragment_library.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_integration.jl	2425	4d77978e1844aab708410b058297765e89e358ae	byte-identical to a tracked file of the repository (test/applications/molecular/test_integration.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_mogfn.jl	10115	529991b38ffec7992744b45dfb089e01094d7738	byte-identical to a tracked file of the repository (test/applications/molecular/test_mogfn.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_oracles.jl	9866	008956eee003c2766a4294f057396c16dbe647d7	byte-identical to a tracked file of the repository (test/applications/molecular/test_oracles.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_pmo.jl	9918	a0877c02aff2559b85524cfa18624a61c366f31a	byte-identical to a tracked file of the repository (test/applications/molecular/test_pmo.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_reaction_constraints.jl	16100	e946cec13cb4b2c26ecbddb2afd5a1d7cef0c023	byte-identical to a tracked file of the repository (test/applications/molecular/test_reaction_constraints.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_reaction_factory.jl	10562	cb9184a90d1f90ea4b6060747c4dbe9827f0f161	byte-identical to a tracked file of the repository (test/applications/molecular/test_reaction_factory.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_reward_function.jl	3726	eeb47a407f36727eef1d08ec89ea45fe4357750b	byte-identical to a tracked file of the repository (test/applications/molecular/test_reward_function.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_setup.jl	1645	72fe2e27db3a21e154ceee0584882a4e7aa87f58	byte-identical to a tracked file of the repository (test/applications/molecular/test_setup.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_state_dim_consistency.jl	2154	aaccb23c128efc5dec6547ae768c53914570b95e	byte-identical to a tracked file of the repository (test/applications/molecular/test_state_dim_consistency.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/molecular/test_state_features.jl	2629	38e66fb811d6d0f55c12d21392dbe0079fd9ec1b	byte-identical to a tracked file of the repository (test/applications/molecular/test_state_features.jl)
+fix_evidence/reaudit_script_final11/copy/test/applications/test_molecular_design_parents.jl	11704	ab7a237973778a6b9f59b5f2ff10fb1643cb5cdb	byte-identical to a tracked file of the repository (test/applications/test_molecular_design_parents.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/detailed_balance/test_detailed_balance.jl	7163	e6590ab1a34b8a318bf6225befaeb63e27256f76	byte-identical to a tracked file of the repository (test/core/detailed_balance/test_detailed_balance.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/detailed_balance/test_detailed_balance_comprehensive.jl	6020	0d25f2a59abdc701b93954a35a42fac6d50d7107	byte-identical to a tracked file of the repository (test/core/detailed_balance/test_detailed_balance_comprehensive.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/detailed_balance/test_detailed_balance_summary.jl	4393	e117e1f322e7bf86965bd72042a546dcde0d5240	byte-identical to a tracked file of the repository (test/core/detailed_balance/test_detailed_balance_summary.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/flow_computation/test_flow_functions.jl	5701	f407129bea1946d04c99c2c1d95e8a78ed28f700	byte-identical to a tracked file of the repository (test/core/flow_computation/test_flow_functions.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/multi_start/test_multi_start.jl	12616	c35d43b26bc21957867a2c51ac7979054338117a	byte-identical to a tracked file of the repository (test/core/multi_start/test_multi_start.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/multi_start/test_multi_start_union.jl	23591	29b31f4c288bc2e38122374559b224f1645ee15c	byte-identical to a tracked file of the repository (test/core/multi_start/test_multi_start_union.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/neural_networks/test_neural_networks.jl	6152	d1b2d972caabf41466085ecf58289b6f0ccfc269	byte-identical to a tracked file of the repository (test/core/neural_networks/test_neural_networks.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/policies/test_backward_contracts.jl	10049	d73005ffdaa4284085c763b87a5a65d61c13ead6	byte-identical to a tracked file of the repository (test/core/policies/test_backward_contracts.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/policies/test_backward_policy.jl	3915	4f3b9e6548f999744e00b65a175dd3c04a0a19ee	byte-identical to a tracked file of the repository (test/core/policies/test_backward_policy.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/policies/test_parallel_edges_hook.jl	9982	80b87830c2bc2e11d423fd4be719b1e13991ba6b	byte-identical to a tracked file of the repository (test/core/policies/test_parallel_edges_hook.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/test_core_functions.jl	31444	007395fcd0b7ea38b07898674e688a6ff94897af	byte-identical to a tracked file of the repository (test/core/test_core_functions.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/test_core_interface.jl	9486	ec67ddb685717843d7f8f8f0ce3134ceb72faa6e	byte-identical to a tracked file of the repository (test/core/test_core_interface.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/test_cyclic_unexported.jl	2358	a006f612ce116f8e02c040a23581328a33e7184a	byte-identical to a tracked file of the repository (test/core/test_cyclic_unexported.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/test_exports.jl	620	d53d274b9d133d9d34a68d30223696f2746011ad	byte-identical to a tracked file of the repository (test/core/test_exports.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/test_mogfn_backward_term.jl	11962	f1bc67d906b33a52d6ad583aea503f558ddc2022	byte-identical to a tracked file of the repository (test/core/test_mogfn_backward_term.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/test_objective_matrix.jl	11829	4a12c15f59c9a4903dd34ee9deb10e9b729f99db	byte-identical to a tracked file of the repository (test/core/test_objective_matrix.jl)
+fix_evidence/reaudit_script_final11/copy/test/core/test_subtb_logflow.jl	5188	52c5355613984ffba37a2eb6483eb99aab17a858	byte-identical to a tracked file of the repository (test/core/test_subtb_logflow.jl)
+fix_evidence/reaudit_script_final11/copy/test/debugging/diagnostics/test_detailed_balance_debug.jl	2428	21437f90bd01a0c2e1433b298335b021f86c0555	byte-identical to a tracked file of the repository (test/debugging/diagnostics/test_detailed_balance_debug.jl)
+fix_evidence/reaudit_script_final11/copy/test/debugging/diagnostics/test_feature_status.jl	6278	801e8c88d81b156f38515f4dde0de51eebea070a	byte-identical to a tracked file of the repository (test/debugging/diagnostics/test_feature_status.jl)
+fix_evidence/reaudit_script_final11/copy/test/debugging/zygote_issues/test_mutation_trace.jl	3669	0a87deefbe85b59c30e9523d315395efc733eae4	byte-identical to a tracked file of the repository (test/debugging/zygote_issues/test_mutation_trace.jl)
+fix_evidence/reaudit_script_final11/copy/test/debugging/zygote_issues/test_zygote_compatibility.jl	1958	1e0c2ce42bf021b339b20f86feb71032314d7dfd	byte-identical to a tracked file of the repository (test/debugging/zygote_issues/test_zygote_compatibility.jl)
+fix_evidence/reaudit_script_final11/copy/test/exploration/test_exploration_improvements.jl	6105	7bd1299fde25f87839712a37b1ebd80e8d98d4c2	byte-identical to a tracked file of the repository (test/exploration/test_exploration_improvements.jl)
+fix_evidence/reaudit_script_final11/copy/test/exploration/test_z_learning_rate_multiplier.jl	8901	7d4faeffe8819851d97ad1be82d9c2475cba4908	byte-identical to a tracked file of the repository (test/exploration/test_z_learning_rate_multiplier.jl)
+fix_evidence/reaudit_script_final11/copy/test/extensions/test_information.jl	15070	046c6770f2010150318d5406c84209e1e1314008	byte-identical to a tracked file of the repository (test/extensions/test_information.jl)
+fix_evidence/reaudit_script_final11/copy/test/fixtures/molecular.jl	3601	7e178eab95e0ec3805ef34263808207c58948c2b	byte-identical to a tracked file of the repository (test/fixtures/molecular.jl)
+fix_evidence/reaudit_script_final11/copy/test/fixtures/simple_domain.jl	5023	4cc2ae6a623a7709ad49ad18a049718911c497ba	byte-identical to a tracked file of the repository (test/fixtures/simple_domain.jl)
+fix_evidence/reaudit_script_final11/copy/test/integration/test_training.jl	7051	222c88a085f21a7364f52802769b700d7e8ab7d2	byte-identical to a tracked file of the repository (test/integration/test_training.jl)
+fix_evidence/reaudit_script_final11/copy/test/objectives/detailed_balance/test_training.jl	1087	a4bf5c4bc32fb99320140ff9313d3499d70b6474	byte-identical to a tracked file of the repository (test/objectives/detailed_balance/test_training.jl)
+fix_evidence/reaudit_script_final11/copy/test/objectives/direct_flow/test_direct_flow.jl	6932	eb5caf385648900f26fe89de89df161ad2097b29	byte-identical to a tracked file of the repository (test/objectives/direct_flow/test_direct_flow.jl)
+fix_evidence/reaudit_script_final11/copy/test/objectives/flow_matching/test_flow_matching.jl	9574	ea916eb86c6e7b0c7fed6820be34c16f11363ae9	byte-identical to a tracked file of the repository (test/objectives/flow_matching/test_flow_matching.jl)
+fix_evidence/reaudit_script_final11/copy/test/objectives/flow_matching/test_flow_matching_comprehensive.jl	11022	e537c447e3b0ec22629c0db7cc6424418192bb11	byte-identical to a tracked file of the repository (test/objectives/flow_matching/test_flow_matching_comprehensive.jl)
+fix_evidence/reaudit_script_final11/copy/test/objectives/learnable_z/test_learnable_z.jl	17823	0145a555db251daef8c7b3f4441fbe1d4d509796	byte-identical to a tracked file of the repository (test/objectives/learnable_z/test_learnable_z.jl)
+fix_evidence/reaudit_script_final11/copy/test/objectives/learnable_z/test_perfect_z_learning.jl	12674	ea3ae8029292b37e4203c18f3608ebe1c6b9c42a	byte-identical to a tracked file of the repository (test/objectives/learnable_z/test_perfect_z_learning.jl)
+fix_evidence/reaudit_script_final11/copy/test/objectives/sub_trajectory_balance/test_sub_trajectory_balance.jl	6320	bd2c54ff021d46db3725fc955a74f025bc4110a3	byte-identical to a tracked file of the repository (test/objectives/sub_trajectory_balance/test_sub_trajectory_balance.jl)
+fix_evidence/reaudit_script_final11/copy/test/reorganization/test_training_reorganization.jl	8783	8351639db92c907bbe8ef49d1aa757aa50c1f77b	byte-identical to a tracked file of the repository (test/reorganization/test_training_reorganization.jl)
+fix_evidence/reaudit_script_final11/copy/test/runtests.jl	21213	b460c86e576f1a6d4554e6fc7e312ece44833435	byte-identical to a tracked file of the repository (test/runtests.jl)
+fix_evidence/reaudit_script_final11/copy/test/theory/enumerate.jl	10418	a5734a49f6038fb9ae0e8216d6b1986a418ecba9	byte-identical to a tracked file of the repository (test/theory/enumerate.jl)
+fix_evidence/reaudit_script_final11/copy/test/theory/test_mogfn_law.jl	11174	81b418d9fbbd50696aaa1dbeda3e913cc9350ee6	byte-identical to a tracked file of the repository (test/theory/test_mogfn_law.jl)
+fix_evidence/reaudit_script_final11/copy/test/theory/test_multistart_law.jl	9651	004da4c8ffae3e78e48866fb34379724da7e1681	byte-identical to a tracked file of the repository (test/theory/test_multistart_law.jl)
+fix_evidence/reaudit_script_final11/copy/test/theory/test_objective_health.jl	4834	c0c9cae48bb77a41138f4fe806fb045e1c95e19d	byte-identical to a tracked file of the repository (test/theory/test_objective_health.jl)
+fix_evidence/reaudit_script_final11/copy/test/theory/test_parallel_edges.jl	35422	e806a13fe412276ca02eaf94e89813ebdf9b0a74	byte-identical to a tracked file of the repository (test/theory/test_parallel_edges.jl)
+fix_evidence/reaudit_script_final11/copy/test/theory/test_reward_proportionality.jl	9346	0a86e0a58e1edf2407ee08d968c42d7f46adeccb	byte-identical to a tracked file of the repository (test/theory/test_reward_proportionality.jl)
+fix_evidence/reaudit_script_final11/copy/test/theory/test_samples_proportional_to_reward.jl	9508	3eb381d480c354d37c10fb998e02b2dd3bd8c30d	byte-identical to a tracked file of the repository (test/theory/test_samples_proportional_to_reward.jl)
+fix_evidence/reaudit_script_final11/copy/test/training/test_checkpoint_migration.jl	18941	c5c378d7c4f0aa2a773da851b526d8192dbd113d	byte-identical to a tracked file of the repository (test/training/test_checkpoint_migration.jl)
+fix_evidence/reaudit_script_final11/copy/test/training/test_estimate_training_time.jl	4704	1200ac9df51e145ed4d807dda79a0349894cf6ad	byte-identical to a tracked file of the repository (test/training/test_estimate_training_time.jl)
+fix_evidence/reaudit_script_final11/copy/test/training/test_inert_config_fields.jl	7570	7560668bdf782b9d8dd56f0df0ed2d4193b727ac	byte-identical to a tracked file of the repository (test/training/test_inert_config_fields.jl)
+fix_evidence/reaudit_script_final11/copy/test/training/test_objective_gradients.jl	19456	d583d6b448d7e5d53cd47e5c51956ed240387cd9	byte-identical to a tracked file of the repository (test/training/test_objective_gradients.jl)
+fix_evidence/reaudit_script_final11/copy/test/training/test_replay_parity.jl	5490	e23af59617b870fe65cff1ef2bc4db2196a5c735	byte-identical to a tracked file of the repository (test/training/test_replay_parity.jl)
+fix_evidence/reaudit_script_final11/copy/test/utils/test_summarize_performance.jl	4722	e7577d5662154c19e48f15d1b81fe0ed441c452f	byte-identical to a tracked file of the repository (test/utils/test_summarize_performance.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/TEST_RESULTS.md	14548	0fa7e743a712c81c61035c40f04c3dd87c109b59	byte-identical to a tracked file of the repository (test/visualization/TEST_RESULTS.md)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/README.md	3661	11d83b74438bd8a8a4bbee5ffb9e9fdb6e8fa1e1	byte-identical to a tracked file of the repository (test/visualization/archive/README.md)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/manual_integration_test.jl	9050	7abb24127b2f9e54a730a495fb9ad797f6dc9260	byte-identical to a tracked file of the repository (test/visualization/archive/manual_integration_test.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/quick_subtb_test.jl	3913	6918a47ed05251a588957b07ae4be6a4af8e4f89	byte-identical to a tracked file of the repository (test/visualization/archive/quick_subtb_test.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_comprehensive_visualization.jl	13398	d6643226222d1d05869cb7ba85578295b6fc79ea	byte-identical to a tracked file of the repository (test/visualization/archive/test_comprehensive_visualization.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_db_vs_tb_exploration.jl	5789	af13a205b352cd21b5019a50783bf8ed9b6238e0	byte-identical to a tracked file of the repository (test/visualization/archive/test_db_vs_tb_exploration.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_epsilon_aggressive.jl	4917	7247c02d4410128859bda610ac2fc1911e6d8b3a	byte-identical to a tracked file of the repository (test/visualization/archive/test_epsilon_aggressive.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_epsilon_balanced.jl	5696	e926d09488d990437b533611c4031259905c0c38	byte-identical to a tracked file of the repository (test/visualization/archive/test_epsilon_balanced.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_epsilon_exploration.jl	5481	79230d78ccbe1cfbf282bd804925a4f41cca2d65	byte-identical to a tracked file of the repository (test/visualization/archive/test_epsilon_exploration.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_epsilon_extended.jl	4808	9b892848939079ddea169d455536223a67c72942	byte-identical to a tracked file of the repository (test/visualization/archive/test_epsilon_extended.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_high_epsilon.jl	2935	62451bb28d7395095a29d0455888b4c34ff0dd8d	byte-identical to a tracked file of the repository (test/visualization/archive/test_high_epsilon.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_tb_comprehensive.jl	9179	ecd4f9e182730b31d57ecd19393fbc141979982a	byte-identical to a tracked file of the repository (test/visualization/archive/test_tb_comprehensive.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/archive/test_tb_pure_peaks.jl	5044	1323c22a62ea65f2794e2ae202bdb150389567a2	byte-identical to a tracked file of the repository (test/visualization/archive/test_tb_pure_peaks.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/test_domain_availability.jl	2996	4280a4d340af2d1a805368960b237643da3245fc	byte-identical to a tracked file of the repository (test/visualization/test_domain_availability.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/test_mogfn_session.jl	12385	ee1ea3044dc10dea237dd1fd9d7d58b0aca8df09	byte-identical to a tracked file of the repository (test/visualization/test_mogfn_session.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/test_real_training_viz.jl	13225	382c063dead99ac0e96bf61e45003a7a19180fbe	byte-identical to a tracked file of the repository (test/visualization/test_real_training_viz.jl)
+fix_evidence/reaudit_script_final11/copy/test/visualization/test_subtb_vs_tb_hard_problem.jl	10098	4f49deed3c068da1dee0991e72609db968abac76	byte-identical to a tracked file of the repository (test/visualization/test_subtb_vs_tb_hard_problem.jl)
 fix_evidence/reaudit_scripts_final12/copy/.claude/agents/README.md	5268	1ea77bce75378c84bac1969b073a796ed45f05ea	byte-identical to a tracked file of the repository (.claude/agents/README.md)
 fix_evidence/reaudit_scripts_final12/copy/.claude/agents/gflownet-architecture-analyzer.md	5376	c77766cdfe90b5074c3f80c45ede89477b1460fe	byte-identical to a tracked file of the repository (.claude/agents/gflownet-architecture-analyzer.md)
 fix_evidence/reaudit_scripts_final12/copy/.claude/agents/gflownet-debugger.md	10732	33e73dd3b372b8a1d5001f1a48ebf7835a163b26	byte-identical to a tracked file of the repository (.claude/agents/gflownet-debugger.md)
