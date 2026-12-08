@@ -89,6 +89,40 @@ function invalidate_domains_cache!()
     return nothing
 end
 
+"""
+    domain_availability(adapter) -> Tuple{Bool, Union{String, Nothing}}
+
+Whether a registered domain can start a training session, and if not, why in one sentence.
+
+`(true, nothing)` unless the adapter type says otherwise. A domain declares itself unavailable
+with a method on its adapter type; `list_domains()` reports the verdict in the `available` and
+`unavailableReason` fields of every entry, and `POST /api/v2/training/start` refuses an
+unavailable domain with 503 and that sentence. The reaction domain was the reason this exists:
+it was listed among the domains, answered "started", and produced no finite loss -- its model
+was a placeholder that could only terminate.
+"""
+domain_availability(::AbstractDomainAdapter) = (true, nothing)
+
+"""
+    domain_availability(id::String) -> Tuple{Bool, Union{String, Nothing}}
+
+`domain_availability` for a registered domain id. An unregistered id is reported as available:
+whether it exists is a separate question, answered by `has_domain`.
+"""
+function domain_availability(id::String)::Tuple{Bool, Union{String, Nothing}}
+    adapter = _temporary_adapter(DOMAIN_REGISTRY.domains[id])
+    return domain_availability(adapter)
+end
+
+"An instance of `adapter_type` to read metadata from: built from an empty config, or directly."
+function _temporary_adapter(adapter_type::Type{<:AbstractDomainAdapter})
+    return try
+        create_from_config(adapter_type, Dict())
+    catch
+        adapter_type()
+    end
+end
+
 function list_domains()::Vector{Dict}
     cached = _DOMAINS_CACHE[]
     cached === nothing || return cached
@@ -99,12 +133,9 @@ function list_domains()::Vector{Dict}
         try
             # Create a temporary instance to get metadata
             # For domains requiring config, we create with empty config
-            adapter = try
-                create_from_config(adapter_type, Dict())
-            catch
-                # If create_from_config fails, try direct construction
-                adapter_type()
-            end
+            adapter = _temporary_adapter(adapter_type)
+
+            available, unavailable_reason = domain_availability(adapter)
 
             push!(domains, Dict(
                 "id" => id,
@@ -114,7 +145,9 @@ function list_domains()::Vector{Dict}
                 "configSchema" => get_config_schema(adapter),
                 "isBuiltIn" => is_builtin_domain(adapter),
                 "isPopular" => is_popular_domain(adapter),
-                "tags" => get_domain_tags(adapter)
+                "tags" => get_domain_tags(adapter),
+                "available" => available,
+                "unavailableReason" => unavailable_reason
             ))
         catch e
             @warn "Failed to get metadata for domain $id: $e"
@@ -127,7 +160,9 @@ function list_domains()::Vector{Dict}
                 "configSchema" => Dict("type" => "object", "properties" => Dict()),
                 "isBuiltIn" => false,
                 "isPopular" => false,
-                "tags" => String[]
+                "tags" => String[],
+                "available" => true,
+                "unavailableReason" => nothing
             ))
         end
     end

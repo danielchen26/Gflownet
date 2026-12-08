@@ -87,7 +87,7 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
     replay_priority_alpha: 0.6,
     tlm_backward_weight: 1.0,
     tlm_entropy_coeff: 0.01,
-    reward_shaping: true,
+    reward_shaping: false,
   })
 
   const [selectedCell, setSelectedCell] = useState<[number, number] | null>(null)
@@ -1015,29 +1015,30 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
                 </div>
               </div>
 
-              {/* Reward Shaping — full-width highlight card */}
+              {/* Reward Shaping — full-width card; opt-in */}
               <div className={`${layout.innerPad} rounded-lg border ${config.reward_shaping ? 'border-neon-green/40 bg-neon-green/5' : 'border-dark-border bg-dark-panel/50'}`}>
                 <div className="flex items-center justify-between mb-1">
                   <div className="flex items-center gap-1.5">
                     <Target className="w-4 h-4 text-neon-green" />
                     <span className="text-sm font-medium">Reward Shaping</span>
-                    <span className="px-1.5 py-0.5 text-[9px] font-medium bg-neon-green/15 text-neon-green rounded">
-                      Essential
+                    <span className="px-1.5 py-0.5 text-[9px] font-medium bg-dark-border/60 text-muted-foreground rounded">
+                      Off by default
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-muted-foreground">Enable</span>
                     <input
                       type="checkbox"
-                      checked={config.reward_shaping ?? true}
+                      checked={config.reward_shaping ?? false}
                       onChange={(e) => setConfig({ ...config, reward_shaping: e.target.checked })}
                       className="w-4 h-4 rounded bg-dark-panel border-dark-border accent-neon-green"
                     />
                   </div>
                 </div>
                 <p className="text-[10px] text-muted-foreground mt-1">
-                  Auto-compensates path asymmetry by scaling rewards inversely to path counts. Without this, peaks with more paths dominate
-                  (e.g., 70:1 on 5×5, 3432:1 on 8×8).
+                  Scales each peak by max_paths / path_count. The policy already accounts for path counts, so this changes what
+                  is sampled rather than correcting it: on 5×5 with peaks 10/8/8 it sends 1% of samples to the far-corner peak and
+                  about 46-50% to each other peak (target 15.4% / 12.3% / 12.3%); off, the peaks get 14.0% / 12.0% / 14.5%.
                 </p>
               </div>
 
@@ -1052,8 +1053,8 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
                     entropy_weight: 0.02,
                     z_learning_rate_multiplier: 10.0,
                     use_replay_buffer: true,
-                    reward_shaping: true,
-                  })}
+                    reward_shaping: false,
+                  }}
                   className="px-3 py-1.5 text-xs bg-neon-green/10 text-neon-green border border-neon-green/30 rounded-md hover:bg-neon-green/20 transition-colors"
                 >
                   Balanced (Default)
@@ -1066,7 +1067,7 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
                     entropy_weight: 0.05,
                     z_learning_rate_multiplier: 15.0,
                     use_replay_buffer: true,
-                    reward_shaping: true,
+                    reward_shaping: false,
                   })}
                   className="px-3 py-1.5 text-xs bg-neon-purple/10 text-neon-purple border border-neon-purple/30 rounded-md hover:bg-neon-purple/20 transition-colors"
                 >

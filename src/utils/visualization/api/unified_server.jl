@@ -31,6 +31,31 @@ include("../core/database.jl")
 # RDKit readiness flag — set during init, checked before molecular training
 const RDKIT_AVAILABLE = Ref(false)
 
+# The molecule domain is available exactly when RDKit is. The reaction domain declares itself
+# unavailable in domains/reaction_molecular.jl; every other adapter is available by default.
+domain_availability(::MolecularAdapter) =
+    RDKIT_AVAILABLE[] ? (true, nothing) :
+    (false, "Molecular domain unavailable: RDKit failed to initialize. Check backend logs.")
+
+"""
+    training_start_refusal(domain_type) -> Union{Nothing, Dict}
+
+The refusal `POST /api/v2/training/start` answers for a registered domain that cannot train, or
+`nothing` when the domain is available. A domain that is not registered is not refused here:
+`create_session` reports that. The verdict comes from the domain's adapter
+(`domain_availability`), which is also what `GET /api/v2/domains` reports per domain.
+"""
+function training_start_refusal(domain_type::String)
+    has_domain(domain_type) || return nothing
+    available, reason = domain_availability(domain_type)
+    available && return nothing
+    refusal = Dict("error" => reason, "domain_type" => domain_type, "available" => false)
+    if domain_type == "molecule"
+        refusal["rdkit_available"] = RDKIT_AVAILABLE[]
+    end
+    return refusal
+end
+
 # Initialize RDKit bridge (must be called explicitly since include() doesn't trigger __init__)
 try
     RDKitBridge.init_rdkit!()
@@ -130,12 +155,20 @@ function create_grid_world_model_and_adapter(config::Dict)
     # Save original rewards for display (before shaping)
     original_reward_positions = copy(reward_positions)
 
-    # Domain-agnostic reward shaping via adapter interface
-    # Each domain implements its own apply_reward_shaping() to compensate
-    # for structural path asymmetry specific to that domain's DAG structure
-    # Shaped rewards are only used internally for training — the adapter stores
-    # original rewards so get_domain_config() returns user-facing intensities.
-    reward_shaping = Bool(get(config, "reward_shaping", true))
+    # Reward shaping through the adapter interface. Shaped rewards are only used internally for
+    # training -- the adapter stores the original rewards so get_domain_config() returns
+    # user-facing intensities.
+    #
+    # It is OPT-IN, and it is not a correction. `apply_reward_shaping` multiplies each peak by
+    # max_paths / path_count, which compensates a sampler whose backward policy is P_B = 1, whose
+    # terminal law is n(x) R(x). The library's grid model does not have that policy: P_B is
+    # uniform over the enumerated parents and the law is already proportional to R. On top of it
+    # the shaping does not remove a bias, it changes what is sampled. Measured through this
+    # server on 5x5 with peaks 10/8/8 at (5,5), (1,5) and (5,1): with shaping (the old default)
+    # 1.0% of the samples went to the (5,5) peak and 45.5% and 49.5% to the other two; with it
+    # off the three peaks received 14.0%, 12.0% and 14.5%, against a target of 15.4% / 12.3% /
+    # 12.3%. The UI offered it as "Essential" and switched it on in two of its three presets.
+    reward_shaping = Bool(get(config, "reward_shaping", false))
     training_reward_positions = if reward_shaping
         adapter_for_shaping = GridWorldAdapter(grid_size, reward_positions)
         apply_reward_shaping(adapter_for_shaping, reward_positions)
@@ -234,6 +267,10 @@ function create_molecule_model_and_adapter(config::Dict)
             partition_function_method = GFlowNet.LEARNABLE_ESTIMATION,
         )
     end
+
+    # P_B needs parents. The most exact kind the library allows is served here; which one
+    # it is shows up in the session's notices and responses.
+    enable_molecular_parents!(model)
 
     adapter = MolecularAdapter(max_fragments, FRAGMENT_LIBRARY, Dict[], oracle_mgr)
     return model, adapter
@@ -429,15 +466,12 @@ end
 @post "/api/v2/training/start" function(req)
     config = JSON3.read(String(req.body), Dict)
 
-    # Check RDKit readiness for molecular domain
+    # Refuse a registered domain that cannot train, with the adapter's own reason: the molecule
+    # domain when RDKit is unavailable, and the reaction domain, which used to answer "started"
+    # here and then record no finite loss.
     domain_type = get(config, "domain_type", "grid_world")
-    if (domain_type == "molecule" || domain_type == "reaction_molecule") && !RDKIT_AVAILABLE[]
-        return safe_json(Dict(
-            "error" => "Molecular domain unavailable: RDKit failed to initialize. Check backend logs.",
-            "domain_type" => "molecule",
-            "rdkit_available" => false
-        ), status=503)
-    end
+    refusal = training_start_refusal(domain_type)
+    refusal === nothing || return safe_json(refusal, status=503)
 
     # Stop existing training if any
     if CURRENT_SESSION[] !== nothing && CURRENT_SESSION[].is_training
@@ -483,14 +517,29 @@ end
     # Doing one step here forces that compilation where there is stack headroom;
     # the async loop below then only executes already-compiled code. The step is
     # real work the loop would have done anyway, so nothing is duplicated.
+    #
+    # Its result is read. step! catches its own exceptions and reports them in the
+    # returned Dict, so a session whose every step fails -- measured: a molecule session
+    # with an oracle configured, before the training loop drove preference-conditioned
+    # models with sample_mogfn_trajectory -- answered "started" here and then produced
+    # nothing. A first step that fails is reported, and the loop is not started.
+    first_step = Dict{String,Any}()
     try
         if session.is_training && session.current_iteration < session.total_iterations
-            step!(session)
+            first_step = step!(session)
         end
     catch e
         @error "First training step failed" exception = (e, catch_backtrace())
         session.last_error = sprint(showerror, e)
+        first_step = Dict{String,Any}("status" => "error", "error" => session.last_error)
+    end
+    if get(first_step, "status", "ok") == "error"
         session.is_training = false
+        return safe_json(Dict(
+            "error" => "The first training step failed: $(get(first_step, "error", "unknown error"))",
+            "domain_type" => domain_type,
+            "session_id" => session.id
+        ), status=500)
     end
 
     # Launch async training loop.
@@ -560,7 +609,16 @@ end
         "session_id"       => session.id,
         "domain"           => get_domain_config(session.adapter),
         "renderer"         => get_renderer_name(session.adapter),
-        "total_iterations" => session.total_iterations
+        "total_iterations" => session.total_iterations,
+        # What the session actually trains. `objective` differs from the request, and
+        # `use_replay_buffer` from it, only in the cases `notices` spells out (a
+        # preference-conditioned model: oracles configured, or MULTI_OBJECTIVE_TB).
+        "objective"        => string(session.config.objective),
+        "use_replay_buffer" => session.config.use_replay_buffer,
+        "preference_conditioned" => !isnothing(session.model.preference_encoder),
+        # What the domain can say about backward parents: exact, discovered, none, default.
+        "parent_enumeration_mode" => string(GFlowNet.parent_enumeration_mode(session.model)),
+        "notices"          => session.notices
     ))
 end
 
@@ -743,6 +801,14 @@ end
         "entropy_weight"       => session.config.entropy_weight,
         "epsilon_decay"        => session.config.epsilon_decay,
         "z_learning_rate_multiplier" => session.config.z_learning_rate_multiplier,
+        # The session's own objective and replay setting, which can differ from what the
+        # client sent (see `notices`), so the UI can show what is running rather than what
+        # was asked for.
+        "objective"            => string(session.config.objective),
+        "use_replay_buffer"    => session.config.use_replay_buffer,
+        "preference_conditioned" => !isnothing(session.model.preference_encoder),
+        "parent_enumeration_mode" => string(GFlowNet.parent_enumeration_mode(session.model)),
+        "notices"              => session.notices,
         # Computed metrics
         "metrics"              => universal_metrics,
         "domain_metrics"       => domain_metrics,

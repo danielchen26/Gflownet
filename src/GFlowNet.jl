@@ -16,6 +16,11 @@ using Dates
 using Lux
 using Optimisers
 using Zygote
+# `Zygote.@ignore` expands to a call to the deprecated `Zygote.ignore`, and under
+# --depwarn=yes (the default for `Pkg.test`) each call pays for a backtrace: measured
+# 545 microseconds per call against 0.1 with warnings off. `ignore` only forwards to
+# `ChainRulesCore.ignore_derivatives`, which is what the source calls instead.
+import ChainRulesCore
 using ComponentArrays
 using NNlib
 
@@ -31,9 +36,6 @@ using StatsBase
 
 # Abstract types and interface contracts
 include("core/types.jl")
-
-# Load utilities module early as it's needed by other modules
-include("utils/utils.jl")
 
 # Graph theory and DAG operations
 include("core/graphs.jl")
@@ -65,6 +67,9 @@ include("core/interface.jl")
 
 # Multi-start GFlowNets core types
 include("core/multi_start.jl")
+
+# Root check for single-start initial states
+include("core/initial_state_check.jl")
 
 # =============================================================================
 # Training Infrastructure
@@ -186,7 +191,13 @@ export SamplingConfig
 export sample_trajectory, sample_trajectory_batch, sample_backward_trajectory
 export sample_backward_trajectories_from_terminals, find_parent_for_action
 
-
+# Backward parent-set hooks (policies.jl). enumerated_parents, enumerated_in_edges and
+# record_transition are extended by domains; parent_enumeration_mode tells
+# validate_training_config what a domain can say about parents before it probes the table.
+# parallel_actions names the actions that share a transition; the trajectory objectives sum
+# the forward probability over them.
+export enumerated_parents, enumerated_in_edges, record_transition, parent_enumeration_mode
+export parallel_actions
 
 # Trajectory analysis
 export is_valid_trajectory  # Only this function actually exists
@@ -260,6 +271,9 @@ export validate_state_features, validate_policy_output, validate_state_for_polic
 # existed nowhere in src/.
 export GFlowNetLogger
 export log_metric!, log_iteration!, get_metric, get_last_metric, save_metrics
+# Z estimate and flow consistency of a trained model. Its only export used to sit in a
+# submodule (GFlowNetUtils) that defined nothing; the submodule is gone.
+export summarize_performance
 
 # Visualization and reporting — names utils/visualization.jl actually defines.
 # plot_dag_structure, plot_trajectory_analysis, generate_training_report and
@@ -332,12 +346,16 @@ export sample_continuous_action, continuous_action_log_prob
 # Information-theoretic extensions (experimental — extensions/information.jl)
 # mutual_information_reward / entropy_regularized_sampling /
 # information_bottleneck_objective were exported but defined nowhere.
+export estimate_log_terminal_probability
 export entropy_estimator, kl_divergence, mutual_information
 
 # Non-acyclic extensions (experimental — extensions/non_acyclic.jl)
 # NonAcyclicGFlowNet / cycle_breaking_sampling were exported but defined nowhere.
+# cyclic_trajectory_balance_loss and sample_cyclic_trajectory are NO LONGER EXPORTED: neither
+# could run (they read model.dag and model.partition_function, which no model has, and names
+# this package does not define), so exporting them promised a cyclic GFlowNet that does not
+# exist. They stay defined, unexported, and refuse with a reason.
 export CyclicFlowNetwork, create_cyclic_network
-export cyclic_trajectory_balance_loss, sample_cyclic_trajectory
 
 # =============================================================================
 # Model Creation - High-Level Interface

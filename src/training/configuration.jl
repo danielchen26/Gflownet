@@ -44,7 +44,8 @@ The partition function appears in trajectory balance objectives:
 
 ## LEARNABLE_ESTIMATION (DEFAULT)
 - Learns Z = exp(log_Z) as a trainable parameter
-- Improves exploration (~42% better mode discovery)
+- An earlier revision of this entry claimed "~42% better mode discovery". No measurement
+  behind that figure exists in this repository, so none is quoted here
 - REQUIRED for SUB_TRAJECTORY_BALANCE, which anchors F(s_0) = Z; with Z pinned the
   sampler collapses onto a single terminal state (measured TV 0.9474)
 
@@ -171,32 +172,29 @@ min_θ 𝔼[L(θ, τ)] where L is the chosen objective and τ are trajectories.
       DB loss is 0.515720044091 against a pure DB loss of 0.522863312664, a
       difference of exactly 0.01 * entropy_loss; at `entropy_weight = 0.0` the two
       agree to 0.000e+00.
-- `parameter_regularization::Float64`: L2 regularization on the network parameters,
-  (λ/2) Σ_i θ_i², added to whichever objective is selected (default 0.0)
-    - Covers the forward policy, backward policy and flow estimator blocks. log_Z is
-      deliberately EXCLUDED: an L2 penalty on log_Z pulls Z towards 1, which is the
-      `SIMPLE_ESTIMATION` failure mode this library already had to remove as a
-      default.
-    - Was a dead knob until wired into `train_step!`: declared, validated, printed
-      and set by two presets, while the training loop assembled the loss as exactly
-      `compute_trajectory_loss(model, trajectories, ps, config)`. The only caller of
-      `parameter_regularization_loss` reads `regularization_weight`, a field of the
-      unrelated `ObjectiveConfig`. That helper also reads `model.parameters` rather
-      than the differentiated `ps`, so routing this knob through it would have added
-      a gradient-free constant -- a dead knob in a costume. The live term is
-      differentiated w.r.t. `ps`.
-    - Default is 0.0, NOT the former 1e-4. Since the term had no effect before, 0.0
-      is the only default that leaves every existing caller's fixed point where it
-      was; a nonzero default would have silently added a second bias on Z alongside
-      `entropy_weight`, and unlike `entropy_weight` nothing in this repo cites a
-      value. `create_default_config(FLOW_MATCHING)` (1e-3) and
-      `create_robust_config()` (1e-4) ask for it explicitly and now get it.
+- `parameter_regularization::Float64`: READ BY NO TRAINING CODE. No L2 term is added to
+  any loss, at any value.
+    - An earlier revision of this docstring described a term (λ/2) Σ_i θ_i² on the
+      network blocks, live in `train_step!` and differentiated with respect to the
+      parameters. No such term exists: `train_step!` computes its loss as exactly
+      `compute_trajectory_loss(model, trajectories, ps, config)`, which is the objective
+      plus `entropy_weight` times the entropy term and nothing else. The only code that
+      adds an L2 term is `combined_objective`, which reads `regularization_weight` from
+      the unrelated `ObjectiveConfig`, and no training code calls it.
+    - MEASURED on one `train_step!` with the same model and the same trajectories: the
+      weight at 5.0 against the default gives an identical loss (5.566864 both) and
+      identical updated parameters, while the two control fields that are read,
+      `entropy_weight` and `gradient_clip_norm`, change them.
+    - Default 0.0. It was 1e-4 while the field was inert. `validate_training_config`
+      warns when it is set to any other value.
 - `gradient_clip_norm::Float64`: Maximum gradient norm for stability
 
 # Exploration Parameters (Critical for Mode Discovery!)
 - `temperature::Float64`: Temperature T in softmax: P ∝ exp(logits/T)
 - `epsilon::Float64`: ε-uniform exploration rate (default 0.05, standard GFlowNet practice)
 - `epsilon_decay::Bool`: Whether to linearly anneal epsilon to 0 over training
+- `exploration_noise::Float64`: READ BY NO TRAINING CODE. The exploration knobs that act
+  are `epsilon`, `epsilon_decay` and `temperature`.
 
 # ε-Uniform Exploration (Standard Practice)
 During trajectory sampling:
@@ -206,16 +204,25 @@ This is essential for mode discovery in GFlowNet (Malkin et al. 2022, Shen et al
 Without it, TB training gets stuck in local minima and fails to discover all reward modes.
 
 # Training Control
-- `validation_frequency::Int`: Steps between validation evaluations
-- `checkpoint_frequency::Int`: Steps between model checkpoints
-- `early_stopping_patience::Int`: Steps to wait without improvement
-- `verbose::Bool`: Enable progress logging
+- `validation_frequency::Int`: Steps between progress prints of the verbose loop
+  (`train_gflownet(model, config; verbose = true)`). Despite the name, nothing is
+  validated: no validation loss is computed.
+- `checkpoint_frequency::Int`, `early_stopping_patience::Int`,
+  `early_stopping_threshold::Float64`: READ BY NO TRAINING CODE. `train_gflownet` writes
+  no checkpoints and never stops early; `save_checkpoint` is a separate call the caller
+  makes. `validate_training_config` warns when one of them is set away from its default.
+- `verbose::Bool`: READ BY NO TRAINING CODE. Whether the loop prints is decided by the
+  `verbose` keyword of `train_gflownet`, which is `false` unless passed.
+- `optimization_method::OptimizationMethod`: Read by `show` only. Training steps the
+  optimiser the model was built with, which is Adam from every `create_*_gflownet`, at
+  `learning_rate`. `create_optimizer` builds the optimiser this field names, and no
+  training code calls it. `validate_training_config` warns when it is not `ADAM`.
 """
 struct TrainingConfig
     # Core training parameters
     objective::TrainingObjective
     partition_function_method::PartitionFunctionMethod
-    optimization_method::OptimizationMethod
+    optimization_method::OptimizationMethod   # read by show only
 
     # Training schedule
     n_iterations::Int
@@ -224,21 +231,21 @@ struct TrainingConfig
 
     # Regularization
     entropy_weight::Float64
-    parameter_regularization::Float64
+    parameter_regularization::Float64   # read by no training code
     gradient_clip_norm::Float64
 
     # Temperature and exploration
     temperature::Float64
-    exploration_noise::Float64
+    exploration_noise::Float64   # read by no training code
     epsilon::Float64          # ε-uniform exploration rate (standard: 0.05)
     epsilon_decay::Bool       # Whether to anneal epsilon to 0 over training
 
     # Monitoring and control
-    validation_frequency::Int
-    checkpoint_frequency::Int
+    validation_frequency::Int   # gates the progress print; nothing is validated
+    checkpoint_frequency::Int   # the three below are read by no training code
     early_stopping_patience::Int
     early_stopping_threshold::Float64
-    verbose::Bool
+    verbose::Bool   # read by no training code; the verbose keyword of train_gflownet decides
 
     # Advanced configuration
     sub_trajectory_length::Int
@@ -300,7 +307,9 @@ struct TrainingConfig
         batch_size::Int=32,
         learning_rate::Float64=1e-3,
         entropy_weight::Float64=0.01,  # AISTATS 2024: GFlowNets as Entropy-Regularized RL recommends 0.01
-        parameter_regularization::Float64=1e-4,
+        # Read by no training code (see the docstring), so the only honest default is the
+        # value at which the field claims nothing: 0.0. It was 1e-4.
+        parameter_regularization::Float64=0.0,
         gradient_clip_norm::Float64=1.0,
         temperature::Float64=1.0,
         exploration_noise::Float64=0.0,
@@ -562,6 +571,40 @@ function validate_training_config(config::TrainingConfig, model::GFlowNetModel)
         end
     end
 
+    # A single-start model whose initial state is NOT the root of the domain's reachable
+    # DAG trains against a P_B normalised over parents the initial state cannot reach.
+    # sum_tau P_B(tau | x) then lands below 1 at the terminals and the sampled law is
+    # biased -- MEASURED on the 3x3 grid, initial state (2,2), Right/Up/Terminate, 1000
+    # iterations at batch 32, seed 7, TRAJECTORY_BALANCE: learned Z = 8.00 against a
+    # true 15.0 over the reachable cells and TV(sampled, R/Z) = 0.0585, while the same
+    # run from the root (1,1) learns Z = 19.0 and matches R/Z. This method sees only
+    # GFlowNetModel, so the check is single-start by construction; the multi-start model
+    # is the sanctioned alternative because its backward policy is normalised over the
+    # union of the start cones, which excludes unreachable parents. A budget-exceeded or
+    # not-applicable verdict is INCONCLUSIVE, not a refusal -- the run proceeds.
+    #
+    # The same report has a second cause, with the initial state AT the root: a domain whose
+    # find_parent_for_action names a state that is not one of its reachable states. The
+    # counting domain of examples/core_features/sub_trajectory_balance/
+    # domain_agnostic_stb_demo.jl did that (see check_root_initial_state). The message
+    # therefore reports the leaking pair and the initial state separately: an earlier
+    # version called the leaking state "the initial state", which was true on the grid
+    # above only because there the leak sits on the initial state itself.
+    let leak = check_root_initial_state(model)
+        if !isnothing(leak) && !get(leak, :budget_exceeded, false) &&
+           !get(leak, :not_applicable, false)
+            throw(ArgumentError(
+                "$(leak.state) is reachable from the initial state $(model.initial_state), " *
+                "but its parent $(leak.parent) is not, so the training objective normalises " *
+                "P_B over parents no trajectory from this initial state can visit and the " *
+                "sampled terminal law is biased. Two causes. The initial state is not the " *
+                "root of the domain's DAG: build the model with create_multi_start_gflownet, " *
+                "whose backward policy is normalised over reachable parents only. Or the " *
+                "domain's find_parent_for_action names a state that is not one of the " *
+                "domain's reachable states."))
+        end
+    end
+
     # MULTI_OBJECTIVE_TB is refused per MODEL rather than per objective: MOGFN is real, but
     # its loss dereferences a preference encoder and a Z network that a plain GFlowNetModel
     # leaves as `nothing`, so on one it threw every iteration and the loop recorded NaN.
@@ -580,39 +623,81 @@ function validate_training_config(config::TrainingConfig, model::GFlowNetModel)
             "throw into a NaN entry and reports the run as complete."))
     end
 
-    # A domain whose parents are not enumerable cannot supply a valid P_B, and the objectives
-    # that need one are then training against a biased terminal law. Say so ONCE, here, where
-    # it is visible -- not per-edge inside the loss, where the training loop catches
-    # everything and records NaN. That mistake was made and measured: throwing from
-    # `find_parent_for_action` took molecular TB from training to 0 of 5 finite losses, i.e.
-    # the refusal became the silent failure it was meant to prevent.
+    # MOGFN-PC also needs the DOMAIN to score a terminal state under a preference vector:
+    # its loss calls reward(terminal_state, w::Vector{Float64}) with the batch's w. Only the
+    # molecular domain defines that method. Measured on a model built by
+    # create_mogfn_gflownet over the grid states: the check above passed and every iteration
+    # raised MethodError, 0 of 5 finite losses, the completion banner printed.
+    if config.objective == MULTI_OBJECTIVE_TB &&
+       !hasmethod(GFlowNet.reward, Tuple{typeof(model.initial_state), Vector{Float64}})
+        throw(ArgumentError(
+            "MULTI_OBJECTIVE_TB needs reward(state, w::Vector{Float64}) for the model's " *
+            "states, because its loss scores each terminal state under the batch's " *
+            "preference vector w. $(typeof(model.initial_state)) defines no such method. " *
+            "Refused here rather than inside the training loop, which converts the resulting " *
+            "throw into a NaN entry and reports the run as complete."))
+    end
+
+    # The replay buffer stores trajectories, and a Trajectory carries states and actions only --
+    # not the preference its batch was sampled under. Replaying those under a fresh w is
+    # off-policy in w with no importance weight (compute_weighted_trajectory_loss falls back to
+    # the unweighted loss for every objective but TB), and the buffer's priority comes from
+    # reward(state), which has no w at all.
+    if config.objective == MULTI_OBJECTIVE_TB && config.use_replay_buffer
+        throw(ArgumentError(
+            "MULTI_OBJECTIVE_TB does not support use_replay_buffer = true: the replay buffer " *
+            "stores neither the preference a trajectory was sampled under nor an importance " *
+            "weight for it, so replayed batches would be scored under the wrong preference. " *
+            "Set use_replay_buffer = false."))
+    end
+
+    # The objectives that need a backward probability need a parent set to normalise it
+    # over. A domain that names no parents gets P_B = 1 on every edge, which is right only
+    # where every state has one parent, and trains toward the path-count-weighted law
+    # n(x) R(x) / Σ n R. Say what the domain provides ONCE, here, where it is visible -- not
+    # per-edge inside the loss, where the training loop catches everything and records NaN.
+    # That mistake was made and measured: throwing from `find_parent_for_action` took
+    # molecular TB from training to 0 of 5 finite losses.
     #
-    # `backward_parent_states` returning empty on a NON-initial state is the signal:
-    # `find_parent_for_action` has a default that returns nothing, so a domain that never
-    # overrode it looks parentless everywhere. Grid world and causal discovery have overrides;
-    # molecular_generation deliberately returns nothing because a MolState does not store its
-    # join history, and molecular_design and active_learning have none at all.
+    # `parent_enumeration_mode` is asked first. A domain that records parents lazily serves
+    # nothing at training entry, before its first edge is sampled, so a probe would report
+    # it as parentless.
     let needs_pb = _objective_component_requirements(config.objective)
-        if isnothing(model.backward_policy) &&
-           (needs_pb.learnable_z || needs_pb.backward ||
-            config.objective == TRAJECTORY_BALANCE)
-            probe = model.initial_state
-            first_child = nothing
-            for a in model.all_actions
-                is_applicable(a, probe) || continue
-                c = apply_action(a, probe)
-                c == probe && continue
-                first_child = c
-                break
-            end
-            if !isnothing(first_child) &&
-               isempty(backward_parent_states(first_child, model.all_actions))
-                @warn "This domain cannot enumerate parents, so P_B is taken as 1 and the " *
-                      "sampled terminal law is biased toward states reachable by more " *
-                      "action orders. The bias is n(x), the number of distinct paths to x." domain =
-                      typeof(probe) fix = "implement GFlowNet.find_parent_for_action for " *
-                      "this state type; measured on the molecular fragment DAG the bias is " *
-                      "1.59x in partition-function terms (45.41 against a true 28.50)"
+        if needs_pb.learnable_z || needs_pb.backward || config.objective == TRAJECTORY_BALANCE
+            mode = parent_enumeration_mode(model)
+            if mode == :exact
+                # The domain serves the complete parent set; the probe below would
+                # pass and the warning would not fire. Nothing to say.
+            elseif mode == :discovered
+                @info "Parents are recorded as trajectories are sampled: P_B is uniform " *
+                      "over the parents seen so far. The sampled terminal law is " *
+                      "proportional to the reward on the join orders sampled so far; an " *
+                      "order not sampled yet keeps whatever probability the policy gives " *
+                      "it. Exploration in the training sampler (SamplingConfig epsilon) " *
+                      "finds the remaining orders." domain = typeof(model.initial_state)
+            else
+                probe = model.initial_state
+                first_child = nothing
+                for a in model.all_actions
+                    is_applicable(a, probe) || continue
+                    c = apply_action(a, probe)
+                    c == probe && continue
+                    first_child = c
+                    break
+                end
+                if !isnothing(first_child) &&
+                   isempty(backward_parent_states(first_child, model.all_actions))
+                    @warn "This domain names no parents, so P_B is taken as 1 on every " *
+                          "edge. That is exact where every state has one parent. Where a " *
+                          "state has several, the sampled terminal law is biased toward " *
+                          "states reachable by more action orders. The bias is n(x), the " *
+                          "number of distinct paths to x." domain =
+                          typeof(probe) fix = "give the domain a parent set: implement " *
+                          "GFlowNet.find_parent_for_action or GFlowNet.enumerated_parents for " *
+                          "this state type. Measured on the 8-fragment molecular instance: " *
+                          "the law P_B = 1 trains toward has Σ n(x) R(x) = 45.41 against a " *
+                          "true Σ R(x) = 28.50, TV 0.1965"
+                end
             end
         end
     end
@@ -687,8 +772,47 @@ function validate_training_config(config::TrainingConfig, model::GFlowNetModel)
         @warn "High entropy weight $(config.entropy_weight) may prevent convergence"
     end
 
-    if config.parameter_regularization > 1e-1
-        @warn "High regularization $(config.parameter_regularization) may prevent learning"
+    # SIX FIELDS ARE READ BY NO TRAINING CODE. Each used to be documented as if it acted,
+    # and the warning that stood here said a high `parameter_regularization` "may prevent
+    # learning", which is false: the value cannot prevent anything, because nothing reads
+    # it. The docstring now says what happens; a caller who sets one of these is told here.
+    #
+    # A warning, not an error, by the split above: an inert field does not degenerate the
+    # objective. `validation_frequency` is read (it gates the progress print) and
+    # `verbose` is left alone, because it defaults to true, the `verbose` keyword of
+    # train_gflownet is what decides, and this function cannot see that keyword.
+    #
+    # MEASURED, one `train_step!` per field on the same model and the same trajectories:
+    # identical loss and identical updated parameters for all six below, against the two
+    # control fields that are read, `entropy_weight` and `gradient_clip_norm`, which
+    # change them.
+    let defaults = TrainingConfig()
+        if config.optimization_method != defaults.optimization_method
+            @warn "optimization_method = $(config.optimization_method) is NOT USED. " *
+                  "Training steps the optimiser the model was built with, which is Adam " *
+                  "from every create_* factory, at config.learning_rate. create_optimizer " *
+                  "can build the optimiser named here, and no training code calls it."
+        end
+        if config.parameter_regularization != defaults.parameter_regularization
+            @warn "parameter_regularization = $(config.parameter_regularization) is NOT " *
+                  "USED: no L2 term is added to any loss, at any value."
+        end
+        if config.exploration_noise != defaults.exploration_noise
+            @warn "exploration_noise = $(config.exploration_noise) is NOT USED. The " *
+                  "exploration knobs that act are epsilon, epsilon_decay and temperature."
+        end
+        inert = String[]
+        config.checkpoint_frequency != defaults.checkpoint_frequency &&
+            push!(inert, "checkpoint_frequency")
+        config.early_stopping_patience != defaults.early_stopping_patience &&
+            push!(inert, "early_stopping_patience")
+        config.early_stopping_threshold != defaults.early_stopping_threshold &&
+            push!(inert, "early_stopping_threshold")
+        if !isempty(inert)
+            @warn "$(join(inert, ", ")) $(length(inert) == 1 ? "is" : "are") NOT USED: " *
+                  "train_gflownet writes no checkpoints and never stops early. " *
+                  "save_checkpoint is a separate call."
+        end
     end
 
     return nothing
@@ -824,43 +948,107 @@ end
 """
     estimate_training_time(config::TrainingConfig, model::GFlowNetModel)::Float64
 
-Estimate training time in seconds based on configuration and model size.
+Estimate training time in seconds by MEASURING one iteration and extrapolating it
+to `config.n_iterations`.
 
-# Mathematical Foundation
-Estimates based on:
-- Model complexity: O(|S| + |A| + network_params)
-- Batch computation: O(batch_size * avg_trajectory_length)
-- Training iterations: O(n_iterations)
+The old implementation derived the estimate from `model.dag.states` and
+`model.dag.actions` -- fields no `GFlowNetModel` has -- multiplied by hardcoded
+constants, so it threw for every caller (and had no callers, which is why the
+throw went unreported). A formula over numbers the model type does not carry
+cannot be repaired with better constants, so the estimate is now a measurement:
 
-# Returns
-Estimated training time in seconds.
+- probe on a `deepcopy` of the model, so the caller's model is untouched;
+- each probe iteration reproduces one pass of the `train_gflownet` loop:
+  `config.batch_size` trajectories sampled from the copy, then one `train_step!`
+  under a copy of `config` with `n_iterations = 1`. For MULTI_OBJECTIVE_TB that
+  is one preference drawn with `sample_mogfn_preference`, the batch sampled with
+  `sample_mogfn_trajectory` under it, and the step taken with `preference = w`,
+  as `train_gflownet` does;
+- time `n_warmup = 2` + `n_probe = 3` such iterations, sampling included (the
+  first two discard compile and allocation warm-up), and return the
+  per-iteration mean times `config.n_iterations`.
+
+The timed unit includes the batch sampling on purpose: that is what an iteration
+of the real loop costs. test/training/test_estimate_training_time.jl measures
+the estimate and the wall time of one real `train_gflownet` run in the same
+process and requires the two to agree within a factor of 4.
+
+The global RNG state is saved with `copy(Random.default_rng())` before the probe
+and restored afterwards, so a call does not shift the caller's seeding.
 """
 function estimate_training_time(config::TrainingConfig, model::GFlowNetModel)::Float64
-    # Base time per iteration (empirical estimate)
-    base_time_per_iteration = 0.1  # seconds
+    probe_config = _probe_training_config(config)
+    model_probe = deepcopy(model)
+    preference_conditioned = config.objective == MULTI_OBJECTIVE_TB
 
-    # Scale by model complexity
-    n_states = length(model.dag.states)
-    n_actions = length(model.dag.actions)
-    complexity_factor = log(n_states + n_actions + 1000) / log(1000)  # Normalized log scale
+    n_warmup = 2
+    n_probe = 3
+    times = Float64[]
+    rng_state = copy(Random.default_rng())
+    try
+        for _ in 1:(n_warmup + n_probe)
+            t0 = time()
+            if preference_conditioned
+                w = sample_mogfn_preference(config.mogfn_n_objectives;
+                                            alpha = config.mogfn_dirichlet_alpha)
+                trajectories = [sample_mogfn_trajectory(model_probe, w)
+                                for _ in 1:config.batch_size]
+                train_step!(model_probe, trajectories, probe_config; preference = w)
+            else
+                trajectories = [sample_trajectory(model_probe) for _ in 1:config.batch_size]
+                train_step!(model_probe, trajectories, probe_config)
+            end
+            push!(times, time() - t0)
+        end
+    finally
+        copy!(Random.default_rng(), rng_state)
+    end
 
-    # Scale by batch size
-    batch_factor = config.batch_size / 32  # Normalize to batch_size=32
+    per_iteration = mean(times[(n_warmup + 1):end])
+    return per_iteration * config.n_iterations
+end
 
-    # Scale by objective complexity
-    objective_factors = Dict(
-        TRAJECTORY_BALANCE => 1.0,
-        DETAILED_BALANCE => 1.5,
-        FLOW_MATCHING => 1.3,
-        SUB_TRAJECTORY_BALANCE => 1.2,
-        COMBINED_OBJECTIVES => 2.0
+"""
+    _probe_training_config(config::TrainingConfig)::TrainingConfig
+
+A copy of `config` with `n_iterations = 1`, for the one-iteration probe in
+`estimate_training_time`. Every field is forwarded explicitly through the keyword
+constructor, so adding a field to `TrainingConfig` breaks this LOUDLY (unsupported
+keyword) rather than silently probing with a stale default.
+"""
+function _probe_training_config(config::TrainingConfig)
+    TrainingConfig(
+        objective = config.objective,
+        partition_function_method = config.partition_function_method,
+        optimization_method = config.optimization_method,
+        n_iterations = 1,
+        batch_size = config.batch_size,
+        learning_rate = config.learning_rate,
+        entropy_weight = config.entropy_weight,
+        parameter_regularization = config.parameter_regularization,
+        gradient_clip_norm = config.gradient_clip_norm,
+        temperature = config.temperature,
+        exploration_noise = config.exploration_noise,
+        epsilon = config.epsilon,
+        epsilon_decay = config.epsilon_decay,
+        validation_frequency = config.validation_frequency,
+        checkpoint_frequency = config.checkpoint_frequency,
+        early_stopping_patience = config.early_stopping_patience,
+        early_stopping_threshold = config.early_stopping_threshold,
+        verbose = config.verbose,
+        sub_trajectory_length = config.sub_trajectory_length,
+        z_learning_rate_multiplier = config.z_learning_rate_multiplier,
+        use_replay_buffer = config.use_replay_buffer,
+        replay_buffer_size = config.replay_buffer_size,
+        replay_ratio = config.replay_ratio,
+        replay_priority_alpha = config.replay_priority_alpha,
+        tlm_backward_weight = config.tlm_backward_weight,
+        tlm_update_frequency = config.tlm_update_frequency,
+        tlm_entropy_coeff = config.tlm_entropy_coeff,
+        mogfn_n_objectives = config.mogfn_n_objectives,
+        mogfn_preference_dim = config.mogfn_preference_dim,
+        mogfn_dirichlet_alpha = config.mogfn_dirichlet_alpha,
     )
-    objective_factor = get(objective_factors, config.objective, 1.0)
-
-    time_per_iteration = base_time_per_iteration * complexity_factor * batch_factor * objective_factor
-    total_time = time_per_iteration * config.n_iterations
-
-    return total_time
 end
 
 """
@@ -901,23 +1089,20 @@ Create default training configuration for a specific objective.
 Provides reasonable default hyperparameters based on empirical GFlowNet research:
 - Learning rates in range [1e-4, 1e-2]
 - Batch sizes that balance computation and gradient noise
-- Regularization that prevents overfitting without hampering learning
 """
 function create_default_config(objective::TrainingObjective=TRAJECTORY_BALANCE)::TrainingConfig
     base_config = Dict{Symbol,Any}(
         :objective => objective,
         :n_iterations => 1000,
         :batch_size => 32,
-        :learning_rate => 1e-3,
-        :verbose => true
+        :learning_rate => 1e-3
     )
 
-    # Objective-specific adjustments
+    # Objective-specific adjustments. No preset sets parameter_regularization,
+    # checkpoint_frequency or early_stopping_patience: training reads none of them.
     if objective == DETAILED_BALANCE
         base_config[:learning_rate] = 5e-4  # More conservative for DB
         base_config[:entropy_weight] = 0.01  # Help exploration
-    elseif objective == FLOW_MATCHING
-        base_config[:parameter_regularization] = 1e-3  # Stronger regularization
     elseif objective == SUB_TRAJECTORY_BALANCE
         base_config[:sub_trajectory_length] = 5
     elseif objective == COMBINED_OBJECTIVES
@@ -937,9 +1122,7 @@ function create_fast_config()::TrainingConfig
         n_iterations=100,
         batch_size=16,
         learning_rate=1e-2,
-        validation_frequency=20,
-        checkpoint_frequency=50,
-        verbose=true
+        validation_frequency=20
     )
 end
 
@@ -954,11 +1137,8 @@ function create_robust_config()::TrainingConfig
         batch_size=64,
         learning_rate=5e-4,
         entropy_weight=0.001,
-        parameter_regularization=1e-4,
         gradient_clip_norm=0.5,
-        early_stopping_patience=300,
-        validation_frequency=50,
-        verbose=true
+        validation_frequency=50
     )
 end
 
@@ -999,9 +1179,10 @@ function Base.show(io::IO, config::TrainingConfig)
 end
 
 function Base.show(io::IO, ::MIME"text/plain", config::TrainingConfig)
+    # Prints the fields training reads. optimization_method, parameter_regularization and
+    # early_stopping_patience are left out on purpose: training reads none of them.
     println(io, "GFlowNet Training Configuration:")
     println(io, "  Objective: $(config.objective)")
-    println(io, "  Optimization: $(config.optimization_method)")
     println(io, "  Iterations: $(config.n_iterations)")
     println(io, "  Batch size: $(config.batch_size)")
     println(io, "  Learning rate: $(config.learning_rate)")
@@ -1010,11 +1191,7 @@ function Base.show(io::IO, ::MIME"text/plain", config::TrainingConfig)
     if config.entropy_weight > 0
         println(io, "  Entropy weight: $(config.entropy_weight)")
     end
-    if config.parameter_regularization > 0
-        println(io, "  L2 regularization: $(config.parameter_regularization)")
-    end
     println(io, "  Gradient clipping: $(config.gradient_clip_norm)")
-    println(io, "  Early stopping patience: $(config.early_stopping_patience)")
 end
 
 function Base.show(io::IO, state::TrainingState)

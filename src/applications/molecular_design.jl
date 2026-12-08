@@ -21,6 +21,20 @@ end
     MoleculeState <: AbstractState
 
 A state representing a molecule in construction.
+
+Two limits of this domain are properties of this representation and remain after
+`find_parent_for_action` made the parents recoverable (see the inverse methods below):
+
+1. `state_to_features` is a function of atom-type COUNTS, the bond count and the
+   complete flag only, so the policy network cannot distinguish states whose feature
+   vectors coincide. A trained sampler can therefore match a reward-proportional
+   terminal law only up to the coarseness of those counts; the residual total
+   variation against the exact law is a property of this domain and is measured
+   rather than asserted anywhere the parents are audited.
+2. `==` and `hash` compare the atom and bond lists in the order they were written, so
+   the state space distinguishes one molecule by the ORDER its atoms and bonds were
+   written, not by its chemistry: the same set of atoms and bonds written in k
+   different orders is k distinct states with k distinct action histories.
 """
 struct MoleculeState <: AbstractState
     data::MoleculeData
@@ -103,9 +117,10 @@ GFlowNet.is_terminal_state(state::MoleculeState)::Bool = state.complete
 Convert a molecule state to a feature vector for neural network inputs.
 """
 function state_to_features(state::MoleculeState)
-    # Deliberately allocation-then-`vcat` rather than `push!`: Zygote rejects array
-    # mutation ("Mutating arrays is not supported"), and SUB_TRAJECTORY_BALANCE
-    # differentiates through the features of every intermediate state.
+    # The features hold no parameter and every loss keeps them off the tape
+    # (`ChainRulesCore.@ignore_derivatives`). SUB_TRAJECTORY_BALANCE used to differentiate
+    # them, and this comprehension is not differentiable in Zygote: `train_gflownet` returned
+    # nothing but NaN losses on this domain.
     counts = Float32[Base.count(isequal(t), state.data.atoms) for t in FEATURE_ATOM_TYPES]
     return vcat(
         Float32[
@@ -281,6 +296,96 @@ function apply_action(action::TerminateMoleculeAction, state::MoleculeState)
     )
 end
 
+# =============================================================================
+# Backward parent recovery
+# =============================================================================
+#
+# This domain had no `find_parent_for_action`, so `backward_parent_states`
+# (core/policies.jl) returned an empty parent set for every state, P_B was taken as 1
+# and the Trajectory Balance loss was missing its -log P_B term entirely -- the
+# measured consequence is a terminal law biased by n(x), the number of distinct action
+# orders that write x. The three inverses below are the data that fixes it. The
+# truncations they return are exact inverses of `apply_action`, which for this domain
+# means: remove the LAST-written atom or bond, or clear the complete flag.
+#
+# Note the QUALIFIED names, for the reason spelled out at `GFlowNet.is_terminal_state`
+# above: this file's `using ..GFlowNet: ...` list does not import
+# `find_parent_for_action`, so an unqualified definition would create a module-local
+# function the package never calls. Same pattern as grid_world.jl and
+# causal_discovery.jl.
+
+"""
+    GFlowNet.find_parent_for_action(target_state::MoleculeState, action::AddAtomAction)
+
+Inverse of `apply_action(::AddAtomAction, ::MoleculeState)`: `apply_action` appends
+`action.atom_type` and records nothing else (the `position` field is never written
+into the state), so the parent is `target` without its LAST atom, and it exists only
+if that last atom has exactly `action.atom_type`.
+
+`nothing` unless `target` is incomplete, has at least one atom whose last entry equals
+`action.atom_type`, and NO bond touches the last atom's index. That last condition is
+reachability, not style: a bond may only be written once both of its endpoints exist
+(`is_applicable(::AddBondAction, ·)` checks the indices against the atom count), and
+atoms are never removed, so a bond touching index n in `target` proves atom n was
+written before that bond and the truncated parent -- which still carries that bond
+with only n-1 atoms -- cannot be produced by any action.
+"""
+function GFlowNet.find_parent_for_action(target_state::MoleculeState, action::AddAtomAction)
+    target_state.complete && return nothing
+    n = length(target_state.data.atoms)
+    n >= 1 || return nothing
+    target_state.data.atoms[n] == action.atom_type || return nothing
+    for (a1, a2, _) in target_state.data.bonds
+        (a1 == n || a2 == n) && return nothing
+    end
+    return MoleculeState(
+        MoleculeData(target_state.data.atoms[1:n-1], copy(target_state.data.bonds)),
+        false
+    )
+end
+
+"""
+    GFlowNet.find_parent_for_action(target_state::MoleculeState, action::AddBondAction)
+
+Inverse of `apply_action(::AddBondAction, ::MoleculeState)`: the parent is `target`
+without its LAST bond, and it exists only if that last bond equals
+`(action.atom1_idx, action.atom2_idx, action.bond_type)` in the stored order.
+
+`nothing` for a complete `target`: `apply_action(::AddBondAction, ·)` always returns
+`complete = false`, so only `TerminateMoleculeAction` can reach a complete state.
+"""
+function GFlowNet.find_parent_for_action(target_state::MoleculeState, action::AddBondAction)
+    target_state.complete && return nothing
+    bonds = target_state.data.bonds
+    isempty(bonds) && return nothing
+    last(bonds) == (action.atom1_idx, action.atom2_idx, action.bond_type) || return nothing
+    return MoleculeState(
+        MoleculeData(copy(target_state.data.atoms), bonds[1:end-1]),
+        false
+    )
+end
+
+"""
+    GFlowNet.find_parent_for_action(target_state::MoleculeState, action::TerminateMoleculeAction)
+
+Inverse of `apply_action(::TerminateMoleculeAction, ::MoleculeState)`: the parent is
+the same molecule with `complete = false`.
+
+`nothing` unless `target` is complete: `apply_action` of an atom or a bond keeps
+`complete = false`, so an incomplete `target` cannot have been reached by terminating.
+(The one theoretical edge, a complete empty molecule, is unreachable --
+`is_applicable(::TerminateMoleculeAction, ·)` requires at least one atom -- and
+`backward_parent_states` would drop its parent anyway when re-validating the
+transition.)
+"""
+function GFlowNet.find_parent_for_action(target_state::MoleculeState, action::TerminateMoleculeAction)
+    target_state.complete || return nothing
+    return MoleculeState(
+        MoleculeData(copy(target_state.data.atoms), copy(target_state.data.bonds)),
+        false
+    )
+end
+
 """
     create_initial_molecule_state()
 
@@ -295,8 +400,8 @@ end
 
 """
     create_molecular_design_model(; atom_types, lattice_size, max_atoms, max_bonds,
-                                  hidden_dim, learning_rate, include_flow_estimator,
-                                  partition_function_method, rng)
+                                  hidden_dim, learning_rate, include_backward,
+                                  include_flow_estimator, partition_function_method, rng)
 
 Create a GFlowNet model for lattice-based molecular design.
 
@@ -312,21 +417,44 @@ parameters, the optimiser and the per-layer states.
   Defaults to 1 on purpose: `apply_action(::AddAtomAction, …)` records only
   `action.atom_type`, never `action.position`, so two `AddAtomAction`s that differ
   only in position produce *identical* child states. Raising `lattice_size`
-  therefore adds parallel edges, not reachable states — it multiplies the per-step
-  `is_applicable` sweep by `lattice_size^3` and shifts probability mass from
-  terminating towards growing the molecule, without enlarging the state space.
+  therefore adds parallel edges, not reachable states: it multiplies the per-step
+  `is_applicable` sweep by `lattice_size^3` without enlarging the state space. The law a
+  trained sampler draws does not depend on it, because every objective reads the
+  probability of a transition summed over the actions that share it
+  (`parallel_actions`; measured at `lattice_size = 2`, Trajectory Balance is 0.0006 from
+  `R/Z` against 0.0009 at `lattice_size = 1`, test/theory/test_parallel_edges.jl). Before
+  that repair the mass went to the molecules with the most atoms: 0.959 on four-atom
+  molecules against a target of 0.649.
 - `max_atoms::Int=10`: hard cap on atoms; also the largest bond index enumerated
 - `max_bonds::Int=15`: hard cap on bonds
 - `hidden_dim::Int=64`: hidden layer size
 - `learning_rate::Float64=0.01`: optimiser learning rate
-- `include_flow_estimator::Bool=false`: needed by DIRECT_FLOW / FLOW_MATCHING
-- `partition_function_method::PartitionFunctionMethod=SIMPLE_ESTIMATION`
+- `include_backward::Bool=false`: build a backward policy `P_B`. `DETAILED_BALANCE`,
+  `SUB_TRAJECTORY_BALANCE` and `TRAJECTORY_LIKELIHOOD_MAXIMIZATION` are refused by
+  `train_gflownet` on a model without one
+- `include_flow_estimator::Bool=false`: build a flow network. `FLOW_MATCHING` is refused
+  on a model without one, and so is `SUB_TRAJECTORY_BALANCE`
+- `partition_function_method::PartitionFunctionMethod=LEARNABLE_ESTIMATION`: the same default as `create_gflownet` and `TrainingConfig`
 - `rng::AbstractRNG`: random number generator
 
-There is no `include_backward`: a backward policy is only usable together with
-`get_previous_states` (core/graphs.jl:216), which recovers parents by brute-force
-enumeration of the reachable state space. That is fine for a 5x5 grid and hopeless
-here, so DETAILED_BALANCE is not offered for this domain.
+`GFlowNet.find_parent_for_action` is defined below for all three actions, so
+`backward_parent_states` (core/policies.jl) recovers every parent of a reachable state
+exactly from the state alone -- verified against a brute-force enumeration of the
+reachable set in test/applications/test_molecular_design_parents.jl. A state is its
+atom list in the order written, so with atoms only every state has ONE parent and
+`P_B` is 1; with a bond allowed, `[C, O, C]` with bond `(1, 2)` has two (`[C, O]` with
+that bond through `AddAtomAction(:C)`, `[C, O, C]` without it through
+`AddBondAction(1, 2, ·)`), and a model without a backward policy takes `P_B` uniform
+over them. Before the hook existed the `log P_B` term was identically 0 and the
+terminal law was biased by the number of action orders reaching each molecule.
+
+Through `train_gflownet`, measured at `lattice_size = 2` with one bond allowed (30
+iterations, batch 16): `TRAJECTORY_BALANCE` trains, and so does `FLOW_MATCHING` with
+`include_flow_estimator = true`; `DETAILED_BALANCE`, `SUB_TRAJECTORY_BALANCE` and
+`TRAJECTORY_LIKELIHOOD_MAXIMIZATION` train with `include_backward = true` (Sub-trajectory
+balance needs the flow estimator as well). Without those flags the call is refused with an
+`ArgumentError` that names the missing component
+(`test/applications/test_molecular_design_parents.jl`).
 
 # Returns
 - `GFlowNetModel`: ready for `train_gflownet` / `sample_trajectory`
@@ -345,8 +473,9 @@ function create_molecular_design_model(;
     max_bonds::Int = 15,
     hidden_dim::Int = 64,
     learning_rate::Float64 = 0.01,
+    include_backward::Bool = false,
     include_flow_estimator::Bool = false,
-    partition_function_method::PartitionFunctionMethod = SIMPLE_ESTIMATION,
+    partition_function_method::PartitionFunctionMethod = LEARNABLE_ESTIMATION,
     rng::AbstractRNG = Random.default_rng()
 )
     # Validate inputs
@@ -386,6 +515,7 @@ function create_molecular_design_model(;
         state_dim = length(state_to_features(initial_state)),
         hidden_dim = hidden_dim,
         learning_rate = learning_rate,
+        include_backward = include_backward,
         include_flow_estimator = include_flow_estimator,
         partition_function_method = partition_function_method,
         rng = rng

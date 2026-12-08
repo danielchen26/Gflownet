@@ -127,7 +127,7 @@ Compute flow using recursive flow conservation equation.
 
 # Mathematical Foundation
 For non-terminal states, flow is computed recursively as:
-F(s) = Σ_{s' ∈ children(s)} P_F(s'|s) * F(s')
+F(s) = Σ_{s' ∈ children(s)} P_B(s|s') * F(s')
 
 For terminal states:
 F(s) = R(s)
@@ -203,10 +203,11 @@ function compute_recursive_flow(all_actions, backward_policy, parameters, states
 
     push!(seen, state)
     total_flow = 0.0
-    for action in all_actions
-        action in applicable_actions || continue
-        next_state = apply_action(action, state)
-
+    # Over the CHILDREN of `state`, each once -- not over its actions. Lattice molecular design
+    # with lattice_size = 2 has eight actions per element that all lead to one state, and
+    # summing over actions counted that state's flow eight times: `flow(model, s0)` of an
+    # untrained model read 412,448 where the sum of the rewards is 148.
+    for next_state in distinct_children(state, applicable_actions, all_actions)
         # P_B(state | next_state). Uniform over the parents of next_state when there is
         # no backward policy -- a valid fixed P_B. P_B == 1 would NOT be: it is a
         # distribution only where every state has one parent.
@@ -235,6 +236,24 @@ compute_recursive_flow(model::GFlowNetModel, state::AbstractState)::Float64 =
                            model.parameters, model.states, state)
 
 """
+    distinct_children(state, applicable_actions, all_actions) -> Vector
+
+The states one action of `applicable_actions` takes `state` to, each listed once. Where two
+actions lead to the same state (parallel edges; `parallel_actions`) that is one child, which
+is what `F(s) = sum over children of P_B(s | c) F(c)` means. Shared by the three flow
+recursions of this package.
+"""
+function distinct_children(state, applicable_actions, all_actions)
+    children = Any[]
+    for action in all_actions
+        action in applicable_actions || continue
+        child = apply_action(action, state)
+        any(c -> c == child, children) || push!(children, child)
+    end
+    return children
+end
+
+"""
     compute_recursive_flow_memoized(model::GFlowNetModel, state::AbstractState)::Float64
 
 Compute recursive flow with REAL memoization over the whole recursion.
@@ -258,7 +277,7 @@ NON-DIFFERENTIABLE by design, which is why the memo is sound. A cache hit
 returns a plain Float64 carrying no tape, so memoizing a differentiable
 recursion would silently drop gradients. Verified that no caller differentiates
 through here: every loss-path use of `flow()` is already inside
-`Zygote.@ignore` (losses.jl DB and FM fallbacks), and the validators, metrics and
+`ChainRulesCore.@ignore_derivatives` (losses.jl DB and FM fallbacks), and the validators, metrics and
 server paths run outside any gradient. `compute_recursive_flow` remains the
 exact, differentiable, unmemoized definition and is unchanged.
 
@@ -269,7 +288,7 @@ recursion. It used to be recomputed inside `get_cache_key` on every probe, at
 the dominant cost once the interior was actually memoized.
 """
 function compute_recursive_flow_memoized(model::GFlowNetModel, state::AbstractState)::Float64
-    return Zygote.@ignore begin
+    return ChainRulesCore.@ignore_derivatives begin
         param_hash = hash(model.parameters)
         _memoized_flow(model, state, param_hash)
     end
@@ -308,11 +327,9 @@ function _memoized_flow(model::GFlowNetModel, state::AbstractState,
         if isempty(applicable_actions)
             0.0
         else
+            # Over the distinct children, each once: see `distinct_children`.
             total = 0.0
-            for action in model.all_actions
-                action in applicable_actions || continue
-                child = apply_action(action, state)
-
+            for child in distinct_children(state, applicable_actions, model.all_actions)
                 # P_B(state | child), matching compute_recursive_flow exactly.
                 back_prob = if isnothing(model.backward_policy) ||
                                !haskey(model.parameters, :backward)
@@ -422,7 +439,7 @@ function flow(model::GFlowNetModel, state::AbstractState;
             direct_flow = compute_flow_estimate(model, state)
 
             # Check consistency (non-differentiable validation)
-            Zygote.@ignore begin
+            ChainRulesCore.@ignore_derivatives begin
                 relative_error = abs(recursive_flow - direct_flow) / max(recursive_flow, direct_flow, 1e-8)
                 if relative_error > 0.1  # 10% tolerance
                     @warn "Flow computation methods disagree" recursive=recursive_flow direct=direct_flow relative_error=relative_error
@@ -505,8 +522,10 @@ Compute the partition function Z = F(s₀) for the GFlowNet.
 The partition function is the total flow from the initial state:
 Z = F(s₀)
 
-This represents the sum of rewards over all possible trajectories,
-weighted by their forward probabilities.
+With the backward probability uniform over parents, which is what holds when the model
+has no backward policy, this is the sum of the rewards of the terminal states, Σ_x R(x):
+19.0 on the 3x3 grid with its default rewards. It is not a forward-probability weighted
+sum over trajectories, which would be an average reward; see `compute_recursive_flow`.
 
 # Arguments
 - `model::GFlowNetModel`: Complete GFlowNet model
@@ -530,13 +549,38 @@ end
 # =============================================================================
 
 """
+    _backward_probability(model, state, child)::Float64
+
+P_B(state | child) as the flow recursions and the conservation checks read it: the backward
+policy's answer when the model has one, otherwise uniform over the parents of `child`.
+
+A domain that names no parents yields an empty parent set. That is read as a unique parent
+(`P_B = 1`) rather than as zero probability: zero would silently drive every flow to 0 and
+report a conservation violation for any custom state type, and `P_B = 1` is exactly right
+whenever the DAG is a tree.
+"""
+function _backward_probability(model::GFlowNetModel, state, child)::Float64
+    if isnothing(model.backward_policy) || !haskey(model.parameters, :backward)
+        np = length(backward_parent_states(child, model.all_actions))
+        return np == 0 ? 1.0 : 1.0 / np
+    end
+    return compute_backward_probability(model.backward_policy, child, state,
+                                        model.parameters.backward, model.states.backward,
+                                        model.all_actions)
+end
+
+"""
     validate_flow_conservation(model::GFlowNetModel, state::AbstractState; tolerance::Float64=1e-6)::Bool
 
 Validate flow conservation equation for a specific state.
 
 # Mathematical Foundation
 Checks that the flow conservation equation holds:
-F(s) = Σ_{s'} P_F(s'|s) * F(s')
+F(s) = Σ_{s' ∈ children(s)} P_B(s|s') * F(s')
+
+With no backward policy, P_B(s|s') is uniform over the parents of s'. The forward-weighted
+form F(s) = Σ P_F(s'|s) F(s'), which this docstring used to show, is a convex combination
+of the children's flows and is not the law the unnormalised flow satisfies.
 
 # Arguments
 - `model::GFlowNetModel`: Model to validate
@@ -573,23 +617,12 @@ function validate_flow_conservation(model::GFlowNetModel, state::AbstractState; 
     applicable_actions = get_applicable_actions(state, model.all_actions)
     right_side = 0.0
 
-    for action in applicable_actions
-        child = apply_action(action, state)
-        back_prob = if isnothing(model.backward_policy) || !haskey(model.parameters, :backward)
-            # A domain that does not implement find_parent_for_action yields an
-            # empty parent set. Treat that as a unique parent (P_B = 1) rather
-            # than as zero probability: zero would silently drive every flow to
-            # 0 and report a conservation violation for any custom state type,
-            # and P_B = 1 is exactly correct whenever the DAG is a tree. This
-            # matches compute_recursive_flow, which must agree with this check.
-            parents = backward_parent_states(child, model.all_actions)
-            isempty(parents) ? 1.0 : 1.0 / length(parents)
-        else
-            compute_backward_probability(model.backward_policy, child, state,
-                                         model.parameters.backward,
-                                         model.states.backward, model.all_actions)
-        end
-        right_side += back_prob * flow(model, child)
+    # Over the CHILDREN, each once -- the recursion `compute_recursive_flow` evaluates, which
+    # this check must agree with. Summing over actions counted a child once per parallel
+    # action: measured on lattice molecular design with lattice_size = 2, 24.0 against 3.0 at
+    # the initial state of an untrained model whose flow is exactly conserved.
+    for child in distinct_children(state, applicable_actions, model.all_actions)
+        right_side += _backward_probability(model, state, child) * flow(model, child)
     end
 
     # Check conservation within tolerance
@@ -606,20 +639,31 @@ function validate_flow_conservation(model::GFlowNetModel, state::AbstractState; 
 end
 
 """
-    validate_flow_consistency(model::GFlowNetModel; sample_size::Int=min(50, length(model.dag.states)))::Float64
+    validate_flow_consistency(model::GFlowNetModel; sample_size = 50, tolerance = 0.1) -> Float64
 
-Validate flow conservation across multiple states in the DAG.
+How far the learned flow network agrees with the flow the policy implies, over the states
+reached by `sample_size` trajectories of the model.
+
+For each non-terminal state on those trajectories (each state counted once) it compares the
+flow estimator's output with `compute_recursive_flow(model, s)`:
+
+    flow_estimate(s)  ?=  sum over children s' of F(s') * P_B(s | s')
+
+and counts the states where the two agree within `tolerance` in log space -- flows span
+orders of magnitude, so an absolute tolerance would say nothing.
 
 # Arguments
-- `model::GFlowNetModel`: Model to validate
-- `sample_size::Int`: Number of states to sample for validation
+- `model::GFlowNetModel`: the model; it needs a flow estimator
+- `sample_size::Int`: number of trajectories to draw
+- `tolerance::Float64`: largest allowed `|log(estimator) - log(recursive)|`
 
 # Returns
-- `Float64`: Fraction of states that satisfy flow conservation
+- `Float64`: the fraction of compared states that agree. `NaN` when the model has no flow
+  estimator, or when the trajectories contain no comparable state.
 
-# Mathematical Significance
-A well-trained GFlowNet should have flow conservation close to 1.0.
-Lower values indicate training issues or model problems.
+An untrained model gives a fraction near 0; it rises towards 1 as the estimator learns. The
+comparison is between two different quantities, so it can fail: checking
+`compute_recursive_flow` against its own defining recursion would return 1 for any model.
 """
 function validate_flow_consistency(model::GFlowNetModel; sample_size::Int=50,
                                    tolerance::Float64=0.1)::Float64
@@ -682,10 +726,21 @@ Comprehensive flow analysis for debugging purposes.
 Named tuple with flow analysis information:
 - `flow_value`: F(s)
 - `is_terminal`: Whether state is terminal
-- `next_states`: List of next states
-- `transition_probs`: P_F(s'|s) for each next state
+- `next_states`: the states one action takes `state` to, EACH LISTED ONCE. Where several
+  actions lead to one state (parallel edges; `parallel_actions`) that is one next state.
+- `transition_probs`: P_F(s'|s) for each next state -- the probability of the transition, so
+  they add up to 1
+- `backward_probs`: P_B(s|s') for each next state
 - `next_flows`: F(s') for each next state
-- `conservation_check`: Whether flow conservation holds
+- `conservation_check`, `conservation_error`: whether `F(s) = sum_s' P_B(s|s') F(s')` holds,
+  the law `validate_flow_conservation` checks
+- `forward_flow`, `balance_error`: the flow the forward policy sends out of `state`,
+  `sum_s' P_F(s'|s) F(s')`, and its distance from F(s). Equal to F(s) only where the policy
+  is in balance, so this is the number that is off on an untrained model. It used to be
+  reported as `conservation_error`, which called a conserved flow a violation.
+
+Before the repair `next_states` listed a child once per parallel action and the transition
+probabilities summed to 7.6 on lattice molecular design with `lattice_size = 2`.
 """
 function flow_analysis(model::GFlowNetModel, state::AbstractState)
     flow_value = flow(model, state)
@@ -697,36 +752,45 @@ function flow_analysis(model::GFlowNetModel, state::AbstractState)
             is_terminal = true,
             next_states = AbstractState[],
             transition_probs = Float64[],
+            backward_probs = Float64[],
             next_flows = Float64[],
             conservation_check = true,
-            conservation_error = 0.0
+            conservation_error = 0.0,
+            forward_flow = flow_value,
+            balance_error = 0.0
         )
     end
 
-    # Get next states using on-demand computation
+    # Each child once, with the probability of the TRANSITION to it.
     applicable_actions = get_applicable_actions(state, model.all_actions)
-    next_states = [apply_action(action, state) for action in applicable_actions]
+    next_states = distinct_children(state, applicable_actions, model.all_actions)
     transition_probs = Float64[]
+    backward_probs = Float64[]
     next_flows = Float64[]
 
     for next_state in next_states
         push!(transition_probs, forward_transition_probability(model, state, next_state))
+        push!(backward_probs, _backward_probability(model, state, next_state))
         push!(next_flows, flow(model, next_state))
     end
 
-    # Check conservation
-    expected_flow = sum(transition_probs .* next_flows)
-    conservation_error = abs(flow_value - expected_flow)
+    conservation_error = abs(flow_value - sum(backward_probs .* next_flows))
     conservation_check = conservation_error < 1e-6
+
+    forward_flow = sum(transition_probs .* next_flows)
+    balance_error = abs(flow_value - forward_flow)
 
     return (
         flow_value = flow_value,
         is_terminal = false,
         next_states = next_states,
         transition_probs = transition_probs,
+        backward_probs = backward_probs,
         next_flows = next_flows,
         conservation_check = conservation_check,
-        conservation_error = conservation_error
+        conservation_error = conservation_error,
+        forward_flow = forward_flow,
+        balance_error = balance_error
     )
 end
 

@@ -9,14 +9,24 @@
 # 3. Two modes: benchmark_mode (oracle-only reward) vs normal (multi-objective)
 
 """
-    OracleConfig
+    OracleConfig(name, weight)
+    OracleConfig(name, weight, scorer)
 
-Configuration for a single TDC oracle.
+Configuration for a single oracle. With two arguments the oracle is the TDC model `name`,
+reached through `OracleBridge`, which must have been initialised with `init_oracles!`.
+
+`scorer` replaces the bridge: any function `scorer(smiles::Vector{String})::Vector{Float64}`
+returning one score per SMILES, in the order given. A surrogate model, an oracle the bridge
+does not carry, or a stand-in in a test that must not download a model. Nothing else changes:
+the manager caches, counts the budget and tracks the top scores the same way.
 """
 struct OracleConfig
     name::String        # Oracle name ("DRD2", "GSK3B", "JNK3", etc.)
     weight::Float64     # Weight in multi-objective reward scalarization
+    scorer::Union{Nothing,Function}   # optional stand-in for the TDC oracle, or `nothing`
 end
+
+OracleConfig(name::String, weight::Float64, scorer=nothing) = OracleConfig(name, weight, scorer)
 
 """
     OracleManager
@@ -80,9 +90,13 @@ function evaluate_molecules!(mgr::OracleManager, smiles_list::Vector{String})
         n_affordable = min(length(unique_uncached), mgr.budget - mgr.calls_used)
         batch = unique_uncached[1:n_affordable]
 
-        # Single PythonCall crossing for entire batch
+        # Single PythonCall crossing for entire batch, unless the config carries its own scorer
         scores = try
-            OracleBridge.evaluate_batch(batch, config.name)
+            if config.scorer === nothing
+                OracleBridge.evaluate_batch(batch, config.name)
+            else
+                Float64.(config.scorer(batch)::Vector{Float64})
+            end
         catch e
             @warn "Oracle evaluation failed for $(config.name)" exception=e
             fill(0.5, length(batch))  # Neutral fallback

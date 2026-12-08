@@ -321,24 +321,25 @@ end
 """
     reward(state::DAGState, data::Matrix{Float64})
 
-Compute reward for a DAG state based on how well it explains the data.
-This uses Bayesian Information Criterion (BIC) as a scoring function.
+Reward for a terminal DAG state: `exp(BIC / n_samples)`, with `BIC` the Gaussian BIC of
+the graph on `data`. Each node is regressed on its parents with an intercept and
+contributes its fitted log-likelihood; a parentless node contributes its marginal.
+
+The exponent is divided by `n_samples` to keep the value in floating-point range, which
+makes this a flattened version of `exp(BIC)`, the BIC approximation to the posterior over
+DAGs: two graphs that differ by `d` nats of BIC differ by a factor `exp(d / n_samples)` in
+reward. Returns 0.0 for a state that is not terminal.
 """
 function reward(state::DAGState, data::Matrix{Float64})
     if !state.is_terminal
         return 0.0
     end
 
-    # Compute the Bayesian Information Criterion (BIC) score
-    # This is a simplified version - in practice, you would want to use
-    # proper Bayesian network scoring methods
-
     n_samples, n_vars = size(data)
 
-    # Compute log-likelihood (simplified)
-    # Assume Gaussian variables with DAG structure
+    # Gaussian log-likelihood of the data under the graph, after standardizing each
+    # variable, so that a parentless node has marginal variance 1.
 
-    # First, standardize the data
     data_std = (data .- mean(data, dims=1)) ./ std(data, dims=1)
 
     # Compute residual variances based on the DAG structure
@@ -351,8 +352,8 @@ function reward(state::DAGState, data::Matrix{Float64})
         parents = findall(state.adjacency_matrix[:, i])
 
         if isempty(parents)
-            # No parents, use marginal variance (already standardized to 1)
-            continue
+            # No parents: the residual is the standardized variable itself, with variance 1
+            residuals = data_std[:, i]
         else
             # Fit a linear regression from parents to child
             X = data_std[:, parents]
@@ -368,11 +369,14 @@ function reward(state::DAGState, data::Matrix{Float64})
             # Compute residual variance
             residuals = y - X * beta
             residual_vars[i] = var(residuals)
-
-            # Update log-likelihood
-            log_likelihood -= 0.5 * n_samples * log(2π * residual_vars[i])
-            log_likelihood -= 0.5 * sum(residuals .^ 2) / residual_vars[i]
         end
+
+        # Update log-likelihood. Every node contributes, parentless ones included: the
+        # term is n / 2 (log 2π + 1) for a parentless node, so skipping it inflated a
+        # graph by that much per parentless node and favoured sparse graphs regardless of
+        # the data.
+        log_likelihood -= 0.5 * n_samples * log(2π * residual_vars[i])
+        log_likelihood -= 0.5 * sum(residuals .^ 2) / residual_vars[i]
     end
 
     # Compute BIC

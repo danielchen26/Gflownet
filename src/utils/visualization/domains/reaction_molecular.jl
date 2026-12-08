@@ -399,7 +399,21 @@ get_domain_id(::ReactionMolecularAdapter) = "reaction_molecule"
 get_domain_description(::ReactionMolecularAdapter) =
     "Reaction-based molecular generation with GFlowNet. Builds synthesizable molecules " *
     "via validated reaction templates (Suzuki, amide formation, etc.) ensuring every " *
-    "generated molecule has a valid synthesis route."
+    "generated molecule has a valid synthesis route. Not trainable in this build (see " *
+    "`unavailableReason`)."
+
+# Registered and listed, but a training session cannot run here. Measured through
+# unified_server.jl before this verdict existed: POST /api/v2/training/start for this domain
+# answered "started", every recorded loss was non-finite (the history came back empty), and
+# GET /api/v2/trajectories answered 500. The cause is the model: the server called
+# create_reaction_gflownet with no reaction state and no action set, and the factory built a
+# placeholder whose state was a grid cell and whose only action was Terminate. Nothing was
+# sampled, nothing was learned, and the API said training had started.
+domain_availability(::ReactionMolecularAdapter) =
+    (false,
+     "The reaction_molecule domain cannot train in this build: its model factory has no " *
+     "reaction state and action set to build from, so a session would start on a placeholder " *
+     "and never take a real step. Use the molecule domain (fragment-based).")
 
 function get_config_schema(::ReactionMolecularAdapter)::Dict
     return Dict(

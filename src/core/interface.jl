@@ -31,10 +31,12 @@ Create a GFlowNet model using proper Lux+ComponentArray+Zygote patterns.
 - `hidden_dim=64`: Hidden layer size for neural networks
 - `learning_rate=0.01`: Learning rate for optimizer
 - `include_backward=false`: Whether to include backward policy for DETAILED_BALANCE
-- `include_flow_estimator=false`: Whether to include flow estimator for DIRECT_FLOW/FLOW_MATCHING
-- `partition_function_method=SIMPLE_ESTIMATION`: How to handle partition function Z:
-  - `SIMPLE_ESTIMATION`: Z = 1 (default, fixed)
-  - `LEARNABLE_ESTIMATION`: Learn Z as trainable parameter (recommended for complex environments)
+- `include_flow_estimator=false`: Whether to include flow estimator for FLOW_MATCHING
+- `partition_function_method=LEARNABLE_ESTIMATION`: How to handle partition function Z:
+  - `LEARNABLE_ESTIMATION`: Learn Z as trainable parameter (default, the same default as
+    `TrainingConfig`; with Z fixed at 1 the trajectory-balance residual cannot reach zero
+    unless the rewards sum to 1)
+  - `SIMPLE_ESTIMATION`: Z = 1, fixed; for rewards that do sum to 1
 - `rng=Random.default_rng()`: Random number generator
 
 # Returns
@@ -42,19 +44,19 @@ Create a GFlowNet model using proper Lux+ComponentArray+Zygote patterns.
 
 # Example
 ```julia
-# With fixed Z (default)
+# Learnable Z (default)
 model = create_gflownet(
     initial_state, all_actions;
     state_dim = 10,
     hidden_dim = 64
 )
 
-# With learnable Z (recommended)
+# Z fixed at 1
 model = create_gflownet(
     initial_state, all_actions;
     state_dim = 10,
     hidden_dim = 64,
-    partition_function_method = LEARNABLE_ESTIMATION
+    partition_function_method = SIMPLE_ESTIMATION
 )
 ```
 
@@ -68,7 +70,7 @@ function create_gflownet(
     learning_rate::Float64 = 0.01,
     include_backward::Bool = false,
     include_flow_estimator::Bool = false,
-    partition_function_method::PartitionFunctionMethod = SIMPLE_ESTIMATION,
+    partition_function_method::PartitionFunctionMethod = LEARNABLE_ESTIMATION,
     rng = Random.default_rng()
 )
     n_actions = length(all_actions)
@@ -447,6 +449,21 @@ function create_mogfn_gflownet(
     )
 end
 
+"""
+    mogfn_n_objectives(model) -> Int
+
+Number of objectives a preference-conditioned model was built for, read from the first layer of
+its preference encoder; 0 when the model is not preference-conditioned.
+
+This is the value to pass as `mogfn_n_objectives` to `TrainingConfig` and the length of every
+preference vector `w`. A caller that receives a model instead of building it (the dashboard's
+training session) has no other way to know it.
+"""
+function mogfn_n_objectives(model::GFlowNetModel)::Int
+    model.preference_encoder === nothing && return 0
+    return size(model.parameters.preference.layer_1.weight, 2)
+end
+
 # =============================================================================
 # Trajectory Sampling - Zygote-Safe Implementation
 # =============================================================================
@@ -457,6 +474,15 @@ end
 Sample trajectory using Zygote-safe operations.
 """
 function sample_trajectory(model::GFlowNetModel; config = SamplingConfig())
+    # A preference-conditioned (MOGFN) forward policy takes [state_features; preference_embedding].
+    # Fed a bare state vector it used to throw DimensionMismatch out of the first Dense layer,
+    # which names neither the cause nor the fix.
+    if !isnothing(model.preference_encoder)
+        throw(ArgumentError(
+            "This model's forward policy is conditioned on a preference vector. Sample with " *
+            "sample_mogfn_trajectory(model, w) and give it a preference vector w."))
+    end
+
     # Handle both SamplingConfig and named tuple configs
     if isa(config, NamedTuple)
         # Convert named tuple to SamplingConfig
@@ -499,7 +525,7 @@ function sample_trajectory(model::GFlowNetModel; config = SamplingConfig())
         steps += 1
 
         # Get applicable actions - computed fresh each time (on-demand approach)
-        applicable_actions = Zygote.@ignore get_applicable_actions(current_state, model.all_actions)
+        applicable_actions = ChainRulesCore.@ignore_derivatives get_applicable_actions(current_state, model.all_actions)
 
         # Apply simple acyclic control if enabled
         if config.acyclic_rate > 0.0
@@ -547,12 +573,18 @@ function sample_trajectory(model::GFlowNetModel; config = SamplingConfig())
                 next_state = proposed
                 break
             end
-            candidates = Zygote.@ignore filter(a -> a != candidate, candidates)
+            candidates = ChainRulesCore.@ignore_derivatives filter(a -> a != candidate, candidates)
             isempty(candidates) && break
         end
 
         # Every applicable action was a self-loop; this state cannot advance.
         action === nothing && break
+
+        # Hand the edge to the domain (`record_transition`; a no-op by default). A domain
+        # that discovers parents lazily builds the parent set of `next_state` from exactly
+        # these transitions. Guarded: a state that did not advance is not an edge.
+        next_state != current_state &&
+            ChainRulesCore.@ignore_derivatives record_transition(current_state, next_state, action)
 
         # Update visited states for acyclic control
         if config.acyclic_rate > 0.0
@@ -585,7 +617,7 @@ function sample_action_from_policy(model::GFlowNetModel, state::AbstractState,
     logits_vec, _ = model.forward_policy.model(features, model.parameters.forward, model.states.forward)
 
     # Find applicable indices (discrete logic - non-differentiable)
-    applicable_indices = Zygote.@ignore [i for (i, a) in enumerate(model.all_actions) if a in applicable_actions]
+    applicable_indices = ChainRulesCore.@ignore_derivatives [i for (i, a) in enumerate(model.all_actions) if a in applicable_actions]
 
     if isempty(applicable_indices)
         # Fallback: return first applicable action
@@ -678,10 +710,29 @@ function sample_mogfn_trajectory(model::GFlowNetModel, w::Vector{Float64};
             break
         end
 
-        # Sample action with augmented features
-        action = sample_mogfn_action(model, current_state, applicable_actions, w_embed; config=config)
+        # An action that leaves the state unchanged is not a DAG edge; resample over the actions
+        # that advance, exactly as `sample_trajectory(model::GFlowNetModel)` does and for the same
+        # reason (see the comment there). Without it the preference-conditioned sampler records
+        # self-loops that the loss, which renormalises over all applicable actions, does not expect.
+        action = nothing
+        next_state = current_state
+        candidates = applicable_actions
+        while true
+            candidate = sample_mogfn_action(model, current_state, candidates, w_embed; config=config)
+            proposed = compute_next_state(candidate, current_state)
+            if proposed != current_state || is_terminal_state(proposed)
+                action = candidate
+                next_state = proposed
+                break
+            end
+            candidates = ChainRulesCore.@ignore_derivatives filter(a -> a != candidate, candidates)
+            isempty(candidates) && break
+        end
+        action === nothing && break
 
-        next_state = apply_action(action, current_state)
+        # The same edge-recording hook as `sample_trajectory`, for the same reason.
+        next_state != current_state &&
+            ChainRulesCore.@ignore_derivatives record_transition(current_state, next_state, action)
 
         trajectory_actions = [trajectory_actions..., action]
         trajectory_states = [trajectory_states..., next_state]
@@ -746,21 +797,9 @@ end
 # =============================================================================
 # Domain Interface Declarations - Required by Applications
 # =============================================================================
-
-"""Convert state to feature vector - must return Vector{Float32}"""
-function state_to_features end
-
-"""Check if state is terminal"""
-function is_terminal_state end
-
-"""Compute reward for state (positive for terminals)"""
-function reward end
-
-"""Check if action is applicable from state"""
-function is_applicable end
-
-"""Apply action to state, returning new state"""
-function apply_action end
+# The five generic functions a domain implements -- state_to_features,
+# is_terminal_state, reward, is_applicable, apply_action -- are declared in core/types.jl,
+# before any file imports them by name. Their methods live in the domain files.
 
 # =============================================================================
 # Backward Trajectory Sampling - TLM Support (ICLR 2025)
@@ -868,8 +907,25 @@ end
 """
     find_parent_for_action(target_state, action)
 
-For a given target state and action, find the parent state that would produce target via action.
-Domain-specific implementation.
+The state from which `action` leads to `target_state`, or `nothing` when `action` does not
+lead there. The default answers `nothing` for every pair. A domain in which several orders
+of actions reach one state implements this method, or `enumerated_parents`; otherwise the
+backward probability of every edge is 1, which is a valid `P_B` only where no state has
+several parents (see `backward_parent_states`).
+
+An answer is kept only if `is_applicable(action, parent)` and
+`apply_action(action, parent) == target_state`. Two more requirements cannot be checked at
+the call:
+
+1. The parent is a state the domain can be in. A value can pass the two tests above and
+   still be one that no trajectory visits. The counting domain of
+   `examples/core_features/sub_trajectory_balance/domain_agnostic_stb_demo.jl` ends a
+   trajectory whenever the new count lies in 40..60, so no non-terminal state has a count
+   there; its lookup answered `(40, false)` for the parent of `(41, true)` under `+1`.
+   `P_B` put part of its mass on that state and the sampled law was biased. `train_gflownet`
+   now refuses such a domain before the first iteration (`check_root_initial_state`).
+2. Every reachable parent is named. `P_B` is normalised over the parents named, and a
+   partial enumeration looks the same as a complete one.
 """
 function find_parent_for_action(target_state::AbstractState, action::AbstractAction)
     # Default implementation - requires domain override
@@ -988,6 +1044,27 @@ Create a GFlowNet model for reaction-based molecular generation.
 Uses a two-head architecture:
 - Reaction head: selects which reaction template (or terminate)
 - Reactant head: produces embedding for dot-product scoring of building blocks
+
+`initial_state` and `all_actions` are REQUIRED. GFlowNet.jl ships no reaction
+domain -- the reaction state types live only in the visualization server -- so
+there is nothing to fall back to. The placeholder this factory used to build
+instead (`GridState(1, 1, false)` with a single `Terminate()`) trained to
+`[Inf, Inf, Inf]` without throwing (its only reachable state has reward 0) and
+sampled exactly one state, which is how the gap hid behind a green run.
+
+Validation, both refusing with an `ArgumentError`:
+- the initial state's feature width must equal `state_dim` -- built otherwise,
+  the first forward pass throws a DimensionMismatch deep inside Lux;
+- the action space must fit in the `n_reactions + 1` action logits. The policies
+  index the network output by action position (`forward_action_probabilities`,
+  policies.jl), so action k reads output k; beyond `n_reactions + 1` the outputs
+  are the reactant-embedding head, and an extra action would score embedding
+  values as if they were logits.
+
+`partition_function_method` defaults to `LEARNABLE_ESTIMATION` and builds the
+model the same way `create_gflownet` does: a trainable `log_Z` parameter (so
+trajectory balance is satisfiable; the placeholder pinned Z = 1 against rewards
+summing to 19), `nothing` under `SIMPLE_ESTIMATION`.
 """
 function create_reaction_gflownet(;
     n_reactions::Int = 17,
@@ -1002,8 +1079,37 @@ function create_reaction_gflownet(;
     learning_rate::Float64 = 0.001,
     initial_state::Union{Nothing, AbstractState} = nothing,
     all_actions::Union{Nothing, Vector{<:AbstractAction}} = nothing,
+    partition_function_method::PartitionFunctionMethod = LEARNABLE_ESTIMATION,
     rng = Random.default_rng()
 )
+    # A domain is REQUIRED. GFlowNet.jl ships no reaction domain: the reaction
+    # types (ReactionMolState etc.) live in the visualization server and carry no
+    # action space or apply_action, so no default can be constructed here.
+    if initial_state === nothing || all_actions === nothing
+        missing_args = String[]
+        initial_state === nothing && push!(missing_args, "initial_state")
+        all_actions === nothing && push!(missing_args, "all_actions")
+        throw(ArgumentError(
+            "create_reaction_gflownet requires $(join(missing_args, " and ")) explicitly: " *
+            "GFlowNet.jl ships no reaction domain (the reaction types live only in the " *
+            "visualization server), so there is no default initial state or action space " *
+            "to fall back to."))
+    end
+
+    # The first-layer input width must match the state's real feature width.
+    n_features = length(state_to_features(initial_state))
+    n_features == state_dim || throw(ArgumentError(
+        "state_dim is $state_dim but the initial state has $n_features features " *
+        "(length(GFlowNet.state_to_features(initial_state)) == $n_features); " *
+        "a first layer sized $state_dim would throw DimensionMismatch on the first forward pass"))
+
+    # Action space must fit the action-logit head; see the docstring.
+    length(all_actions) <= n_reactions + 1 || throw(ArgumentError(
+        "all_actions has $(length(all_actions)) actions but the network has only " *
+        "n_reactions + 1 = $(n_reactions + 1) action logits (n_reactions = $n_reactions) -- " *
+        "the remaining outputs are the reactant embedding, and the policies would read " *
+        "embedding values as logits. Increase n_reactions or shrink the action space."))
+
     # Combined forward policy: state → (reaction logits + reactant embedding)
     # Output: [n_reactions+1 logits | fp_dim embedding]
     output_dim = n_reactions + 1 + fp_dim
@@ -1016,36 +1122,36 @@ function create_reaction_gflownet(;
 
     fp_ps, fp_st = Lux.setup(rng, forward_policy)
 
-    parameters = ComponentArray(forward = fp_ps)
+    # Learnable log Z, built exactly like create_gflownet (interface.jl:90-110):
+    # 0.0 under LEARNABLE_ESTIMATION, nothing otherwise, and scalar eltype matched
+    # to the network parameters so a Float32 network stays Float32.
+    log_partition_function = if partition_function_method == LEARNABLE_ESTIMATION
+        0.0
+    else
+        nothing
+    end
+    param_eltype = eltype(ComponentArray(forward = fp_ps))
+    logz_init = isnothing(log_partition_function) ? nothing :
+                param_eltype(log_partition_function)
+
+    parameters = if isnothing(logz_init)
+        ComponentArray(forward = fp_ps)
+    else
+        ComponentArray(forward = fp_ps, log_Z = logz_init)
+    end
     states = (forward = fp_st,)
 
     # Setup optimizer
     opt = Optimisers.Adam(learning_rate)
     optimizer = Optimisers.setup(opt, parameters)
 
-    # Use provided initial state/actions or create minimal placeholders
-    # (the server will replace these with real ReactionMolState/ReactionAction at training time)
-    init_state = if initial_state !== nothing
-        initial_state
-    else
-        # Minimal placeholder — a grid state works as any AbstractState subtype
-        GridState(1, 1, false)
-    end
-
-    actions = if all_actions !== nothing
-        all_actions
-    else
-        # Placeholder terminate action
-        AbstractAction[Terminate()]
-    end
-
     return GFlowNetModel(
-        init_state,
-        actions,
+        initial_state,
+        all_actions,
         ForwardPolicy(forward_policy),
         nothing,          # backward_policy
         nothing,          # flow_estimator
-        nothing,          # log_partition_function
+        log_partition_function,
         parameters,
         optimizer,
         states,
@@ -1060,5 +1166,5 @@ export create_gflownet, create_forward_policy, create_backward_policy, create_fl
 export create_mogfn_gflownet, create_preference_encoder, create_z_network
 export create_reaction_gflownet
 export sample_trajectory, sample_action_from_policy
-export sample_mogfn_trajectory, sample_mogfn_action
+export sample_mogfn_trajectory, sample_mogfn_action, sample_mogfn_preference, mogfn_n_objectives
 export sample_backward_trajectory, sample_backward_trajectories_from_terminals

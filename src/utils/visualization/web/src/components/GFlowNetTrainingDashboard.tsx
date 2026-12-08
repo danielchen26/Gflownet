@@ -395,8 +395,8 @@ export function GFlowNetTrainingDashboard({ problemConfig, trainingState: extern
                 <div className={`flex items-center gap-1.5 ${layout.tinySize}`}>
                   <Target className={`${layout.compact ? 'w-2.5 h-2.5' : 'w-3 h-3'} text-neon-green`} />
                   <span className="text-muted-foreground">Reward Shaping:</span>
-                  <span className={`font-mono ${problemConfig?.reward_shaping !== false ? 'text-neon-green' : 'text-gray-500'}`}>
-                    {problemConfig?.reward_shaping !== false ? 'ON' : 'OFF'}
+                  <span className={`font-mono ${problemConfig?.reward_shaping === true ? 'text-neon-green' : 'text-gray-500'}`}>
+                    {problemConfig?.reward_shaping === true ? 'ON' : 'OFF'}
                   </span>
                 </div>
 

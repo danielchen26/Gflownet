@@ -28,13 +28,21 @@ end
 """
     TrajectoryBalanceVariant
 
-Variants of trajectory balance formulation.
+Variants of the trajectory balance loss: the `variant` argument of `trajectory_balance_loss`.
 
 # Mathematical Foundation
-Different ways to formulate the trajectory balance equation:
-- `:standard`: Log ratio between forward and backward probabilities
-- `:geometric_mean`: Geometric mean of forward trajectory probability and flow
-- `:arithmetic_mean`: Arithmetic mean formulation (less common)
+What the three values do, as implemented. `L_TB` is the squared log residual that
+`trajectory_balance_loss` defines:
+
+- `STANDARD_TB`: `L_TB(τ)`
+- `GEOMETRIC_MEAN_TB`: `L_TB(τ) / (number of actions in τ)`
+- `ARITHMETIC_MEAN_TB`: `L_TB(τ)`, the same as `STANDARD_TB`. This variant was never
+  implemented; its loss function forwards to the standard one.
+
+Neither of the last two is a mean of anything, although their names and this docstring used
+to say so. Both divide or alias the same residual, so none of the three changes which
+distribution the loss is minimised by: a positive rescaling per trajectory reweights the
+batch, and the third is the standard loss itself.
 """
 @enum TrajectoryBalanceVariant begin
     STANDARD_TB
@@ -72,12 +80,18 @@ end
 Compute sub-trajectory balance loss for a trajectory by considering all sub-trajectories.
 
 # Mathematical Foundation
-Sub-Trajectory Balance enforces flow conservation on partial trajectories:
+Sub-Trajectory Balance enforces flow conservation on partial trajectories. For a
+sub-trajectory from state s_i to state s_j:
 
-For a sub-trajectory from state s_i to s_j:
-∏_{k=i}^{j-1} P_F(s_{k+1}|s_k) * F(s_i) = F(s_j)
+F(s_i) ∏_{k=i}^{j-1} P_F(s_{k+1}|s_k) = F(s_j) ∏_{k=i}^{j-1} P_B(s_k|s_{k+1})
 
-This provides more frequent learning signals compared to full trajectory balance.
+The loss is the mean, over the squared log residuals, of the sub-trajectories of at most
+`sub_length` steps and of the full trajectory. The full trajectory is always included: it
+is the only pair that ties `F(s_0) = Z` to the reward. Every pair carries the same
+weight. With no backward policy `P_B` is uniform over a state's parents.
+
+Compared with full trajectory balance this gives one residual per pair of states instead
+of one per trajectory.
 
 # Arguments
 - `model::GFlowNetModel`: Complete GFlowNet model with flow_estimator (REQUIRED)
@@ -92,10 +106,32 @@ This provides more frequent learning signals compared to full trajectory balance
 - Model must have flow_estimator: !isnothing(model.flow_estimator)
 
 # Mathematical Properties
-- Provides local credit assignment
-- More stable gradients than full trajectory balance
-- Reduces variance in long trajectories
+- Provides local credit assignment: every sub-trajectory carries a residual
 - Domain-agnostic: works with any state/action types implementing the GFlowNet interface
+
+# What is established, and what is not
+Trained on the 3x3 grid it samples from R(x) / Z on all three seeds the repository's law test
+uses (TV 0.0271, 0.0231, 0.0189 at 600 iterations; test/theory/test_samples_proportional_to_reward.jl).
+It used to converge on one seed in three, which was neither a property of the objective nor of
+the optimiser: the loss took the logarithm of the flow network's output -- itself a log-flow --
+and clamped it at zero gradient wherever that output was <= 0 (see the comment at the two
+`Float64(..._flow_vec[1])` lines).
+
+That it is the better objective on any problem of this repository has not been shown, and on
+the one problem where it has been compared with trajectory balance and detailed balance it is
+the furthest of the three from R(x) / Z at every budget measured. On the 6x6 grid of
+examples/core_features/sub_trajectory_balance (batch 16, learning rate 0.01, sub-trajectory
+length 4), TV distance of the trained policy from R(x) / Z, the policy's own law computed
+exactly by dynamic programming, seeds 42 and 7:
+
+    iterations    TB               DB               SubTB
+    100           0.228  0.223     0.203  0.206     0.468  0.470
+    800           0.163  0.163     0.155  0.146     0.196  0.180
+    3000          0.060  0.075     0.015  0.020     0.104  0.109
+
+At 3000 iterations it took 1300.7 s and 1219.9 s, against 137.7 and 132.3 s for trajectory
+balance and 305.0 and 307.2 s for detailed balance, on a machine shared with other work. It
+trains, and it starts slower.
 """
 function sub_trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajectory, params;
                                    sub_length::Int=5)::Float64
@@ -139,7 +175,7 @@ function sub_trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajector
 
     # Pre-compute valid sub-trajectory indices OUTSIDE gradient (non-differentiable)
     # This avoids mutations inside the gradient computation
-    valid_pairs = Zygote.@ignore begin
+    valid_pairs = ChainRulesCore.@ignore_derivatives begin
         pairs = Tuple{Int,Int}[]
         for start_idx in 1:n_states-1
             for end_idx in start_idx+1:min(start_idx+sub_length, n_states)
@@ -175,7 +211,7 @@ function sub_trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajector
         pairs
     end
 
-    n_pairs = Zygote.@ignore length(valid_pairs)
+    n_pairs = ChainRulesCore.@ignore_derivatives length(valid_pairs)
     if n_pairs == 0
         return 0.0
     end
@@ -198,7 +234,7 @@ function sub_trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajector
     )
 
     # Count valid losses outside gradient
-    n_valid = Zygote.@ignore begin
+    n_valid = ChainRulesCore.@ignore_derivatives begin
         count = 0
         for (start_idx, end_idx) in valid_pairs
             loss = _compute_sub_trajectory_loss_differentiable(model, trajectory.states[start_idx:end_idx], trajectory, start_idx, params)
@@ -268,20 +304,25 @@ function _compute_sub_trajectory_loss_differentiable(
         source_state = sub_states[i]
         target_state = sub_states[i+1]
 
-        # Get state features and compute logits (DIFFERENTIABLE)
-        features = state_to_features(source_state)
+        # State features. Constant inputs with no parameter in them, so off the tape, as every
+        # other loss has them. This was differentiated: nothing is gained by it, and for a
+        # domain whose `state_to_features` is not written to be differentiated it threw inside
+        # Zygote -- "Mutating arrays is not supported", from the typed comprehension in lattice
+        # molecular design's feature function -- on the first step, so SubTB could not train
+        # that domain at all (measured; `train_gflownet` records every loss as NaN).
+        features = ChainRulesCore.@ignore_derivatives state_to_features(source_state)
         logits, _ = model.forward_policy.model(features, params.forward, model.states.forward)
 
         # Get applicable actions (discrete logic - non-differentiable)
-        applicable_actions = Zygote.@ignore get_applicable_actions(source_state, model.all_actions)
-        applicable_indices = Zygote.@ignore [idx for (idx, a) in enumerate(model.all_actions) if a in applicable_actions]
+        applicable_actions = ChainRulesCore.@ignore_derivatives get_applicable_actions(source_state, model.all_actions)
+        applicable_indices = ChainRulesCore.@ignore_derivatives [idx for (idx, a) in enumerate(model.all_actions) if a in applicable_actions]
 
         if isempty(applicable_indices)
             return Inf
         end
 
-        # Find which action leads to target_state (discrete logic - non-differentiable)
-        target_action_idx = Zygote.@ignore begin
+        # Whether any applicable action leads source_state -> target_state (discrete logic)
+        target_action_idx = ChainRulesCore.@ignore_derivatives begin
             for (idx, action) in enumerate(model.all_actions)
                 if action in applicable_actions && apply_action(action, source_state) == target_state
                     return idx
@@ -299,19 +340,32 @@ function _compute_sub_trajectory_loss_differentiable(
         log_probs = applicable_logits .- logsumexp_stb(applicable_logits)
 
         # Find position of target action in applicable actions
-        action_pos = Zygote.@ignore findfirst(==(target_action_idx), applicable_indices)
+        action_pos = ChainRulesCore.@ignore_derivatives findfirst(==(target_action_idx), applicable_indices)
 
         if isnothing(action_pos)
             return Inf
         end
 
-        log_forward_prob += log_probs[action_pos]
+        # The probability of the TRANSITION source -> target: the sum over the actions that
+        # make it (see `parallel_actions`). A sub-trajectory is a sequence of STATES and its
+        # balance condition is over state transitions; reading one action's probability, as
+        # this did, over-determines the problem wherever two actions lead to the same state.
+        log_forward_prob += transition_log_probability(log_probs, applicable_indices, model.all_actions,
+                                                       source_state, target_state; taken = action_pos)
 
-        # P_B(source | target) for this same transition. Same repair as the TB path:
-        # falling through with log P_B = 0 means P_B == 1 unnormalised, valid only if
-        # every state has a unique parent. Uniform over parents otherwise.
+        # P_B(source | target) for this same transition. Same repair as the TB path: falling
+        # through with log P_B = 0 means P_B == 1 unnormalised, valid only if every state has a
+        # unique parent. Uniform over parents otherwise.
+        #
+        # The enumeration MUST be off the tape: `backward_parent_states` pushes into a vector, and
+        # Zygote refuses that ("Mutating arrays is not supported -- called push!"). Without the
+        # ignore, this branch -- reached whenever the model has no backward policy -- threw on the
+        # first gradient, so the differentiable SubTB loss was unusable on such a model. It stayed
+        # invisible because validate_training_config refuses SUB_TRAJECTORY_BALANCE without a
+        # backward policy, so only a direct call of this loss ever reached it
+        # (test/core/test_subtb_logflow.jl, which found it).
         if isnothing(model.backward_policy)
-            parents = backward_parent_states(target_state, model.all_actions)
+            parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, model.all_actions)
             isempty(parents) || (log_backward_prob += -log(length(parents)))
         else
             log_backward_prob += log(max(
@@ -322,9 +376,10 @@ function _compute_sub_trajectory_loss_differentiable(
         end
     end
 
-    # Compute flow estimates using flow estimator (DIFFERENTIABLE!)
-    start_features = state_to_features(sub_states[1])
-    end_features = state_to_features(sub_states[end])
+    # Compute flow estimates using flow estimator (DIFFERENTIABLE!). The features are not:
+    # see the note on `features` above.
+    start_features = ChainRulesCore.@ignore_derivatives state_to_features(sub_states[1])
+    end_features = ChainRulesCore.@ignore_derivatives state_to_features(sub_states[end])
 
     # Reshape features for Lux (expects [features, batch])
     start_features_mat = reshape(convert(Array{Float32}, start_features), :, 1)
@@ -360,17 +415,31 @@ function _compute_sub_trajectory_loss_differentiable(
     # Anchoring F(s_0) = Z breaks that optimum, because a constant flow now also has
     # to equal Z at the root while equalling R(x) at the leaf. It also gives SubTB a
     # log_Z gradient, which the component-gradient table previously reported as dead.
-    log_start_flow = if Zygote.@ignore(is_terminal_state(sub_states[1]))
-        log(max(Zygote.@ignore(reward(sub_states[1])), 1e-8))
+    # log F at both ends of the window. The flow estimator's output IS a log-flow --
+    # `flow_estimate` returns its exp, and the detailed-balance and flow-matching losses apply
+    # `log` to that exp. These two lines used to apply `log` to the RAW output and clamp it:
+    #
+    #     log(max(start_flow_vec[1], 1e-8))
+    #
+    # the logarithm of a log-flow, and a constant wherever the output is <= 0, so with zero
+    # gradient: such a state's flow could never move again. At random initialisation that was 5 of
+    # 9 grid cells for seed 7 and 8 of 9 for seed 11, and both seeds froze at the same loss to six
+    # significant figures (169.6608) with log Z at -8.517 against a true +2.944, TV 0.8947 from
+    # R/Z. Seed 20260827 had only the root clamped, and the root reads log Z, so it converged --
+    # which is why the failure looked seed-dependent and was reported for weeks as "SubTB is not
+    # seed-robust". Reading the output directly, all three seeds converge (TV 0.0271, 0.0231,
+    # 0.0189 at 600 iterations; test_samples_proportional_to_reward.jl asserts it on all three).
+    log_start_flow = if ChainRulesCore.@ignore_derivatives(is_terminal_state(sub_states[1]))
+        log(max(ChainRulesCore.@ignore_derivatives(reward(sub_states[1])), 1e-8))
     elseif start_idx == 1 && haskey(params, :log_Z)
         params.log_Z
     else
-        log(max(start_flow_vec[1], 1e-8))
+        Float64(start_flow_vec[1])
     end
-    log_end_flow = if Zygote.@ignore(is_terminal_state(sub_states[end]))
-        log(max(Zygote.@ignore(reward(sub_states[end])), 1e-8))
+    log_end_flow = if ChainRulesCore.@ignore_derivatives(is_terminal_state(sub_states[end]))
+        log(max(ChainRulesCore.@ignore_derivatives(reward(sub_states[end])), 1e-8))
     else
-        log(max(end_flow_vec[1], 1e-8))
+        Float64(end_flow_vec[1])
     end
 
     # SubTB loss: (log F(s_i) + sum log P_F - log F(s_j) - sum log P_B)^2
@@ -402,8 +471,8 @@ function _compute_sub_trajectory_loss_legacy(model::GFlowNetModel, sub_states::V
         end
     end
 
-    start_flow = Zygote.@ignore flow(model, sub_states[1])
-    end_flow = Zygote.@ignore flow(model, sub_states[end])
+    start_flow = ChainRulesCore.@ignore_derivatives flow(model, sub_states[1])
+    end_flow = ChainRulesCore.@ignore_derivatives flow(model, sub_states[end])
 
     if start_flow <= 0 || end_flow <= 0
         return 0.0
@@ -438,7 +507,7 @@ function sub_trajectory_balance_loss_batch(model::GFlowNetModel, trajectories::V
     losses = [sub_trajectory_balance_loss(model, traj, params; sub_length=sub_length) for traj in trajectories]
 
     # Filter NaN/Inf outside gradient computation
-    valid_indices = Zygote.@ignore [i for (i, l) in enumerate(losses) if !isnan(l) && !isinf(l)]
+    valid_indices = ChainRulesCore.@ignore_derivatives [i for (i, l) in enumerate(losses) if !isnan(l) && !isinf(l)]
 
     if isempty(valid_indices)
         return 0.0
@@ -473,16 +542,19 @@ end
 Compute trajectory balance loss for a single trajectory.
 
 # Mathematical Foundation
-Trajectory Balance enforces that the product of forward probabilities
-times the initial flow equals the terminal reward:
+Trajectory Balance enforces that the forward probability of a complete trajectory, times
+the partition function, equals its reward times its backward probability:
 
-∏_{i=0}^{T-1} P_F(s_{i+1}|s_i) * Z(s_0) = R(s_T)
+Z(s_0) ∏_{i=0}^{T-1} P_F(s_{i+1}|s_i) = R(s_T) ∏_{i=0}^{T-1} P_B(s_i|s_{i+1})
 
-Taking logarithms for numerical stability:
-log(Z(s_0)) + Σ_{i=0}^{T-1} log(P_F(s_{i+1}|s_i)) = log(R(s_T))
+Taking logarithms for numerical stability, the loss is the squared residual:
 
-The loss is the squared difference:
-L_TB(τ) = (log(Z(s_0)) + Σ log(P_F) - log(R(s_T)))²
+L_TB(τ) = (log Z(s_0) + Σ log P_F - log R(s_T) - Σ log P_B)²
+
+With no backward policy on the model, P_B is uniform over the parents of each state, so
+its term is -log(number of parents). The term is zero only where every state on the
+trajectory has a single parent: the formula without it, which this docstring used to
+show, holds on a tree and nowhere else.
 
 # Arguments
 - `model::GFlowNetModel`: Complete GFlowNet model
@@ -495,7 +567,10 @@ L_TB(τ) = (log(Z(s_0)) + Σ log(P_F) - log(R(s_T)))²
 # Mathematical Properties
 - Non-negative: L_TB(τ) ≥ 0
 - Zero when balance condition is perfectly satisfied
-- Differentiable w.r.t. model parameters
+- Differentiable with respect to the model parameters, for every variant: for
+  `STANDARD_TB` the gradient agrees with central finite differences to below 2e-5 of its
+  largest component, on a model with and on a model without a backward policy. The reward
+  and the parent sets are read as constants, being functions of the state alone.
 """
 function trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajectory;
                                 variant::TrajectoryBalanceVariant=STANDARD_TB)::Float64
@@ -535,7 +610,11 @@ Standard trajectory balance formulation.
 # Mathematical Foundation
 General form: L_TB(τ) = (log(Z(s_0)) + Σ log(P_F(s_{i+1}|s_i)) - log(R(s_T)) - Σ log(P_B(s_i|s_{i+1})))²
 
-When backward policy is deterministic or not available, P_B terms = 1 (log P_B = 0)
+With a backward policy, each P_B comes from `backward_transition_probability`. Without
+one, P_B is uniform over the parents of the state: the term is -log(number of parents),
+and 0 only for a state with one parent, or none where the domain does not enumerate
+parents. This docstring used to say the terms are 1 "when backward policy is ... not
+available", which is not what the code does and is a distribution only on a tree.
 """
 function _standard_trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajectory)::Float64
     initial_state = trajectory.states[1]
@@ -595,7 +674,10 @@ function _standard_trajectory_balance_loss(model::GFlowNetModel, trajectory::Tra
         target_state = trajectory.states[i+1]
 
         if isnothing(model.backward_policy)
-            parents = backward_parent_states(target_state, model.all_actions)
+            # The parent set follows from the domain, not from the parameters, and building
+            # it pushes into a vector. Unignored, Zygote refused the gradient of this loss
+            # with "Mutating arrays is not supported"; every other call site ignores it.
+            parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, model.all_actions)
             isempty(parents) && continue          # log P_B = log 1 = 0
             log_backward_prob_sum += -log(length(parents))
         else
@@ -614,8 +696,10 @@ function _standard_trajectory_balance_loss(model::GFlowNetModel, trajectory::Tra
         end
     end
 
-    # Compute log terminal reward: log(R(s_T))
-    terminal_reward = reward(terminal_state)
+    # Compute log terminal reward: log(R(s_T)). The reward is a function of the state
+    # alone; differentiating it anyway made Zygote's dictionary adjoints fail inside
+    # `reward` on the way back.
+    terminal_reward = ChainRulesCore.@ignore_derivatives reward(terminal_state)
     if terminal_reward <= 0
         throw(ArgumentError("Terminal reward must be positive: got $terminal_reward"))
     end
@@ -765,20 +849,27 @@ function detailed_balance_loss_batch(model::GFlowNetModel, state_pairs)::Float64
         return 0.0
     end
 
-    total_loss = 0.0
-    valid_pairs = 0
-
-    for (source, target) in state_pairs
+    # Which pairs have a loss at all is decided outside the gradient. A try/catch around
+    # differentiated code inside this loop made Zygote fail with a BoundsError while
+    # compiling the pullback. The pairs that pass are evaluated a second time, inside
+    # the gradient, in their original order.
+    usable = ChainRulesCore.@ignore_derivatives map(state_pairs) do (source, target)
         try
-            loss = detailed_balance_loss(model, source, target)
-            total_loss += loss
-            valid_pairs += 1
+            detailed_balance_loss(model, source, target)
+            true
         catch e
             @warn "Failed to compute detailed balance for pair ($source, $target): $e"
+            false
         end
     end
+    with_loss = ChainRulesCore.@ignore_derivatives state_pairs[usable]
 
-    return valid_pairs > 0 ? total_loss / valid_pairs : 0.0
+    total_loss = 0.0
+    for (source, target) in with_loss
+        total_loss += detailed_balance_loss(model, source, target)
+    end
+
+    return length(with_loss) > 0 ? total_loss / length(with_loss) : 0.0
 end
 
 # =============================================================================
@@ -886,25 +977,28 @@ function flow_matching_loss_batch(model::GFlowNetModel, states)::Float64
         return 0.0
     end
 
-    total_loss = 0.0
-    valid_states = 0
-
-    for state in states
-        # Skip terminal states
-        if is_terminal_state(state)
-            continue
-        end
-
+    # Which states contribute is decided outside the gradient, as in
+    # detailed_balance_loss_batch: terminal states are skipped, and a state whose loss
+    # throws is dropped with a warning. The states that pass are evaluated a second time,
+    # inside the gradient, in their original order.
+    usable = ChainRulesCore.@ignore_derivatives map(states) do state
+        is_terminal_state(state) && return false
         try
-            loss = flow_matching_loss(model, state)
-            total_loss += loss
-            valid_states += 1
+            flow_matching_loss(model, state)
+            true
         catch e
             @warn "Failed to compute flow matching for state $state: $e"
+            false
         end
     end
+    with_loss = ChainRulesCore.@ignore_derivatives states[usable]
 
-    return valid_states > 0 ? total_loss / valid_states : 0.0
+    total_loss = 0.0
+    for state in with_loss
+        total_loss += flow_matching_loss(model, state)
+    end
+
+    return length(with_loss) > 0 ? total_loss / length(with_loss) : 0.0
 end
 
 # =============================================================================
@@ -1021,9 +1115,11 @@ function validate_balance_conditions(model::GFlowNetModel;
                 probs = forward_action_probabilities(model.forward_policy, s,
                             model.all_actions, model.parameters.forward, model.states.forward)
                 applicable = get_applicable_actions(s, model.all_actions)
-                idx = findfirst(a -> a in applicable && apply_action(a, s) == sp,
-                                model.all_actions)
-                isnothing(idx) && continue
+                # Every action that takes s -> sp: P_F(sp | s) is the probability of the
+                # TRANSITION, the sum over the parallel edges (see `parallel_actions`).
+                idxs = [i for (i, a) in enumerate(model.all_actions)
+                        if a in applicable && apply_action(a, s) == sp]
+                isempty(idxs) && continue
                 pb = if isnothing(model.backward_policy)
                     parents = backward_parent_states(sp, model.all_actions)
                     isempty(parents) ? 1.0 : 1.0 / length(parents)
@@ -1033,8 +1129,8 @@ function validate_balance_conditions(model::GFlowNetModel;
                 end
                 fs  = is_terminal_state(s)  ? reward(s)  : flow(model, s)
                 fsp = is_terminal_state(sp) ? reward(sp) : flow(model, sp)
-                push!(residuals, abs((log(max(probs[idx],1e-12)) + log(max(fs,1e-12))) -
-                                     (log(max(pb,1e-12))        + log(max(fsp,1e-12)))))
+                push!(residuals, abs((log(max(sum(probs[idxs]),1e-12)) + log(max(fs,1e-12))) -
+                                     (log(max(pb,1e-12))           + log(max(fsp,1e-12)))))
             end
         end
         isempty(residuals) ? nothing :
@@ -1063,11 +1159,13 @@ function validate_balance_conditions(model::GFlowNetModel;
                     probs = forward_action_probabilities(model.forward_policy, p,
                                 model.all_actions, model.parameters.forward, model.states.forward)
                     applicable = get_applicable_actions(p, model.all_actions)
-                    idx = findfirst(a -> a in applicable && apply_action(a, p) == s,
-                                    model.all_actions)
-                    isnothing(idx) && continue
+                    # The flow entering from p is F(p) times the probability of the
+                    # TRANSITION, summed over the parallel edges.
+                    idxs = [i for (i, a) in enumerate(model.all_actions)
+                            if a in applicable && apply_action(a, p) == s]
+                    isempty(idxs) && continue
                     fp = is_terminal_state(p) ? reward(p) : flow(model, p)
-                    inflow += fp * probs[idx]
+                    inflow += fp * sum(probs[idxs])
                 end
                 fs = is_terminal_state(s) ? reward(s) : flow(model, s)
                 push!(residuals, abs(log(max(inflow,1e-12)) - log(max(fs,1e-12))))
@@ -1210,7 +1308,7 @@ function direct_flow_loss(model::GFlowNetModel, trajectory::Trajectory)::Float64
     
     # Get initial state flow estimate from neural network
     initial_state = trajectory.states[1]
-    initial_flow_estimate = Zygote.@ignore compute_flow_estimate(model, initial_state)
+    initial_flow_estimate = ChainRulesCore.@ignore_derivatives compute_flow_estimate(model, initial_state)
     log_z = log(max(initial_flow_estimate, 1e-8))
     
     # Get terminal reward
@@ -1262,6 +1360,27 @@ function direct_flow_loss_batch(model::GFlowNetModel, trajectories::Vector{Traje
     end
     
     return valid_trajectories > 0 ? total_loss / valid_trajectories : 0.0
+end
+
+# DIRECT_FLOW_OBJECTIVE is not trainable and `train_gflownet` refuses it. Asking Zygote
+# for the gradient of these two functions by hand used to be worse than useless: on Julia
+# 1.12.4 the compiler hit a segmentation fault while building the pullback (measured:
+# `Zygote.withgradient(ps -> direct_flow_loss(m, t), m.parameters)` exited with signal 11
+# and no error message). The loss reads the forward probabilities and the flow from the
+# model, never from a parameter vector an optimiser varies, so there is no gradient to
+# take. The adjoints raise with that reason; the forward calls are unchanged.
+Zygote.@adjoint function direct_flow_loss(model::GFlowNetModel, trajectory::Trajectory)
+    throw(ArgumentError(
+        "direct_flow_loss cannot be differentiated: DIRECT_FLOW_OBJECTIVE is not " *
+        "trainable. Use TRAJECTORY_BALANCE."
+    ))
+end
+
+Zygote.@adjoint function direct_flow_loss_batch(model::GFlowNetModel, trajectories::Vector{Trajectory})
+    throw(ArgumentError(
+        "direct_flow_loss_batch cannot be differentiated: DIRECT_FLOW_OBJECTIVE is not " *
+        "trainable. Use TRAJECTORY_BALANCE."
+    ))
 end
 
 # =============================================================================

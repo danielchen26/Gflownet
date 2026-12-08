@@ -75,7 +75,7 @@ function AppContent() {
         replay_priority_alpha: config.replay_priority_alpha ?? 0.6,
         tlm_backward_weight: config.tlm_backward_weight ?? 1.0,
         tlm_entropy_coeff: config.tlm_entropy_coeff ?? 0.01,
-        reward_shaping: config.reward_shaping ?? true,
+        reward_shaping: config.reward_shaping ?? false,
         // Domain-specific config
         ...(config.domain_config ? { domain_config: config.domain_config } : {}),
       })

@@ -167,36 +167,74 @@ end
     summarize_performance(model, n_samples=100)
 
 Compute and return various performance metrics for a GFlowNet model.
+
+# Keys
+- `reward_mean`, `reward_std`, `reward_min`, `reward_max`: statistics of the
+  terminal rewards over `n_samples` sampled trajectories;
+- `mean_reward`: the same value as `reward_mean`, kept under the name the
+  function used to return its (wrong) `Z_estimate` under, so callers that read
+  the old key keep working;
+- `Z_estimate`: the model's partition function, in decreasing order of authority:
+  `exp(model.log_partition_function)` when the model learns log Z; else the
+  recursive flow `flow(model, s0)` when the domain can enumerate parents (the
+  precondition the recursive flow and P_B are built on); else `NaN`.
+  The old value here -- the sampler's mean reward -- is NOT Z: measured on the
+  3x3 grid with reward 10 at (3,3) (seed 202, 300 TB iterations), the sampler's
+  mean terminal reward is 6.05 against Z = 18.85 learned / 19.0 exact (the mean
+  is reward-weighted, Z is a total; the exact-law mean is 113/19 ≈ 5.9).
+- `flow_consistency`: with a flow estimator,
+  `|F_theta(s0) - F_rec(s0)| / F_rec(s0)` where `F_theta` is the flow NETWORK's
+  output at the initial state (`flow_estimate(model.flow_estimator, ...)`, the
+  exp of a log-flow) and `F_rec` the recursive flow (`flow(model, s0)`);
+  `NaN` without a flow estimator. (The old formula compared the recursive flow
+  against a sum over `model.dag.terminal_states`, a field that does not exist,
+  so the function threw for every model with an estimator.)
+- `n_samples`: the sample count.
 """
 function summarize_performance(model, n_samples=100)
     # Sample trajectories
     trajectories = [sample_trajectory(model) for _ in 1:n_samples]
-    
+
     # Extract terminal states
     terminal_states = [trajectory.states[end] for trajectory in trajectories]
-    
+
     # Compute rewards
     rewards = [reward(state) for state in terminal_states]
-    
+
     # Compute statistics
     reward_mean = mean(rewards)
     reward_std = std(rewards)
     reward_min = minimum(rewards)
     reward_max = maximum(rewards)
-    
-    # Estimate partition function
-    Z_estimate = sum(rewards) / n_samples
-    
+
+    # Partition function from the MODEL, not from the sampler's mean reward.
+    Z_estimate = if !isnothing(model.log_partition_function)
+        exp(model.log_partition_function)
+    elseif any(is_terminal_state(s) &&
+               !isempty(backward_parent_states(s, model.all_actions))
+               for s in terminal_states)
+        # No learned log Z: the recursive flow at the initial state is the
+        # definition of Z, but it is only meaningful when the domain enumerates
+        # parents -- without that hook every parent set is empty, P_B degenerates
+        # to 1.0 per edge, and the recursion returns a path-count-biased total
+        # (the same n(x)-weighting measured as 78 against a true Z of 19 on the
+        # 3x3 grid; see the SIMPLE_ESTIMATION note in training/configuration.jl).
+        # Probed on the sampled terminal states: the initial state has no parents
+        # by construction, so it cannot be the probe.
+        flow(model, model.initial_state)
+    else
+        NaN
+    end
+
     # Check flow consistency (if flow estimator exists)
     flow_consistency = NaN
     if !isnothing(model.flow_estimator)
-        # Calculate flow consistency as relative error between
-        # estimated total flow and sum of terminal rewards
-        total_flow = flow(model, model.dag.initial_state)
-        total_reward = sum(reward(s) for s in model.dag.terminal_states)
-        flow_consistency = abs(total_flow - total_reward) / total_reward
+        F_theta = flow_estimate(model.flow_estimator, model.initial_state,
+                                model.parameters.flow, model.states.flow)
+        F_rec = flow(model, model.initial_state)
+        flow_consistency = F_rec > 0 ? abs(F_theta - F_rec) / F_rec : NaN
     end
-    
+
     # Return metrics as a dictionary
     return Dict(
         "reward_mean" => reward_mean,
@@ -205,7 +243,8 @@ function summarize_performance(model, n_samples=100)
         "reward_max" => reward_max,
         "Z_estimate" => Z_estimate,
         "flow_consistency" => flow_consistency,
-        "n_samples" => n_samples
+        "n_samples" => n_samples,
+        "mean_reward" => reward_mean,
     )
 end
 

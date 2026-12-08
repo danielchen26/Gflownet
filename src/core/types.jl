@@ -35,6 +35,28 @@ Domain implementations must provide:
 abstract type AbstractAction end
 
 # =============================================================================
+# Domain Interface - the functions every domain implements
+# =============================================================================
+# Declared before anything else in the package, so that a file can import them by name
+# whatever order the files are included in (balance.jl does, and it is included before
+# the model constructors).
+
+"""Convert state to feature vector - must return Vector{Float32}"""
+function state_to_features end
+
+"""Check if state is terminal"""
+function is_terminal_state end
+
+"""Compute reward for state (positive for terminals)"""
+function reward end
+
+"""Check if action is applicable from state"""
+function is_applicable end
+
+"""Apply action to state, returning new state"""
+function apply_action end
+
+# =============================================================================
 # Core Data Structures - Standard and Clean
 # =============================================================================
 

@@ -29,6 +29,32 @@ struct ExperimentState <: AbstractState
 end
 
 """
+    Base.:(==)(a::ExperimentState, b::ExperimentState)
+    Base.hash(state::ExperimentState, h::UInt)
+
+Structural equality and hashing for experiment states.
+
+REQUIRED, and the absence was not cosmetic. Julia's default `==` on a struct is `===`,
+which compares fields by identity, and `experiments` is a `Vector` -- so two states
+holding equal but distinct selections compared UNEQUAL. Every consumer that asks "is
+this the same state" therefore answered no. In particular `is_valid_backward_transition`
+(policies.jl) decides parenthood by `apply_action(action, parent) == child`, so even
+with `find_parent_for_action` defined below every parent it returned was rejected.
+Measured before these methods existed:
+`backward_parent_states(ExperimentState([2], 3, false), create_experiment_actions(5))`
+returned `Any[]`, and training entry warned that the domain "cannot enumerate parents".
+
+`max_experiments` is part of the identity because it changes which actions apply.
+"""
+Base.:(==)(a::ExperimentState, b::ExperimentState) =
+    a.is_terminal == b.is_terminal &&
+    a.max_experiments == b.max_experiments &&
+    a.experiments == b.experiments
+
+Base.hash(state::ExperimentState, h::UInt) =
+    hash(state.is_terminal, hash(state.max_experiments, hash(state.experiments, h)))
+
+"""
     ExperimentAction <: AbstractAction
 
 Action representation for experiment selection.
@@ -120,6 +146,35 @@ unqualified definition would create a new module-local function that the package
 never calls. See `grid_world.jl:141`.
 """
 GFlowNet.is_terminal_state(state::ExperimentState)::Bool = state.is_terminal
+
+"""
+    find_parent_for_action(target_state::ExperimentState, action)
+
+The state that `action` turns into `target_state`, or `nothing` when the action cannot
+produce it.
+
+A selection is ordered, so every state has exactly one parent: the same selection without
+its last experiment, under a `SelectExperimentAction`, and the same selection before
+Terminate. The state graph is a tree. Without these methods, and without the structural
+`==` above that `is_valid_backward_transition` relies on, the library cannot enumerate
+parents for this type: it assumes a backward probability of 1 because the domain "cannot
+enumerate parents", and warns at training entry that the sampled law is biased by the
+number of action sequences leading to a state. In a tree that number is 1 everywhere, so
+the probability was already right, and the warning was a false alarm.
+"""
+function GFlowNet.find_parent_for_action(target_state::ExperimentState, action::SelectExperimentAction)
+    # Selecting an experiment never terminates a selection.
+    target_state.is_terminal && return nothing
+    if !isempty(target_state.experiments) && target_state.experiments[end] == action.experiment_idx
+        return ExperimentState(target_state.experiments[1:end-1], target_state.max_experiments, false)
+    end
+    return nothing
+end
+
+function GFlowNet.find_parent_for_action(target_state::ExperimentState, action::TerminateExperimentAction)
+    target_state.is_terminal || return nothing
+    return ExperimentState(copy(target_state.experiments), target_state.max_experiments, false)
+end
 
 """
     state_to_features(state::ExperimentState, experiment_features::Matrix{Float64})

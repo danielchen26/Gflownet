@@ -22,7 +22,7 @@ using ..GFlowNet: flow, flow_estimate, clear_flow_cache!
 # =============================================================================
 
 """
-    train_gflownet(model::GFlowNetModel, config::TrainingConfig; kwargs...)
+    train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose = false)
 
 Train GFlowNet using proper Lux+Zygote patterns with optional learnable partition function.
 
@@ -36,15 +36,18 @@ Train GFlowNet using proper Lux+Zygote patterns with optional learnable partitio
   - `learning_rate`: Learning rate for optimizer
 
 # Keyword Arguments
-- `verbose::Bool=false`: Whether to print training progress
-- `validation_data=nothing`: Optional validation data
-- `callback=nothing`: Optional callback function(model, history, iteration)
+- `verbose::Bool=false`: Whether to print the configuration, progress every
+  `config.validation_frequency` iterations, and a summary. This keyword is the only thing
+  that decides; the `verbose` field of `TrainingConfig` is not read.
 
 # Returns
-`TrainingHistory` containing:
-- `losses`: Training loss per iteration
-- `partition_function_estimates`: Z values over time (if using LEARNABLE_ESTIMATION)
-- Other metrics based on configuration
+`TrainingHistory` with three vectors of length `n_iterations`, one entry per iteration:
+- `losses`: the training loss, or `NaN` for an iteration that raised
+- `gradient_norms`: the gradient norm of the same iteration
+- `iteration_times`: its wall-clock time in seconds
+
+An iteration that raises is recorded as `NaN` and the loop continues, so read the loss
+vector before trusting a run: `all(isfinite, history.losses)`.
 
 # Example
 ```julia
@@ -59,11 +62,10 @@ config = TrainingConfig(
 
 history = train_gflownet(model, config; verbose=true)
 
-# Access learned Z
-if model.partition_function_method == LEARNABLE_ESTIMATION
-    learned_Z = exp(model.parameters.log_Z)
-    println("Learned partition function: \$learned_Z")
-end
+# Access learned Z. The parameter exists only under LEARNABLE_ESTIMATION: a model
+# built with SIMPLE_ESTIMATION has no log_Z.
+learned_Z = exp(model.parameters.log_Z)
+println("Learned partition function: \$learned_Z")
 ```
 """
 function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::Bool = false)
@@ -193,36 +195,23 @@ function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::B
             )
 
             # Sample fresh trajectories with ε-uniform exploration
+            #
+            # `batch_preference` is the preference the batch is SAMPLED under. It is handed to the
+            # loss below: trajectory balance is an expectation over trajectories drawn from
+            # P_F(.|w), so the residual has to be evaluated at the SAME w. Before this, the loss
+            # drew its own independent w', and every batch was scored off-policy in w.
+            batch_preference = nothing
             if config.objective == MULTI_OBJECTIVE_TB
                 # MOGFN-PC (Gap 5): Sample with preference-conditioned policy
-                # Each batch uses a single freshly sampled preference vector w from Dirichlet(α)
-                n_obj = config.mogfn_n_objectives
-                alpha = config.mogfn_dirichlet_alpha
-                w = if alpha == 1.0
-                    gammas = [randexp() for _ in 1:n_obj]
-                    gammas ./ sum(gammas)
-                else
-                    gammas = Float64[]
-                    for _ in 1:n_obj
-                        d = alpha - 1.0/3.0
-                        c = 1.0 / sqrt(9.0 * max(d, 1e-8))
-                        g = alpha >= 1.0 ? begin
-                            local v, x, u
-                            while true
-                                x = randn(); v = (1.0 + c * x)^3
-                                if v > 0.0
-                                    u = rand()
-                                    if u < 1.0 - 0.0331 * x^4 || log(u) < 0.5 * x^2 + d * (1.0 - v + log(v))
-                                        break
-                                    end
-                                end
-                            end
-                            d * v
-                        end : randexp()  # fallback for alpha < 1
-                        push!(gammas, g)
-                    end
-                    gammas ./ sum(gammas)
-                end
+                # Each batch uses a single freshly sampled preference vector w from Dirichlet(α).
+                #
+                # The draw is `sample_mogfn_preference`, the same function the loss falls back to
+                # when it is given no preference. The inline copy this replaces drew exponentials
+                # for every alpha below 1 instead of Gamma(alpha), and a second Gamma sampler
+                # lived in the loss: one draw for all three callers now.
+                w = ChainRulesCore.@ignore_derivatives sample_mogfn_preference(
+                    config.mogfn_n_objectives; alpha = config.mogfn_dirichlet_alpha)
+                batch_preference = w
                 fresh_trajectories = [GFlowNet.sample_mogfn_trajectory(model, w; config=sampling_config)
                                       for _ in 1:config.batch_size]
             else
@@ -304,9 +293,10 @@ function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::B
 
             # Compute loss and gradients - use weighted version if replay samples included
             loss_val, gradient_norm = if training_data.use_weights
-                train_step_weighted!(model, training_data.trajectories, training_data.weights, config)
+                train_step_weighted!(model, training_data.trajectories, training_data.weights, config;
+                                     preference = batch_preference)
             else
-                train_step!(model, training_data.trajectories, config)
+                train_step!(model, training_data.trajectories, config; preference = batch_preference)
             end
 
             # Record metrics
@@ -412,17 +402,22 @@ function _apply_gradient_step!(model::GFlowNetModel, g, config::TrainingConfig)
 end
 
 """
-    train_step!(model, trajectories, config)
+    train_step!(model, trajectories, config; preference = nothing, preference_reward = nothing)
 
 Perform single training step using official Lux+Zygote pattern.
+
+`preference` is the preference vector a MULTI_OBJECTIVE_TB batch was sampled under and must be
+passed by every caller that has one (see `compute_trajectory_loss`). `preference_reward`, when
+given, replaces `reward(state, w)` in that objective and is called as `preference_reward(state, w)`.
 """
-function train_step!(model::GFlowNetModel, trajectories::Vector{Trajectory}, config::TrainingConfig)
+function train_step!(model::GFlowNetModel, trajectories::Vector{Trajectory}, config::TrainingConfig;
+                      preference = nothing, preference_reward = nothing)
 
     # Define loss function following official Lux pattern
     loss_function = ps -> begin
         # Clear flow cache before gradient computation to avoid mutation issues
-        Zygote.@ignore clear_flow_cache!()
-        compute_trajectory_loss(model, trajectories, ps, config)
+        ChainRulesCore.@ignore_derivatives clear_flow_cache!()
+        compute_trajectory_loss(model, trajectories, ps, config; preference, preference_reward)
     end
 
     # Compute gradients using official Zygote pattern
@@ -528,12 +523,14 @@ trajectories sampled under a different (older) policy, such as from a replay buf
 Tuple of (loss_value, gradient_norm)
 """
 function train_step_weighted!(model::GFlowNetModel, trajectories::Vector{Trajectory},
-                             weights::Vector{Float64}, config::TrainingConfig)
+                             weights::Vector{Float64}, config::TrainingConfig; preference = nothing,
+                             preference_reward = nothing)
 
     # Define weighted loss function
     loss_function = ps -> begin
-        Zygote.@ignore clear_flow_cache!()
-        compute_weighted_trajectory_loss(model, trajectories, weights, ps, config)
+        ChainRulesCore.@ignore_derivatives clear_flow_cache!()
+        compute_weighted_trajectory_loss(model, trajectories, weights, ps, config; preference,
+                                         preference_reward)
     end
 
     # Compute gradients

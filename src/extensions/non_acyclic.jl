@@ -69,132 +69,35 @@ function create_cyclic_network(initial_state::S, terminal_states::Vector{S},
 end
 
 """
-    cyclic_trajectory_balance_loss(model, trajectories)
+    cyclic_trajectory_balance_loss(model, trajectories) -- NOT IMPLEMENTED
 
-Compute the trajectory balance loss modified for cyclic GFlowNets.
+Unexported. This name used to be exported with a body that could not run: it read
+`model.partition_function` and `model.dag.max_steps`, which no model has, and called a
+`forward_transition_prob` that is defined nowhere. Every call failed before producing a number.
+
+A GFlowNet on a cyclic state graph has no trajectory-balance solution in the form used here:
+with a recurrent state the backward measure sum_tau P_B(tau|x) is the expected number of visits,
+not 1 -- measured on the 2x2 grid with all four moves, 2.0 at horizon 10 and 999.5 at horizon
+4000 (see `compute_recursive_flow`). What this package offers on a cyclic graph today is
+`create_cyclic_network`, which builds the graph and nothing else.
 """
 function cyclic_trajectory_balance_loss(model, trajectories)
-    total_loss = 0.0
-    n_trajectories = length(trajectories)
-
-    for trajectory in trajectories
-        # Last state in trajectory (before sink)
-        final_state = trajectory.states[end]
-
-        # Product of forward probabilities along the trajectory
-        forward_prob_product = 1.0
-        for i in 1:(length(trajectory.states)-1)
-            source = trajectory.states[i]
-            target = trajectory.states[i+1]
-            prob = forward_transition_prob(model, source, target)
-            forward_prob_product *= prob
-        end
-
-        # For cyclic networks, we adjust the loss to account for cycles
-        # by introducing a termination probability at each step
-
-        # Compute the reward of the final state
-        final_reward = reward(final_state)
-
-        # Compute Z (partition function)
-        Z = isnothing(model.partition_function) ?
-            estimate_partition_function(model) : model.partition_function
-
-        # Compute the ratio (should be 1 for perfect balance)
-        ratio = (Z * forward_prob_product) / final_reward
-
-        # Account for trajectory length in the loss (penalize very long trajectories)
-        trajectory_length = length(trajectory.states)
-        length_factor = exp(-trajectory_length / model.dag.max_steps)
-
-        # Squared log error with length penalty
-        log_ratio = log(ratio)
-        total_loss += log_ratio^2 * length_factor
-    end
-
-    return total_loss / n_trajectories
+    throw(ArgumentError(
+        "cyclic_trajectory_balance_loss is not implemented. It was exported with a body that " *
+        "read fields no model has (model.dag, model.partition_function); see the docstring. " *
+        "On an acyclic state graph use TRAJECTORY_BALANCE."))
 end
 
 """
-    sample_cyclic_trajectory(model, rng=nothing)
+    sample_cyclic_trajectory(model, rng=nothing) -- NOT IMPLEMENTED
 
-Sample a trajectory from a cyclic GFlowNet, with a maximum number of steps
-to prevent infinite loops.
+Unexported, for the reasons given on `cyclic_trajectory_balance_loss`: the old body read
+`model.dag`, state-indexed the policy's logits (which are action logits) and built a
+`Trajectory` from a bare state vector, for which no constructor exists.
 """
-function sample_cyclic_trajectory(model, rng=nothing)
-    if isnothing(rng)
-        rng = Random.default_rng()
-    end
-
-    trajectory = [model.dag.initial_state]
-    current_state = model.dag.initial_state
-
-    # Track visited states and their counts to detect cycles
-    visited_counts = Dict(current_state => 1)
-
-    # Limit trajectory length to prevent infinite loops
-    for _ in 1:model.dag.max_steps
-        if current_state ∈ model.dag.terminal_states
-            break
-        end
-
-        # Get next state probabilities
-        features = state_to_features(current_state)
-        logits, _ = model.forward_policy.model(features, model.parameters.forward, model.states.forward)
-
-        # Get all possible next states
-        next_states = get_next_states(model.dag, current_state)
-        if isempty(next_states)
-            break
-        end
-
-        next_state_indices = [model.dag.state_to_idx[s] for s in next_states]
-        relevant_logits = logits[next_state_indices]
-        probs = softmax(relevant_logits)
-
-        # Sample next state
-        next_state_idx = sample(1:length(next_states), Weights(probs))
-        next_state = next_states[next_state_idx]
-
-        # Update visited counts
-        visited_counts[next_state] = get(visited_counts, next_state, 0) + 1
-
-        # Check for excessive cycling
-        if visited_counts[next_state] > 5
-            # If we're in a tight cycle, increase probability of termination
-            if rand(rng) < 0.5
-                # Find a terminal state to force exit
-                for term_state in model.dag.terminal_states
-                    if term_state ∈ next_states
-                        next_state = term_state
-                        break
-                    end
-                end
-            end
-        end
-
-        push!(trajectory, next_state)
-        current_state = next_state
-    end
-
-    # If we hit the max steps without reaching a terminal state,
-    # we need to ensure we end at a terminal state for the trajectory balance to work
-    if current_state ∉ model.dag.terminal_states
-        # Find closest terminal state
-        closest_terminal = find_closest_terminal(model.dag, current_state)
-        push!(trajectory, closest_terminal)
-    end
-
-    return Trajectory(trajectory)
-end
-
-"""
-    find_closest_terminal(dag, state)
-
-Find the closest terminal state to the given state.
-"""
-function find_closest_terminal(dag, state)
-    # Simple implementation - return the first terminal state
-    # A more sophisticated implementation would use graph distances
-    return first(dag.terminal_states)
+function sample_cyclic_trajectory(model, rng = nothing)
+    throw(ArgumentError(
+        "sample_cyclic_trajectory is not implemented. It was exported with a body that could " *
+        "not run (it read model.dag, which no model has); see the docstring. On an acyclic " *
+        "state graph use sample_trajectory(model)."))
 end

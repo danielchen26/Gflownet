@@ -4,6 +4,7 @@
 using GFlowNet: GFlowNetModel, TrainingConfig, Trajectory, TrainingObjective
 using GFlowNet: TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING
 using GFlowNet: SUB_TRAJECTORY_BALANCE, DIRECT_FLOW_OBJECTIVE, TRAJECTORY_LIKELIHOOD_MAXIMIZATION
+using GFlowNet: MULTI_OBJECTIVE_TB
 using GFlowNet: sample_trajectory, reward
 using Statistics: mean
 using UUIDs: uuid4
@@ -50,6 +51,14 @@ mutable struct TrainingSession
     # Timing
     start_time::Union{DateTime, Nothing}
     iteration_times::Vector{Float64}
+
+    # R(x; w) for a preference-conditioned session whose reward needs something the state does
+    # not carry (the molecular session's oracle manager); nothing means `reward(state, w)`.
+    # Called as `preference_reward(state, w)`.
+    preference_reward::Union{Nothing, Function}
+
+    # What `create_session` changed relative to the request, in words. Returned by the API.
+    notices::Vector{String}
 end
 
 # ============================================
@@ -87,6 +96,11 @@ function parse_objective(name::String)::TrainingObjective
         "DFO"                              => DIRECT_FLOW_OBJECTIVE,
         "TRAJECTORY_LIKELIHOOD_MAXIMIZATION" => TRAJECTORY_LIKELIHOOD_MAXIMIZATION,
         "TLM"                              => TRAJECTORY_LIKELIHOOD_MAXIMIZATION,
+        # The dashboard's own objective menu offers this one, and the molecule domain builds a
+        # preference-conditioned model whenever oracles are configured. It used to be missing
+        # here, so "Unknown objective: MULTI_OBJECTIVE_TB" is all such a session ever produced.
+        "MULTI_OBJECTIVE_TB"               => MULTI_OBJECTIVE_TB,
+        "MOGFN"                            => MULTI_OBJECTIVE_TB,
     )
     upper = uppercase(strip(name))
     haskey(mapping, upper) || error("Unknown objective: $name. Valid: $(join(keys(mapping), ", "))")
@@ -127,7 +141,64 @@ function create_session(config::Dict; model_factory=nothing)::TrainingSession
     model, adapter = factory(domain_type, config)
 
     # Build TrainingConfig using kwargs-only constructor (matches real API)
-    objective = parse_objective(get(config, "objective", "TRAJECTORY_BALANCE"))
+    requested_objective = parse_objective(get(config, "objective", "TRAJECTORY_BALANCE"))
+
+    # A preference-conditioned model (the molecule domain builds one whenever oracles are
+    # configured) has exactly one objective here, MULTI_OBJECTIVE_TB: its forward policy takes
+    # [state; preference] and every other objective's loss feeds it a bare state. Before this
+    # block a session configured with oracles and the default objective was built as such a
+    # model, stepped as TRAJECTORY_BALANCE, and every iteration failed in the sampler -- measured
+    # through unified_server.jl: three steps, three DimensionMismatch errors, then silence after
+    # the tenth. The request is honoured as far as it can be and the change is written down.
+    notices = String[]
+    preference_conditioned = !isnothing(model.preference_encoder)
+    objective = requested_objective
+    if preference_conditioned && objective != MULTI_OBJECTIVE_TB
+        push!(notices,
+              "This session's model is preference-conditioned, so it is trained with " *
+              "MULTI_OBJECTIVE_TB. The request asked for $requested_objective, which cannot " *
+              "train this model.")
+        objective = MULTI_OBJECTIVE_TB
+    elseif !preference_conditioned && objective == MULTI_OBJECTIVE_TB
+        throw(ArgumentError(
+            "objective MULTI_OBJECTIVE_TB needs a preference-conditioned model, and domain " *
+            "\"$domain_type\" builds a plain one. The molecule domain builds one when oracles " *
+            "are configured."))
+    end
+
+    # The replay buffer stores trajectories, and a trajectory carries neither the preference its
+    # batch was sampled under nor an importance weight for it; the library refuses the
+    # combination. The dashboard's default configuration asks for the buffer, so it is switched
+    # off here rather than left to fail every iteration.
+    replay_requested = Bool(get(config, "use_replay_buffer", false))
+    use_replay = replay_requested
+    if preference_conditioned && replay_requested
+        push!(notices,
+              "use_replay_buffer was requested but is off for this session: the replay buffer " *
+              "does not store the preference a trajectory was sampled under, so a replayed " *
+              "batch would be scored under the wrong one.")
+        use_replay = false
+    end
+
+    # What the domain can say about backward parents decides whether P_B is exact, partial
+    # or missing, and the dashboard does not go through validate_training_config, where the
+    # library says so. Said here, once, where the session's responses carry it.
+    let mode = GFlowNet.parent_enumeration_mode(model)
+        if mode == :none
+            push!(notices,
+                  "This domain names no backward parents, so P_B is taken as 1 on every " *
+                  "edge. That is exact where every state has one parent; where a state has " *
+                  "several, the sampled law is biased toward states reachable by more " *
+                  "action orders.")
+        elseif mode == :discovered
+            push!(notices,
+                  "Backward parents are recorded as trajectories are sampled: P_B is " *
+                  "uniform over the parents seen so far, so the sampled law is proportional " *
+                  "to the reward on the paths sampled so far.")
+        elseif mode == :exact
+            push!(notices, "Backward parents are complete for this domain: P_B is exact.")
+        end
+    end
 
     # FLOW_MATCHING requires flow_estimator — create model with it if needed
     # Use temperature > 1 to encourage exploration and discover multiple modes
@@ -156,15 +227,28 @@ function create_session(config::Dict; model_factory=nothing)::TrainingSession
         entropy_weight  = Float64(get(config, "entropy_weight", 0.02)),
         z_learning_rate_multiplier = Float64(get(config, "z_learning_rate_multiplier", 10.0)),
         # Experience Replay (JMLR 2023)
-        use_replay_buffer     = Bool(get(config, "use_replay_buffer", false)),
+        use_replay_buffer     = use_replay,
         replay_buffer_size    = Int(get(config, "replay_buffer_size", 10000)),
         replay_ratio          = Float64(get(config, "replay_ratio", 0.5)),
         replay_priority_alpha = Float64(get(config, "replay_priority_alpha", 0.6)),
         # TLM parameters (ICLR 2025)
         tlm_backward_weight   = Float64(get(config, "tlm_backward_weight", 1.0)),
         tlm_entropy_coeff     = Float64(get(config, "tlm_entropy_coeff", 0.01)),
+        # Read off the model: the session receives it, it does not build it.
+        mogfn_n_objectives    = preference_conditioned ? GFlowNet.mogfn_n_objectives(model) : 4,
         verbose         = false
     )
+
+    # R(x; w) for the loss. `reward(state, w)` cannot see the oracle manager: with oracles
+    # configured the model is built for 4 + n_oracles objectives while that method returns
+    # 4 (measured: DimensionMismatch on a 5-entry preference), and the oracle-aware
+    # `reward(state, w, manager)` was called by no training code.
+    preference_reward = if hasproperty(adapter, :oracle_manager) && adapter.oracle_manager !== nothing
+        manager = adapter.oracle_manager
+        (state, w) -> GFlowNet.reward(state, Float64.(w), manager)
+    else
+        nothing
+    end
 
     # Initialize replay buffer if configured (JMLR 2023: Off-policy learning)
     replay_buf = if training_config.use_replay_buffer
@@ -185,8 +269,26 @@ function create_session(config::Dict; model_factory=nothing)::TrainingSession
         Trajectory[], 200,                      # trajectory_buffer, max_buffer_size (larger for better distribution)
         replay_buf,                             # replay_buffer (JMLR 2023)
         nothing, 0,                             # last_error, error_count
-        nothing, Float64[]                      # start_time, iteration_times
+        nothing, Float64[],                     # start_time, iteration_times
+        preference_reward,                      # R(x; w) with the oracle manager, when there is one
+        notices                                 # what create_session changed, in words
     )
+end
+
+"""
+    session_reward(session, state, preference) -> Float64
+
+The reward of a state as this session's objective sees it: `reward(state)` for a plain session,
+and for a preference-conditioned one R(x; w) under the batch's `preference` -- the session's
+oracle-aware reward when it has one, `reward(state, w)` otherwise.
+"""
+function session_reward(session::TrainingSession, state, preference)
+    if preference === nothing
+        return reward(state)
+    elseif session.preference_reward === nothing
+        return reward(state, preference)
+    end
+    return session.preference_reward(state, preference)
 end
 
 """
@@ -225,7 +327,21 @@ function step!(session::TrainingSession)::Dict
             epsilon = current_epsilon,
             max_trajectory_length = 100
         )
-        fresh_trajectories = [sample_trajectory(model; config=sampling_config) for _ in 1:config.batch_size]
+        # A preference-conditioned session draws one preference per batch, samples the batch with
+        # `sample_mogfn_trajectory` under it, and scores it under the SAME one below (the reason
+        # is on `batch_preference` in train_gflownet). It used to call `sample_trajectory` here,
+        # which feeds a bare state vector to a policy that expects [state; preference]: measured
+        # through unified_server.jl, a molecule session with an oracle configured failed every
+        # iteration that way.
+        preference = nothing
+        if config.objective == MULTI_OBJECTIVE_TB
+            preference = GFlowNet.sample_mogfn_preference(config.mogfn_n_objectives;
+                                                           alpha = config.mogfn_dirichlet_alpha)
+            fresh_trajectories = [GFlowNet.sample_mogfn_trajectory(model, preference; config=sampling_config)
+                                  for _ in 1:config.batch_size]
+        else
+            fresh_trajectories = [sample_trajectory(model; config=sampling_config) for _ in 1:config.batch_size]
+        end
 
         # ---- 3. TLM backward sampling (ICLR 2025) ----
         # Bypasses forward path asymmetry by sampling from terminal states backward
@@ -253,8 +369,11 @@ function step!(session::TrainingSession)::Dict
         end
 
         # ---- 4. Replay buffer mixing (JMLR 2023) ----
+        # Never for a preference-conditioned session: create_session builds none, and the
+        # branch below reads `reward(state)`, which has no preference to score under.
         replay_buffer = session.replay_buffer
-        training_data = if !isnothing(replay_buffer) && length(replay_buffer) >= config.batch_size
+        training_data = if !isnothing(replay_buffer) && config.objective != MULTI_OBJECTIVE_TB &&
+                        length(replay_buffer) >= config.batch_size
             # Add fresh trajectories to buffer with reward-based priority
             # Higher reward → higher priority → more likely to be replayed
             # This helps retain high-reward modes (critical for mode collapse prevention)
@@ -322,9 +441,11 @@ function step!(session::TrainingSession)::Dict
 
         # ---- 5. Gradient descent step (weighted if replay active) ----
         loss_val, grad_norm = if training_data.use_weights
-            GFlowNet.train_step_weighted!(model, training_data.trajectories, training_data.weights, config)
+            GFlowNet.train_step_weighted!(model, training_data.trajectories, training_data.weights, config;
+                                          preference, preference_reward = session.preference_reward)
         else
-            GFlowNet.train_step!(model, training_data.trajectories, config)
+            GFlowNet.train_step!(model, training_data.trajectories, config;
+                                 preference, preference_reward = session.preference_reward)
         end
 
         iteration_time = time() - t0
@@ -352,8 +473,9 @@ function step!(session::TrainingSession)::Dict
             end
         end
 
-        # Compute rewards from terminal states
-        batch_rewards = Float64[reward(t.states[end]) for t in fresh_trajectories]
+        # Compute rewards from terminal states, under the batch's preference when there is one
+        batch_rewards = Float64[session_reward(session, t.states[end], preference)
+                                for t in fresh_trajectories]
         push!(session.rewards, mean(batch_rewards))
 
         # Gap 1: Compute per-batch diversity from fingerprints

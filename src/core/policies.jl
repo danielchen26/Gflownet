@@ -41,7 +41,7 @@ function forward_probability(policy::ForwardPolicy, state, action,
     # latent until the flow-based objectives started calling these paths inside a
     # gradient; examples/core_features/direct_flow/direct_flow_demo.jl is the case
     # that found it.
-    features = Zygote.@ignore state_to_features(state)
+    features = ChainRulesCore.@ignore_derivatives state_to_features(state)
 
     # Compute logits for all actions
     logits, _ = compute_forward_logits(policy, features, parameters, states)
@@ -97,7 +97,7 @@ Computes f_θ(s) = NN_θ(φ(s)) where:
 """
 function compute_forward_logits(policy::ForwardPolicy, features::Vector{Float32}, parameters, states)
     # Validate inputs (non-differentiable)
-    Zygote.@ignore begin
+    ChainRulesCore.@ignore_derivatives begin
         validate_neural_network_input(features, "forward policy features")
         validate_model_parameters(parameters, "forward policy parameters")
     end
@@ -106,7 +106,7 @@ function compute_forward_logits(policy::ForwardPolicy, features::Vector{Float32}
     logits, new_states = safe_model_call(policy.model, features, parameters, states)
 
     # Validate outputs (non-differentiable)
-    Zygote.@ignore validate_neural_network_output(logits, "forward policy logits")
+    ChainRulesCore.@ignore_derivatives validate_neural_network_output(logits, "forward policy logits")
 
     return logits, new_states
 end
@@ -141,7 +141,7 @@ function sample_forward_action(policy::ForwardPolicy, state, actions,
     end
 
     # Constant input, off the tape. See the note at forward_action_probabilities.
-    features = Zygote.@ignore state_to_features(state)
+    features = ChainRulesCore.@ignore_derivatives state_to_features(state)
 
     # Compute logits
     logits, _ = compute_forward_logits(policy, features, parameters, states)
@@ -194,7 +194,7 @@ Compute probability distribution P_F(·|s) over all actions.
 function forward_action_probabilities(policy::ForwardPolicy, state, actions,
     parameters, states)
     # Constant input, off the tape. See the note at forward_action_probabilities.
-    features = Zygote.@ignore state_to_features(state)
+    features = ChainRulesCore.@ignore_derivatives state_to_features(state)
 
     # Compute logits
     logits, _ = compute_forward_logits(policy, features, parameters, states)
@@ -270,7 +270,7 @@ Computes b_θ(s') where the output dimension matches the number of previous stat
 function compute_backward_logits(policy::BackwardPolicy, features::Vector{Float32},
     prev_states::Vector, parameters, states)
     # Validate inputs (non-differentiable)
-    Zygote.@ignore begin
+    ChainRulesCore.@ignore_derivatives begin
         validate_neural_network_input(features, "backward policy features")
         validate_model_parameters(parameters, "backward policy parameters")
     end
@@ -279,7 +279,7 @@ function compute_backward_logits(policy::BackwardPolicy, features::Vector{Float3
     logits, new_states = safe_model_call(policy.model, features, parameters, states)
 
     # Validate dimension consistency (non-differentiable)
-    Zygote.@ignore begin
+    ChainRulesCore.@ignore_derivatives begin
         if length(logits) != length(prev_states)
             throw(DimensionMismatch(
                 "Backward policy output dimension ($(length(logits))) doesn't match " *
@@ -321,7 +321,7 @@ function flow_estimate(estimator::FlowEstimator, state, parameters, states)
     # Constant input, off the tape. See the note at forward_action_probabilities.
     # This one specifically broke DETAILED_BALANCE on any domain with a mutating
     # state_to_features, because DB now differentiates through flow_estimate.
-    features = Zygote.@ignore state_to_features(state)
+    features = ChainRulesCore.@ignore_derivatives state_to_features(state)
 
     # Compute log-flow estimate
     log_flow, _ = compute_flow_logits(estimator, features, parameters, states)
@@ -349,7 +349,7 @@ Computes z_θ(s) = NN_θ(φ(s)) where the output is a scalar log-flow estimate.
 """
 function compute_flow_logits(estimator::FlowEstimator, features::Vector{Float32}, parameters, states)
     # Validate inputs (non-differentiable)
-    Zygote.@ignore begin
+    ChainRulesCore.@ignore_derivatives begin
         validate_neural_network_input(features, "flow estimator features")
         validate_model_parameters(parameters, "flow estimator parameters")
     end
@@ -358,7 +358,7 @@ function compute_flow_logits(estimator::FlowEstimator, features::Vector{Float32}
     logits, new_states = safe_model_call(estimator.model, features, parameters, states)
 
     # Validate outputs (non-differentiable)
-    Zygote.@ignore validate_neural_network_output(logits, "flow estimator logits")
+    ChainRulesCore.@ignore_derivatives validate_neural_network_output(logits, "flow estimator logits")
 
     return logits, new_states
 end
@@ -425,15 +425,23 @@ function backward_transition_probability(model::GFlowNetModel, target_state, sou
     # sum_x n_paths(x) R(x) instead of sum_x R(x) -- measured 77.928 against a true 19.0
     # on the 3x3 grid. flows.jl:186 already used uniform-over-parents; this wrapper and
     # six other sites did not.
-    if isnothing(model.backward_policy)
-        parents = backward_parent_states(target_state, model.all_actions)
-        return isempty(parents) ? 1.0 : 1.0 / length(parents)
+    #
+    # The two fallbacks are decided outside the gradient. Enumerating the parents pushes
+    # into a vector, and the warning sits in a branch that returns; in differentiated code
+    # the latter crashed the Julia 1.12.4 compiler with signal 11 (measured through
+    # trajectory_balance_loss, which calls this for every transition).
+    uniform_over_parents = ChainRulesCore.@ignore_derivatives begin
+        if isnothing(model.backward_policy)
+            true
+        elseif !haskey(model.parameters, :backward)
+            @warn "Backward policy exists but no parameters found. Using uniform over parents."
+            true
+        else
+            false
+        end
     end
-
-    # Check if parameters exist for backward policy
-    if !haskey(model.parameters, :backward)
-        @warn "Backward policy exists but no parameters found. Using uniform over parents."
-        parents = backward_parent_states(target_state, model.all_actions)
+    if uniform_over_parents
+        parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, model.all_actions)
         return isempty(parents) ? 1.0 : 1.0 / length(parents)
     end
 
@@ -493,14 +501,18 @@ function compute_backward_probability(policy::BackwardPolicy, target_state, sour
     # a 51-action space. Measured at 11.8 ms per call, 935 ms per training
     # iteration at batch_size 16, i.e. a third of the whole molecular step, to
     # recompute something the parent enumeration establishes anyway.
-    parents = Zygote.@ignore backward_parent_states(target_state, all_actions)
+    parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, all_actions)
 
-    # A domain that does not implement find_parent_for_action yields an empty
-    # parent set. Return 1.0, not 0.0: log P_B then contributes 0 and the backward
-    # term vanishes, which is exactly the "fixed uniform P_B" objective and is a
-    # valid GFlowNet. Returning 0.0 injected a constant log(1e-8) = -18.4 per
-    # transition instead. This matches compute_recursive_flow and both flow
-    # validators, which treat an unknown parent set as a unique parent.
+    # An empty parent set is read as "exactly one parent, so P_B = 1". That reading is
+    # right for the initial state (which has no parent and is never the target of a
+    # backward step) and for a state with one parent. For a state with several parents it
+    # is wrong: P_B = 1 does not sum to 1 over them, and the objective it defines
+    # converges to the path-count-weighted law n(x) R(x) / Σ n R instead of R(x) / Z.
+    # Enumerated on the 8-fragment molecular instance: Σ n(x) R(x) = 45.4131 against a
+    # true Σ R(x) = 28.4957, TV 0.1965 between the two laws. The fallback is kept because
+    # a domain that cannot name parents has nothing better to offer, and
+    # `validate_training_config` warns at training entry when it finds that case.
+    # (Returning 0.0 instead injected a constant log(1e-8) = -18.4 per transition.)
     #
     # Note what this case CANNOT do: with no parent set there is nothing to test
     # `source_state` against, so a non-parent gets 1.0 here too. That is why
@@ -508,7 +520,7 @@ function compute_backward_probability(policy::BackwardPolicy, target_state, sour
     # :no_parent_enumeration -- unverifiable, not satisfied.
     isempty(parents) && return 1.0
 
-    idx = Zygote.@ignore findfirst(p -> p == source_state, parents)
+    idx = ChainRulesCore.@ignore_derivatives findfirst(p -> p == source_state, parents)
 
     # A state that is not a parent of `target_state` gets exactly 0.0, the answer the
     # multi-parent case has always given (asserted in test/core/test_core_functions.jl:358).
@@ -524,15 +536,15 @@ function compute_backward_probability(policy::BackwardPolicy, target_state, sour
     # definition, not a shortcut.
     length(parents) == 1 && return 1.0
 
-    target_features = Zygote.@ignore state_to_features(target_state)
-    Zygote.@ignore begin
+    target_features = ChainRulesCore.@ignore_derivatives state_to_features(target_state)
+    ChainRulesCore.@ignore_derivatives begin
         validate_model_parameters(parameters, "backward policy parameters")
     end
 
     # One scalar logit per parent, then a softmax over them. Written without
     # mutation so it stays Zygote-differentiable.
     logits = map(parents) do p
-        joint = Zygote.@ignore vcat(target_features, state_to_features(p))
+        joint = ChainRulesCore.@ignore_derivatives vcat(target_features, state_to_features(p))
         first(safe_model_call(policy.model, joint, parameters, states)[1])
     end
 
@@ -542,16 +554,78 @@ function compute_backward_probability(policy::BackwardPolicy, target_state, sour
 end
 
 """
+    enumerated_parents(child, all_actions) -> Union{Vector, Nothing}
+
+Domain hook for the backward parent SET. Return the states `p` you know of from which an
+action of `all_actions` leads to `child` in one step, or `nothing` when the domain has no
+answer for `child` (the per-action `find_parent_for_action` query is then used instead).
+
+Every state returned must be a true parent: the callers use the list as is and do not
+re-check it. The list may be INCOMPLETE while it is being built -- `parent_enumeration_mode`
+says whether it is complete (`:exact`) or partial (`:discovered`). An empty list means "no
+parents are known", which the callers read as a single parent.
+
+This hook exists because the singular `find_parent_for_action` can name at most ONE parent
+per action, and a state can have several parents through the SAME action -- the fragment
+molecular domain does exactly that, and so does any domain whose action carries no
+coordinates of the state it came from. A domain answers here with a table built by a search
+over `is_applicable`/`apply_action`, or with a log of the transitions seen while sampling.
+
+The returned parents are deduplicated by `==` but NOT revalidated with
+`is_valid_backward_transition`, which would call `apply_action` once per applicable action
+per parent -- in the molecular domain an RDKit join each, for a table that `apply_action`
+itself built.
+"""
+enumerated_parents(child, all_actions) = nothing
+
+"""
+    record_transition(parent, child, action) -> Nothing
+
+Domain hook fired for every edge (parent --action--> child) a trajectory uses: by
+`sample_trajectory`, by `sample_mogfn_trajectory` as each action is taken, and by
+`compute_trajectory_loss` for the trajectories it is handed. The default is a no-op. A
+domain that discovers parents lazily overrides it to append the edge to the table that
+`enumerated_parents` serves; see the molecular fragment domain.
+"""
+record_transition(parent, child, action) = nothing
+
+"""
+    parent_enumeration_mode(model) -> Symbol
+
+What the domain can say about backward parents for `model`:
+
+  - `:exact`      -- `enumerated_parents` serves the complete parent set of every state;
+  - `:discovered` -- `enumerated_parents` serves the parents observed so far (a subset);
+  - `:none`       -- the domain names no parents; P_B falls back to 1;
+  - `:default`    -- the domain says nothing (no method is defined for its states).
+
+Dispatches on the type of the model's initial state, with the model's action list:
+`parent_enumeration_mode(model.initial_state, model.all_actions)`.
+
+`validate_training_config` reads this to decide whether the "names no parents" warning is
+true before printing it: with a lazily built table active, nothing has been observed yet at
+training entry, and the warning would fire on a run that is about to record its first edge.
+"""
+parent_enumeration_mode(model::GFlowNetModel) =
+    ChainRulesCore.@ignore_derivatives parent_enumeration_mode(model.initial_state, model.all_actions)
+parent_enumeration_mode(state, all_actions) = :default
+
+"""
     backward_parent_states(child, all_actions)
 
-Enumerate every state that can reach `child` in one forward action, using the
-`find_parent_for_action` hook each domain already provides. Duplicates are
-removed, since two different actions may induce the same parent.
+The known parents of `child`: every state from which an action of `all_actions` leads to
+`child` in one step. The `enumerated_parents` hook answers for domains that name the
+parent set directly; otherwise the per-action `find_parent_for_action` query is used, and
+each candidate is revalidated with `is_valid_backward_transition`. Duplicates are removed,
+since two different actions may induce the same parent.
 
-This is what makes `compute_backward_probability` normalisable: you cannot form a
-distribution over parents without knowing the parent set.
+The result may be incomplete when the domain discovers parents lazily; see
+`parent_enumeration_mode`. This is what makes `compute_backward_probability` normalisable:
+you cannot form a distribution over parents without knowing the parent set.
 """
 function backward_parent_states(child, all_actions)
+    hooked = ChainRulesCore.@ignore_derivatives _hooked_parent_states(child, all_actions)
+    hooked !== nothing && return hooked
     parents = Any[]
     for action in all_actions
         p = find_parent_for_action(child, action)
@@ -561,6 +635,162 @@ function backward_parent_states(child, all_actions)
         push!(parents, p)
     end
     return parents
+end
+
+# The hook's vector, deduplicated by ==, with NO per-parent re-validation: a
+# table built by apply_action is valid by construction, and re-checking it
+# costs one apply_action per applicable action per parent (an RDKit join in the
+# molecular domain). Discrete graph structure with no parameter dependence, so
+# the whole thing runs off the Zygote tape -- the push! below is exactly the
+# mutation Zygote refuses to differentiate.
+function _hooked_parent_states(child, all_actions)
+    hook = enumerated_parents(child, all_actions)
+    hook === nothing && return nothing
+    parents = Any[]
+    for p in hook
+        any(q -> q == p, parents) || push!(parents, p)
+    end
+    return parents
+end
+
+"""
+    enumerated_in_edges(child, all_actions) -> Union{Vector, Nothing}
+
+Domain hook for the incoming EDGES of `child`: every `(parent, action)` pair for which an
+action of `all_actions` takes `parent` to `child` in one step, or `nothing` when the domain
+has no answer. The pairs are used as they are, so a domain must not repeat one and must
+already have dropped the actions that are not in `all_actions`.
+
+The list may be incomplete as to PARENTS (`enumerated_parents` allows that too: a parent not
+named is simply not in the backward distribution). For a parent it does name it must be
+complete as to ACTIONS: where several actions take that parent to `child`, every one of them
+has to be listed, because the trajectory objectives sum the probabilities of exactly the
+actions listed. A domain that has parallel edges and records them one at a time must answer
+`nothing` for an edge it has not finished recording, so that `parallel_actions` falls back to
+`apply_action` there. The fragment domain records each sampled edge with its action and has no
+parallel edges (counted: 0 of 15,142 within three joins).
+
+Read by `parallel_actions`, which every trajectory-level objective needs per transition.
+Without this hook the answer is taken from `apply_action` itself, which is exact for every
+domain and costs one `apply_action` per applicable action of the parent: a domain where that
+is expensive (the fragment domain: an RDKit join each) answers here from the same table that
+`enumerated_parents` reads.
+"""
+enumerated_in_edges(child, all_actions) = nothing
+
+"""
+    parallel_actions(parent, child, all_actions) -> Vector{AbstractAction}
+
+Every action of `all_actions` that takes `parent` to `child` in one step: the parallel edges
+between the two states. Never empty for a transition that exists.
+
+One action wherever no two actions lead to the same state, which is the case in grid world,
+causal discovery and the fragment domain (counted: 0 of 130 edges on the 8-fragment
+instance, 0 of 15,142 on the full library within three joins). Lattice molecular design with
+`lattice_size = 2` has eight per element: `apply_action` records the element and never the
+position, so its eight `AddAtomAction`s all lead to the same state.
+
+# Why the objectives need this
+P_B is a distribution over parent STATES. A trajectory objective that reads the probability
+of the ACTION taken -- `log Z + sum log P_F(a|s) - log R - sum log P_B(s|s')` -- therefore asks
+every one of those eight trajectories to carry the whole flow of the transition, with the
+same backward factor for each. No policy can: the fixed point is lost, Z rises above the sum
+of the rewards, and the sampled law leans on the states that have parallel edges. MEASURED on
+that domain before the repair, with every other repair of this pass in place (same states and
+same rewards at both lattice sizes; exact law of the policy by dynamic programming, 1500
+iterations, batch 32, learning rate 0.005, seed 7; TV from R/Z over the atom-type counts):
+
+                              lattice_size 1    lattice_size 2      lattice_size 2, repaired
+  Trajectory Balance                   0.0009            0.3107                     0.0006
+  Detailed Balance, flow network       0.0016            0.0042                     0.0042
+  Detailed Balance, recursive flow     0.0000            0.1230                     0.0000
+  Flow Matching, flow network          0.0001            0.0134                     0.0001
+  Flow Matching, recursive flow        0.0000            0.3840                     0.0000
+  Sub-trajectory balance                throws           throws                    0.0047
+  flow(model, s0), untrained model       148            412,448                       148
+
+(the last at `lattice_size = 1`: 0.0017; Sub-trajectory balance threw before because its loss
+differentiated the features, not because of the parallel edges)
+
+and under Trajectory Balance the mass on four-atom molecules went from the target's 0.649 to
+0.959. After the repair every `lattice_size = 1` value is the same to four decimals, and the
+`lattice_size = 2` values are the `lattice_size = 1` ones (Trajectory Balance 0.0006 against
+0.0009, Detailed Balance on the flow network 0.0042 against 0.0016: the noise at the floor).
+
+With atoms only, every state of this domain has ONE parent, so `P_B` is 1 whether the backward
+policy is learned or uniform. With one bond allowed, at most three atoms, 24 of the 197 states
+have two, and at `lattice_size = 2` the two meet. The domain's uniform reward, 600 iterations,
+before the repair (the package as this pass found it: no parents named, so `P_B = 1` on the
+two-parent states as well) and after it:
+
+                                   before       after
+  Trajectory Balance                0.1813       0.0034
+  Trajectory Balance, learned P_B    0.1813       0.0019
+  Detailed Balance, flow network     0.0547       0.0014
+  Detailed Balance, recursive flow   0.1293       0.0012
+  Flow Matching, flow network        0.1837 *     0.0014
+  Flow Matching, recursive flow      0.1837 *     0.0007
+
+* no finite loss at all: the loss was identically 0 on a domain that names no parents, so
+`train_step!` returned `Inf` and the model never moved. Both tables:
+`test/theory/test_parallel_edges.jl` and `fixscripts/rea_parallel_edges.jl`,
+`fixscripts/rea_parallel_bonds.jl`.
+
+So the trajectory-level objectives read the forward probability of the TRANSITION,
+
+    P_F(child | parent) = sum over `parallel_actions(parent, child, all_actions)` of P_F(a | parent)
+
+which is what the state graph says, what `forward_transition_probability` and the detailed
+balance and flow matching losses already read, and what the sampled law depends on: two
+trajectories that differ only in which parallel action they took have the same states, and
+the law is over terminal states. With it the residual is the state-graph balance condition,
+whose fixed point is the right one: Z is the sum of the rewards and the sampled law is
+R(x) / Z. With one action per transition the sum is that action's probability, which is why
+the domains without parallel edges were already exact.
+"""
+function parallel_actions(parent, child, all_actions)
+    edges = ChainRulesCore.@ignore_derivatives enumerated_in_edges(child, all_actions)
+    if edges !== nothing
+        found = ChainRulesCore.@ignore_derivatives AbstractAction[a for (p, a) in edges if p == parent]
+        isempty(found) || return found
+    end
+    # No table answer, or this edge is not recorded yet: the definition.
+    return ChainRulesCore.@ignore_derivatives begin
+        applicable = get_applicable_actions(parent, all_actions)
+        AbstractAction[a for a in applicable if apply_action(a, parent) == child]
+    end
+end
+
+"""
+    transition_log_probability(log_probs, applicable_indices, all_actions, source, target;
+                               taken = 0)
+
+`log P_F(target | source)` from the per-action log-probabilities `log_probs`, which are
+indexed like `applicable_indices` (positions in `all_actions`): the sum over the actions that
+take `source` to `target` (see `parallel_actions`), in log space and differentiably. `taken`
+is the position, in the same indexing, of the action a trajectory actually took; it is always
+part of the sum, so a trajectory is never scored below its own probability.
+
+Returns `-Inf` when no applicable action takes `source` to `target`.
+"""
+function transition_log_probability(log_probs, applicable_indices, all_actions, source, target;
+                                    taken = 0)
+    pos = ChainRulesCore.@ignore_derivatives begin
+        p = Int[]
+        for a in parallel_actions(source, target, all_actions)
+            k = findfirst(==(a), all_actions)
+            j = k === nothing ? nothing : findfirst(==(k), applicable_indices)
+            j === nothing || push!(p, j)
+        end
+        taken > 0 && !(taken in p) && push!(p, taken)
+        sort!(p)
+        p
+    end
+    isempty(pos) && return oftype(float(log_probs[1]), -Inf)
+    length(pos) == 1 && return log_probs[pos[1]]
+    lp = log_probs[pos]
+    mx = maximum(lp)
+    return mx + log(sum(exp.(lp .- mx)))
 end
 
 """
@@ -611,11 +841,12 @@ still destructures.
 - `:source_state` -- `state` is the model's initial state, which has no parents by
   construction. Vacuously fine, and known to be fine.
 - `:no_parent_enumeration` -- the parent set is empty for a state that is not the source.
-  Either the domain does not implement `find_parent_for_action` (the default at
-  interface.jl:874 returns `nothing`, and only grid_world, causal_discovery and
-  molecular_generation override it) or `state` is unreachable. Either way there is no
-  parent set to sum over and the invariant is UNVERIFIABLE here, not satisfied. This
-  case previously returned `(true, 0.0, [])`, certifying domains it had never checked.
+  Either the domain names no parents (the default `find_parent_for_action` in
+  core/interface.jl returns `nothing`; grid world, causal discovery, active learning and
+  lattice molecular design override it, and the fragment domain answers through
+  `enumerated_parents`) or `state` is unreachable. Either way there is no parent set to
+  sum over and the invariant is UNVERIFIABLE here, not satisfied. This case previously
+  returned `(true, 0.0, [])`, certifying domains it had never checked.
 - `:no_backward_policy` -- nothing learned to check. `backward_transition_probability`
   then serves uniform-over-parents, which is normalised by construction.
 """
@@ -630,7 +861,7 @@ function validate_backward_policy_normalization(
     # checkable: for grid world's (3,3,true) the parent set is [(3,3,false)] and the
     # sum is exactly 1. The old skip returned `(true, 0.0, [])` for every terminal,
     # which is the silent-pass shape, not a check.
-    parent_states = Zygote.@ignore backward_parent_states(state, all_actions)
+    parent_states = ChainRulesCore.@ignore_derivatives backward_parent_states(state, all_actions)
 
     if isempty(parent_states)
         if state == model.initial_state
@@ -862,7 +1093,7 @@ This function is used by all policy computations to ensure numerical stability.
 """
 function safe_model_call(model, features, parameters, states)
     # Validate inputs (non-differentiable)
-    Zygote.@ignore begin
+    ChainRulesCore.@ignore_derivatives begin
         validate_neural_network_input(features, "model input features")
         if !isnothing(parameters)
             validate_model_parameters(parameters, "model parameters")
@@ -877,13 +1108,13 @@ function safe_model_call(model, features, parameters, states)
         outputs, new_states = model(features_f32, parameters, states)
 
         # Validate outputs (non-differentiable)
-        Zygote.@ignore validate_neural_network_output(outputs, "model outputs")
+        ChainRulesCore.@ignore_derivatives validate_neural_network_output(outputs, "model outputs")
 
         return outputs, new_states
 
     catch e
         # Enhanced error reporting (non-differentiable)
-        Zygote.@ignore begin
+        ChainRulesCore.@ignore_derivatives begin
             @error "Neural network forward pass failed" exception = e
             @error "Input shape: $(size(features_f32))"
             @error "Parameter keys: $(keys(parameters))"

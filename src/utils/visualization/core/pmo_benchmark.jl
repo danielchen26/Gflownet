@@ -52,23 +52,38 @@ struct PMOBenchmarkReport
 end
 
 """
-    run_pmo_task(task_name; budget=10000, hidden_dim=256, lr=0.001) → PMOResult
+    run_pmo_task(task_name; budget=10000, hidden_dim=256, learning_rate=0.001,
+                 batch_size=32, scorer=nothing) → PMOResult
 
 Run a single PMO benchmark task using GFlowNet.
 
-The GFlowNet is trained in benchmark_mode (oracle-only reward) until the
-oracle budget is exhausted. Budget-driven, NOT episode-driven.
+The GFlowNet is trained ON the oracle score until the oracle budget is exhausted, and scored by
+the same oracle. Budget-driven, NOT episode-driven: every molecule the model builds is scored
+once, repeats are free, and training stops when `budget` different molecules have been scored.
+
+`task_name` is a TDC oracle, loaded through `OracleBridge` (a model may be downloaded on first
+use). `scorer`, when given, replaces it: a function `scorer(smiles::Vector{String})` returning
+one `Float64` per SMILES, in the order given.
+
+# What the reward is
+The oracle score, as `preference_reward` of the preference-conditioned objective with one
+objective and preference `[1.0]`. It is not `reward(state::MolState)`: a plain model's loss
+reads that, the geometric mean of QED, SA, LogP and MW, which does not contain the oracle. The
+runner used to train a plain model that way -- it spent the budget on the oracle and optimised
+something else (measured in test/applications/molecular/test_pmo.jl).
 """
 function run_pmo_task(task_name::String;
                       budget::Int=10000,
                       hidden_dim::Int=256,
                       learning_rate::Float64=0.001,
-                      batch_size::Int=32)::PMOResult
+                      batch_size::Int=32,
+                      scorer=nothing)::PMOResult
     @info "PMO task: $task_name (budget=$budget)"
 
-    # Create oracle manager in benchmark_mode
+    # Create oracle manager in benchmark_mode. A `scorer` (see OracleConfig) stands in for the
+    # TDC oracle: nothing is downloaded and the bridge is not touched.
     oracle_mgr = OracleManager(
-        [OracleConfig(task_name, 1.0)],
+        [OracleConfig(task_name, 1.0, scorer)],
         budget,
         0,
         Dict{String,Dict{String,Float64}}(),
@@ -76,15 +91,23 @@ function run_pmo_task(task_name::String;
     )
 
     # Initialize oracle
-    OracleBridge.init_oracles!([task_name];
-        cache_dir=joinpath(@__DIR__, "..", "..", "..", "..", "data", "tdc_cache"))
+    if scorer === nothing
+        OracleBridge.init_oracles!([task_name];
+            cache_dir=joinpath(@__DIR__, "..", "..", "..", "..", "data", "tdc_cache"))
+    end
 
-    # Create single-objective GFlowNet (no MOGFN needed for single task)
-    model = create_molecular_gflownet(
+    # The reward has to BE the oracle score, and a plain model cannot be given one: its loss
+    # reads reward(state::MolState), the geometric mean of QED, SA, LogP and MW. The oracle
+    # enters an objective through `preference_reward` (train_step!), which the
+    # preference-conditioned objective accepts. So: one objective, preference [1.0], and
+    # R(x; w) = w[1] * oracle(x) -- for a single task that is trajectory balance on the oracle.
+    model = create_mogfn_molecular_gflownet(
         hidden_dim = hidden_dim,
         learning_rate = learning_rate,
-        partition_function_method = GFlowNet.LEARNABLE_ESTIMATION,
+        n_objectives = 1,
     )
+    preference = [1.0]
+    on_oracle(state, w) = lookup_score(oracle_mgr, state.smiles, task_name)
 
     # Training loop — budget-driven
     all_smiles = Set{String}()
@@ -96,7 +119,8 @@ function run_pmo_task(task_name::String;
     )
 
     training_config = GFlowNet.TrainingConfig(
-        objective = GFlowNet.TRAJECTORY_BALANCE,
+        objective = GFlowNet.MULTI_OBJECTIVE_TB,
+        mogfn_n_objectives = 1,
         n_iterations = budget,  # Will stop by budget, not iterations
         batch_size = batch_size,
         learning_rate = learning_rate,
@@ -112,8 +136,8 @@ function run_pmo_task(task_name::String;
     while !budget_exhausted(oracle_mgr)
         iteration += 1
 
-        # Sample trajectories
-        trajectories = [GFlowNet.sample_trajectory(model; config=sampling_config)
+        # Sample trajectories under the one preference, the same one they are trained under
+        trajectories = [GFlowNet.sample_mogfn_trajectory(model, preference; config=sampling_config)
                         for _ in 1:batch_size]
 
         # Collect terminal SMILES
@@ -134,9 +158,11 @@ function run_pmo_task(task_name::String;
         # Check budget after evaluation
         budget_exhausted(oracle_mgr) && break
 
-        # Train step
+        # Train step, on the oracle scores cached above: every terminal state of this batch was
+        # evaluated before the budget check, so none of them reads as the neutral 0.5.
         try
-            GFlowNet.train_step!(model, trajectories, training_config)
+            GFlowNet.train_step!(model, trajectories, training_config;
+                                 preference = preference, preference_reward = on_oracle)
         catch
             continue  # Skip failed steps
         end

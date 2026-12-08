@@ -72,10 +72,23 @@ export function MonitoringDashboard({ problemConfig, onRestart }: MonitoringDash
   const isTraining = trainingState?.is_training || false
   const isPaused = trainingState?.is_paused || false
 
+  // What the session actually trains, as the server reports it. The objective and the
+  // replay setting differ from the request only where `notices` says so: a
+  // preference-conditioned model (the molecule domain builds one whenever oracles are
+  // configured) trains as MULTI_OBJECTIVE_TB without the replay buffer. The panel used to
+  // show the request, so such a session was labelled with an objective it was not training.
+  const sessionObjective: string | undefined = trainingState?.objective
+  const requestedObjective: string | undefined = problemConfig?.training_objective
+  const objectiveChanged = sessionObjective !== undefined && requestedObjective !== undefined &&
+    sessionObjective !== requestedObjective
+  const sessionReplay: boolean | undefined = trainingState?.use_replay_buffer
+  const sessionNotices: string[] = Array.isArray(trainingState?.notices) ? trainingState.notices : []
+
   // Detect molecular domain
   const isMolecularDomain = problemConfig?.domain_type === 'molecule' || problemConfig?.domain === 'molecule'
-  // Detect MOGFN multi-objective mode
-  const isMOGFN = problemConfig?.training_objective === 'MULTI_OBJECTIVE_TB'
+  // Detect MOGFN multi-objective mode. The server knows whether the model is
+  // preference-conditioned; the request only knows what was asked for.
+  const isMOGFN = trainingState?.preference_conditioned ?? (requestedObjective === 'MULTI_OBJECTIVE_TB')
   const chartColors = useChartColors()
 
   // Fetch latest generated molecules for the live feed (molecular domain only)
@@ -183,7 +196,10 @@ export function MonitoringDashboard({ problemConfig, onRestart }: MonitoringDash
           )}
           {!layout.compact && (
             <span className="text-muted-foreground">
-              Objective: <span className="text-neon-purple">{problemConfig?.training_objective ?? '—'}</span>
+              Objective: <span className="text-neon-purple">{sessionObjective ?? requestedObjective ?? '—'}</span>
+              {objectiveChanged && (
+                <span className="text-muted-foreground/70"> (requested {requestedObjective})</span>
+              )}
             </span>
           )}
           <span className="text-muted-foreground">
@@ -199,6 +215,19 @@ export function MonitoringDashboard({ problemConfig, onRestart }: MonitoringDash
           </button>
         </div>
       </div>
+
+      {/* What the server changed about this session, or says about its domain: the objective
+          it trains, the replay buffer it switched off, and whether the domain's backward
+          probabilities are exact, recorded while sampling, or missing. */}
+      {sessionNotices.length > 0 && (
+        <div className={`border-b border-neon-cyan/20 bg-neon-cyan/5 ${layout.compact ? 'px-2 py-1' : 'px-4 py-2'}`}>
+          <ul className={`${layout.tinySize} text-neon-cyan space-y-0.5`}>
+            {sessionNotices.map((notice, i) => (
+              <li key={i}>• {notice}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Hyperparameter Config Panel (collapsible, editable) */}
       <AnimatePresence>
@@ -371,19 +400,19 @@ export function MonitoringDashboard({ problemConfig, onRestart }: MonitoringDash
                   </div>
 
                   {/* Reward Shaping Toggle */}
-                  <div className={`${layout.innerPad} bg-dark-bg/50 rounded-lg border ${editConfig.reward_shaping !== false ? 'border-neon-green/40' : 'border-dark-border/30'}`}>
+                  <div className={`${layout.innerPad} bg-dark-bg/50 rounded-lg border ${editConfig.reward_shaping === true ? 'border-neon-green/40' : 'border-dark-border/30'}`}>
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-1">
                         <Target className={`${layout.compact ? 'w-2.5 h-2.5' : 'w-3 h-3'} text-neon-green`} />
                         <span className={`${layout.labelSize} text-muted-foreground`}>Shaping</span>
                       </div>
-                      <input type="checkbox" checked={editConfig.reward_shaping !== false}
+                      <input type="checkbox" checked={editConfig.reward_shaping === true}
                         onChange={(e) => setEditConfig({ ...editConfig, reward_shaping: e.target.checked })}
                         className="w-3 h-3"
                       />
                     </div>
                     <span className={`${layout.tinySize} font-mono text-neon-green`}>
-                      {editConfig.reward_shaping !== false ? 'ON' : 'OFF'}
+                      {editConfig.reward_shaping === true ? 'ON' : 'OFF'}
                     </span>
                   </div>
                 </div>
@@ -430,8 +459,8 @@ export function MonitoringDashboard({ problemConfig, onRestart }: MonitoringDash
                   <span>Temp: <span className="font-mono">{(editConfig.temperature ?? 1.0).toFixed(1)}</span></span>
                   {!layout.compact && (
                     <>
-                      <span>Replay: <span className={`font-mono ${editConfig.use_replay_buffer ? 'text-cyan-400' : 'text-gray-500'}`}>{editConfig.use_replay_buffer ? 'ON' : 'OFF'}</span></span>
-                      <span>Shaping: <span className={`font-mono ${editConfig.reward_shaping !== false ? 'text-neon-green' : 'text-gray-500'}`}>{editConfig.reward_shaping !== false ? 'ON' : 'OFF'}</span></span>
+                      <span>Replay: <span className={`font-mono ${(sessionReplay ?? editConfig.use_replay_buffer) ? 'text-cyan-400' : 'text-gray-500'}`}>{(sessionReplay ?? editConfig.use_replay_buffer) ? 'ON' : 'OFF'}</span></span>
+                      <span>Shaping: <span className={`font-mono ${editConfig.reward_shaping === true ? 'text-neon-green' : 'text-gray-500'}`}>{editConfig.reward_shaping === true ? 'ON' : 'OFF'}</span></span>
                     </>
                   )}
                 </div>

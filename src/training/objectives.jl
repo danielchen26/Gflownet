@@ -75,31 +75,40 @@ end
     trajectory_balance_objective(model::GFlowNetModel, trajectories::Vector{Trajectory};
                                 config::ObjectiveConfig = ObjectiveConfig())::Float64
 
-Compute trajectory balance training objective for a batch of trajectories.
+Mean trajectory balance loss over a batch of trajectories.
 
 # Mathematical Foundation
-The trajectory balance objective minimizes the squared difference between
-the forward trajectory log-probability and the log-reward:
+Per trajectory, with the backward probabilities that [`trajectory_balance_loss`](@ref)
+uses (the backward policy's, or uniform over a state's parents when there is none):
 
-L_TB = 𝔼_{τ~π}[(log P_F(τ) + log Z(s₀) - log R(s_T))²]
+L_TB(τ) = (log Z(s₀) + Σᵢ log P_F(sᵢ₊₁|sᵢ) - log R(s_T) - Σᵢ log P_B(sᵢ|sᵢ₊₁))²
 
 where:
-- P_F(τ) = ∏ P_F(s'|s) is the forward trajectory probability
-- Z(s₀) is the flow from initial state
-- R(s_T) is the terminal reward
+- `P_F(τ) = ∏ P_F(s'|s)` is the forward trajectory probability
+- `Z(s₀)` is the flow from the initial state
+- `R(s_T)` is the terminal reward
+
+The return value is the mean of `L_TB(τ)` over the batch. Per trajectory it equals what
+`train_gflownet` trains on, `compute_single_trajectory_loss`, to within 1e-6.
 
 # Arguments
 - `model::GFlowNetModel`: Complete GFlowNet model
 - `trajectories::Vector{Trajectory}`: Batch of training trajectories
-- `config::ObjectiveConfig`: Training objective configuration
+- `config::ObjectiveConfig`: Accepted for a uniform signature; not read
 
 # Returns
-- `Float64`: Trajectory balance loss value
+- `Float64`: Mean trajectory balance loss
 
-# Mathematical Properties
-- Differentiable w.r.t. all model parameters
-- Unbiased estimator of true trajectory balance
-- Converges to flow conservation at optimum
+# What is skipped
+A trajectory whose loss cannot be computed, for instance one that does not end in a
+terminal state, is left out with a warning, and the mean is taken over the rest. The result
+is `0.0` when the batch is empty or no trajectory is left.
+
+# Differentiability
+`compute_gradients(m -> trajectory_balance_objective(m, trajectories), model)` returns the
+gradient with respect to the parameters, with an entry for `log_Z` on a model that has a
+learnable partition function. Central finite differences agree with it to below 1e-4 of
+the largest component.
 """
 function trajectory_balance_objective(model::GFlowNetModel, trajectories::Vector{Trajectory};
     config::ObjectiveConfig=ObjectiveConfig())::Float64
@@ -107,26 +116,35 @@ function trajectory_balance_objective(model::GFlowNetModel, trajectories::Vector
         return 0.0
     end
 
-    # Compute trajectory balance losses using functional approach (Zygote-safe)
-    function safe_loss(traj)
-        try
-            return trajectory_balance_loss(model, traj)
-        catch e
-            @warn "Failed to compute trajectory balance for trajectory: $e"
-            return nothing
+    # Which trajectories have a loss at all, and whether any is left, is decided outside
+    # the gradient. This was a try/catch around the loss inside a comprehension, then a
+    # filter over Union{Nothing,Float64}, then `@warn` in a branch that returns: the
+    # values were right, but asking Zygote for the gradient crashed the Julia 1.12.4
+    # compiler with signal 11. A logging macro in differentiated code was the trigger,
+    # measured by removing it and nothing else. The trajectories that pass are evaluated
+    # a second time, inside the gradient, in their original order.
+    with_loss = ChainRulesCore.@ignore_derivatives begin
+        usable = map(trajectories) do traj
+            try
+                trajectory_balance_loss(model, traj)
+                true
+            catch e
+                @warn "Failed to compute trajectory balance for trajectory: $e"
+                false
+            end
         end
+        kept = trajectories[usable]
+        isempty(kept) && @warn "No valid trajectory balance losses computed"
+        kept
     end
-
-    all_losses = [safe_loss(traj) for traj in trajectories]
-    losses = filter(!isnothing, all_losses)
-
-    if isempty(losses)
-        @warn "No valid trajectory balance losses computed"
-        return 0.0
-    end
+    isempty(with_loss) && return 0.0
 
     # Return mean loss
-    return mean(losses)
+    total_loss = 0.0
+    for traj in with_loss
+        total_loss += trajectory_balance_loss(model, traj)
+    end
+    return total_loss / length(with_loss)
 end
 
 
@@ -139,7 +157,7 @@ end
     detailed_balance_objective(model::GFlowNetModel, state_pairs::Vector{Tuple{S,S}};
                               config::ObjectiveConfig = ObjectiveConfig())::Float64 where {S<:AbstractState}
 
-Compute detailed balance training objective for state pairs.
+Mean detailed balance loss over a batch of state pairs.
 
 # Mathematical Foundation
 The detailed balance objective enforces flow conservation on each edge:
@@ -151,14 +169,32 @@ where (s,s') are connected state pairs in the DAG.
 # Arguments
 - `model::GFlowNetModel`: Model with backward policy
 - `state_pairs::Vector{Tuple{S,S}}`: Connected state pairs
-- `config::ObjectiveConfig`: Training configuration
+- `config::ObjectiveConfig`: Accepted for a uniform signature; not read
 
 # Returns
-- `Float64`: Detailed balance loss value
+- `Float64`: Mean detailed balance loss over the pairs
 
 # Requirements
 - Model must have backward policy
 - State pairs must be connected in the DAG
+
+# What is skipped
+A pair for which the loss cannot be computed, for instance one no action connects, is left
+out with a warning and the mean is taken over the rest. The result is `0.0` when the batch
+is empty or no pair is left.
+
+# Which flows
+`F` is `flow(model, s)`, the recursive flow of the model's current backward policy, not the
+learned flow estimator. The loss `train_gflownet` trains for `DETAILED_BALANCE` is a
+different formula, in `compute_trajectory_loss`: it uses the flow estimator for the flows
+and sets `F(x) = R(x)` at terminal states.
+
+# Differentiability
+`compute_gradients(m -> detailed_balance_objective(m, state_pairs), model)` holds the flows
+fixed. The gradient reaches the forward and backward policies and is zero for the flow
+estimator and `log_Z`. The flows themselves move with the backward policy, so the
+backward-policy entries are the gradient at the flows as they stand, not the full gradient
+of the value.
 """
 function detailed_balance_objective(model::GFlowNetModel, state_pairs::Vector{Tuple{S,S}};
     config::ObjectiveConfig=ObjectiveConfig())::Float64 where {S<:AbstractState}
@@ -181,7 +217,7 @@ end
     flow_matching_objective(model::GFlowNetModel, states::Vector{S};
                            config::ObjectiveConfig = ObjectiveConfig())::Float64 where {S<:AbstractState}
 
-Compute flow matching training objective for states.
+Mean flow matching loss over a batch of states.
 
 # Mathematical Foundation
 The flow matching objective enforces flow conservation via direct estimation:
@@ -193,14 +229,30 @@ where Z(s) is the direct flow estimate and the sum is recursive flow.
 # Arguments
 - `model::GFlowNetModel`: Model with flow estimator
 - `states::Vector{S}`: States to compute flow matching for
-- `config::ObjectiveConfig`: Training configuration
+- `config::ObjectiveConfig`: Accepted for a uniform signature; not read
 
 # Returns
-- `Float64`: Flow matching loss value
+- `Float64`: Mean flow matching loss over the states
 
 # Requirements
 - Model must have flow estimator
 - States should be non-terminal for meaningful loss
+
+# What is skipped
+Terminal states are left out without a warning, as they satisfy conservation by definition,
+and so is a state whose loss cannot be computed, with one. The result is `0.0` when the
+batch is empty or no state is left.
+
+# Which flows
+`F` is `flow(model, s)`, the recursive flow of the model's current backward policy, not the
+flow estimator. The loss `train_gflownet` trains for `FLOW_MATCHING` is a different
+formula, in `compute_trajectory_loss`: it compares log flows over a state's parents.
+
+# Differentiability
+`compute_gradients(m -> flow_matching_objective(m, states), model)` holds the flows fixed.
+The gradient reaches the forward policy and the flow estimator and is zero for the backward
+policy and `log_Z`. The flows are computed from the backward policy, so the value moves
+with it while the gradient does not say so.
 """
 function flow_matching_objective(model::GFlowNetModel, states::Vector{S};
     config::ObjectiveConfig=ObjectiveConfig())::Float64 where {S<:AbstractState}
@@ -247,6 +299,18 @@ where:
 
 # Returns
 - `Float64`: Combined weighted loss
+
+# Which components enter
+A component is included only when its weight is positive and its data is not empty, and
+detailed balance only on a model with a backward policy, flow matching only on a model
+with a flow estimator. `train_gflownet` does not train `COMBINED_OBJECTIVES`; this
+function is how that objective is evaluated.
+
+# Differentiability
+`compute_gradients(m -> combined_objective(m, trajectories, state_pairs, states; config),
+model)` works. Its trajectory balance, entropy and regularization parts have their full
+gradient. Its detailed balance and flow matching parts are taken with the recursive flows
+held fixed, as documented on those two functions.
 """
 function combined_objective(model::GFlowNetModel, trajectories::Vector{Trajectory},
     state_pairs::Vector{Tuple{S,S}}, states::Vector{S};
@@ -371,39 +435,51 @@ function policy_entropy_loss(model::GFlowNetModel, trajectories::Vector{Trajecto
         return 0.0
     end
 
-    total_entropy = 0.0
-    n_states = 0
-
-    for trajectory in trajectories
-        for state in trajectory.states
+    # Which states have an entropy term is decided outside the gradient: the try/catch
+    # and the logging macro around it, inside the loops, are what kept this function from
+    # having a gradient at all. Each state that passes is evaluated a second time, below,
+    # in its original order.
+    contributing = ChainRulesCore.@ignore_derivatives begin
+        kept = Tuple{Int,Int}[]
+        for (i, trajectory) in enumerate(trajectories), (j, state) in enumerate(trajectory.states)
             # Skip terminal states (no policy entropy)
-            if is_terminal_state(state)
-                continue
-            end
-
-            try
+            is_terminal_state(state) && continue
+            ok = try
                 # Get action probabilities
-                probs = forward_action_probabilities(
+                forward_action_probabilities(
                     model.forward_policy, state, model.all_actions,
                     model.parameters.forward, model.states.forward
                 )
-
-                # Compute entropy: -Σ p log p
-                entropy = 0.0
-                for p in probs
-                    if p > 0
-                        entropy -= p * log(p)
-                    end
-                end
-
-                total_entropy += entropy
-                n_states += 1
-
+                true
             catch e
                 @warn "Failed to compute entropy for state $state: $e"
-                continue
+                false
+            end
+            ok && push!(kept, (i, j))
+        end
+        kept
+    end
+    n_states = ChainRulesCore.@ignore_derivatives length(contributing)
+
+    total_entropy = 0.0
+
+    for (i, j) in contributing
+        state = trajectories[i].states[j]
+        # Get action probabilities
+        probs = forward_action_probabilities(
+            model.forward_policy, state, model.all_actions,
+            model.parameters.forward, model.states.forward
+        )
+
+        # Compute entropy: -Σ p log p
+        entropy = 0.0
+        for p in probs
+            if p > 0
+                entropy -= p * log(p)
             end
         end
+
+        total_entropy += entropy
     end
 
     # Return negative entropy (to minimize)
@@ -433,7 +509,9 @@ Unified interface for computing any training objective.
 - TRAJECTORY_BALANCE: trajectories::Vector{Trajectory}
 - DETAILED_BALANCE: state_pairs::Vector{Tuple{State,State}}
 - FLOW_MATCHING: states::Vector{State}
-- COMBINED_OBJECTIVE: trajectories, state_pairs, states
+- COMBINED_OBJECTIVES: trajectories, state_pairs, states
+
+The other `TrainingObjective` values have no loss here; `train_gflownet` handles them.
 """
 function compute_training_objective(objective, model::GFlowNetModel, data...;
     config::ObjectiveConfig=ObjectiveConfig())::Float64
@@ -460,7 +538,7 @@ function compute_training_objective(objective, model::GFlowNetModel, data...;
             throw(ArgumentError("Flow matching requires Vector{State} as first argument"))
         end
 
-    elseif objective == GFlowNet.COMBINED_OBJECTIVES_TRAINING
+    elseif objective == GFlowNet.COMBINED_OBJECTIVES
         if length(data) >= 3
             trajectories = data[1]
             state_pairs = data[2]
@@ -471,7 +549,13 @@ function compute_training_objective(objective, model::GFlowNetModel, data...;
         end
 
     else
-        throw(ArgumentError("Unknown training objective: $objective"))
+        # This branch used to compare with `GFlowNet.COMBINED_OBJECTIVES_TRAINING`, a name
+        # that exists nowhere, so every objective without a branch above raised UndefVarError
+        # instead of the ArgumentError written here.
+        throw(ArgumentError(
+            "compute_training_objective has no loss for $objective. It computes " *
+            "TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING and COMBINED_OBJECTIVES; " *
+            "the other objectives are reached through train_gflownet."))
     end
 end
 
@@ -494,20 +578,46 @@ Uses automatic differentiation via Zygote.jl for efficiency and accuracy.
 
 # Returns
 - Gradients w.r.t. model parameters in same structure as parameters
+
+# Example
+```julia
+grads = compute_gradients(m -> trajectory_balance_objective(m, trajectories), model)
+```
+
+The temporary model carries every field of `model` except `parameters`. `log_Z` is
+mirrored into `model.log_partition_function`, which is what `trajectory_balance_loss`
+reads, so the result has a `log_Z` entry for a model with a learnable partition function.
+`detailed_balance_objective` and `flow_matching_objective` hold the recursive flows
+`flow(model, s)` fixed: their gradients reach the policies and, for flow matching, the
+flow estimator. Those are not the losses `train_gflownet` trains on; its detailed balance
+and flow matching losses are in `compute_trajectory_loss` and use the learned flow
+estimator for the flows.
+
+# Requirements
+- `objective_fn` must return a scalar that depends on `model.parameters`. The objective
+  functions in this module do; `GFlowNet.compute_trajectory_loss(model, data,
+  model.parameters, config)` is the function the training loop itself differentiates.
 """
 function compute_gradients(objective_fn, model::GFlowNetModel)
     # Use Zygote to compute gradients w.r.t. parameters
     gradients = Zygote.gradient(model.parameters) do params
-        # Create temporary model with new parameters for gradient computation
+        # Create temporary model with new parameters for gradient computation.
+        # GFlowNetModel has a positional constructor only: the keyword form this used
+        # threw MethodError for every model, and it dropped the two preference-conditioned
+        # fields. log_Z is mirrored into the field because the field is Union{Nothing,Float64}
+        # while the parameter follows the network's eltype (validate_z_gradients does the same).
         temp_model = GFlowNetModel(
-            initial_state = model.initial_state,
-            all_actions = model.all_actions,
-            forward_policy = model.forward_policy,
-            backward_policy = model.backward_policy,
-            flow_estimator = model.flow_estimator,
-            parameters = params,
-            optimizer = model.optimizer,
-            states = model.states
+            model.initial_state,
+            model.all_actions,
+            model.forward_policy,
+            model.backward_policy,
+            model.flow_estimator,
+            haskey(params, :log_Z) ? Float64(params.log_Z) : model.log_partition_function,
+            params,
+            model.optimizer,
+            model.states,
+            model.preference_encoder,
+            model.z_network
         )
         objective_fn(temp_model)
     end

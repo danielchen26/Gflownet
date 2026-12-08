@@ -107,15 +107,14 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 
 def _place_fragment(frag_smarts):
+    # Every failure path returns ('', []). The empty string is the failure
+    # signal Julia reads (molecular_generation.jl apply_action). The previous
+    # version returned the SMARTS smiles together with dummy indices taken from
+    # the UN-reparseable mol on the `new_mol is None` path, so the caller could
+    # store a smiles whose attachment list described a different atom ordering.
     mol = Chem.MolFromSmarts(frag_smarts)
     if mol is None:
         return ('', [])
-
-    # Find dummy atom indices ([#0] or [*])
-    dummy_indices = []
-    for atom in mol.GetAtoms():
-        if atom.GetAtomicNum() == 0:
-            dummy_indices.append(atom.GetIdx())
 
     # Try to sanitize; SMARTS-derived mols may need special handling
     try:
@@ -131,7 +130,7 @@ def _place_fragment(frag_smarts):
     # Re-parse to find canonical dummy positions
     new_mol = Chem.MolFromSmiles(smiles)
     if new_mol is None:
-        return (smiles, dummy_indices)
+        return ('', [])
 
     new_dummy = []
     for atom in new_mol.GetAtoms():
@@ -141,24 +140,31 @@ def _place_fragment(frag_smarts):
     return (smiles, new_dummy)
 
 def _join_fragment(mol_smi, frag_smarts, attach_idx):
+    # attach_idx is an RDKit ATOM INDEX (0-based) of a dummy atom in mol_smi:
+    # MolState.attachment_points stores the values this function and
+    # _place_fragment return, and those are GetIdx() values. The previous
+    # version read it as a 0-based ORDINAL among the dummy atoms
+    # (dummy_count == attach_idx), which agrees with the atom index only when
+    # the first dummy sits at index 0. MEASURED (frag/step1_baseline.log, full
+    # library, 400 starter->join-1 and 15,200 join-1->join-2 sequences): the
+    # first dummy's atom index was 0 in all 15,600 attempts, so the ordinal
+    # reading never picked a different dummy here -- the defect is a latent
+    # contract mismatch, not a measured one. What IS measured: every failure
+    # path used to return (mol_smi, []), i.e. the UNCHANGED molecule with an
+    # emptied attachment list, and apply_action accepted it because the string
+    # was non-empty and valid: 780 of 15,600 joins (5.00%) produced such a
+    # phantom state. Failures now return ('', []) and Julia returns the state
+    # unchanged, which the sampler's self-loop filter catches.
     mol = Chem.MolFromSmiles(mol_smi)
     frag = Chem.MolFromSmarts(frag_smarts)
 
     if mol is None or frag is None:
-        return (mol_smi, [])
-
-    # Find the dummy atom at attach_idx in mol
-    mol_dummy_idx = None
-    dummy_count = 0
-    for atom in mol.GetAtoms():
-        if atom.GetAtomicNum() == 0:
-            if dummy_count == attach_idx:
-                mol_dummy_idx = atom.GetIdx()
-                break
-            dummy_count += 1
-
-    if mol_dummy_idx is None:
-        return (mol_smi, [])
+        return ('', [])
+    if attach_idx is None or attach_idx < 0 or attach_idx >= mol.GetNumAtoms():
+        return ('', [])
+    if mol.GetAtomWithIdx(attach_idx).GetAtomicNum() != 0:
+        return ('', [])
+    mol_dummy_idx = attach_idx
 
     # Find first dummy atom in fragment
     frag_dummy_idx = None
@@ -168,14 +174,14 @@ def _join_fragment(mol_smi, frag_smarts, attach_idx):
             break
 
     if frag_dummy_idx is None:
-        return (mol_smi, [])
+        return ('', [])
 
     # Get the neighbor of each dummy (the real atom it's bonded to)
     mol_dummy_atom = mol.GetAtomWithIdx(mol_dummy_idx)
     frag_dummy_atom = frag.GetAtomWithIdx(frag_dummy_idx)
 
     if len(mol_dummy_atom.GetNeighbors()) == 0 or len(frag_dummy_atom.GetNeighbors()) == 0:
-        return (mol_smi, [])
+        return ('', [])
 
     mol_neighbor = mol_dummy_atom.GetNeighbors()[0].GetIdx()
     frag_neighbor = frag_dummy_atom.GetNeighbors()[0].GetIdx()
@@ -200,12 +206,12 @@ def _join_fragment(mol_smi, frag_smarts, attach_idx):
         Chem.SanitizeMol(combo)
         new_smiles = Chem.MolToSmiles(combo)
     except Exception:
-        return (mol_smi, [])
+        return ('', [])
 
     # Find remaining dummy atoms (attachment points)
     new_mol = Chem.MolFromSmiles(new_smiles)
     if new_mol is None:
-        return (new_smiles, [])
+        return ('', [])
 
     new_dummies = []
     for atom in new_mol.GetAtoms():
@@ -433,7 +439,16 @@ function place_first_fragment(fragment_smiles::String)::Tuple{String, Vector{Int
     return (smiles, attachments)
 end
 
-"""Join a fragment to the molecule at the specified attachment point index."""
+"""
+    join_fragment(mol_smiles, frag_smiles, attach_idx) -> (String, Vector{Int})
+
+Join a fragment to `mol_smiles` at the dummy atom whose RDKit ATOM INDEX
+(0-based) is `attach_idx` -- the same values `place_first_fragment` and this
+function store in `MolState.attachment_points`. Returns ("", []) when the join
+fails for any reason (bad smiles, index out of range or not a dummy, RDKit
+sanitisation failure); the caller treats the empty string as failure and leaves
+the state unchanged.
+"""
 function join_fragment(mol_smiles::String, frag_smiles::String, attach_idx::Int)::Tuple{String, Vector{Int}}
     _ensure_init()
 
@@ -1016,10 +1031,13 @@ def _proxy_train(fingerprints, docking_scores, hidden_dims=(256, 128)):
     _proxy_scaler = StandardScaler()
     X_scaled = _proxy_scaler.fit_transform(X)
 
+    # Early stopping needs a validation slice. With validation_fraction = 0.1 scikit-learn 1.2.2
+    # raises AttributeError from fit() for ten samples or fewer (measured), so it is used only
+    # when there is enough data to spare a tenth.
     _proxy_model = MLPRegressor(
         hidden_layer_sizes=hidden_dims,
         max_iter=500,
-        early_stopping=True,
+        early_stopping=len(y) >= 20,
         validation_fraction=0.1,
         random_state=42,
     )
@@ -1030,11 +1048,16 @@ def _proxy_train(fingerprints, docking_scores, hidden_dims=(256, 128)):
     predictions = _proxy_model.predict(X_scaled)
     rmse = float(np.sqrt(np.mean((predictions - y) ** 2)))
 
+    # `best_loss_` exists as an attribute but is None unless early stopping recorded an
+    # improvement: measured None after every fit with early_stopping=True on scikit-learn 1.2.2.
+    # float(None) is what made this function throw at the very end of a completed training.
+    best_loss = getattr(_proxy_model, 'best_loss_', None)
+
     return {
         'r2_score': float(train_score),
         'rmse': rmse,
         'n_samples': len(y),
-        'best_loss': float(_proxy_model.best_loss_) if hasattr(_proxy_model, 'best_loss_') else None,
+        'best_loss': None if best_loss is None else float(best_loss),
     }
 """, main_mod.__dict__)
 
@@ -1201,7 +1224,15 @@ end
 """
     train_proxy!(fingerprints, docking_scores) → Dict
 
-Train the proxy docking model on (fingerprint, score) pairs.
+Train the proxy docking model on (fingerprint, score) pairs: a scikit-learn
+`MLPRegressor` on standardised fingerprints. Returns a `Dict` with `r2_score` and `rmse`,
+both read on the training set itself, and `n_samples`.
+
+It used to throw on every call, so `proxy_dock` never had a model and always answered the
+neutral 0.5: the Python side applied `float()` to scikit-learn's `best_loss_`, which is
+`None` after a fit with early stopping (measured on scikit-learn 1.2.2), and with
+`validation_fraction = 0.1` scikit-learn itself raised from `fit()` for ten samples or
+fewer. Early stopping is now used only from 20 samples.
 """
 function train_proxy!(fingerprints::Vector{Vector{Float32}},
                       docking_scores::Vector{Float64})::Dict
