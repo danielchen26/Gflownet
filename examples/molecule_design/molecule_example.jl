@@ -152,8 +152,7 @@ function run_molecule_example()
         batch_size=4,
         learning_rate=0.001,
         n_iterations=5,
-        validation_frequency=2,
-        early_stopping_patience=5
+        validation_frequency=2
     )
 
     println("Training configuration for molecular design:")

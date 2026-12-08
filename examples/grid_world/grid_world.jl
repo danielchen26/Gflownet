@@ -10,7 +10,11 @@ Key Features:
 - Demonstrates different grid world configurations
 - Shows proper training workflow with TrainingConfig
 - Includes comprehensive evaluation and analysis
+- Checks the sampler against the exact law and fails loudly when it is off
 - Follows GFlowNet best practices throughout
+
+The grid's reward table makes the target law computable: Z = 231.0 and the best cell
+(5,5) is drawn 50/231 = 21.65% of the time. The script asserts both.
 """
 
 using GFlowNet
@@ -28,6 +32,21 @@ catch
     println("📋 Note: Report generation not available - using basic output")
     false
 end
+
+# Training budget and evaluation size. Both were chosen by measurement; the README records
+# the numbers. A share near 0.22 has a binomial standard error of 0.041 at 100 draws and
+# 0.0075 at 3000, so the terminal law cannot be checked on a handful of samples.
+const N_ITERATIONS = 2000
+const BATCH_SIZE = 32
+const LEARNING_RATE = 0.003
+const N_EVALUATION = 3000
+
+# Exact targets for the reward table below. Every cell but (1,1) may terminate: the six
+# named cells sum to 200, five cells within two steps of the start are worth 1.0, and the
+# other thirteen get the exploration reward of 2.0.
+const OPTIMAL_REWARD = 50.0
+const TRUE_Z = 200.0 + 5 * 1.0 + 13 * 2.0       # 231.0
+const P_OPTIMAL = OPTIMAL_REWARD / TRUE_Z        # 0.2165: how often the best cell is drawn
 
 println("🎯 Grid World GFlowNet Example - Core Package Demo")
 println("="^60)
@@ -47,21 +66,26 @@ println("   📦 Using create_grid_world_gflownet() from GFlowNet.jl...")
 # Set random seed for reproducibility
 Random.seed!(42)
 
-# Create the model with challenging reward structure and all actions
+# Create the model with a challenging reward structure.
+#
+# Right / Up / Terminate only, the default. With allow_all_moves=true the grid has cycles,
+# and the Trajectory-Balance target on a cyclic grid is the reversal of a uniform-over-
+# parents backward walk. On this grid that walk takes 78 steps on average (terminate step
+# included) and 27% of the target trajectories are longer than the sampler's 100-step cap,
+# so training slows as the trajectories lengthen and the cap truncates the target itself.
+# (1,1) may not terminate, so it carries no reward entry.
 model = create_grid_world_gflownet(
     grid_size=5,
     reward_positions=Dict(
-        (5, 5) => 50.0,  # Corner - highest reward (requires optimal navigation)
-        (1, 5) => 40.0,  # Top-left corner (requires left movement)
-        (5, 1) => 40.0,  # Bottom-right corner (requires down movement)
+        (5, 5) => 50.0,  # Far corner - highest reward (8 moves from the start)
+        (1, 5) => 40.0,  # Top-left corner
+        (5, 1) => 40.0,  # Bottom-right corner
         (3, 3) => 30.0,  # Center - good intermediate reward
         (2, 4) => 20.0,  # Intermediate positions
-        (4, 2) => 20.0,
-        (1, 1) => 5.0    # Starting position - low reward to encourage exploration
+        (4, 2) => 20.0
     ),
-    allow_all_moves=true,   # All 5 actions: enables optimal exploration with acyclic control
     hidden_dim=64,
-    learning_rate=0.01
+    learning_rate=LEARNING_RATE
 )
 
 println("   ✅ Grid world model created successfully!")
@@ -87,15 +111,27 @@ println("      - Complete exploration: $(space_analysis.exploration_complete)")
 println("\n2️⃣ Training the GFlowNet Model")
 println("="^50)
 
-# Create training configuration using core package
+# Create training configuration using core package.
+#
+# LEARNABLE_ESTIMATION matches the model (it is the model's default too). With Z pinned
+# to 1 the trajectory-balance residual cannot reach zero on rewards that do not sum to 1.
+# The two tuned settings were compared over 12 seeds each at this budget, 2000 iterations
+# and batch 32, evaluating 3000 draws:
+#   - Replay buffer. Without it one run stopped short (Z = 208.6, 9.7% below the exact
+#     231, which the Z assertion below rejects) and the other 11 matched the runs with it.
+#     With it all 12 ended with Z within 0.3% of 231.
+#   - Learning rate. 0.01 also passes the assertions on 12 of 12 seeds, but the whole
+#     law is less accurate: TV distance from the exact law 0.023-0.081, against
+#     0.020-0.042 at 0.003.
+# validation_frequency only sets how often the verbose training loop prints progress.
 config = TrainingConfig(
     objective=TRAJECTORY_BALANCE,
-    partition_function_method=SIMPLE_ESTIMATION,
-    n_iterations=50,
-    batch_size=16,
-    learning_rate=0.01,
-    validation_frequency=10,
-    early_stopping_patience=20
+    partition_function_method=LEARNABLE_ESTIMATION,
+    n_iterations=N_ITERATIONS,
+    batch_size=BATCH_SIZE,
+    learning_rate=LEARNING_RATE,
+    use_replay_buffer=true,
+    validation_frequency=500
 )
 
 println("   ⚙️  Training configuration:")
@@ -103,6 +139,7 @@ println("      - Objective: $(config.objective)")
 println("      - Iterations: $(config.n_iterations)")
 println("      - Batch size: $(config.batch_size)")
 println("      - Learning rate: $(config.learning_rate)")
+println("      - Replay buffer: $(config.use_replay_buffer)")
 
 # Train using core package function
 println("   🚀 Starting training...")
@@ -131,18 +168,15 @@ println("      - Avg gradient norm: $(round(mean(training_history[:gradient_norm
 println("\n3️⃣ Evaluating Model Performance")
 println("="^50)
 
-# Sample trajectories with acyclic control for optimal performance
-n_trajectories = 100
-println("   🎯 Sampling $n_trajectories trajectories with acyclic control...")
-
-# Use acyclic control to prevent cycles while maintaining exploration
-acyclic_config = create_default_sampling_config(acyclic_rate=0.8)
-println("   🔧 Using acyclic_rate = 0.8 (80% cycle prevention)")
+# Draw from the trained policy itself: the check below is on the terminal law, so the
+# sampler has to be the one that was trained.
+n_trajectories = N_EVALUATION
+println("   🎯 Sampling $n_trajectories trajectories from the trained policy...")
 
 trajectories = []
 for i in 1:n_trajectories
     try
-        traj = sample_trajectory(model; config=acyclic_config)
+        traj = sample_trajectory(model)
         push!(trajectories, traj)
     catch e
         println("   ⚠️  Trajectory $i failed: $e")
@@ -156,24 +190,14 @@ analyze_grid_world_results(trajectories, 5)
 global main_trajectories = trajectories
 global main_rewards = [reward(traj.states[end]) for traj in trajectories]
 
-# This model is built with partition_function_method=SIMPLE_ESTIMATION, which pins
-# log Z = 0 i.e. Z = 1 (src/training/losses.jl: "SIMPLE_ESTIMATION: Z = 1, so
-# log Z = 0"). With rewards up to 50 the trajectory-balance residual
-# (log P(tau) - log R)^2 cannot reach 0, and measured on comparable SIMPLE_ESTIMATION
-# runs the loss RISES over training (28.021 -> 36.939). A loss-decrease assertion
-# would therefore be asserting something false. What must hold is that training pulls
-# the sampler toward the high-reward cells, so that is asserted.
-let untrained = create_grid_world_gflownet(
-        grid_size=5,
-        reward_positions=Dict(
-            (5, 5) => 50.0, (1, 5) => 40.0, (5, 1) => 40.0, (3, 3) => 30.0,
-            (2, 4) => 20.0, (4, 2) => 20.0, (1, 1) => 5.0
-        ),
-        allow_all_moves=true, hidden_dim=64, learning_rate=0.01)
-    untrained_rewards = [reward(sample_trajectory(untrained; config=acyclic_config).states[end])
-                         for _ in 1:n_trajectories]
-    assert_beats_untrained(main_rewards, untrained_rewards, "grid world sampler"; min_gain=1.15)
-end
+# What a GFlowNet must do on this grid, against exact targets: the learned Z is the total
+# reward over every cell that may terminate, and each cell is drawn in proportion to its
+# reward. The best cell (5,5) is therefore drawn P_OPTIMAL of the time, not every time.
+assert_relative_error_below(exp(Float64(model.parameters.log_Z)), TRUE_Z,
+                            "learned Z"; max_rel_error=0.05)
+optimal_share = count(r -> r >= OPTIMAL_REWARD, main_rewards) / length(main_rewards)
+assert_share_in_band(optimal_share, P_OPTIMAL, "optimal-state share";
+                     band=0.05, n_samples=length(main_rewards))
 
 # =============================================================================
 # 4. Demonstrate Different Configurations
@@ -222,6 +246,7 @@ for (name, params, description) in configurations
         )
 
         test_history = train_gflownet(test_model, test_config; verbose=false)
+        assert_finite_iterations(test_history, test_config.n_iterations, "$name model")
 
         # Quick evaluation with acyclic control
         test_config = create_default_sampling_config(acyclic_rate=0.8)
@@ -331,7 +356,9 @@ Optimal Reward Trajectories (≥50): $(count(r -> r >= 50.0, main_rewards))
 
 === Key Success Metrics ===
 ✅ State Space: Successful ($state_count states discovered)
-✅ Training: Converged in $successful_iterations iterations
+✅ Training: $successful_iterations/$(config.n_iterations) iterations produced a finite loss
+✅ Partition Function: Learned Z = $(round(exp(Float64(model.parameters.log_Z)), digits=1)) against the exact $TRUE_Z
+✅ Proportional Sampling: Best cell drawn in $(round(100 * optimal_share, digits=1))% of draws (exact value $(round(100 * P_OPTIMAL, digits=1))%)
 ✅ High Reward Discovery: Found maximum reward of $(maximum(main_rewards))
 ✅ Exploration: $(length(unique([(s.x, s.y) for traj in main_trajectories for s in [traj.states[end]]]))) unique end positions
 """)
@@ -352,29 +379,31 @@ println("""
    📚 Key Takeaways - Optimized GFlowNet.jl Usage:
 
    1️⃣ Optimal Model Creation:
-      model = create_grid_world_gflownet(grid_size=5, allow_all_moves=true)
+      model = create_grid_world_gflownet(grid_size=5, hidden_dim=64)
 
    2️⃣ Strategic Rewards:
       model = create_grid_world_gflownet(
-          reward_positions=Dict((5,5)=>50.0, (1,5)=>40.0, (5,1)=>40.0),
-          allow_all_moves=true
+          reward_positions=Dict((5,5)=>50.0, (1,5)=>40.0, (5,1)=>40.0)
       )
 
    3️⃣ Training:
-      config = TrainingConfig(n_iterations=50, batch_size=16)
+      config = TrainingConfig(
+          objective=TRAJECTORY_BALANCE,
+          partition_function_method=LEARNABLE_ESTIMATION,
+          n_iterations=2000, batch_size=32, learning_rate=0.003,
+          use_replay_buffer=true
+      )
       history = train_gflownet(model, config; verbose=true)
 
-   4️⃣ Acyclic Sampling (Optimal):
-      config = create_default_sampling_config(acyclic_rate=0.8)
-      trajectories = [sample_trajectory(model; config=config) for _ in 1:100]
+   4️⃣ Sampling from the trained policy:
+      trajectories = [sample_trajectory(model) for _ in 1:3000]
 
    5️⃣ Analysis:
       analyze_grid_world_results(trajectories, grid_size)
 
-   ✨ All 5 actions enabled for optimal exploration!
-   ✨ Acyclic control prevents wasted cycles!
-   ✨ High-reward policies through smart navigation!
-   ✨ Best of both worlds: exploration + efficiency!
+   ✨ Right / Up moves keep the state graph a DAG, which is what Trajectory Balance is stated for!
+   ✨ Learnable Z: the learned partition function equals the total reward, 231.0!
+   ✨ Terminal states are drawn in proportion to their reward, so the best cell comes up about 1 time in 5!
 """)
 
 println("\n🎯 Grid World Example Completed Successfully!")

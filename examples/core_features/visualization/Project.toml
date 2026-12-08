@@ -6,8 +6,17 @@ JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
 # this environment, but it was never declared here.
 GFlowNet = "2d7ca041-c8ad-46e9-a25d-4e8f55c0c8f5"
 
+# GFlowNet is not registered, so this environment has to be told where to find
+# it. A relative `path` (resolved against this file's directory) is
+# checkout-location independent, unlike the absolute dev path that Pkg bakes
+# into a Manifest.toml -- and `examples/**/Manifest.toml` is deliberately
+# untracked, because a manifest resolved on one Julia version cannot be
+# instantiated on another. `[sources]` requires Julia >= 1.11.
+[sources]
+GFlowNet = {path = "../../.."}
+
 [compat]
 Oxygen = "1.5"
 HTTP = "1"
 JSON3 = "1"
-julia = "1.9"
+julia = "1.11"

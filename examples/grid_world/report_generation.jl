@@ -149,9 +149,10 @@ function analyze_performance(eval_trajectories, eval_rewards)
     max_reward = maximum(eval_rewards)
     min_reward = minimum(eval_rewards)
 
-    # Performance thresholds
+    # Reward thresholds. "Optimal" is reserved for the best cell (OPTIMAL_REWARD) throughout
+    # the report, so the three best cells are the "top" band.
     high_reward_count = count(r -> r >= 20.0, eval_rewards)
-    optimal_reward_count = count(r -> r >= 40.0, eval_rewards)
+    top_reward_count = count(r -> r >= 40.0, eval_rewards)
 
     # Exploration metrics
     final_positions = [(traj.states[end].x, traj.states[end].y) for traj in eval_trajectories if !isempty(traj.states)]
@@ -179,7 +180,7 @@ function analyze_performance(eval_trajectories, eval_rewards)
         max_reward = max_reward,
         min_reward = min_reward,
         high_reward_count = high_reward_count,
-        optimal_reward_count = optimal_reward_count,
+        top_reward_count = top_reward_count,
         success_rate = success_rate,
         unique_positions = unique_positions,
         performance_level = performance_level
@@ -191,21 +192,28 @@ function analyze_proportional_sampling(eval_rewards)
         return (valid=false, message="No reward data available")
     end
 
-    # Count optimal trajectories (assuming 50.0 is max reward)
-    optimal_count = count(r -> r >= 50.0, eval_rewards)
+    # Count trajectories ending on the best cell
+    optimal_count = count(r -> r >= OPTIMAL_REWARD, eval_rewards)
     optimal_rate = optimal_count / length(eval_rewards)
 
-    # Expected rate for proportional sampling (approximately 20-25%)
-    expected_rate_min = 0.18
-    expected_rate_max = 0.28
+    # Under proportional sampling the best cell is drawn P_OPTIMAL of the time (exact
+    # value for this reward table, defined next to it in grid_world.jl). The band is ±0.05
+    # around that value: it covers the spread of a converged run (optimal share 0.208-0.234
+    # over 12 seeds at the configuration this example ships with, and 0.196-0.238 over 12
+    # without the replay buffer) and the binomial noise at 3000 samples (standard error
+    # 0.0075), and it excludes the failure modes: 0% once the corner has been dropped from
+    # the policy, 2-3% for the 50-iteration run this example used to ship with. With only
+    # 100 samples the standard error is 0.041, too wide to check any band.
+    expected_rate = P_OPTIMAL
+    expected_band = 0.05
 
-    is_correct = expected_rate_min <= optimal_rate <= expected_rate_max
+    is_correct = abs(optimal_rate - expected_rate) <= expected_band
 
     return (
         valid = true,
         optimal_count = optimal_count,
         optimal_rate = optimal_rate,
-        expected_range = (expected_rate_min, expected_rate_max),
+        expected_range = (expected_rate - expected_band, expected_rate + expected_band),
         is_correct = is_correct,
         behavior = is_correct ? "Correct proportional sampling" : "May need adjustment"
     )
@@ -330,7 +338,9 @@ function create_grid_trajectory_plot(eval_trajectories, filepath)
         size=(900, 900), dpi=300,
         fontfamily="Arial",
         legendfontsize=10, legendfontcolor=:white,
-        legend=:bottomleft, legendtitle="", legendtitlefontsize=0,
+        # Outside the grid: every corner of it holds one of the top-reward cells, and an
+        # inside legend covers the start point at (1,1) and the note along the bottom.
+        legend=:outerbottom,
         margin=5Plots.mm
     )
 
@@ -448,8 +458,9 @@ function create_grid_trajectory_plot(eval_trajectories, filepath)
         end
     end
 
-    # Add visit frequency indicator in legend
-    scatter!(p, [0.5], [0.5],  # Outside visible area
+    # Add visit frequency indicator in legend. A point at NaN is never drawn, so the entry
+    # gets a handle without leaving a marker in the corner of the grid.
+    scatter!(p, [NaN], [NaN],
         marker=:circle, markersize=15, alpha=0.6,
         color=:lightblue, markerstrokewidth=1,
         markerstrokecolor=:steelblue, label="Visit Frequency")
@@ -474,24 +485,7 @@ function create_grid_trajectory_plot(eval_trajectories, filepath)
 end
 
 function create_reward_distribution_plot(eval_rewards, filepath)
-    # Professional dark theme reward analysis
-    p = plot(
-        size=(900, 700), dpi=300,
-        title="GFlowNet Reward Distribution & Performance Analysis",
-        titlefontsize=18, titlefontcolor=:white,
-        xlabel="Reward Value", ylabel="Frequency (Count)",
-        xlims=(-2, 55), ylims=(0, maximum(fit(Histogram, eval_rewards, 0:5:55).weights) * 1.15),
-        background_color=:gray10, plot_bgcolor=:gray10,
-        fontfamily="Arial",
-        guidefontsize=14, guidefontcolor=:white,
-        tickfontsize=11, tickfontcolor=:lightgray,
-        legendfontsize=12, legendfontcolor=:white,
-        legend=:topright, legendtitle="Distribution Analysis",
-        margin=5Plots.mm,
-        grid=true, gridwidth=1, gridcolor=:gray30, gridalpha=0.3
-    )
-
-    # Create elegant histogram with manual binning
+    # Manual histogram. Its counts drive both the bars below and the y-axis range.
     bins = 0:5:55
     hist_counts = zeros(Int, length(bins)-1)
     for reward in eval_rewards
@@ -503,6 +497,26 @@ function create_reward_distribution_plot(eval_rewards, filepath)
         end
     end
 
+    # Professional dark theme reward analysis
+    p = plot(
+        size=(900, 700), dpi=300,
+        title="GFlowNet Reward Distribution & Performance Analysis",
+        titlefontsize=18, titlefontcolor=:white,
+        xlabel="Reward Value", ylabel="Frequency (Count)",
+        xlims=(-2, 55), ylims=(0, max(1, maximum(hist_counts)) * 1.15),
+        background_color=:gray10, plot_bgcolor=:gray10,
+        fontfamily="Arial",
+        guidefontsize=14, guidefontcolor=:white,
+        tickfontsize=11, tickfontcolor=:lightgray,
+        legendfontsize=12, legendfontcolor=:white,
+        # Below the axes: inside, the legend covers the top of the tallest bar (reward 40,
+        # the two 40-cells together) and of the mean and median lines.
+        legend=:outerbottom, legendtitle="Distribution Analysis",
+        margin=5Plots.mm,
+        grid=true, gridwidth=1, gridcolor=:gray30, gridalpha=0.3
+    )
+
+    # Create elegant histogram
     bin_centers = [bins[i] + 2.5 for i in 1:length(bins)-1]
 
     bar!(p, bin_centers, hist_counts,
@@ -516,33 +530,35 @@ function create_reward_distribution_plot(eval_rewards, filepath)
         color=:cyan, linewidth=0,
         label="")
 
-    # Performance zone highlighting
-    vspan!(p, [40, 55], alpha=0.15, color=:gold, label="🏆 Optimal Zone (≥40)")
-    vspan!(p, [20, 40], alpha=0.15, color=:orange, label="⭐ High Zone (20-40)")
-    vspan!(p, [0, 20], alpha=0.15, color=:lightcoral, label="📍 Standard Zone (<20)")
+    # Performance zone highlighting. "Optimal" is reserved for the best cell (reward 50)
+    # everywhere in this report, so the band holding the three best cells is the top zone.
+    # Labels carry no emoji: the GR font has no glyphs for them and draws empty boxes.
+    vspan!(p, [40, 55], alpha=0.15, color=:gold, label="Top Zone (≥40)")
+    vspan!(p, [20, 40], alpha=0.15, color=:orange, label="High Zone (20-40)")
+    vspan!(p, [0, 20], alpha=0.15, color=:lightcoral, label="Standard Zone (<20)")
 
     # Statistical markers with elegant styling
     mean_val = mean(eval_rewards)
     vline!(p, [mean_val], linewidth=4, color=:yellow, linestyle=:dash,
-           label="📊 Mean: $(@sprintf("%.1f", mean_val))", alpha=0.9)
+           label="Mean: $(@sprintf("%.1f", mean_val))", alpha=0.9)
 
     median_val = median(eval_rewards)
     vline!(p, [median_val], linewidth=3, color=:lime, linestyle=:dot,
-           label="📈 Median: $(@sprintf("%.1f", median_val))", alpha=0.9)
+           label="Median: $(@sprintf("%.1f", median_val))", alpha=0.9)
 
     # Performance statistics annotations
     high_count = count(r -> r >= 20.0, eval_rewards)
-    optimal_count = count(r -> r >= 40.0, eval_rewards)
+    top_count = count(r -> r >= 40.0, eval_rewards)
     total_count = length(eval_rewards)
 
-    # Add performance summary box
+    # Add performance summary box (top left, above the short low-reward bar)
     max_count = maximum(hist_counts)
-    annotate!(p, 35, max_count * 0.85,
+    annotate!(p, 0.5, max_count * 0.97,
               text("Performance Summary\n" *
-                   "High Reward: $(high_count)/$(total_count) ($(@sprintf("%.1f", high_count/total_count*100))%)\n" *
-                   "Optimal: $(optimal_count)/$(total_count) ($(@sprintf("%.1f", optimal_count/total_count*100))%)\n" *
+                   "Reward ≥ 20: $(high_count)/$(total_count) ($(@sprintf("%.1f", high_count/total_count*100))%)\n" *
+                   "Reward ≥ 40: $(top_count)/$(total_count) ($(@sprintf("%.1f", top_count/total_count*100))%)\n" *
                    "Mean ± Std: $(@sprintf("%.1f", mean_val)) ± $(@sprintf("%.1f", std(eval_rewards)))",
-                   11, :white, :left, "Arial"))
+                   11, :white, :left, :top, "Arial"))
 
     savefig(p, filepath)
 end
@@ -567,27 +583,37 @@ function create_training_progress_plot(training_history, filepath)
         return
     end
 
+    # A log axis is only valid for positive data. The recorded Trajectory-Balance loss is
+    # signed (it carries the entropy term) and crosses zero once the run converges -- 1064
+    # of 2000 values were <= 0 in one run -- so the scale follows the data. Non-positive
+    # values on a log axis wreck this figure and leave the GR backend unable to lay out the
+    # next plot ("total_plotarea_horizontal > 0mm").
+    log_scale = all(>(0), losses)
+
     # Professional dark theme training visualization
     p = plot(
         size=(900, 700), dpi=300,
         title="GFlowNet Training Dynamics & Convergence Analysis",
         titlefontsize=18, titlefontcolor=:white,
-        xlabel="Training Iteration", ylabel="Loss Value (Log Scale)",
+        xlabel="Training Iteration", ylabel=log_scale ? "Loss Value (Log Scale)" : "Loss Value",
         background_color=:gray10, plot_bgcolor=:gray10,
-        yscale=:log10,
+        yscale=log_scale ? :log10 : :identity,
         fontfamily="Arial",
         guidefontsize=14, guidefontcolor=:white,
         tickfontsize=11, tickfontcolor=:lightgray,
         legendfontsize=12, legendfontcolor=:white,
-        legend=:topright, legendtitle="Training Metrics",
+        # Below the axes: inside, the six-entry legend collides with the summary box on a
+        # log axis, where the box spans most of a decade in height.
+        legend=:outerbottom, legendtitle="Training Metrics",
         margin=5Plots.mm,
         grid=true, gridwidth=1, gridcolor=:gray30, gridalpha=0.4
     )
 
-    # Main training loss curve with gradient effect
+    # Main training loss curve with gradient effect. Figure labels carry no emoji: the GR
+    # font has no glyphs for them and draws empty boxes.
     plot!(p, 1:length(losses), losses,
         linewidth=4, color=:orange, alpha=0.9,
-        label="📉 Training Loss")
+        label="Training Loss")
 
     # Add subtle shadow effect
     plot!(p, 1:length(losses), losses,
@@ -601,7 +627,7 @@ function create_training_progress_plot(training_history, filepath)
         short_avg = [mean(losses[max(1, i-short_window):i]) for i in short_window:length(losses)]
         plot!(p, short_window:length(losses), short_avg,
             linewidth=3, color=:cyan, alpha=0.8,
-            label="📊 Short-term Trend")
+            label="Short-term Trend")
 
         # Long-term moving average
         if length(losses) > 20
@@ -609,7 +635,7 @@ function create_training_progress_plot(training_history, filepath)
             long_avg = [mean(losses[max(1, i-long_window):i]) for i in long_window:length(losses)]
             plot!(p, long_window:length(losses), long_avg,
                 linewidth=2, color=:lime, alpha=0.7,
-                label="📈 Long-term Trend")
+                label="Long-term Trend")
         end
     end
 
@@ -623,39 +649,48 @@ function create_training_progress_plot(training_history, filepath)
     scatter!(p, [1], [initial_loss],
         marker=:circle, markersize=8, color=:red,
         markerstrokewidth=2, markerstrokecolor=:white,
-        label="🚀 Start", alpha=0.9)
+        label="Start", alpha=0.9)
 
     scatter!(p, [length(losses)], [final_loss],
         marker=:diamond, markersize=10, color=:gold,
         markerstrokewidth=2, markerstrokecolor=:white,
-        label="🏁 Final", alpha=0.9)
+        label="Final", alpha=0.9)
 
     scatter!(p, [min_loss_iter], [min_loss],
         marker=:star5, markersize=12, color=:lime,
         markerstrokewidth=2, markerstrokecolor=:darkgreen,
-        label="⭐ Best", alpha=0.9)
+        label="Lowest", alpha=0.9)
 
-    # Performance statistics box
-    improvement = (initial_loss - final_loss) / initial_loss * 100
-    convergence_rate = abs(final_loss - min_loss) / min_loss * 100
+    # Performance statistics box. The recorded loss can be signed (Trajectory Balance adds
+    # an entropy bonus to the residual), so the lowest value is reported as that, not as
+    # "best"; the distance to it is a difference, not a ratio; and the improvement is only
+    # stated when the opening loss is positive.
+    improvement = initial_loss > 0 ? (initial_loss - final_loss) / initial_loss * 100 : NaN
+    gap_to_lowest = final_loss - min_loss
 
     annotate!(p, length(losses) * 0.7, initial_loss * 0.5,
               text("Training Summary\n" *
                    "Initial Loss: $(@sprintf("%.1f", initial_loss))\n" *
-                   "Final Loss: $(@sprintf("%.1f", final_loss))\n" *
-                   "Best Loss: $(@sprintf("%.1f", min_loss))\n" *
-                   "Improvement: $(@sprintf("%.1f", improvement))%\n" *
-                   "Convergence: $(@sprintf("%.1f", convergence_rate))% from best",
+                   "Final Loss: $(@sprintf("%.3g", final_loss))\n" *
+                   "Lowest Loss: $(@sprintf("%.3g", min_loss))\n" *
+                   (isnan(improvement) ? "" : "Improvement: $(@sprintf("%.1f", improvement))%\n") *
+                   "Final - Lowest: $(@sprintf("%.4f", gap_to_lowest))",
                    11, :white, :left, "Arial"))
 
-    # Add convergence zones
+    # Highlight the final quarter as a convergence zone when the whole of it lies within a
+    # band one tenth as wide as the run's own scale, meaning how far the loss ever was
+    # above its final value. A spread-to-mean ratio cannot be used: the recorded loss is
+    # signed and a converged run oscillates around zero, so its mean carries no scale. A
+    # run that never moved, one still trending, or a diverging one has a band as wide as
+    # its scale, or no scale, and stays unmarked.
     if length(losses) > 10
         final_quarter_start = max(1, length(losses) - length(losses)÷4)
         final_quarter_losses = losses[final_quarter_start:end]
-        if std(final_quarter_losses) / mean(final_quarter_losses) < 0.1
-            # Highlight convergence zone
+        scale = maximum(losses .- final_loss)
+        band = maximum(final_quarter_losses) - minimum(final_quarter_losses)
+        if scale > 0 && band < 0.1 * scale
             vspan!(p, [final_quarter_start, length(losses)],
-                   alpha=0.1, color=:green, label="🎯 Convergence Zone")
+                   alpha=0.1, color=:green, label="Convergence Zone")
         end
     end
 
@@ -803,8 +838,9 @@ function export_rewards_csv(eval_rewards, filepath)
     data = []
 
     for (i, reward) in enumerate(eval_rewards)
+        # "Optimal" is reserved for the best cell everywhere in the report
         category = if reward >= 40.0
-            "Optimal"
+            "Top"
         elseif reward >= 20.0
             "High"
         elseif reward >= 5.0
@@ -818,7 +854,7 @@ function export_rewards_csv(eval_rewards, filepath)
             reward = reward,
             category = category,
             is_high_reward = reward >= 20.0,
-            is_optimal = reward >= 40.0
+            is_top_reward = reward >= 40.0
         ))
     end
 
@@ -1044,7 +1080,7 @@ function generate_html_report(eval_trajectories, eval_rewards, training_history,
                 <div class="status-box $status_class">
                     <h3>Performance Level: $(performance_analysis.performance_level)</h3>
                     <p><strong>Success Rate:</strong> $(@sprintf("%.1f", performance_analysis.success_rate))% of trajectories achieved high rewards (≥20.0)</p>
-                    <p><strong>Key Achievement:</strong> $(@sprintf("%.1f", performance_analysis.optimal_reward_count / performance_analysis.n_trajectories * 100))% reached optimal rewards (≥40.0)</p>
+                    <p><strong>Key Achievement:</strong> $(@sprintf("%.1f", performance_analysis.top_reward_count / performance_analysis.n_trajectories * 100))% reached the top three cells (reward ≥40.0)</p>
                 </div>
 
                 <h4>📊 Performance Statistics:</h4>

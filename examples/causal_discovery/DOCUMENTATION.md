@@ -1,259 +1,246 @@
-# Causal Discovery with GFlowNets
+# Causal Discovery with a GFlowNet
 
-This document provides a comprehensive explanation of the Causal Discovery example implemented using Generative Flow Networks (GFlowNets).
+> **What the script implements.** `causal_discovery.jl` generates linear-Gaussian data
+> from a known graph on five variables, scores every directed acyclic graph (DAG) by the
+> Gaussian BIC of that data, and trains a GFlowNet to draw graphs `G` with probability
+> proportional to `exp(BIC(G) - BIC(empty))`. It then compares what the sampler draws with
+> that distribution, computed exactly by enumerating all 29,281 DAGs on five nodes.
+>
+> Nothing else is implemented: no other score, no prior over graphs, no interventions, no
+> latent variables. The last section describes those topics as background.
 
-## Conceptual Overview
+## The problem
 
-Causal discovery is the task of identifying causal relationships between variables from observational data. It is a fundamental problem in fields ranging from economics and social sciences to biology and medicine. This task is particularly well-suited for GFlowNets because:
+Causal discovery is the task of inferring which variables cause which from observations.
+A structural hypothesis is a DAG `G = (V, E)`: the nodes are the variables, and an edge
+`i → j` says that `i` is a direct cause of `j`. Acyclicity excludes a variable being its
+own cause.
 
-1. The space of possible causal structures (directed acyclic graphs or DAGs) is vast and discrete
-2. Causal structures can be built incrementally by adding edges
-3. The scoring functions for evaluating causal models are often complex and non-differentiable
-4. We want to discover diverse, high-scoring causal structures, not just a single "best" graph
+Observational data identify a DAG only up to its **Markov equivalence class**. Two DAGs
+are Markov equivalent when they encode the same conditional independencies, which holds
+exactly when they have the same skeleton (the same pairs of adjacent nodes) and the same
+v-structures (pairs of edges `a → c ← b` with `a` and `b` not adjacent). Equivalent DAGs
+fit the data equally well, so some edge orientations cannot be learned without
+interventions. The example therefore reports the probability of the whole class of the
+generating graph next to the probability of the generating graph itself.
 
-In our implementation, we focus on learning the structure of a Bayesian Network (a DAG) that best explains observed data, using a score-based approach.
+A Bayesian approach puts a posterior over graphs,
 
-## Mathematical Framework
+$$P(G \mid D) \propto P(D \mid G)\, P(G),$$
 
-### Causal Structures as DAGs
+and approximates the log marginal likelihood by the BIC:
 
-A causal structure is represented as a Directed Acyclic Graph (DAG) $G = (V, E)$ where:
-- $V$ is the set of nodes (variables)
-- $E$ is the set of directed edges (causal relationships)
+$$\mathrm{BIC}(G) = \log P(D \mid G, \hat\theta_G) - \frac{d_G}{2} \log n,$$
 
-The acyclicity constraint ensures that no variable can be a cause of itself, either directly or indirectly.
+where $\hat\theta_G$ is the maximum-likelihood estimate and $d_G$ the number of
+parameters. With a uniform prior over graphs, `exp(BIC(G))` up to a constant is the
+approximate posterior weight of `G`. The example's reward is that weight, normalised so
+that the empty graph has reward 1.
 
-### State Space
+The normalisation $Z = \sum_G \exp(\mathrm{BIC}(G) - \mathrm{BIC}(\text{empty}))$ is the
+partition function of the reward. With five nodes it can be computed by enumeration. That
+is what makes the example checkable: a GFlowNet is trained to sample terminal states with
+probability proportional to their reward, so a perfect sampler draws `G` with probability
+`exp(BIC(G) - BIC(empty)) / Z`, which is known here.
 
-The state space consists of all valid DAGs over a fixed set of variables. Each state $s$ in this space represents a particular DAG structure, which may be complete or partially constructed.
+## The domain as the script uses it
 
-### Action Space
+The state and action types are the library's (`GFlowNet.DAGState`,
+`GFlowNet.AddEdgeAction`, `GFlowNet.TerminateDAGAction`,
+`GFlowNet.create_dag_actions`). The script supplies the data and the reward.
 
-The action space for causal discovery includes:
-- $\mathcal{A}_{\text{add\_edge}}$: Add a directed edge from one variable to another
-- $\mathcal{A}_{\text{remove\_edge}}$: Remove an existing directed edge
-- $\mathcal{A}_{\text{terminate}}$: Declare the DAG as complete
+### States
 
-Each action must maintain the acyclicity constraint.
-
-### Scoring Function and Reward
-
-The quality of a causal structure is assessed using a scoring function that measures how well the DAG explains the observed data. Common scoring functions include:
-
-1. **Bayesian Information Criterion (BIC):**
-   $$\text{BIC}(G|D) = \log P(D|G, \hat{\theta}) - \frac{d}{2} \log n$$
-   where $D$ is the data, $\hat{\theta}$ are the maximum likelihood parameters, $d$ is the number of parameters, and $n$ is the sample size.
-
-2. **Bayesian Dirichlet equivalent uniform (BDeu) score:**
-   $$\text{BDeu}(G|D) = \log P(D|G) = \log \int P(D|G, \theta) P(\theta|G) d\theta$$
-   which integrates over all possible parameters $\theta$.
-
-The reward function $R(G)$ is derived from these scores, often with a monotonic transformation to ensure positivity:
-$$R(G) = \exp(\alpha \cdot \text{Score}(G|D))$$
-where $\alpha$ is a temperature parameter controlling the concentration of the target distribution.
-
-## GFlowNet for Causal Discovery
-
-The GFlowNet learns a policy that samples causal structures with probability proportional to their score:
-$$P(G) \propto R(G)$$
-
-This approach has several advantages:
-1. It can discover multiple plausible causal explanations, not just the highest-scoring one
-2. It naturally handles the uncertainty inherent in causal discovery
-3. It avoids getting stuck in local optima that plague greedy search methods
-
-## Implementation Details
-
-### DAG State Representation
+A state is a DAG over the five variables:
 
 ```julia
-struct DAGState <: GFlowNet.AbstractState
-    adjacency_matrix::Matrix{Int}  # Binary adjacency matrix
-    node_names::Vector{String}     # Names of variables
-    is_terminal::Bool              # Whether DAG construction is complete
+struct DAGState <: AbstractState
+    adjacency_matrix::Matrix{Bool}  # adjacency_matrix[i, j] == true means X_i -> X_j
+    node_names::Vector{String}
+    is_terminal::Bool
 end
 ```
 
-### Action Types
+The parents of `X_j` are the true entries of column `j`. The initial state is the empty
+graph. A state with `is_terminal = false` is a graph still under construction;
+`is_terminal = true` is the same graph declared finished. Only terminal states have a
+reward.
+
+### Actions
+
+`create_dag_actions(5)` returns one `AddEdgeAction(i, j)` for each of the 20 ordered
+pairs of nodes and one `TerminateDAGAction()`. Adding an edge is applicable when it is
+absent and creates no cycle. Terminating is applicable in every non-terminal state, the
+empty graph included, so every DAG is a terminal state.
+
+`RemoveEdgeAction` exists in the library but is not in the default action set. Removing
+an edge undoes adding it, which makes the state graph cyclic, and the GFlowNet objectives
+require an acyclic state graph.
+
+### The state graph
+
+Every DAG is reached from the empty graph by adding its edges in any order. A non-terminal
+graph with `k` edges therefore has `k` parents, one per edge that could have been added
+last, and a terminal graph has one parent: the same graph, not yet declared finished.
+This is a DAG with many paths to the same state, not a tree.
+
+The script's models have no backward policy, so the library takes the backward
+probability `P_B` uniform over a state's parents. With that choice a Trajectory Balance
+solution draws each terminal graph with probability proportional to its reward, and
+`Z = sum_G R(G)`; the multiplicities of the paths cancel.
+
+### Features
+
+The library's `state_to_features` gives the policy 30 numbers: the 25 entries of the
+adjacency matrix, the number of edges, the sparsity (edges over possible pairs), the
+largest in-degree, the largest out-degree and the terminal flag.
+
+## The reward
+
+### What the library computes
+
+`GFlowNet.reward(dag, data)` returns `exp(BIC / n_samples)`. For each variable it:
+
+1. standardises each column of the data,
+2. regresses the variable on its parents, with an intercept, by ordinary least squares,
+3. takes the residual variance `σ²` to be the sample variance of the residuals and adds
+   the Gaussian log-likelihood `−n/2 log(2πσ²) − RSS / (2σ²)`; a variable without
+   parents contributes `−n/2 log(2π) − n/2` as its marginal log-likelihood,
+
+and then subtracts `number_of_edges / 2 × log(n)`, counting one parameter per edge (the
+regression coefficient of that edge; intercepts and residual variances are not counted).
+The exponent is divided by `n_samples` only to keep the value in floating-point range.
+
+Using the sample variance in place of the maximum-likelihood variance `RSS / n` leaves
+each variable's log-likelihood about `1 / (4n)` nats below its maximum-likelihood value;
+`test/applications/causal_discovery/test_bic_reward.jl` checks the whole score against
+an independent implementation.
+
+The reward the library defines for the one-argument `reward(state::DAGState)` is a
+sparsity score, `exp(-edges / nodes)`, that does not read the data. Its mode is the empty
+graph.
+
+### What the script adds
+
+The training loop calls the one-argument `reward(state)`. The script defines it for this
+example's data:
 
 ```julia
-struct AddEdgeAction <: GFlowNet.AbstractAction
-    from_node::String
-    to_node::String
-end
-
-struct RemoveEdgeAction <: GFlowNet.AbstractAction
-    from_node::String
-    to_node::String
-end
-
-struct TerminateDAGAction <: GFlowNet.AbstractAction end
-```
-
-### Acyclicity Constraint
-
-To maintain acyclicity, we check before applying an action that would add an edge:
-
-```julia
-function has_cycle(adjacency_matrix::Matrix{Int})
-    n = size(adjacency_matrix, 1)
-    visited = zeros(Bool, n)
-    rec_stack = zeros(Bool, n)
-    
-    function dfs_has_cycle(node)
-        visited[node] = true
-        rec_stack[node] = true
-        
-        for neighbor in 1:n
-            if adjacency_matrix[node, neighbor] == 1
-                if !visited[neighbor]
-                    if dfs_has_cycle(neighbor)
-                        return true
-                    end
-                elseif rec_stack[neighbor]
-                    return true
-                end
-            end
-        end
-        
-        rec_stack[node] = false
-        return false
-    end
-    
-    for node in 1:n
-        if !visited[node]
-            if dfs_has_cycle(node)
-                return true
-            end
-        end
-    end
-    
-    return false
-end
-```
-
-### Reward Calculation
-
-The reward function evaluates how well the DAG explains the data:
-
-```julia
-function reward(state::DAGState, data::Matrix{Float64})
-    if !state.is_terminal
-        return 0.0
-    end
-    
-    # Compute score (BIC or BDeu)
-    score = compute_score(state.adjacency_matrix, data)
-    
-    # Transform score to positive reward
-    return exp(score)
+function GFlowNet.reward(state::GFlowNet.DAGState)
+    state.is_terminal || return 0.0
+    return exp(bic(state.adjacency_matrix) - BIC_EMPTY[])
 end
 ```
 
-## Mathematical Derivation: Score-Based Causal Discovery
+with `bic(adjacency) = N_SAMPLES * log(GFlowNet.reward(dag, DATA[]))`, the library's
+score in nats, looked up once per graph. Subtracting the BIC of the empty graph rescales
+every reward by the same constant, which cancels in the posterior; it keeps the rewards
+of plausible graphs near 1 instead of near `exp(-432)`.
 
-### Bayesian Approach to Causal Discovery
+## The exact posterior
 
-In a Bayesian framework, we want to compute the posterior probability of a DAG given data:
+`all_dags()` generates all `2^20` adjacency matrices and keeps the acyclic ones; there
+are 29,281, the number of labelled DAGs on five nodes. `exact_posterior` normalises their
+rewards and sums them by Markov equivalence class (`skeleton` plus `v_structures`).
 
-$$P(G|D) = \frac{P(D|G)P(G)}{P(D)}$$
+For the data the script generates (seed 42), measured on this run's library version:
 
-The marginal likelihood $P(D|G)$ requires integrating over all possible parameters:
+| Quantity | Value |
+|---|---|
+| Generating graph | `X1→X3 X1→X4 X2→X4 X2→X5 X3→X5` |
+| `log Z` | 431.8208 |
+| Probability of the generating graph | 0.1519 |
+| Probability of its equivalence class (2 graphs) | 0.3038 |
+| Probability of the third most probable graph (another class) | 0.0563 |
+| Probability of the complete graph | 2.5e-8 |
+| Probability of the empty graph | 2.9e-188 |
+| Mean number of edges | 5.5186 (6.02 for a graph drawn uniformly from all DAGs) |
 
-$$P(D|G) = \int_{\Theta_G} P(D|G, \theta_G)P(\theta_G|G)d\theta_G$$
+The posterior is concentrated: two graphs hold 30% of the mass, and the complete graph,
+15.6 nats below the most probable one, holds almost none.
 
-For linear Gaussian models, this can be computed in closed form. For categorical variables, the BDeu score provides a closed-form solution under certain assumptions.
+## What the run checks, and what it finds
 
-### Equivalence Classes and Markov Equivalence
+The run is seeded. The numbers below are from one run on an Apple M4 Max with Julia
+1.12.4; the ranges are from twenty-four independent network seeds trained with the same
+settings, in a scratch copy of this configuration. The total variation distance was
+measured on twelve of them.
 
-Two DAGs are Markov equivalent if they encode the same conditional independence relationships. The set of Markov equivalent DAGs forms an equivalence class, represented by a Completed Partially Directed Acyclic Graph (CPDAG).
+### Without the replay buffer the sampler collapses
 
-GFlowNets can be adapted to sample from the space of equivalence classes rather than individual DAGs:
+The first training run uses 300 iterations and no replay buffer. It puts every one of
+2000 drawn graphs on the complete graph: 0.0000 of the draws in the true class, against
+0.3038 exactly. Its training objective falls from about `9e4` to 2.1, the mean over its last
+ten iterations, and does not show that anything is wrong.
 
-$$P(E) \propto \sum_{G \in E} R(G)$$
+On-policy Trajectory Balance has this degenerate optimum: a policy that always takes the
+same trajectory satisfies it exactly, whatever that trajectory's reward, because `Z` is
+free to take the value that closes the balance. Over six seeds trained the same way for
+3000 iterations at learning rate 0.001, four collapsed onto the complete graph the same
+way.
 
-where $E$ is an equivalence class.
+### With the buffer it matches three statistics of the posterior
 
-### Incorporating Prior Knowledge
+The second run uses 3000 iterations with a replay buffer, a quarter of each batch drawn
+from it uniformly. From 5000 drawn graphs:
 
-We can incorporate prior knowledge about causal relationships through the prior distribution $P(G)$:
+| Statistic | Sampled | Exact | Range over 24 seeds |
+|---|---|---|---|
+| Probability of the true equivalence class | 0.3988 | 0.3038 | 0.2865 - 0.4605 |
+| Probability of the generating graph | 0.2156 | 0.1519 | 0.0995 - 0.2350 |
+| Mean number of edges | 5.4578 | 5.5186 | 5.249 - 5.492 |
+| `log Z` | 431.4750 | 431.8208 | 430.254 - 431.551 |
 
-$$P(G|D) \propto P(D|G)P(G)$$
+The script asserts that this run's values lie within bands of the exact values: the class
+probability within 0.17, the mean number of edges within 0.28 and
+`log Z` within 1.6 nats. Each band is the largest deviation over the twenty-four
+seeds, rounded up. The bands reject every collapsed run: a collapsed sampler puts none of
+its draws in the true class and averages ten edges.
 
-In the GFlowNet framework, this modifies the reward function:
+### The learning rate is as decisive as the buffer
 
-$$R(G) = \exp(\alpha \cdot \text{Score}(G|D)) \cdot P(G)$$
+At 3000 iterations, with the buffer on: learning rate 0.001 collapsed onto the complete
+graph on 4 of 6 seeds, 0.002 missed the true class on 1 of 6, and 0.005 on 0 of 24. The
+collapsed runs ended with a mean loss over the last ten iterations of 1.0-1.2. The example
+used to ship with 0.001.
 
-## Intuitive Explanation
+Six seeds with the library's default replay settings (half of each batch replayed,
+high-reward trajectories drawn more often) put 0.258-0.449 of the draws in the true
+class. That is no different from uniform replay beyond the spread between seeds.
 
-To understand causal discovery with GFlowNets intuitively:
+### What is not reached
 
-1. Imagine trying to figure out which factors influence a set of variables (e.g., which genes regulate others in a biological network).
+The three statistics are close to the posterior; the distribution over graphs is not.
+The total variation distance between the 5000 drawn graphs and the posterior is 0.2352
+in this run and 0.23-0.30 over twelve seeds, where graphs drawn from the posterior
+itself give about 0.065 at this many draws. The final loss is not a guide either:
+its mean over the last ten iterations ranged from 0.35 to 371 across the twenty-four
+seeds.
 
-2. There are many possible causal structures (DAGs) that could explain the observed data, but some fit better than others.
+So the example demonstrates the workflow, define a reward, train, compare with an exact
+answer, and what that comparison says here is that this budget gives a rough
+approximation of the posterior.
 
-3. A traditional approach might use greedy search to find the highest-scoring structure, but this can miss important alternatives.
+## Background: not implemented
 
-4. GFlowNets instead learn to sample causal structures with probability proportional to how well they explain the data.
+**Other scores.** The BDeu score is the marginal likelihood for discrete variables under
+a Dirichlet prior; the BGe score is its counterpart for linear-Gaussian networks. Both
+are score-equivalent: Markov equivalent DAGs receive the same score. The library
+implements neither. (The two graphs of the true class receive the same BIC to four
+decimal places in this run, as expected for data generated with equal noise variances.)
 
-5. This is like having multiple scientific hypotheses that all explain the observations well, rather than committing to a single explanation that might be wrong.
+**Priors over graphs.** A non-uniform prior `P(G)` multiplies the reward, for example by
+`exp(-beta × edges)` to penalise dense graphs.
 
-The advantage of the GFlowNet approach is that it:
-- Captures uncertainty in causal discovery
-- Finds diverse, high-scoring structures
-- Avoids getting trapped in local optima
-- Can incorporate prior knowledge naturally
+**Sampling equivalence classes.** A GFlowNet over CPDAGs or orders (the order-modular
+parametrisation) samples classes directly and removes the need to sum over equivalent
+DAGs afterwards. The example samples DAGs and sums.
 
-## Relation to Other Causal Discovery Methods
+**Interventions.** Interventional data break Markov equivalence. The reward of a graph
+then includes the likelihood of the interventional observations.
 
-GFlowNets offer several advantages compared to other causal discovery approaches:
-
-1. **Constraint-based methods (e.g., PC algorithm):**
-   - GFlowNets incorporate the quality of the fit to data, not just conditional independence tests
-   - They handle uncertainty better and provide multiple plausible causal explanations
-
-2. **Score-based methods (e.g., greedy equivalence search):**
-   - GFlowNets explore the space more thoroughly, avoiding local optima
-   - They provide a distribution over structures rather than a single point estimate
-
-3. **Continuous optimization methods (e.g., NOTEARS):**
-   - GFlowNets work directly with discrete graph structures, avoiding relaxation approximations
-   - They naturally incorporate acyclicity constraints without penalty terms
-
-## Applications of Causal Discovery GFlowNets
-
-Causal discovery GFlowNets have potential applications in:
-
-1. **Genomics:** Discovering gene regulatory networks from expression data
-
-2. **Epidemiology:** Identifying risk factors and causal pathways for diseases
-
-3. **Economics:** Understanding causal relationships between economic variables
-
-4. **Neuroscience:** Mapping functional connections in the brain
-
-5. **Climate science:** Disentangling causal factors in climate systems
-
-## Advanced Concepts: Evaluating Causal Discovery Performance
-
-### Structural Hamming Distance
-
-To evaluate how close a discovered DAG is to the true causal structure, we use the Structural Hamming Distance (SHD):
-
-$$\text{SHD}(G_1, G_2) = \text{number of edge additions, deletions, or reversals to transform } G_1 \text{ into } G_2$$
-
-Lower SHD indicates better recovery of the true causal structure.
-
-### Intervention Distribution Shift
-
-For practical applications, we care about how well the discovered causal structure predicts the effects of interventions. This can be measured by the KL divergence between the true and predicted intervention distributions:
-
-$$\text{IDS}(G_{\text{true}}, G_{\text{disc}}) = \sum_{X_i \in V} D_{KL}(P(V|do(X_i); G_{\text{true}}) || P(V|do(X_i); G_{\text{disc}}))$$
-
-where $do(X_i)$ represents an intervention on variable $X_i$.
-
-## Conclusion
-
-The Causal Discovery example demonstrates the power of GFlowNets for tackling one of the most challenging problems in data science: inferring causal relationships from observational data. By sampling causal structures with probability proportional to their score, GFlowNets provide a comprehensive view of the causal uncertainty landscape, enabling more robust and reliable causal inference.
-
-This approach aligns with the philosophy that in complex domains with limited data, it's often better to consider multiple plausible explanations rather than committing to a single model. GFlowNets provide a principled way to explore the space of causal hypotheses, potentially leading to new scientific discoveries and improved decision-making under uncertainty. 
+**Other approaches.** Constraint-based methods (PC) test conditional independencies;
+score-based methods (greedy equivalence search) search for a high-scoring equivalence
+class; continuous optimisation methods (NOTEARS) relax acyclicity into a smooth penalty.
+They return one graph or class. Sampling the posterior returns many, with their
+probabilities.

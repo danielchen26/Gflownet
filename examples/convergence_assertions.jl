@@ -98,11 +98,14 @@ the first one or two iterations, which makes an opening WINDOW mean already
 post-descent and therefore a weak reference. `losses[1]` is the loss of the
 essentially untrained network, which is the honest baseline.
 
-It is also the statistic that discriminates a frozen run. Measured on
-SUB_TRAJECTORY_BALANCE, 100 iterations, 6x6 grid, three seeds:
-  converged: losses[1] = 14.41, mean(last 25) = 0.186  -> ratio 0.013
-  frozen:    losses[1] = 185.80, mean(last 25) = 235.25 -> ratio 1.27
-  frozen:    losses[1] = 68.96, mean(last 25) = 227.24  -> ratio 3.29
+It also discriminates a frozen run, but it does not establish a trained one. Measured on
+the 6x6 grid, 100 iterations, batch 16, learning rate 0.01, eight seeds: the ratio is 0.07
+to 0.18 for TRAJECTORY_BALANCE and 0.02 to 0.08 for DETAILED_BALANCE. Before the repair of
+its loss, SUB_TRAJECTORY_BALANCE froze on three seeds at 0.85 to 0.96, and on the other
+five it reached 0.03 to 0.24 while the sampler's mean reward was 0.60 to 1.10 times an
+untrained network's. With the repaired loss it is 0.31 to 0.49 at this budget; the exact
+law of the policy is the statistic that tells the cases apart
+(`sub_trajectory_balance_demo.jl` has the table).
 
 Returns the observed ratio.
 """
@@ -213,6 +216,64 @@ function assert_beats_untrained(trained_rewards, untrained_rewards,
     println("   ✓ [$label] mean reward $(round(u, digits=3)) (untrained) → " *
             "$(round(t, digits=3)) (trained) = $(round(gain, digits=3))x >= $(min_gain)x")
     return gain
+end
+
+"""
+    assert_share_in_band(share, expected, label; band, n_samples) -> Float64
+
+Require `|share - expected| <= band`, where `share` is the fraction of `n_samples` draws
+that landed on one outcome and `expected` is that outcome's exact probability.
+
+Use for the terminal law itself: a GFlowNet draws each terminal state x with probability
+`R(x) / Z`, which is exact, so no threshold has to be calibrated. The call site states the
+band it was measured against, and the band must leave room for sampling noise: the
+binomial standard error of `share` is `sqrt(p (1 - p) / n)`, about 0.041 at p = 0.22 with
+only 100 samples, so a band a few points wide cannot be checked on 100 draws.
+
+Returns the observed share.
+"""
+function assert_share_in_band(share::Real, expected::Real, label::AbstractString;
+                              band::Real, n_samples::Integer)
+    n_samples > 0 || error("CONVERGENCE ASSERTION FAILED [$label]: no samples were drawn.")
+    if !(abs(share - expected) <= band)
+        error("CONVERGENCE ASSERTION FAILED [$label]: observed share " *
+              "$(round(share, digits=4)), required within ±$(band) of the exact " *
+              "probability $(round(expected, digits=4)). The sampler is not drawing " *
+              "this state in proportion to its reward.")
+    end
+    sigma = sqrt(expected * (1 - expected) / n_samples)
+    println("   ✓ [$label] share $(round(share, digits=4)) within ±$(band) of the exact " *
+            "probability $(round(expected, digits=4)) (binomial standard error " *
+            "$(round(sigma, digits=4)) at n = $n_samples)")
+    return share
+end
+
+"""
+    assert_mean_in_band(observed_mean, expected_mean, label; band) -> Float64
+
+Require `|observed_mean - expected_mean| <= band`, where `observed_mean` is the average of
+some quantity over the drawn samples and `expected_mean` is its exact value under the
+target law (for example the mean terminal reward, `sum_x R(x)^2 / Z`).
+
+The companion of [`assert_share_in_band`](@ref) for a quantity that is not a 0/1 outcome,
+so it has no closed-form standard error to print. The call site states the band it was
+measured against, and a band is only worth asserting when it excludes the value an
+untrained sampler would give.
+
+Returns the observed mean.
+"""
+function assert_mean_in_band(observed_mean::Real, expected_mean::Real, label::AbstractString;
+                             band::Real)
+    isfinite(observed_mean) || error("CONVERGENCE ASSERTION FAILED [$label]: observed " *
+                                     "mean is $observed_mean, not finite.")
+    if !(abs(observed_mean - expected_mean) <= band)
+        error("CONVERGENCE ASSERTION FAILED [$label]: observed mean " *
+              "$(round(observed_mean, digits=4)), required within ±$(band) of the exact " *
+              "value $(round(expected_mean, digits=4)).")
+    end
+    println("   ✓ [$label] mean $(round(observed_mean, digits=4)) within ±$(band) of the " *
+            "exact value $(round(expected_mean, digits=4))")
+    return observed_mean
 end
 
 """

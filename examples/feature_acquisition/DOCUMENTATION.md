@@ -1,741 +1,164 @@
-# Feature Acquisition with GFlowNets
+# Feature Acquisition: What the Example Implements
 
-This document provides a comprehensive explanation of the Feature Acquisition example implemented using Generative Flow Networks (GFlowNets), updated to reflect the modern training interface and latest capabilities.
+> **The script trains no GFlowNet.** `main.jl` defines a decision problem and runs three
+> hand-written selection strategies on it. The `GFlowNet (simulated)` row of its reports
+> and the learning curve in them are computed from a fixed formula. This document
+> describes what is computed and what is generated. For a GFlowNet example that is
+> checked against an exact law, see `examples/active_learning` and
+> `examples/causal_discovery`.
 
-## Quick Start
-
-To run the feature acquisition example:
+## Running
 
 ```bash
-# From the project root
+# From the repository root
 julia --project=. examples/feature_acquisition/main.jl
 
 # Or from the feature_acquisition directory
 julia --project=../.. main.jl
 ```
 
-For comprehensive documentation on GFlowNets training and API, see [`docs/GFLOWNET_DOCUMENTATION.md`](../../docs/GFLOWNET_DOCUMENTATION.md).
+The run takes under a minute once the package is compiled and writes `results/` in the
+directory it is started from. `Random.seed!(42)` at the top of the script makes the
+run repeatable on the same hardware and Julia version.
 
-## Conceptual Overview
+For the library's own documentation, see [`docs/src/index.md`](../../docs/src/index.md).
 
-### Problem Domain and Motivation
+## The decision problem
 
-Feature acquisition is a critical challenge in experimental design where we need to make strategic decisions about which measurements or tests to perform, particularly when these measurements are expensive, time-consuming, or resource-intensive. 
+The task is a stand-in for experiments whose value is unknown until features of them are
+measured, each measurement having a cost. The script fixes a small instance:
 
-**Goal**: The primary objective is to identify high-value experiments while minimizing the total cost of measurements. This involves:
-1. Deciding which features to measure for each experiment
-2. Determining when to stop measuring features
-3. Maximizing the information gained per measurement cost
-4. Efficiently identifying the most promising experiments
+| Quantity | Value |
+|---|---|
+| Experiments | 10 |
+| Features per experiment | 8 |
+| Measurement budget | 5 |
+| Cost of one measurement, in the reward | `0.5 × 0.1 = 0.05` |
 
-### Real-World Application: Drug Discovery Example
+### Values
 
-Consider a pharmaceutical company developing new drug candidates:
-- **Experiments**: Different drug compounds (e.g., 100 potential candidates)
-- **Features**: Various tests that can be performed on each compound
-  - Binding affinity tests (~$5,000 per test)
-  - Toxicity assays (~$10,000 per test)
-  - Solubility measurements (~$2,000 per test)
-  - Metabolic stability tests (~$8,000 per test)
-  - Bioavailability assessments (~$15,000 per test)
+Each experiment `i` has a value `v_i`. The script draws a random 6-dimensional feature
+vector per experiment and a random weight vector, sets `v` to the absolute value of the
+projected features plus noise, and normalises the values to sum to 1. For seed 42 the
+values lie between 0.002 and 0.2.
 
-**Challenge**: With 100 compounds and 5 possible tests, running all tests on all compounds would cost $4 million. The company needs to:
-- Identify the most promising drug candidates
-- Minimize testing costs
-- Make informed decisions about which tests to run
-- Know when to stop testing a particular compound
+The strategies are given these values. A real acquisition policy would not know them.
 
-**GFlowNet Solution**: Our feature acquisition system learns to:
-1. Start with inexpensive, informative tests
-2. Selectively perform additional tests on promising compounds
-3. Skip unnecessary tests on less promising candidates
-4. Automatically determine when enough information has been gathered
-
-### Why GFlowNets for Feature Acquisition
-
-Feature acquisition is well-suited for GFlowNets because:
-
-1. **Discrete Action Space**: The space of possible feature measurement combinations is vast and discrete
-2. **Sequential Decision Making**: The value of measuring a feature depends on previously measured features
-3. **Exploration vs. Exploitation**: We want to balance exploration (diverse measurements) and exploitation (informative features)
-4. **Multi-objective Optimization**: The reward function can incorporate multiple objectives like information gain and measurement cost
-5. **Diverse Solutions**: GFlowNets naturally provide diverse high-reward strategies
-
-## Modern Training Interface
-
-This example uses the modern GFlowNet training interface introduced in the latest version. Key components include:
-
-### Training Configuration
+### States
 
 ```julia
-# Modern training configuration
-config = TrainingConfig(
-    objective = :trajectory_balance,        # or :flow_consistency, :sub_trajectory_balance
-    z_estimation = :adaptive,              # Partition function estimation
-    n_iterations = 1000,
-    batch_size = 32,
-    learning_rate = 0.001,
-    log_frequency = 50
-)
-
-# Train the model
-model, metrics = train_gflownet(
-    dag, policy, reward_fn, config;
-    validation_fn = evaluate_policy
-)
-```
-
-### Available Training Objectives
-
-The example supports all modern GFlowNet training objectives:
-
-1. **Trajectory Balance (TB)**:
-   - `:trajectory_balance_simplified`: Standard TB without backward probabilities
-   - `:trajectory_balance_general`: Full TB with backward probability terms
-
-2. **Sub-Trajectory Balance (STB)**:
-   - `:sub_trajectory_balance`: Standard STB
-   - `:sub_trajectory_balance_hierarchical`: Hierarchical decomposition
-   - `:sub_trajectory_balance_adaptive`: Adaptive sub-trajectory selection
-
-3. **Flow Consistency (Unified)**:
-   - `:flow_consistency`: Combines detailed balance and flow matching
-   - Modes: `:edge_level`, `:state_level`, `:mixed`
-
-### Partition Function (Z) Estimation Methods
-
-The example demonstrates various Z estimation approaches:
-
-1. **Simple Sum**: `z_estimation = :simple_sum`
-2. **Learnable Parameter**: `z_estimation = :learnable`
-3. **Sampling-based**: `z_estimation = :sampling`
-4. **Adaptive Switching**: `z_estimation = :adaptive` (recommended)
-
-## Example Setup and Problem Formulation
-
-### Synthetic Data Generation
-
-The example creates a synthetic experimental setup with configurable parameters:
-
-```julia
-# Default configuration
-num_experiments = 10    # Number of experiments
-num_features = 10      # Features per experiment
-max_measurements = 5   # Maximum measurements allowed
-feature_dim = 8        # Dimensionality of feature vectors
-noise_level = 0.1      # Noise in experiment values
-```
-
-**Data Generation Process**:
-
-1. **Feature Matrix Generation**:
-```julia
-# Generate random feature vectors for each experiment
-features = randn(feature_dim, num_experiments)
-
-# Generate feature importance weights
-weights = normalize(abs.(randn(feature_dim)))
-
-# Calculate true experiment values with noise
-values = normalize(features' * weights + 0.1 * randn(num_experiments))
-```
-
-2. **Ground Truth Structure**:
-- Each experiment has an intrinsic value determined by its feature vector
-- Feature importance varies (controlled by weights)
-- Gaussian noise represents experimental uncertainty
-
-### Problem Structure
-
-The feature acquisition task follows this structure:
-
-1. **Initial State**:
-   - No features measured: `observed_features = zeros(Bool, num_experiments, num_features)`
-   - Full measurement budget available
-   - All experiment values unknown
-
-2. **Actions per Step**:
-   - **Measure Feature**: Choose experiment `i` and feature `j` to measure
-   - **Terminate**: End the acquisition process and receive reward
-
-3. **Constraints**:
-   - Cannot exceed measurement budget
-   - Cannot re-measure already observed features
-   - Must terminate before budget exhaustion
-
-4. **Terminal Reward**:
-   - Based on best identified experiment value minus measurement costs
-
-### State Representation
-
-```julia
-struct FeatureAcquisitionState <: GFlowNet.AbstractState
-    observed_features::Matrix{Bool}     # N×M matrix of measured features
-    measurements_remaining::Int         # Remaining budget
-    is_terminal::Bool                  # Terminal state flag
-end
-
-# Convert to neural network features
-function state_to_features(state::FeatureAcquisitionState)
-    # Flatten observation matrix
-    obs_features = vec(Float32.(state.observed_features))
-    
-    # Add contextual information
-    context = Float32[
-        state.measurements_remaining / max_measurements,
-        state.is_terminal ? 1.0 : 0.0,
-        sum(state.observed_features) / (num_experiments * num_features)
-    ]
-    
-    return vcat(obs_features, context)
+mutable struct FeatureAcquisitionState <: AbstractState
+    observed_features::Matrix{Bool}     # experiments × features
+    measurements_remaining::Int
+    is_terminal::Bool
 end
 ```
 
-### Action Space
+The initial state has nothing observed and the full budget.
 
-```julia
-# Measure a specific feature
-struct MeasureFeatureAction <: GFlowNet.AbstractAction
-    experiment_idx::Int
-    feature_idx::Int
-end
+### Actions and transitions
 
-# End acquisition process
-struct TerminateAction <: GFlowNet.AbstractAction end
+- `MeasureFeatureAction(experiment_idx, feature_idx)` is applicable while the budget
+  lasts and the feature is unobserved. It marks the feature and spends one measurement.
+- `TerminateAction()` is applicable once at least one feature has been observed.
+- Spending the whole budget makes the state terminal.
 
-# Generate valid actions for current state
-function get_valid_actions(state::FeatureAcquisitionState)
-    actions = GFlowNet.AbstractAction[]
-    
-    # Add measurement actions for unobserved features
-    if state.measurements_remaining > 0 && !state.is_terminal
-        for i in 1:size(state.observed_features, 1)
-            for j in 1:size(state.observed_features, 2)
-                if !state.observed_features[i, j]
-                    push!(actions, MeasureFeatureAction(i, j))
-                end
-            end
-        end
-    end
-    
-    # Add termination action if measurements have been made
-    if sum(state.observed_features) > 0 && !state.is_terminal
-        push!(actions, TerminateAction())
-    end
-    
-    return actions
-end
-```
+`get_valid_actions(dag, state)` and `apply_action(dag, state, action)` are the script's
+own functions, with a different signature from the library's `is_applicable(action,
+state)` and `apply_action(action, state)`. The state type is also missing the methods
+the library requires of a domain, `is_terminal_state`, `reward` and `state_to_features`
+in the library's signature, so no GFlowNet can be built on it as it stands.
 
-## Mathematical Framework
+### Reward
 
-### State Space Formulation
+For a terminal state:
 
-The state space consists of all valid measurement configurations:
+$$R(s) = \max\Big(0,\; \max_{i \text{ observed in } s} v_i \;-\; 0.05 \times
+\text{number of measurements}\Big),$$
 
-$$\mathcal{S} = \{O \in \{0,1\}^{N \times M} : \sum_{i,j} O_{ij} \leq B, \text{terminal flag}\}$$
+and 0 for a state that is not terminal. The strategies are evaluated on their final
+states only.
 
-where:
-- $N$ = number of experiments
-- $M$ = number of features per experiment  
-- $B$ = measurement budget
-- $O_{ij} = 1$ if feature $j$ measured for experiment $i$
+With the values at most 0.2, the reward of a finished state with `n` measurements is
+positive only if `n ≤ 3`, or `n = 4` and the most valuable experiment was measured. A
+state that uses the whole budget always has reward 0. The best terminal state is the one
+that measures one feature of the most valuable experiment and stops.
 
-### Reward Function Design
+## The strategies
 
-The reward function balances discovery value against measurement costs:
+Each strategy is a function from a state to one applicable action.
 
-$$R(s) = \mathbb{I}[\text{terminal}] \cdot \left( w_v \max_{i} v_i \cdot \mathbb{I}[\text{observed}_i] - w_c \sum_{i,j} O_{ij} \cdot c \right)$$
+| Strategy | Rule | Knows the true values |
+|---|---|---|
+| Random | Uniform over the applicable actions, stopping included | No |
+| Greedy | Measures a feature of the experiment with the largest value | Yes |
+| Entropy | Measures the feature with the largest entry of an importance table, `\|randn\| × value` | Yes |
 
-where:
-- $v_i$ = true value of experiment $i$
-- $\mathbb{I}[\text{observed}_i]$ = 1 if any feature of experiment $i$ is measured
-- $w_v, w_c$ = value and cost weights
-- $c$ = cost per measurement
+Greedy and entropy never choose to stop, so they always spend the whole budget.
 
-### Modern Reward Implementation
+### Evaluation
 
-```julia
-struct FeatureAcquisitionReward <: GFlowNet.RewardFunction
-    experiment_values::Vector{Float64}    # True experiment values
-    cost_per_measurement::Float64         # Cost per feature measurement
-    value_weight::Float64                # Importance of discovery value
-    cost_weight::Float64                 # Importance of cost minimization
-    
-    function FeatureAcquisitionReward(values, cost=0.1, w_v=1.0, w_c=0.5)
-        new(values, cost, w_v, w_c)
-    end
-end
+`run_baseline_strategy` runs a strategy for 200 episodes and reports:
 
-function (reward_fn::FeatureAcquisitionReward)(state::FeatureAcquisitionState)
-    if !state.is_terminal
-        return 0.0
-    end
-    
-    # Find best experiment with at least one measured feature
-    best_value = 0.0
-    for i in 1:size(state.observed_features, 1)
-        if any(state.observed_features[i, :])
-            best_value = max(best_value, reward_fn.experiment_values[i])
-        end
-    end
-    
-    # Calculate total measurement cost
-    total_measurements = sum(state.observed_features)
-    total_cost = total_measurements * reward_fn.cost_per_measurement
-    
-    # Weighted combination
-    reward = reward_fn.value_weight * best_value - reward_fn.cost_weight * total_cost
-    
-    return max(0.0, reward)  # Ensure non-negative
-end
-```
+- the mean, standard deviation, maximum and minimum reward of the final states,
+- the mean number of measurements,
+- the success rate: the share of episodes that measured at least one feature of one of
+  the three most valuable experiments.
 
-## Training Process and Configuration
+Seeded with 42:
 
-### Complete Training Example
+| Strategy | Success | Mean reward | Measurements |
+|---|---|---|---|
+| Random | 83.0% | 0.002 | 4.9 |
+| Greedy | 100.0% | 0.0 | 5.0 |
+| Entropy | 100.0% | 0.0 | 5.0 |
 
-```julia
-using GFlowNet
-using Random, Plots, DataFrames, CSV
+## What is generated
 
-function run_feature_acquisition_training()
-    # 1. Generate synthetic data
-    Random.seed!(42)
-    num_experiments, num_features = 10, 10
-    max_measurements = 5
-    
-    features = randn(8, num_experiments)
-    weights = normalize(abs.(randn(8)))
-    experiment_values = normalize(features' * weights + 0.1 * randn(num_experiments))
-    
-    # 2. Create DAG and components
-    dag = FeatureAcquisitionDAG(num_experiments, num_features, max_measurements)
-    reward_fn = FeatureAcquisitionReward(experiment_values, 0.1, 1.0, 0.5)
-    
-    # 3. Initialize policy network
-    state_dim = num_experiments * num_features + 3  # +3 for context
-    hidden_dim = 64
-    policy = GFlowNet.create_policy(dag, state_dim, hidden_dim)
-    
-    # 4. Configure training
-    config = TrainingConfig(
-        objective = :trajectory_balance_simplified,
-        z_estimation = :adaptive,
-        n_iterations = 1000,
-        batch_size = 32,
-        learning_rate = 0.001,
-        log_frequency = 50,
-        validation_frequency = 100
-    )
-    
-    # 5. Train model
-    model, metrics = train_gflownet(
-        dag, policy, reward_fn, config;
-        validation_fn = (model, iter) -> evaluate_feature_acquisition(model, dag, reward_fn, 100)
-    )
-    
-    return model, metrics, dag, reward_fn
-end
-```
+**The `GFlowNet (simulated)` row.** Step 5 of `run_comprehensive_benchmark` computes ten
+points with `success = 0.2 + 0.6 × progress + 0.1 × randn()`, clipped to `[0.1, 0.9]`,
+and derives a mean reward, a maximum reward, a measurement count and a diversity number
+from each. The last point is placed in the comparison table next to the three measured
+strategies. For seed 42 it reads 71.7% success, mean reward 0.53, 3.5 measurements. Its
+rewards are above 0.15, the largest reward the problem pays.
 
-### Training Objectives Comparison
+**The reports.** `ANALYSIS_REPORT.md` and `feature_acquisition_report.html` present
+these numbers. They say at the top that no GFlowNet was trained. Two more parts of the
+reports are not measurements: in `strategy_metrics.csv` and the radar and ranking plots,
+the `exploration` column is a fixed guess for each of the three strategies and the
+`Ground Truth` row is fixed; `feature_selection_heatmap.png` is a table generated from the experiment values.
 
-You can easily compare different training objectives:
+**The training configuration.** The script builds a `TrainingConfig` with
+`SUB_TRAJECTORY_BALANCE` and `LEARNABLE_ESTIMATION` and prints three of its fields. No
+model is trained with it.
 
-```julia
-# Compare trajectory balance variants
-configs = [
-    TrainingConfig(objective = :trajectory_balance_simplified, n_iterations = 500),
-    TrainingConfig(objective = :trajectory_balance_general, n_iterations = 500),
-    TrainingConfig(objective = :sub_trajectory_balance, n_iterations = 500),
-    TrainingConfig(objective = :flow_consistency, n_iterations = 500)
-]
+## What a GFlowNet version would need
 
-results = []
-for (i, config) in enumerate(configs)
-    println("Training with $(config.objective)...")
-    model, metrics = train_gflownet(dag, policy, reward_fn, config)
-    push!(results, (objective = config.objective, model = model, metrics = metrics))
-end
-```
+1. The library's interface for the state and action types: `is_applicable`, `apply_action`,
+   `is_terminal_state`, `reward(state)` and `state_to_features(state)`.
+2. A reward under which sampling in proportion to the reward is worth doing. With the
+   reward above, the best terminal states are the single-measurement ones.
+3. A model from `create_gflownet` and `train_gflownet`, called with `assert_finite_iterations`
+   afterwards, since `train_gflownet` records NaN for an iteration that raised.
+4. An exact law to check against. The reward depends on the set of measured features only,
+   so the law can be summed over sets of at most 5 of the 80 features, each weighted by
+   the number of orders that produce it, as `examples/active_learning` does.
 
-### Partition Function Analysis
+## Background: objectives a real study would have
 
-Different Z estimation methods can be compared:
+These are not implemented.
 
-```julia
-z_methods = [:simple_sum, :learnable, :sampling, :adaptive]
-z_results = []
+- **Value of information.** A reward that scores a set of measurements by the expected
+  reduction in uncertainty about which experiment is best,
+  $$\text{EIG}(s) = H(Y) - \mathbb{E}_{y_s}[H(Y \mid Y_s = y_s)],$$
+  needs a model of the outcomes `Y_s`, and it has no closed-form normalisation.
+- **Costs.** A real study weighs information against the cost of each measurement.
+- **Batch selection.** Selecting several measurements at once must account for
+  redundancy between them.
 
-for method in z_methods
-    config = TrainingConfig(
-        objective = :trajectory_balance_simplified,
-        z_estimation = method,
-        n_iterations = 500
-    )
-    
-    model, metrics = train_gflownet(dag, policy, reward_fn, config)
-    push!(z_results, (method = method, final_loss = metrics.losses[end]))
-end
-```
+## Earlier versions
 
-## Advanced Features and Extensions
-
-### Handling Partially Observed Features
-
-For scenarios where some features are already known:
-
-```julia
-struct PartialFeatureAcquisitionState <: GFlowNet.AbstractState
-    observed_features::Matrix{Bool}      # Current observations
-    initial_features::Matrix{Bool}       # Pre-existing observations
-    measurements_remaining::Int          # Remaining budget
-    is_terminal::Bool                   # Terminal flag
-end
-
-function create_initial_state_with_prior(
-    num_experiments::Int, 
-    num_features::Int, 
-    max_measurements::Int,
-    prior_ratio::Float64 = 0.2
-)
-    # Randomly select features to observe initially
-    initial_obs = zeros(Bool, num_experiments, num_features)
-    n_prior = floor(Int, num_experiments * num_features * prior_ratio)
-    
-    indices = randperm(num_experiments * num_features)[1:n_prior]
-    for idx in indices
-        i, j = divrem(idx - 1, num_features) .+ (1, 1)
-        initial_obs[i, j] = true
-    end
-    
-    return PartialFeatureAcquisitionState(
-        copy(initial_obs),
-        initial_obs,
-        max_measurements - sum(initial_obs),
-        false
-    )
-end
-```
-
-### Multi-Objective Reward Functions
-
-Advanced reward functions can incorporate multiple objectives:
-
-```julia
-struct MultiObjectiveFeatureReward <: GFlowNet.RewardFunction
-    experiment_values::Vector{Float64}
-    feature_costs::Matrix{Float64}       # Variable costs per feature
-    diversity_weight::Float64            # Encourage diverse measurements
-    efficiency_weight::Float64           # Encourage efficient strategies
-    
-    function MultiObjectiveFeatureReward(values, costs, w_div=0.1, w_eff=0.2)
-        new(values, costs, w_div, w_eff)
-    end
-end
-
-function (reward_fn::MultiObjectiveFeatureReward)(state::FeatureAcquisitionState)
-    if !state.is_terminal
-        return 0.0
-    end
-    
-    # Value component
-    best_value = maximum(
-        i -> any(state.observed_features[i, :]) ? reward_fn.experiment_values[i] : 0.0,
-        1:size(state.observed_features, 1)
-    )
-    
-    # Cost component (variable per feature)
-    total_cost = sum(
-        state.observed_features[i, j] * reward_fn.feature_costs[i, j]
-        for i in 1:size(state.observed_features, 1)
-        for j in 1:size(state.observed_features, 2)
-    )
-    
-    # Diversity component (entropy of measurements across experiments)
-    exp_counts = [sum(state.observed_features[i, :]) for i in 1:size(state.observed_features, 1)]
-    diversity = -sum(p * log(p + 1e-8) for p in normalize(exp_counts .+ 1e-8))
-    
-    # Efficiency component (information per unit cost)
-    efficiency = best_value / (total_cost + 1e-8)
-    
-    return best_value - total_cost + 
-           reward_fn.diversity_weight * diversity + 
-           reward_fn.efficiency_weight * efficiency
-end
-```
-
-### Adaptive Budget Allocation
-
-Dynamic budget allocation based on intermediate results:
-
-```julia
-struct AdaptiveBudgetDAG <: GFlowNet.AbstractDAG
-    base_budget::Int
-    bonus_threshold::Float64    # Value threshold for budget bonus
-    bonus_amount::Int          # Additional measurements if threshold met
-    
-    # ... implementation details
-end
-
-function get_dynamic_budget(state, interim_value)
-    base = state.base_budget
-    if interim_value > state.bonus_threshold
-        return base + state.bonus_amount
-    end
-    return base
-end
-```
-
-## Evaluation and Analysis
-
-### Comprehensive Evaluation Function
-
-```julia
-function evaluate_feature_acquisition(model, dag, reward_fn, n_samples=1000)
-    trajectories = [sample_trajectory(model, dag) for _ in 1:n_samples]
-    rewards = [reward_fn(t.final_state) for t in trajectories]
-    
-    # Performance metrics
-    metrics = Dict(
-        :mean_reward => mean(rewards),
-        :max_reward => maximum(rewards),
-        :std_reward => std(rewards),
-        :success_rate => mean(rewards .> 0),
-        :avg_measurements => mean(sum(t.final_state.observed_features) for t in trajectories),
-        :feature_diversity => calculate_feature_diversity(trajectories),
-        :experiment_coverage => calculate_experiment_coverage(trajectories)
-    )
-    
-    return metrics
-end
-
-function calculate_feature_diversity(trajectories)
-    # Measure how diverse the feature selection strategies are
-    all_patterns = [vec(t.final_state.observed_features) for t in trajectories]
-    pattern_counts = Dict()
-    
-    for pattern in all_patterns
-        key = join(string.(Int.(pattern)))
-        pattern_counts[key] = get(pattern_counts, key, 0) + 1
-    end
-    
-    # Shannon entropy of patterns
-    probs = collect(values(pattern_counts)) ./ length(trajectories)
-    return -sum(p * log(p) for p in probs if p > 0)
-end
-
-function calculate_experiment_coverage(trajectories)
-    # Measure how well we cover different experiments
-    exp_counts = zeros(Int, size(trajectories[1].final_state.observed_features, 1))
-    
-    for traj in trajectories
-        for i in 1:size(traj.final_state.observed_features, 1)
-            if any(traj.final_state.observed_features[i, :])
-                exp_counts[i] += 1
-            end
-        end
-    end
-    
-    return exp_counts ./ length(trajectories)
-end
-```
-
-### Visualization and Reporting
-
-```julia
-function generate_analysis_report(model, dag, reward_fn, experiment_values)
-    # Sample evaluation trajectories
-    n_eval = 1000
-    trajectories = [sample_trajectory(model, dag) for _ in 1:n_eval]
-    
-    # Generate visualizations
-    p1 = plot_reward_distribution(trajectories, reward_fn)
-    p2 = plot_feature_selection_heatmap(trajectories)
-    p3 = plot_value_vs_cost(trajectories, reward_fn, experiment_values)
-    p4 = plot_strategy_comparison(trajectories, experiment_values)
-    
-    # Combine plots
-    final_plot = plot(p1, p2, p3, p4, layout=(2,2), size=(800, 600))
-    
-    # Generate summary statistics
-    metrics = evaluate_feature_acquisition(model, dag, reward_fn, n_eval)
-    
-    # Create report
-    report = """
-    # Feature Acquisition Analysis Report
-    
-    ## Performance Summary
-    - Mean Reward: $(round(metrics[:mean_reward], digits=3))
-    - Max Reward: $(round(metrics[:max_reward], digits=3))
-    - Success Rate: $(round(metrics[:success_rate] * 100, digits=1))%
-    - Average Measurements: $(round(metrics[:avg_measurements], digits=1))
-    
-    ## Strategy Analysis
-    - Feature Diversity: $(round(metrics[:feature_diversity], digits=3))
-    - Experiment Coverage: $(round(mean(metrics[:experiment_coverage]), digits=3))
-    
-    ## Ground Truth Comparison
-    - Best Possible Value: $(round(maximum(experiment_values), digits=3))
-    - Achievement Rate: $(round(metrics[:max_reward] / maximum(experiment_values) * 100, digits=1))%
-    """
-    
-    return final_plot, report, metrics
-end
-```
-
-## Applications and Use Cases
-
-### 1. Scientific Experimentation
-
-**Scenario**: Laboratory research with expensive assays
-- **State**: Which experiments and assays have been performed
-- **Actions**: Select next experiment-assay combination or stop
-- **Reward**: Scientific value discovered minus experimental costs
-
-```julia
-# Example: Protein interaction studies
-struct ProteinExperimentReward <: GFlowNet.RewardFunction
-    interaction_strengths::Matrix{Float64}  # True protein-protein interactions
-    assay_costs::Vector{Float64}           # Cost per assay type
-    discovery_bonus::Float64               # Bonus for novel discoveries
-end
-```
-
-### 2. Medical Diagnosis
-
-**Scenario**: Optimal test ordering for patient diagnosis
-- **State**: Which diagnostic tests have been performed
-- **Actions**: Order additional tests or make diagnosis
-- **Reward**: Diagnostic accuracy minus testing costs and patient burden
-
-```julia
-# Example: Multi-stage diagnostic protocol
-struct DiagnosticReward <: GFlowNet.RewardFunction
-    disease_probabilities::Vector{Float64}  # Prior disease probabilities
-    test_sensitivities::Matrix{Float64}     # Test performance characteristics
-    test_costs::Vector{Float64}             # Financial and time costs
-    patient_discomfort::Vector{Float64}     # Patient burden per test
-end
-```
-
-### 3. Quality Control
-
-**Scenario**: Manufacturing quality assessment
-- **State**: Which product features have been tested
-- **Actions**: Test additional features or release product
-- **Reward**: Quality assurance level minus testing costs
-
-```julia
-# Example: Pharmaceutical quality control
-struct QualityControlReward <: GFlowNet.RewardFunction
-    critical_attributes::Vector{String}     # Critical quality attributes
-    test_reliabilities::Vector{Float64}     # Test reliability scores
-    failure_costs::Float64                  # Cost of quality failure
-    testing_throughput::Vector{Float64}     # Testing time requirements
-end
-```
-
-## Version History and Migration
-
-### Current Structure (Post-Modernization)
-
-```
-examples/feature_acquisition/
-├── main.jl                    # Modern entry point using new training interface
-├── DOCUMENTATION.md           # This comprehensive documentation
-├── README.md                 # Quick start guide
-├── archive/                  # Archived versions
-│   ├── v1/                   # Original implementation
-│   │   ├── main_v1.jl
-│   │   └── v1_results/
-│   ├── v2/                   # Enhanced version
-│   │   ├── main_v2.jl
-│   │   └── v2_results/
-│   └── v3/                   # Experimental version
-│       ├── main_v3.jl
-│       └── v3_results/
-└── Project.toml              # Dependencies
-```
-
-### Migration from Legacy Versions
-
-If migrating from older versions:
-
-1. **From V1/V2**: Replace manual training loops with `TrainingConfig` and `train_gflownet()`
-2. **Objective Selection**: Choose from modern objectives (`:trajectory_balance_simplified`, `:flow_consistency`, etc.)
-3. **Z Estimation**: Use `:adaptive` for automatic partition function estimation
-4. **Reward Functions**: Implement `GFlowNet.RewardFunction` interface
-5. **Validation**: Use built-in validation frequency instead of manual evaluation
-
-### Breaking Changes
-
-- **Training Interface**: Manual loss calculation replaced with declarative configuration
-- **Reward Functions**: Must inherit from `GFlowNet.RewardFunction`
-- **State Representation**: Enhanced state-to-features conversion required
-- **Action Handling**: Improved action masking and validation
-
-## Best Practices and Guidelines
-
-### Parameter Tuning
-
-1. **Start Small**: Begin with 5-10 experiments and features
-2. **Balance Weights**: Typical ratios: `value_weight=1.0, cost_weight=0.3-0.7`
-3. **Budget Setting**: Usually 20-50% of total possible measurements
-4. **Learning Rate**: Start with 0.001, adjust based on loss convergence
-
-### Training Tips
-
-1. **Monitor Convergence**: Watch both loss and reward metrics
-2. **Validation Frequency**: Evaluate every 50-100 iterations
-3. **Batch Size**: 16-64 works well for most problem sizes
-4. **Early Stopping**: Stop if validation rewards plateau
-
-### Evaluation Standards
-
-1. **Baseline Comparison**: Always compare against random selection
-2. **Ground Truth Analysis**: Measure how often true best experiments are found
-3. **Strategy Diversity**: Ensure the model learns varied approaches
-4. **Cost-Effectiveness**: Analyze reward per unit cost spent
-
-### Common Pitfalls
-
-1. **Reward Scale**: Ensure rewards are positive and well-scaled
-2. **Action Masking**: Properly handle invalid actions
-3. **Terminal Conditions**: Clear criteria for when to stop
-4. **Feature Normalization**: Normalize inputs to neural networks
-
-## Integration with Main Codebase
-
-This example demonstrates integration with the core GFlowNet framework:
-
-- **Follows Modern Patterns**: Uses latest training interface and conventions
-- **Comprehensive Coverage**: Demonstrates all major training objectives
-- **Extensible Design**: Easy to adapt for domain-specific requirements
-- **Documentation Standards**: Aligns with consolidated documentation approach
-
-For more details on the GFlowNet framework, training objectives, and API reference, see:
-- [`docs/GFLOWNET_DOCUMENTATION.md`](../../docs/GFLOWNET_DOCUMENTATION.md) - Comprehensive framework documentation
-- [`examples/README.md`](../README.md) - Overview of all examples
-- [Cursor Rules](../../.cursor/rules/) - Development standards and patterns
-
-## Future Enhancements
-
-### Planned Improvements
-
-1. **Hierarchical Feature Selection**: Multi-level feature organization
-2. **Online Learning**: Adaptation during deployment
-3. **Constraint Handling**: Hard constraints on feature combinations
-4. **Multi-Agent Scenarios**: Collaborative feature acquisition
-
-### Research Directions
-
-1. **Adaptive Budgeting**: Dynamic budget allocation based on intermediate results
-2. **Transfer Learning**: Leveraging knowledge across similar domains
-3. **Uncertainty Quantification**: Confidence intervals for feature value estimates
-4. **Real-time Optimization**: Integration with laboratory automation systems
-
----
-
-*This documentation reflects the modernized feature acquisition example using the latest GFlowNet training interface and capabilities. For questions or contributions, please refer to the main project documentation.* 
+`archive/` keeps the `v1`, `v2` and `v3` implementations, their figures and development
+scripts. Nothing in the repository runs them. For the development guidelines of the
+package, see [`.claude/critical_context/`](../../.claude/critical_context/) and
+[`examples/README.md`](../README.md).

@@ -23,17 +23,30 @@ StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 StatsPlots = "f3b207a7-027a-5e70-b257-86293d7955fd"
 Zygote = "e88e6eb3-aa80-5325-afca-941959d7151f"
 
+# GFlowNet is not registered, so this environment has to be told where to find
+# it. A relative `path` (resolved against this file's directory) is
+# checkout-location independent, unlike the absolute dev path that Pkg bakes
+# into a Manifest.toml -- and `examples/**/Manifest.toml` is deliberately
+# untracked, because a manifest resolved on one Julia version cannot be
+# instantiated on another. `[sources]` requires Julia >= 1.11.
+[sources]
+GFlowNet = {path = "../.."}
+
+# The three pins below are GFlowNet's own requirements. The older pins here (Lux 0.4,
+# NNlib 0.8, Optimisers 0.2) admitted no version the package accepts, so the environment
+# could not be resolved at all.
 [compat]
 CSV = "0.10"
 DataFrames = "1.6"
 Distributions = "0.25"
-Lux = "0.4.0"
-NNlib = "0.8"
-Optimisers = "0.2"
+Lux = "1.6"
+NNlib = "0.9"
+Optimisers = "0.4"
 Plots = "1.39"
 StatsBase = "0.34"
 Zygote = "0.6"
-julia = "1.6"
+# `[sources]` above requires Julia >= 1.11, which is also GFlowNet's own requirement.
+julia = "1.11"
 
 [extras]
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"

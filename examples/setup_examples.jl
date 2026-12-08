@@ -60,11 +60,23 @@ for example in examples
         #   ArgumentError: Package GFlowNet [2d7ca041-...] is required but does not
         #   seem to be installed
         #
-        # Each example Project.toml now carries `[sources] GFlowNet = {path="../.."}`,
-        # which is relative, version-control friendly and resolved by instantiate
-        # alone. Running the old sequence would silently delete that again.
+        # Each example Project.toml carries a `[sources] GFlowNet = {path = ...}` entry
+        # whose path is relative to that file ("../.." for examples/<name>/ and
+        # "../../.." for examples/core_features/<name>/), so it is version-control
+        # friendly and resolved by instantiate alone. Running the old sequence would
+        # silently delete that again.
         println("[$example] Installing dependencies...")
         Pkg.instantiate()
+        # `instantiate` keeps a manifest that already exists and does not look into a path
+        # dependency's own Project.toml. When GFlowNet gained a dependency, every example
+        # manifest kept the old dependency list, GFlowNet failed to precompile with
+        # "Package GFlowNet does not have ChainRulesCore in its dependencies", and this
+        # script still reported every example set up: `instantiate` reports a failed
+        # precompile without throwing. `resolve` re-reads the dependency, and
+        # `Pkg.precompile` throws where a package cannot be precompiled, which is the
+        # error this loop counts.
+        Pkg.resolve()
+        Pkg.precompile(strict=true)
         
         println("[$example] ✅ Setup completed successfully!")
         global successful_setups += 1

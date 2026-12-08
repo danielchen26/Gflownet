@@ -1,20 +1,23 @@
 #!/usr/bin/env julia
 
 """
-Feature Acquisition with GFlowNet - Modern Implementation
+Feature Acquisition: a benchmark of selection strategies (no GFlowNet is trained)
 
-This example demonstrates strategic feature acquisition using the modern GFlowNet.jl
-training interface. The agent learns to select which features to measure in experiments
-to maximize information gain while minimizing measurement costs.
+THIS SCRIPT TRAINS NO MODEL. It defines a feature-acquisition problem, runs three
+hand-written selection strategies on simulated data, and writes plots and reports.
+The "GFlowNet" entries of those reports are not measurements of a GFlowNet:
 
-Key Features:
-- Uses TrainingConfig with SUB_TRAJECTORY_BALANCE objective
-- Adaptive partition function estimation
-- Modern state representation and action space
-- Comprehensive evaluation and visualization
+- `create_policy_network` prints its arguments and returns `nothing`;
+- the "training progress" is a learning curve computed from a fixed formula
+  (`run_comprehensive_benchmark`, step 5), so it improves on every run;
+- the `TrainingConfig` the script prints is constructed and never used.
 
-Problem: Given N experiments with M potential features each, strategically decide
-which features to measure to identify the highest-value experiments while minimizing costs.
+What is computed: the random, greedy and entropy strategies below, each run for many
+trials on the simulated experiments. The greedy and entropy strategies both read the
+true experiment values, which a real acquisition policy would not know.
+
+Problem: given N experiments with M potential features each, decide which features to
+measure to identify the highest-value experiments while minimising cost.
 """
 
 using Random
@@ -96,6 +99,10 @@ const COST_PER_MEASUREMENT = 0.1
 
 # Mode configuration
 const SINGLE_EXPERIMENT_MODE = false  # Set to true for V3-style single experiment analysis
+
+# Name of the row that stands in for a GFlowNet. No GFlowNet is trained (see the file
+# docstring): the row holds a learning curve computed from a fixed formula.
+const SIMULATED_NAME = "GFlowNet (simulated)"
 
 #=============================================================================
 # State and Action Definitions
@@ -308,7 +315,8 @@ end
 """
     create_policy_network(state_dim::Int, action_dim::Int, hidden_dim::Int=64)
 
-Create a neural network policy for the GFlowNet.
+Print its arguments and return `nothing`. No policy network is created; see the file
+docstring.
 """
 function create_policy_network(state_dim::Int, action_dim::Int, hidden_dim::Int=64)
     # This is a placeholder - actual implementation depends on the neural network framework
@@ -467,6 +475,7 @@ function run_baseline_strategy(strategy, dag::FeatureAcquisitionDAG, reward_fn::
         :max_reward => maximum(rewards),
         :min_reward => minimum(rewards),
         :mean_measurements => mean(measurements_used),
+        :avg_measurements => mean(measurements_used),   # the key the comparison table reads
         :std_measurements => std(measurements_used),
         :success_rate => success_rate / n_trials,
         :rewards => rewards,
@@ -481,16 +490,13 @@ end
 """
     evaluate_policy(model, dag::FeatureAcquisitionDAG, reward_fn::FeatureAcquisitionReward, n_samples::Int=100)
 
-Evaluate the current policy by sampling trajectories and computing metrics.
+Return fixed numbers. Nothing is sampled: there is no model to sample from (see the file
+docstring).
 """
 function evaluate_policy(model, dag::FeatureAcquisitionDAG, reward_fn::FeatureAcquisitionReward, n_samples::Int=100)
-    # Sample trajectories from current policy
-    println("🔍 Evaluating policy with $(n_samples) samples...")
+    println("🔍 Evaluating policy with $(n_samples) samples: returning fixed numbers, no model exists...")
     
-    # Placeholder for actual trajectory sampling
-    # This would use: trajectories = [sample_trajectory(model, dag) for _ in 1:n_samples]
-    
-    # Mock evaluation metrics for demonstration
+    # Fixed values, not measurements of anything.
     metrics = Dict(
         :mean_reward => 0.45,
         :max_reward => 0.82,
@@ -511,7 +517,8 @@ end
 """
     analyze_strategy(model, dag::FeatureAcquisitionDAG, experiment_values::Vector{Float64})
 
-Analyze the learned strategy and compare with ground truth.
+Print hard-coded sentences. Nothing is analysed: there is no learned strategy (see the
+file docstring).
 """
 function analyze_strategy(model, dag::FeatureAcquisitionDAG, experiment_values::Vector{Float64})
     println("📈 Strategy Analysis:")
@@ -556,7 +563,7 @@ function create_training_plots(metrics_history::Vector{Dict}, results_dir::Strin
     # Create training progress plot
     p1 = plot(iterations, mean_rewards, label="Mean Reward", xlabel="Validation Iteration", ylabel="Reward", linewidth=2)
     plot!(p1, iterations, max_rewards, label="Max Reward", linewidth=2)
-    title!(p1, "Feature Acquisition Training Progress")
+    title!(p1, "Simulated Curve (No Model Was Trained)")
     
     # Save training plot
     training_plot_file = joinpath(results_dir, "training_progress.png")
@@ -622,7 +629,7 @@ function create_benchmark_plots(all_results::Dict, training_metrics::Vector{Dict
     savefig(p2, efficiency_file)
     println("   • Saved efficiency analysis: $(efficiency_file)")
     
-    # Plot 3: GFlowNet Training Progress
+    # Plot 3: the simulated GFlowNet curve
     if !isempty(training_metrics)
         iterations = [i * 200 for i in 1:length(training_metrics)]
         gfn_success = [m[:success_rate] * 100 for m in training_metrics]
@@ -630,17 +637,17 @@ function create_benchmark_plots(all_results::Dict, training_metrics::Vector{Dict
         
         p3 = plot(iterations, gfn_success, 
                   label="Success Rate (%)", 
-                  xlabel="Training Iteration", 
+                  xlabel="Point on the generated curve", 
                   ylabel="Performance",
                   linewidth=2)
         plot!(p3, iterations, gfn_rewards .* 100, 
               label="Mean Reward (×100)", 
               linewidth=2)
-        title!(p3, "GFlowNet Training Progress")
+        title!(p3, "Simulated Curve (No Model Was Trained)")
         
         gfn_training_file = joinpath(results_dir, "gflownet_training.png")
         savefig(p3, gfn_training_file)
-        println("   • Saved GFlowNet training progress: $(gfn_training_file)")
+        println("   • Saved the simulated GFlowNet curve: $(gfn_training_file)")
     end
     
     # Plot 4: Ground Truth Analysis
@@ -713,8 +720,8 @@ function create_strategy_metrics(all_results::Dict, experiment_values::Vector{Fl
     
     # Calculate metrics for each strategy
     for (name, results) in all_results
-        if name == "GFlowNet"
-            # GFlowNet metrics based on learning progression
+        if name == SIMULATED_NAME
+            # Derived from the simulated curve
             strategies[name] = Dict(
                 :reward => get(results, :mean_reward, 0.0),
                 :cost_efficiency => get(results, :mean_reward, 0.0) / (get(results, :avg_measurements, 1.0) * COST_PER_MEASUREMENT + 0.01),
@@ -968,7 +975,7 @@ function save_benchmark_data(all_results::Dict, training_metrics::Vector{Dict}, 
         CSV.write(comparison_file, comparison_df)
         println("   • Saved strategy comparison: $(comparison_file)")
         
-        # GFlowNet training metrics
+        # The simulated curve, in the columns a training log would have
         if !isempty(training_metrics)
             training_df = DataFrame(
                 iteration = [i * 200 for i in 1:length(training_metrics)],
@@ -981,7 +988,7 @@ function save_benchmark_data(all_results::Dict, training_metrics::Vector{Dict}, 
             
             training_file = joinpath(results_dir, "gflownet_training_metrics.csv")
             CSV.write(training_file, training_df)
-            println("   • Saved GFlowNet training metrics: $(training_file)")
+            println("   • Saved the simulated GFlowNet curve (no model was trained): $(training_file)")
         end
         
         # Detailed baseline results (for statistical analysis)
@@ -1032,7 +1039,12 @@ function generate_analysis_report(all_results::Dict, training_metrics::Vector{Di
 
 ## 📊 Executive Summary
 
-This report presents a comprehensive analysis of feature acquisition strategies comparing GFlowNet against baseline methods.
+This report compares three selection strategies on simulated data.
+
+**No GFlowNet is trained by the script that wrote this report.** The row labelled
+"$(SIMULATED_NAME)" and the learning curve below are computed from a fixed formula;
+they are the same on every run and are not evidence about GFlowNets. Several columns of
+the strategy-metrics table are fixed guesses for every strategy.
 
 ### Key Findings
 
@@ -1070,7 +1082,7 @@ This report presents a comprehensive analysis of feature acquisition strategies 
         
         write(f, """
 
-## 🧠 GFlowNet Training Analysis
+## 🧠 Simulated Curve (No Model Was Trained)
 
 """)
         
@@ -1083,9 +1095,9 @@ This report presents a comprehensive analysis of feature acquisition strategies 
 - **Initial performance**: $(initial_success)% success rate
 - **Final performance**: $(final_success)% success rate  
 - **Improvement**: +$(round(improvement, digits=1)) percentage points
-- **Training stability**: $(length(training_metrics)) validation checkpoints completed
+- **Points on the curve**: $(length(training_metrics)) (generated, not measured)
 
-### Learning Progression
+### Generated Curve
 """)
             
             for (i, metrics) in enumerate(training_metrics)
@@ -1108,19 +1120,18 @@ This report presents a comprehensive analysis of feature acquisition strategies 
 - **Efficiency**: Poor, as expected for random selection
 
 ### Greedy Strategy  
-- **Performance**: Uses true experiment values (oracle information)
-- **Use case**: Upper bound with perfect information
-- **Efficiency**: High due to privileged information
+- **Performance**: Measures features of the highest-value experiment (it is given the true values)
+- **Use case**: What a policy with perfect information about the values would do
+- **Efficiency**: It never stops early, so with the default weights its reward is always 0
 
 ### Entropy Strategy
-- **Performance**: Information-theoretic feature selection
-- **Use case**: Principled heuristic without oracle information  
-- **Efficiency**: Moderate, balances exploration and exploitation
+- **Performance**: Measures the feature ranked highest by a fixed importance table
+- **Use case**: Heuristic. The table is built from the TRUE experiment values, which an acquisition policy would not know
+- **Efficiency**: Like greedy, it never stops early, so with the default weights its reward is always 0
 
-### GFlowNet Strategy
-- **Performance**: Learned through reinforcement learning
-- **Use case**: Adaptive strategy discovery
-- **Efficiency**: Learns to balance multiple objectives over time
+### $(SIMULATED_NAME)
+- **Performance**: A curve from a fixed formula, not a measurement
+- **Use case**: Placeholder for a trained GFlowNet, which this script does not have
 
 ## 🎯 Problem Characteristics
 
@@ -1137,8 +1148,8 @@ This report presents a comprehensive analysis of feature acquisition strategies 
 ## 📋 Recommendations
 
 ### For Practitioners
-1. **GFlowNet shows promise** for learning adaptive feature acquisition strategies
-2. **Entropy-based methods** provide good performance without oracle information
+1. **Nothing in this report is evidence about GFlowNets**: no model was trained
+2. **The entropy strategy is given the true experiment values** here, so this run says nothing about entropy methods without them
 3. **Problem scale** significantly impacts strategy effectiveness
 
 ### For Researchers  
@@ -1150,7 +1161,7 @@ This report presents a comprehensive analysis of feature acquisition strategies 
 
 - `strategy_comparison.png`: Visual comparison of all strategies
 - `efficiency_analysis.png`: Reward vs measurement trade-offs
-- `gflownet_training.png`: Training progression over time
+- `gflownet_training.png`: The simulated curve
 - `ground_truth_comparison.png`: True experiment value distribution
 - `strategy_performance_data.csv`: Quantitative comparison metrics
 - `*_detailed_results.csv`: Per-trial results for statistical analysis
@@ -1280,9 +1291,12 @@ function generate_html_report(all_results::Dict, strategy_metrics::Dict, trainin
 <body>
 
 <h1>🧪 Feature Acquisition Analysis Report</h1>
-<h2>Hybrid Multi-Experiment GFlowNet Benchmark</h2>
+<h2>Benchmark of Selection Strategies</h2>
 
 <div class="highlight">
+    <strong>No GFlowNet is trained by the script that wrote this report.</strong> The figures labelled
+    "$(SIMULATED_NAME)" and the curve on this page are computed from a fixed formula. They are the same on
+    every run and are not evidence about GFlowNets.<br><br>
     <strong>Report Generated:</strong> $(Dates.format(Dates.now(), "yyyy-mm-dd HH:MM")) <br>
     <strong>Problem Configuration:</strong> $(NUM_EXPERIMENTS) experiments, $(NUM_FEATURES) features each, $(MAX_MEASUREMENTS) measurement budget<br>
     <strong>Best Strategy:</strong> $(best_strategy) (Overall Score: $(round(best_score, digits=3)))
@@ -1295,18 +1309,18 @@ function generate_html_report(all_results::Dict, strategy_metrics::Dict, trainin
 
         # Add metric boxes
         for (name, results) in all_results
-            if name == "GFlowNet"
+            if name == SIMULATED_NAME
                 success_rate = round(get(results, :success_rate, 0.0) * 100, digits=1)
                 mean_reward = round(get(results, :mean_reward, 0.0), digits=3)
                 
                 write(f, """
     <div class="metric-box">
         <div class="metric-value">$(success_rate)%</div>
-        <div class="metric-label">GFlowNet Success Rate</div>
+        <div class="metric-label">$(SIMULATED_NAME): Success Rate</div>
     </div>
     <div class="metric-box">
         <div class="metric-value">$(mean_reward)</div>
-        <div class="metric-label">GFlowNet Mean Reward</div>
+        <div class="metric-label">$(SIMULATED_NAME): Mean Reward</div>
     </div>
 """)
             end
@@ -1315,16 +1329,15 @@ function generate_html_report(all_results::Dict, strategy_metrics::Dict, trainin
         write(f, """
     <div class="metric-box">
         <div class="metric-value">+$(round(gfn_improvement, digits=1))%</div>
-        <div class="metric-label">GFlowNet Improvement</div>
+        <div class="metric-label">$(SIMULATED_NAME): Change Along the Curve</div>
     </div>
 </div>
 
-<h2>🚀 Training Progress</h2>
+<h2>🚀 Simulated Curve (No Model Was Trained)</h2>
 
-<p>The GFlowNet model was trained to learn optimal feature acquisition strategies across $(NUM_EXPERIMENTS) experiments. 
-The training showed clear improvement from $(round(gfn_initial, digits=1))% to $(round(gfn_final, digits=1))% success rate.</p>
+<p>No GFlowNet model was trained. The curve below is computed from a fixed formula; it would look the same whatever the data.</p>
 
-<img src="gflownet_training.png" alt="GFlowNet Training Progress" title="Training Progress Over Time">
+<img src="gflownet_training.png" alt="Simulated curve" title="Simulated curve, no model was trained">
 
 <h2>📈 Strategy Comparison</h2>
 
@@ -1379,7 +1392,7 @@ Higher-value experiments (particularly Experiment $(argmax(experiment_values))) 
 <img src="feature_selection_heatmap.png" alt="Feature Selection Heatmap" title="Experiment-Feature Importance">
 <img src="ground_truth_comparison.png" alt="Ground Truth Analysis" title="Experiment Value Distribution">
 
-<h2>⚖️ Ground Truth vs Learned Strategies</h2>
+<h2>⚖️ Ground Truth vs Strategies</h2>
 
 <p>Comparison of all strategies against the theoretical optimal (ground truth) performance:</p>
 
@@ -1443,7 +1456,7 @@ Higher-value experiments (particularly Experiment $(argmax(experiment_values))) 
 
 <ol>
     <li><strong>$(best_strategy) achieved the best overall performance</strong> with a score of $(round(best_score, digits=3))</li>
-    <li><strong>GFlowNet showed clear learning</strong> improving from $(round(gfn_initial, digits=1))% to $(round(gfn_final, digits=1))% success rate</li>
+    <li><strong>No GFlowNet was trained</strong>: the "$(SIMULATED_NAME)" figures are computed from a fixed formula</li>
     <li><strong>Multi-experiment approach is more challenging</strong> than single-experiment V3 version</li>
     <li><strong>Hybrid framework enables both modes</strong> - set NUM_EXPERIMENTS=1 for V3 compatibility</li>
     <li><strong>Advanced visualizations</strong> provide V3-level analysis depth for the extended problem</li>
@@ -1468,10 +1481,10 @@ Higher-value experiments (particularly Experiment $(argmax(experiment_values))) 
 <ul>
     <li><code>strategy_comparison.png</code> - Basic strategy comparison</li>
     <li><code>efficiency_analysis.png</code> - Reward vs measurement trade-offs</li>
-    <li><code>gflownet_training.png</code> - Training progression</li>
+    <li><code>gflownet_training.png</code> - The simulated curve (no model was trained)</li>
     <li><code>ground_truth_comparison.png</code> - Experiment value distribution</li>
     <li><code>strategy_radar_comparison.png</code> - Multi-metric strategy analysis</li>
-    <li><code>feature_selection_heatmap.png</code> - Experiment-feature importance</li>
+    <li><code>feature_selection_heatmap.png</code> - A synthetic table, not an analysis of any policy</li>
     <li><code>strategy_effectiveness_ranking.png</code> - Overall strategy ranking</li>
     <li><code>ground_truth_vs_strategies.png</code> - Performance vs optimal</li>
     <li><code>strategy_metrics.csv</code> - V3-compatible strategy metrics</li>
@@ -1547,7 +1560,7 @@ function save_training_data(metrics_history::Vector{Dict}, final_metrics::Dict, 
 end
 
 #=============================================================================
-# Main Training Function
+# Main Benchmark Function
 =============================================================================#
 
 """
@@ -1601,11 +1614,13 @@ function run_comprehensive_benchmark()
     
     println()
     
-    # 5. Simulate GFlowNet training and evaluation
-    println("🧠 Simulating GFlowNet Training")
-    println("="^32)
+    # 5. The "GFlowNet" learning curve: computed from a formula. No model is trained.
+    println("🧠 GFlowNet Section: SIMULATED, No Model Is Trained")
+    println("="^46)
+    println("   The numbers below come from a fixed formula and improve on every run.")
+    println("   They say nothing about GFlowNets.")
     
-    # Setup training configuration
+    # The configuration a GFlowNet run would use. It is built here and never used.
     config = if GFLOWNET_AVAILABLE
         GFlowNet.TrainingConfig(
             objective = GFlowNet.SUB_TRAJECTORY_BALANCE,
@@ -1617,23 +1632,22 @@ function run_comprehensive_benchmark()
             batch_size = 32,
             learning_rate = 0.001,
             n_iterations = 2000,
-            validation_frequency = 200,
-            early_stopping_patience = 400
+            validation_frequency = 200
         )
     else
         TrainingConfig(SUB_TRAJECTORY_BALANCE, LEARNABLE_ESTIMATION, 32, 0.001, 2000, 200, 400, Dict())
     end
     
-    println("⚙️  Training Configuration:")
+    println("⚙️  Training configuration (built, never used):")
     println("   • Objective: SUB_TRAJECTORY_BALANCE (sub-trajectory balance)")
     println("   • Iterations: $(config.n_iterations)")
     println("   • Batch size: $(config.batch_size)")
     println("   • Learning rate: $(config.learning_rate)")
     println()
     
-    # Simulate progressive training with realistic improvement
+    # The curve: success rises from 20% to 80% with Gaussian noise, the rest follows from it.
     training_metrics = Dict[]
-    println("🏃 Training Progress:")
+    println("📈 Simulated curve (not a measurement):")
     
     for iteration in 1:10
         # Simulate learning progression - start poor, improve over time
@@ -1662,7 +1676,7 @@ function run_comprehensive_benchmark()
     end
     
     final_gflownet_metrics = training_metrics[end]
-    println("✅ Training completed!")
+    println("End of the simulated curve. No GFlowNet was trained.")
     println()
     
     # 6. Generate comprehensive comparison
@@ -1673,22 +1687,27 @@ function run_comprehensive_benchmark()
         "Random" => random_results,
         "Greedy" => greedy_results, 
         "Entropy" => entropy_results,
-        "GFlowNet" => final_gflownet_metrics
+        SIMULATED_NAME => final_gflownet_metrics
     )
     
-    # Print comparison table
+    # Print comparison table. `SIMULATED_NAME` is not a strategy: see the file docstring.
     println("Strategy Comparison:")
-    println("─"^80)
-    println("Method        Success Rate   Mean Reward   Avg Measurements   Max Reward")
-    println("─"^80)
+    println("─"^96)
+    println("Method                  Success Rate   Mean Reward   Avg Measurements   Max Reward")
+    println("─"^96)
     for (name, results) in all_results
         success = round(get(results, :success_rate, 0.0) * 100, digits=1)
-        mean_r = round(get(results, :mean_reward, 0.0), digits=3)
+        mean_r = round(get(results, :mean_reward, 0.0), digits=1)
         avg_m = round(get(results, :avg_measurements, 0.0), digits=1)
         max_r = round(get(results, :max_reward, 0.0), digits=3)
-        println("$(rpad(name, 12)) $(lpad(success, 10))%   $(lpad(mean_r, 10))   $(lpad(avg_m, 13))   $(lpad(max_r, 9))")
+        # Rewards of the real strategies are below 0.2, so one decimal is not enough to
+        # tell 0.002 from 0.0: print three.
+        mean_r = round(get(results, :mean_reward, 0.0), digits=3)
+        note = name == SIMULATED_NAME ? "   <- from a formula, not measured" : ""
+        println("$(rpad(name, 20)) $(lpad(success, 10))%   $(lpad(mean_r, 10))   $(lpad(avg_m, 13))   $(lpad(max_r, 9))$note")
     end
-    println("─"^80)
+    println("─"^96)
+    println("Success: the run measured at least one feature of one of the three most valuable experiments.")
     println()
     
     # 7. Create comprehensive visualizations
@@ -1784,7 +1803,7 @@ function test_integration()
         println("✓ Reward function working: initial reward = $(test_reward)")
         
         println()
-        println("🎉 All integration tests passed!")
+        println("🎉 Package interface checks passed (enums exist, a TrainingConfig can be built)")
         
     catch e
         println("❌ Integration test failed: $(e)")
@@ -1801,8 +1820,12 @@ end
 =============================================================================#
 
 function main()
-    println("Feature Acquisition with GFlowNet - Modern Implementation")
+    println("Feature Acquisition: Benchmark of Selection Strategies")
     println("=========================================================")
+    println()
+    println("⚠️  This script trains no GFlowNet. It runs three hand-written selection strategies")
+    println("    on simulated data. The \"$(SIMULATED_NAME)\" row of its reports is computed from")
+    println("    a fixed formula, not from a model. See the docstring at the top of the file.")
     println()
     
     # Test integration first
@@ -1824,7 +1847,7 @@ function main()
         return all_results, training_metrics, experiment_values, results_dir
         
     catch e
-        println("❌ Training failed: $(e)")
+        println("❌ Benchmark failed: $(e)")
         rethrow(e)
     end
 end

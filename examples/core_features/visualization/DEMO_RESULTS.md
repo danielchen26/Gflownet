@@ -34,7 +34,7 @@ Successfully demonstrated **real GFlowNet training** with comprehensive visualiz
 
 **Plot**: `../../../test/visualization/results/real_training_demo/training_curves.png`
 
-![Training Curves](../../../test/visualization/results/real_training_demo/training_curves.png)
+![Training Curves](../../../test/visualization/archive/results/real_training_demo/training_curves.png)
 
 Key observations:
 1. **Loss is NOT constant** → Real optimization happening

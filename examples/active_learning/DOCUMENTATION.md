@@ -2,6 +2,12 @@
 
 This document provides a comprehensive explanation of the Active Learning example implemented using Generative Flow Networks (GFlowNets).
 
+> **What the script implements.** `active_learning.jl` keeps the problem small enough that
+> the target distribution can be computed exactly: a batch is scored by the largest value
+> among its experiments, and the GFlowNet is trained to draw batches in proportion to that
+> score. It does not model information gain, diversity or measurement cost. Those are
+> described below as background, not as features of the example.
+
 ## Conceptual Overview
 
 Active learning is a paradigm in machine learning where an algorithm intelligently selects the most informative data points to label or experiments to perform, optimizing the learning process with minimal resources. This approach is particularly valuable in domains where data acquisition is expensive, time-consuming, or resource-intensive, such as scientific experimentation, clinical trials, or sensor deployment.
@@ -9,20 +15,20 @@ Active learning is a paradigm in machine learning where an algorithm intelligent
 This task is well-suited for GFlowNets because:
 
 1. The space of possible experiment combinations is vast and discrete
-2. The value of an experiment depends on the entire selected set, not just individual experiments
+2. The value of a batch can depend on the whole batch, not just on individual experiments
 3. We want to balance exploration (diverse experiments) and exploitation (informative experiments)
 4. The reward function can incorporate multiple objectives like information gain and cost
 
-In our implementation, we focus on selecting a subset of experiments from a larger pool, where each experiment has associated features and an unknown value that we want to discover efficiently.
+In the example, a batch is selected from a pool of experiments that each have a value; the batch is worth the largest value in it.
 
 ## Mathematical Framework
 
 ### Experimental Design State Space
 
-The state space consists of all possible subsets of experiments that can be selected from a pool of $n$ available experiments. Each state $s$ in this space represents a collection of selected experiments, with a maximum of $k$ experiments allowed.
+The state space consists of every ordered selection of distinct experiments from a pool of $n$ available experiments, with at most $k$ experiments in a selection. The order is the order in which the experiments were selected. It makes the state graph a tree: every state has exactly one parent, so no state can be reached by two action sequences.
 
 Formally, the state space is:
-$$\mathcal{S} = \{s \subseteq \{1, 2, \ldots, n\} : |s| \leq k\}$$
+$$\mathcal{S} = \{(e_1, \dots, e_m) : e_i \in \{1, 2, \ldots, n\} \text{ all distinct}, \ m \leq k\}$$
 
 ### Action Space
 
@@ -71,65 +77,114 @@ end
 ### Action Types
 
 ```julia
-struct SelectExperimentAction <: GFlowNet.AbstractAction
+abstract type ExperimentAction <: AbstractAction end
+
+struct SelectExperimentAction <: ExperimentAction
     experiment_idx::Int  # Index of experiment to select
 end
 
-struct TerminateExperimentSelectionAction <: GFlowNet.AbstractAction end
+struct TerminateExperimentAction <: ExperimentAction end
 ```
+
+Selecting is allowed while the batch has fewer than `max_experiments` experiments and the
+experiment is not already in it. Terminate is allowed once at least one experiment is
+selected. Both actions are created by `GFlowNet.create_experiment_actions(n_experiments)`.
 
 ### Feature Representation
 
-Each experiment has associated features, and we convert the state (selected experiments) to a feature vector for the neural network:
+The script converts a state (the selected experiments) into the feature vector the policy
+network reads. It holds a one-hot vector of the selected experiments, the fraction of the
+batch that is filled, and a flag for terminal states:
 
 ```julia
-function state_to_features(state::ExperimentState, experiment_features::Matrix{Float64})
-    # Combine features of selected experiments
-    n_experiments, feature_dim = size(experiment_features)
-    
-    # Create a binary mask of selected experiments
-    selection_mask = zeros(Float32, n_experiments)
-    selection_mask[state.experiments] .= 1.0
-    
-    # Concatenate the selection mask with other features
-    features = vcat(
-        selection_mask,
-        [length(state.experiments) / state.max_experiments],  # Fill ratio
-        [state.is_terminal ? 1.0 : 0.0]  # Terminal state flag
-    )
-    
-    return features
+function GFlowNet.state_to_features(state::GFlowNet.ExperimentState)
+    selected = zeros(Float32, N_EXPERIMENTS)
+    for exp_idx in state.experiments
+        selected[exp_idx] = 1.0f0
+    end
+    return vcat(selected,
+                Float32(length(state.experiments) / MAX_EXPERIMENTS),
+                Float32(state.is_terminal))
 end
 ```
 
 ### Reward Calculation
 
-The reward function evaluates the information value and diversity of the selected experiments:
+A batch is scored by its best experiment:
 
 ```julia
-function reward(state::ExperimentState, experiment_features::Matrix{Float64}, experiment_values::Vector{Float64})
-    if !state.is_terminal || isempty(state.experiments)
-        return 0.0
-    end
-    
-    # Calculate information value (e.g., sum of values)
-    total_value = sum(experiment_values[state.experiments])
-    
-    # Calculate diversity penalty
-    diversity = calculate_diversity(state.experiments, experiment_features)
-    
-    # Combined reward with diversity bonus
-    alpha = 0.8  # Weight for value vs. diversity
-    reward = alpha * total_value + (1 - alpha) * diversity
-    
-    # Experimental cost penalty (fewer experiments is better if values are similar)
-    cost_penalty = 0.95^length(state.experiments)
-    
-    return reward * cost_penalty
+function GFlowNet.reward(state::GFlowNet.ExperimentState)
+    isempty(state.experiments) && return 0.0
+    return maximum(EXPERIMENT_VALUES[][state.experiments])
 end
 ```
 
-## Mathematical Derivation: Batch Active Learning
+The experiment's features play no part in the reward; they are used only to simulate the
+values. A reward that combined value with diversity or cost, as a real study would, would
+also make the target distribution intractable, and the example could no longer check its
+sampler against it.
+
+### The Target Distribution
+
+Because the reward ignores the order of the selection, the distribution a perfect GFlowNet
+samples from has a closed form. Sort the values ascending, $v_1 \le \dots \le v_n$. A batch
+of $k$ experiments whose largest value is $v_i$ takes its other $k-1$ experiments from the
+$i-1$ smaller ones, so there are $k! \binom{i-1}{k-1}$ such batches, each with reward $v_i$.
+Summing over $i$ and $k$ gives the partition function $Z$ and, with it, every statistic the
+script reports: $Z$, the probability that a batch contains the best experiment, the
+expected reward of a batch, and the distribution of the batch size. `exact_law` in the
+script computes them. The closed form was checked against a sum over every selection of at
+most 5 of the 50 experiments when the example was written; `main` fails if the values
+`exact_law` gives for the simulated pool are not the documented ones.
+
+`exact_law` also returns the statistics of a terminal state drawn uniformly from all
+259,898,500 selections. They are a reference point for reading the table, not a baseline
+to beat: an untrained network is not uniform over selections, and a policy uniform over
+its applicable actions is not either, because terminating counts as one more action and
+puts probability $1 / n$ on every batch size below the maximum.
+
+## What the run checks, and what it finds
+
+The run is seeded. The numbers below are from one run on an Apple M4 Max with Julia
+1.12.4; the ranges are from five independent network seeds trained with the same settings.
+
+For the pool the script generates: 259,898,500 selections, $Z = 2.095 \times 10^8$, the
+best experiment (#15, value 1.0) is in 0.12351 of the batches a perfect sampler draws,
+the expected reward is 0.82951, 0.97910 of the batches have 5 experiments and 0.02048
+have 4.
+
+| Statistic | Sampled | Exact | Terminal state drawn uniformly |
+|---|---|---|---|
+| $Z$ | 2.040e8 | 2.095e8 | |
+| Share of batches containing the best experiment | 0.1207 | 0.12351 | 0.09956 |
+| Share whose best value is the runner-up's | 0.1140 | 0.11289 | |
+| Mean reward of a batch | 0.8273 | 0.82951 | 0.80608 |
+| Share of batches with 5 experiments | 0.9997 | 0.97910 | 0.97827 |
+
+The script asserts that $Z$ is within 5% of its exact value, the share containing the
+best experiment within 0.01 of 0.12351, and the mean reward within 0.01 of 0.82951. At
+10,000 draws the binomial standard error of the share is 0.0033. Both bands reject a
+terminal state drawn uniformly, which is 0.0240 and 0.0234 from the exact values, and an
+untrained model, whose $Z$ is 1. Over the five seeds, $Z$ was within 2.51%, the share
+within 0.0053 and the mean reward within 0.0055 of their exact values.
+
+The sampler is close to the law in these statistics and not at it. It almost always fills
+the batch: 0.9997 of the drawn batches have 5 experiments against 0.97910 exactly.
+
+Of the settings, two were chosen by measurement. At 1000 iterations $Z$ was 2.2-5.6% off
+its exact value on twelve seeds, beyond the 5% band on two, where 2000 iterations were
+within 2.51% on five. With a hidden width of 64 instead of 128 the run was 8-9% faster,
+and one of five seeds put the share 0.0140 from its exact value, outside the band.
+
+The partition function is learned (`LEARNABLE_ESTIMATION`). With it fixed at 1
+(`SIMPLE_ESTIMATION`) the trajectory balance residual cannot reach zero, because the
+batch rewards do not sum to 1.
+
+## Background: Objectives a Real Study Would Use
+
+The sections below describe objectives and metrics from the batch active learning
+literature. The example does not implement any of them; its reward is the best value in
+the batch, as described above.
 
 ### Expected Information Gain
 
@@ -151,7 +206,7 @@ Maximizing a submodular function is NP-hard, but greedy algorithms achieve a $(1
 
 ### Diversity Metrics
 
-To ensure diversity in selected experiments, we use metrics like:
+To ensure diversity in selected experiments, the literature uses metrics like:
 
 1. **Feature-based diversity:** Measures the coverage of the feature space
    $$\text{Div}_{\text{feature}}(s) = \sum_{i,j \in s, i < j} \|x_i - x_j\|_2$$
@@ -163,20 +218,6 @@ To ensure diversity in selected experiments, we use metrics like:
 3. **Coverage-based diversity:** Measures how well the selected experiments cover the entire pool
    $$\text{Div}_{\text{coverage}}(s) = \sum_{j=1}^n \max_{i \in s} \text{sim}(i, j)$$
    where $\text{sim}(i, j)$ is a similarity measure between experiments $i$ and $j$.
-
-## Principal Component Analysis for Feature Visualization
-
-To visualize high-dimensional experiment features, we use Principal Component Analysis (PCA):
-
-1. Given the feature matrix $X \in \mathbb{R}^{n \times d}$, compute the covariance matrix $\Sigma = \frac{1}{n} X^T X$
-
-2. Find the eigenvectors and eigenvalues of $\Sigma$: $\Sigma v_i = \lambda_i v_i$
-
-3. Select the top $k$ eigenvectors (principal components) corresponding to the largest eigenvalues
-
-4. Project the data onto these components: $X_{\text{proj}} = X V_k$
-
-This allows us to visualize the distribution of experiments in a lower-dimensional space and analyze the diversity of selected experiments.
 
 ## Intuitive Explanation
 
@@ -254,6 +295,6 @@ GFlowNets can be viewed as learning a sampling policy over sets, where the proba
 
 ## Conclusion
 
-The Active Learning example demonstrates how GFlowNets can be used for experimental design and selecting informative experiments. By learning to sample experiment sets with probability proportional to their information value and diversity, GFlowNets provide a powerful framework for active learning that balances exploration and exploitation.
+The Active Learning example shows how a GFlowNet can be used to propose experiment batches: it learns to sample batches with probability proportional to their score, so that many good batches are proposed instead of one "best" batch. On this small problem the score is the best value in the batch and the target distribution is known exactly, which is what lets the script check its sampler against it.
 
 This approach is particularly valuable in scientific domains where experiments are costly or time-consuming, allowing researchers to make the most of limited resources and accelerate the discovery process. The ability to generate diverse, high-value experiment designs makes GFlowNets a promising tool for scientific exploration and knowledge discovery. 

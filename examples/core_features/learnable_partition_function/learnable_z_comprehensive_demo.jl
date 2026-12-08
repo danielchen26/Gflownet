@@ -336,7 +336,9 @@ for reward_val in reward_scales
         partition_function_method=LEARNABLE_ESTIMATION
     )
     
-    # Optimal config from training guide
+    # Optimal config from training guide. Declared local: Part 1 has a global of this
+    # name, and an undeclared assignment inside a top-level loop is ambiguous.
+    local config
     config = TrainingConfig(
         objective=TRAJECTORY_BALANCE,
         partition_function_method=LEARNABLE_ESTIMATION,
@@ -467,7 +469,8 @@ for (name, init_log_z) in init_values
         log_Z=init_log_z
     )
     model.log_partition_function = init_log_z
-    
+
+    local config
     config = TrainingConfig(
         objective=TRAJECTORY_BALANCE,
         partition_function_method=LEARNABLE_ESTIMATION,

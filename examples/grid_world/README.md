@@ -1,172 +1,166 @@
-# Grid World GFlowNet Example - Proportional Sampling & Acyclic Control
+# Grid World GFlowNet Example
 
-A comprehensive demonstration of GFlowNet training on a 5×5 grid world with all actions enabled and cycle prevention.
+Trains a GFlowNet on a 5×5 grid and checks the result against the exact answer.
 
-## 🎯 **What This Example Demonstrates**
+A GFlowNet does not search for the best cell. It learns to draw terminal states in
+proportion to their reward, `p(x) = R(x) / Z`. On this grid that law can be computed
+exactly, so the example asserts on it and exits with an error when the sampler is off.
 
-This example showcases **optimal GFlowNet usage** with key insights:
+## The grid
 
-### **Core GFlowNet Principles:**
-- **Proportional Sampling**: P_F(τ) ∝ R(s_T) - samples trajectories proportional to rewards
-- **NOT Greedy Optimization**: GFlowNet explores diverse high-reward trajectories
-- **Acyclic Control**: Prevents wasteful cycles while preserving exploration benefits
+- 5×5 cells, start at (1, 1).
+- Actions are `MoveRight`, `MoveUp` and `Terminate`. The start cell may not terminate.
+- With Right and Up moves no state can be revisited, so the state graph is a DAG:
+  25 non-terminal states and 24 terminal ones, 49 reachable in total. That is the
+  setting Trajectory Balance is stated for.
 
-### **Key Features:**
-- All 5 actions enabled (Right, Left, Up, Down, Terminate) for maximum exploration
-- Strategic reward placement requiring diverse movement directions
-- Acyclic rate control (80% cycle prevention) for optimal performance
-- Proportional sampling analysis showing theoretically correct behavior
+The six cells in `reward_positions` carry their named reward. Every other terminal cell
+gets the package's distance-based reward:
 
-## 🚀 **How to Run**
+| Cells | Reward |
+|---|---|
+| (5, 5) | 50.0 |
+| (1, 5), (5, 1) | 40.0 |
+| (3, 3) | 30.0 |
+| (2, 4), (4, 2) | 20.0 |
+| 13 cells more than two moves from the start | 2.0 |
+| 5 cells one or two moves from the start | 1.0 |
 
-From this directory (`examples/grid_world/`):
+The rewards sum to `Z = 231.0`, so each cell is drawn with probability `R / 231`:
+
+| Cell | Reward | Exact probability |
+|---|---|---|
+| (5, 5) | 50.0 | 21.65 % |
+| (1, 5) | 40.0 | 17.32 % |
+| (5, 1) | 40.0 | 17.32 % |
+| (3, 3) | 30.0 | 12.99 % |
+| (2, 4) | 20.0 | 8.66 % |
+| (4, 2) | 20.0 | 8.66 % |
+| each of the 13 cells at 2.0 | 2.0 | 0.87 % |
+| each of the 5 cells at 1.0 | 1.0 | 0.43 % |
+
+The best cell therefore comes up about one time in five, not every time. A sampler that
+went to (5, 5) on every draw would be wrong. Two more exact figures to compare a run
+against: the mean reward is `Σ R² / Z = 32.3`, and the mean path length is 5.9 steps
+(between 2 and 9).
+
+## How to run
 
 ```bash
-# Main optimized example
-julia grid_world.jl
-
-# Proportional sampling analysis
-julia gflownet_analysis.jl
-
-# Acyclic control demonstration  
-julia acyclic_example.jl
+cd examples/grid_world
+julia --project=../.. grid_world.jl
 ```
 
-## 📊 **Expected Results & Interpretation**
+This uses the package's own environment, which already has the plotting dependencies.
+The run takes about three minutes, 2000 training iterations being about 160 s of that.
 
-### **Main Example Output:**
-- **~23% optimal reward rate** (reward=50.0) - **This is CORRECT!** 
-- **Mean reward: ~15-20** - Shows balanced exploration
-- **21 unique positions** - Demonstrates diverse exploration
-- **No significant cycles** - Acyclic control working
+The seed is fixed at 42, so a run is reproducible.
 
-### **Why 23% is Optimal (Not 100%):**
+## What the script checks
 
-**GFlowNet Theory**: Sampling frequency ∝ Reward value
+After training, the script draws 3000 trajectories from the trained policy. Three
+assertions follow, from `examples/convergence_assertions.jl`, and any failure raises:
 
-| Reward | Expected % | Why Not 100%? |
-|--------|------------|----------------|
-| 50.0 | ~24% | Proportional sampling, not greedy |
-| 40.0 | ~19% | High rewards get high probability |
-| 30.0 | ~15% | Medium rewards get medium probability |
-| 20.0 | ~10% | Lower rewards get lower probability |
+1. `assert_finite_iterations`: all 2000 iterations produced a finite loss.
+   `train_gflownet` records NaN for an iteration that raised and keeps going, so a run
+   that threw on every iteration would otherwise look finished.
+2. `assert_relative_error_below`: the learned Z is within 5 % of 231.0.
+3. `assert_share_in_band`: the best cell is drawn in 0.2165 ± 0.05 of the draws.
 
-**Key Insight**: 100% optimal would violate GFlowNet principles and prevent exploration!
+3000 draws, not 100: the share of the best cell has a binomial standard error of
+`sqrt(p(1 - p) / n)`, which is 0.041 at 100 draws and 0.0075 at 3000. At 100 draws no
+useful band can be checked.
 
-## ⚙️ **Optimal Configuration**
+## Configuration
 
 ```julia
-# 1. Enable all actions for full exploration
 model = create_grid_world_gflownet(
     grid_size=5,
-    allow_all_moves=true,  # All 5 actions
     reward_positions=Dict(
-        (5, 5) => 50.0,  # Requires optimal navigation
-        (1, 5) => 40.0,  # Requires left movement  
-        (5, 1) => 40.0,  # Requires down movement
-        (3, 3) => 30.0   # Center position
-    )
+        (5, 5) => 50.0, (1, 5) => 40.0, (5, 1) => 40.0,
+        (3, 3) => 30.0, (2, 4) => 20.0, (4, 2) => 20.0
+    ),
+    hidden_dim=64,
+    learning_rate=0.003
 )
 
-# 2. Use acyclic control to prevent cycles
-config = create_default_sampling_config(acyclic_rate=0.8)
-trajectories = [sample_trajectory(model; config=config) for _ in 1:100]
+config = TrainingConfig(
+    objective=TRAJECTORY_BALANCE,
+    partition_function_method=LEARNABLE_ESTIMATION,
+    n_iterations=2000,
+    batch_size=32,
+    learning_rate=0.003,
+    use_replay_buffer=true,
+    validation_frequency=500
+)
 ```
 
-**Why This Works:**
-- **All 5 actions**: Can reach positions requiring any movement direction
-- **Acyclic control**: Eliminates ~80% of wasteful cycles
-- **Strategic rewards**: Encourage optimal navigation patterns
-- **Proportional sampling**: Achieves theoretically correct reward distribution
+Each choice is a measured one.
 
-## 🔧 **Acyclic Rate Control**
+**Right and Up moves.** `allow_all_moves=true` adds Left and Down, and the state graph
+gets cycles. The library does handle cyclic graphs: with no backward policy, P_B is
+uniform over a state's parents, and the Trajectory Balance target becomes the reversal of
+a uniform-over-parents walk. On this grid that walk takes 78 steps on average, and 27 %
+of the target trajectories are longer than the 100-step cap the sampler applies, so part
+of the target cannot be sampled at all.
 
-### **Key Parameter: `acyclic_rate`**
+**Learnable Z.** `LEARNABLE_ESTIMATION` is the default of both the grid world factory and
+`TrainingConfig`, and the example states it anyway. With `SIMPLE_ESTIMATION` Z is pinned
+to 1 and the Trajectory Balance residual cannot reach zero on rewards that do not sum to
+1; the validator warns about the pairing. The run this example used to ship with (Z
+pinned to 1, 50 iterations) drew the best cell in 2-3 % of 100 draws.
 
-```julia
-# No cycle control (baseline - many cycles)
-config = SamplingConfig(acyclic_rate=0.0)
+**Replay buffer.** Over 12 seeds at this budget, one run without the buffer stopped short
+(Z = 208.6, 9.7 % below the exact 231, which the Z assertion rejects). The other 11
+matched the runs that used it. With the buffer, all 12 ended with Z within 0.3 % of 231.
 
-# Light cycle prevention (50% reduction)
-config = create_default_sampling_config(acyclic_rate=0.5)
+**Learning rate 0.003.** At 0.01 all 12 seeds also pass the assertions, but the law as a
+whole is less accurate: the TV distance from the exact law ranged 0.023-0.081, against
+0.020-0.042 at 0.003.
 
-# Recommended setting (80% cycle prevention)
-config = create_default_sampling_config(acyclic_rate=0.8)
+**Sampling from the trained policy.** Evaluation calls `sample_trajectory(model)` with no
+`acyclic_rate`, because the check is on the policy that was trained. `acyclic_rate` is a
+sampling-time filter that rejects a move back to an already visited state with a given
+probability; it changes the sampler, and on a DAG it never triggers.
 
-# Strict DAG enforcement (100% cycle prevention)
-config = create_default_sampling_config(acyclic_rate=1.0)
+**`validation_frequency=500`** only sets how often the verbose training loop prints
+progress. It does not run a validation step.
+
+## Expected output
+
+```
+   ✓ [grid world main model] all 2000 iterations produced a finite loss
+   ✓ [learned Z] 230.1005 vs target 231.0 — relative error 0.39% <= 5.0%
+   ✓ [optimal-state share] share 0.201 within ±0.05 of the exact probability 0.2165 (binomial standard error 0.0075 at n = 3000)
 ```
 
-### **Performance Impact:**
+Mean reward 31.5 against the exact 32.3, all 24 terminal cells reached, path lengths
+between 2 and 9. The empirical law is 0.045 in TV distance from the exact one; a perfect
+sampler still shows about 0.026 at 3000 draws. Over 12 seeds at this configuration the
+learned Z stays within 0.3 % of 231 and the best cell's share between 0.208 and 0.234.
 
-| acyclic_rate | Cycles | Efficiency | Trade-off |
-|--------------|--------|------------|-----------|
-| 0.0 | Many | Low | Full exploration, wasteful |
-| 0.8 | Few | High | **Optimal balance** |
-| 1.0 | None | Highest | May limit exploration |
+## Files
 
-## 📈 **Learning Objectives**
+- `grid_world.jl`: the example.
+- `report_generation.jl`: figures, HTML report and CSV export. The example includes it.
+- `results/`: written on each run.
+  - `comprehensive_report_*.html`
+  - `grid_trajectories_*.png`: the grid with its reward cells, visit counts and five
+    drawn paths
+  - `reward_distribution_*.png`
+  - `training_progress_*.png`
+  - `position_heatmap_*.png`
+  - `trajectories_*.csv`, `rewards_*.csv`, `training_*.csv`, `positions_*.csv`
+  - `summary_*.txt`, `grid_world_summary_*.txt`
 
-This example teaches:
+## Reading the report
 
-### **1. GFlowNet vs Optimization:**
-- **GFlowNet**: Samples diverse trajectories ∝ rewards
-- **Optimization**: Finds single best solution
-- **Use GFlowNet when**: You want diverse high-quality solutions
-
-### **2. Proportional Sampling:**
-- **23% optimal rate is CORRECT** - shows proper GFlowNet behavior
-- **100% would be WRONG** - violates proportional sampling principle
-- **Higher rewards → higher probability** (not certainty)
-
-### **3. Acyclic Control:**
-- **Problem**: 5-action models can waste computation on cycles
-- **Solution**: `acyclic_rate` parameter prevents cycles
-- **Benefit**: Exploration + efficiency in one framework
-
-### **4. Production Guidelines:**
-- **Start with**: `acyclic_rate=0.8` for most grid-like problems
-- **Monitor**: Cycle statistics during development
-- **Expect**: Proportional reward distribution, not greedy behavior
-
-## 🔬 **Advanced Analysis**
-
-### **Files Included:**
-
-1. **`grid_world.jl`** - Main optimized example with acyclic control
-2. **`gflownet_analysis.jl`** - Theoretical proportional sampling analysis  
-3. **`acyclic_example.jl`** - Demonstrates acyclic rate effects
-4. **`report_generation.jl`** - Visualization and analysis tools
-
-### **Key Metrics to Monitor:**
-
-- **Proportional sampling**: Reward distribution matches theory
-- **Cycle statistics**: Reduced with acyclic control
-- **Exploration diversity**: Number of unique positions reached
-- **Training stability**: Consistent convergence across runs
-
-## 💡 **Common Misconceptions Addressed**
-
-### **❌ "GFlowNet should achieve 100% optimal"**
-**✅ Reality**: GFlowNet samples proportionally to rewards (P_F(τ) ∝ R(s_T))
-
-### **❌ "More actions always help"** 
-**✅ Reality**: More actions help IF cycles are controlled via acyclic_rate
-
-### **❌ "Cycles don't matter much"**
-**✅ Reality**: Cycles can waste 80%+ of computation without control
-
-### **❌ "Acyclic control limits exploration"**
-**✅ Reality**: Smart acyclic control (rate=0.8) improves both efficiency AND exploration
-
-## 🎯 **Success Criteria**
-
-A well-trained model should show:
-
-✅ **Proportional reward distribution** (not greedy optimization)  
-✅ **~20-25% optimal reward rate** (for reward=50.0 in this setup)  
-✅ **Diverse exploration** (15+ unique terminal positions)  
-✅ **Minimal cycles** (with acyclic_rate=0.8)  
-✅ **Stable training** (consistent convergence)  
-
-Perfect for understanding GFlowNet theory and building intuition for more complex applications!
+- **Optimal Rate** is the share of draws ending on the best cell, (5, 5). Exact value
+  21.65 %. **Expected Range** is that value ± 0.05, the band the assertion uses.
+- **Success Rate** is the share of draws with reward 20 or more. Exact value 86.6 %.
+- The reward figure's **Reward ≥ 40** counts the three best cells. Exact value 56.3 %.
+- The training figure plots the recorded loss: the Trajectory Balance residual plus an
+  entropy bonus, so it can go negative once the run converges. Its **Convergence Zone**
+  marks the last quarter when the whole of it lies within a band a tenth as wide as the
+  run's own scale. **Lowest Loss** is the smallest recorded value; for a signed loss that
+  is not "the best iteration".

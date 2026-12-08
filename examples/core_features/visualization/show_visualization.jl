@@ -23,9 +23,15 @@ try run(pipeline(`pkill -f "node.*vite"`, devnull), wait=false) catch end
 try run(pipeline(`pkill -f "julia.*unified_server"`, devnull), wait=false) catch end
 sleep(2)  # Give more time for cleanup
 
-# Start API server in background with proper environment
+# Start API server in background with proper environment.
+# The server is package source: unified_server.jl includes rdkit_bridge.jl, which needs
+# PythonCall, and it needs the package's other dependencies. None of them is declared in this
+# directory's environment, so a server started there failed to load ("Package PythonCall not
+# found in current path") and this script stopped after its 30-second wait. It starts in the
+# repository's own environment instead, where it answered /health.
 println("🚀 Starting API server...")
-api_cmd = Cmd(`julia --project=$(@__DIR__) $API_SERVER`, dir=@__DIR__)
+const REPO_ROOT = normpath(joinpath(@__DIR__, "..", "..", ".."))
+api_cmd = Cmd(`julia --project=$REPO_ROOT $API_SERVER`, dir=REPO_ROOT)
 api_task = @async begin
     try
         run(api_cmd)

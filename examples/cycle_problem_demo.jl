@@ -40,7 +40,7 @@ model_3_actions = create_grid_world_gflownet(
     allow_all_moves=false,  # Only up/right + terminate
     hidden_dim=48,
     learning_rate=0.01,
-    # TRAJECTORY_BALANCE needs a LEARNABLE Z. Under the default SIMPLE_ESTIMATION,
+    # TRAJECTORY_BALANCE needs a LEARNABLE Z. Under the former default SIMPLE_ESTIMATION,
     # Z is pinned to 1, so the residual (log Z + sum log P_F - log R - sum log P_B)^2
     # cannot reach zero while R > 1 -- the objective is unsatisfiable. Measured on
     # exactly this configuration the loss RISES over the run (28.021 -> 36.939) and

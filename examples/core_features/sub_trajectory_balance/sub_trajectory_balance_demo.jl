@@ -1,5 +1,5 @@
 # Sub-Trajectory Balance Training Example
-# Demonstrates the SUB_TRAJECTORY_BALANCE objective for more stable training
+# Demonstrates the SUB_TRAJECTORY_BALANCE objective (see the note on its speed below)
 
 using GFlowNet
 using Statistics
@@ -11,28 +11,20 @@ include(joinpath(@__DIR__, "..", "..", "convergence_assertions.jl"))
 
 # Seeded so the demo is reproducible.
 #
-# KNOWN DEFECT, NOT FIXED HERE (this file only owns the example, not src/):
-# SUB_TRAJECTORY_BALANCE training is unstable with respect to initialisation. Run
-# with a correctly configured model (backward policy + flow estimator) for 100
-# iterations on this 6x6 grid, three seeds gave:
-#   seed 42   -> losses[1] = 14.41, converges to ~0.18   (learns)
-#   seed 7    -> losses[1] = 185.80, pinned at ~235 from iteration 2 (learns nothing)
-#   seed 1234 -> losses[1] = 68.96, jumps to ~234 at iteration 2 then creeps to
-#                226.223 and stops (learns nothing)
-# Two of three seeds sit on a flat ~226-235 plateau for the whole run. That is a
-# real optimisation pathology in the SubTB loss, in the same family as the
-# "collapsed sampler was a global optimum" bug fixed in commit 1699079c. It is
-# reported rather than papered over; the assertion below WILL fail on a bad seed,
-# which is the intended behaviour.
+# SUB_TRAJECTORY_BALANCE trains here. Its loss used to take the logarithm of the flow
+# network's output, which already was a log-flow, clamping every state whose output was
+# <= 0 at zero gradient; that is repaired. At this demo's budget it is the slowest of the
+# three objectives, so its loss check is reported rather than asserted. The measured
+# numbers are with that call below.
 Random.seed!(42)
 
 println("=== Sub-Trajectory Balance (STB) Training Demo ===\n")
 
 # Configuration
 GRID_SIZE = 6
-# Budget cut from 200 iterations / batch 32 so the demo finishes inside a 180s
-# wall-clock budget. 100 iterations at batch 16 is enough for all three objectives
-# to converge -- see the measured loss ratios at the assertions below.
+# Budget cut from 200 iterations / batch 32 so the demo finishes quickly. 100 iterations at
+# batch 16 bring Trajectory Balance and Detailed Balance to a loss below a quarter of their
+# first value; Sub-trajectory Balance needs more (see its warning below).
 N_ITERATIONS = 100
 BATCH_SIZE = 16
 SUB_TRAJECTORY_LENGTH = 4
@@ -68,28 +60,20 @@ model_stb = create_grid_world_gflownet(
     #   printed nothing at all), plot an all-NaN curve, print "=== Demo Complete ==="
     #   and exit 0.
     #
-    # include_backward: with no backward policy, src/core/balance.jl falls back to
-    #   P_B = 1 (log P_B = 0). On a grid where interior states have two parents that
-    #   is not the true backward probability, so the sub-trajectory constraint is
-    #   inconsistent and the loss has a large non-zero floor. Measured over 100
-    #   iterations with the flow estimator but NO backward policy: loss is flat at
-    #   226.88 -> 226.22 (ratio 0.997) -- it runs, reports finite losses, and learns
-    #   nothing. With the backward policy: 2.251 -> 0.184 (ratio 0.082).
+    # include_backward: SUB_TRAJECTORY_BALANCE reads P_B at every step of every window, and
+    #   train_gflownet refuses it on a model without a backward policy. Without one the
+    #   library would take P_B = 1, which is wrong wherever a state has two parents, as the
+    #   interior cells of this grid do, and the constraint would have a non-zero floor.
     include_backward=true,
     include_flow_estimator=true,
 
-    # And a LEARNABLE partition function, which SubTB now requires and enforces.
+    # And a LEARNABLE partition function, which SubTB requires.
     #
-    # SubTB anchors the flow at both ends, F(s_0) = Z and F(x) = R(x). Under the
-    # DEFAULT SIMPLE_ESTIMATION, Z is pinned to 1, so the root anchor asserts
-    # F(s_0) = 1 while the true Z on this grid is far larger. The objective is then
-    # unsatisfiable and the optimiser resolves it by collapsing: measured on the 3x3
-    # grid, all three seeds tested froze at loss 226.214 -- identical to six
-    # significant figures -- and sampled ONE terminal state with probability 1.000.
-    #
-    # src/core/balance.jl now throws rather than let that happen, which is what the
-    # convergence assertion below caught: without this line every one of the STB
-    # iterations threw and recorded NaN.
+    # SubTB anchors the flow at both ends, F(s_0) = Z and F(x) = R(x). Under
+    # SIMPLE_ESTIMATION, Z is pinned to 1, so the root anchor asserts F(s_0) = 1 while the
+    # true Z on this grid is 79.0. The objective is then unsatisfiable. `train_gflownet`
+    # refuses such a model before the first iteration, and the loss itself throws an
+    # ArgumentError.
     partition_function_method=LEARNABLE_ESTIMATION
 )
 
@@ -145,12 +129,8 @@ println("\n=== Training Analysis ===")
 # every STB iteration failed, `losses` was empty and the STB section simply did not
 # print. Nothing failed. The counts are now asserted instead.
 #
-# All three models here use SIMPLE_ESTIMATION (no partition_function_method argument
-# => the default), which pins Z = 1. Measured over 100 iterations at batch 16 on the
-# 6x6 grid: STB mean loss falls 2.251 -> 0.184 (ratio 0.082) and DB falls
-# 0.215 -> 0.011, but TB under Z = 1 does NOT fall -- measured ratio 1.16 -- because
-# the residual (log P - log R)^2 cannot reach 0 while R > 1. So TB is checked on
-# sampler quality below rather than on its loss.
+# All three models here use LEARNABLE_ESTIMATION (the grid world factory's default; the STB
+# model passes it explicitly), so for all three a falling loss is a progress statistic.
 for (name, history) in [("TB", history_tb), ("STB", history_stb), ("DB", history_db)]
     assert_finite_iterations(history, N_ITERATIONS, "$name training")
 
@@ -166,37 +146,45 @@ for (name, history) in [("TB", history_tb), ("STB", history_stb), ("DB", history
     println("  Loss variance: $(round(var(losses), digits=6))")
 end
 
-# STB is the objective this demo exists to show off, so its loss is checked directly
-# -- but REPORTED rather than asserted, because the check is currently unsatisfiable
-# for reasons outside this example. See the measurement log in `reason` below.
+# Each loss is compared with losses[1] rather than with an opening WINDOW mean: when a run
+# converges, its loss falls by an order of magnitude within the first iterations, so a
+# 10-iteration opening mean is already post-descent and would be a weak reference.
 #
-# Compared against losses[1] rather than an opening WINDOW mean: when STB does
-# converge its loss collapses on iteration 2 (measured trace 14.409, 0.736, 0.997,
-# 1.061, 0.892), so a 10-iteration opening mean is already post-descent and would be
-# a weak reference. Converged measurement: losses[1] = 14.409, mean(last 25) = 0.186,
-# ratio 0.013. Bar 0.25 accepts that and rejects every frozen run measured.
+# Measured on this grid with this configuration, eight seeds (42, 7, 1..6), learning rate
+# 0.01: TB ratio 0.07 to 0.18, DB 0.02 to 0.08. Bar 0.25 for both.
+assert_loss_below_initial(history_tb, "TB loss"; window=25, max_ratio=0.25)
+assert_loss_below_initial(history_db, "DB loss"; window=25, max_ratio=0.25)
+
+# STB is the objective this demo exists to show off, so its loss is checked too -- and
+# REPORTED rather than asserted at this budget.
+#
+# A small ratio on its own does not establish a trained sampler: before the repair of the
+# loss, five of the eight seeds below brought the ratio to 0.03 to 0.24 while the sampler's
+# mean reward was 0.60 to 1.10 times the untrained one's. The exact law of the policy is
+# the statistic that does, and it is what the table below reports.
 warn_loss_below_initial(history_stb, "STB loss"; window=25, max_ratio=0.25,
     reason = """
-             SUB_TRAJECTORY_BALANCE training lands on a degenerate plateau near
-             loss 226.2 for almost every initialisation. This is NOT an
-             under-training artifact and NOT a consequence of this example's
-             reduced budget:
-               * 8/8 seeds frozen at 100 iterations (ratios 1.07 - 22.1)
-               * seed 7 still at 226.6 after 800 iterations, i.e. 8x the budget
-               * LEARNABLE_ESTIMATION moves the plateau to ~174.7 but still only
-                 1/5 seeds escape; SIMPLE_ESTIMATION escapes 0/5
-             The plateau value is reproducible to 4 significant figures across
-             unrelated seeds (226.218, 226.222, 226.223, 226.226), which is the
-             signature of a fixed point of the loss rather than slow convergence.
-             This is in the same family as the "collapsed sampler was a global
-             optimum" SubTB bug fixed in commit 1699079c and needs a fix in
-             src/core/balance.jl or src/training/losses.jl -- out of scope for this
-             example, which only owns the demo. Promote this call back to
-             assert_loss_below_initial once SubTB converges.
+             At this budget, 100 iterations at batch 16, SUB_TRAJECTORY_BALANCE is the
+             slowest of the three objectives. Measured on this grid with this
+             configuration, eight seeds (42, 7, 1..6), learning rate 0.01, exact law
+             of the trained policy by dynamic programming:
+               objective   loss ratio   TV from R/Z   log Z
+               TB          0.07 - 0.18   0.21 - 0.25   3.3 - 3.5
+               DB          0.02 - 0.08   0.19 - 0.21   not used
+               SubTB       0.31 - 0.49   0.41 - 0.53   1.26 - 1.30
+             with the true log Z at 4.37. At 800 iterations, seeds 42 and 7, SubTB
+             reaches a ratio of 0.018 - 0.020 and TV 0.18 - 0.20, against TV 0.15 -
+             0.16 for TB and DB. At 3000 iterations its TV is 0.10 - 0.11, against
+             0.06 - 0.07 for TB and 0.015 - 0.020 for DB, and it took about nine
+             times TB's wall-clock time. It trains, and it is the slowest of the
+             three to approach R(x) / Z at every budget measured.
+             On the package as the loss repair found it, three of these eight seeds
+             froze at a ratio of 0.85 - 0.96 with the sampler on three or four
+             terminals; on the other five the loss fell to 0.03 to 0.24 of its first
+             value while the sampler's mean reward was 0.60 to 1.10 times the
+             untrained one's. Logs: fix_evidence/reaudit/frag2/stb_demo_seeds.log,
+             stb_demo_seeds_baseline.log and stb_demo_long.log.
              """)
-# DB collapses on iteration 2 as well (trace start 1.154, 0.312, 0.210, 0.157).
-# Measured: losses[1] = 1.154, mean(last 25) = 0.039, ratio 0.034. Bar 0.25.
-assert_loss_below_initial(history_db, "DB loss"; window=25, max_ratio=0.25)
 
 # Sample trajectories and analyze
 println("\n=== Trajectory Analysis ===")
@@ -229,10 +217,9 @@ traj_tb, rewards_tb = analyze_trajectories(model_tb, "TB")
 traj_stb, rewards_stb = analyze_trajectories(model_stb, "STB")
 traj_db, rewards_db = analyze_trajectories(model_db, "DB")
 
-# TB runs under SIMPLE_ESTIMATION so its loss is not a progress statistic (see the
-# note above the loss assertions). Check the thing training is actually supposed to
-# deliver: a sampler that concentrates on high-reward terminals relative to an
-# untrained network of the same shape.
+# Alongside the loss checks, check the thing training is supposed to deliver: a sampler
+# that concentrates on high-reward terminals relative to an untrained network of the same
+# shape.
 model_untrained = create_grid_world_gflownet(
     grid_size=GRID_SIZE,
     hidden_dim=64,
@@ -240,10 +227,10 @@ model_untrained = create_grid_world_gflownet(
 )
 rewards_untrained = [reward(sample_trajectory(model_untrained).states[end])
                      for _ in 1:N_EVAL_SAMPLES]
-# STB is excluded from the HARD assertion for the same reason its loss check is only
-# a warning: while SubTB sits on the ~226.2 plateau it has not trained, so requiring
-# its sampler to beat an untrained one would be requiring the defect to be absent.
-# Its gain is still printed so the regression is visible.
+# Over the eight seeds of the measurement quoted above, the mean-reward gain over an
+# untrained network was 1.15 to 1.58 for TB and 1.25 to 1.55 for DB, and 0.90 to 1.46 for
+# STB. STB is therefore excluded from the HARD assertion, for the same reason its loss
+# check is a warning; its gain is still printed so the regression is visible.
 for (name, rw) in [("TB", rewards_tb), ("DB", rewards_db)]
     assert_beats_untrained(rw, rewards_untrained, "$name sampler"; min_gain=1.2)
 end
@@ -345,13 +332,16 @@ println("\n=== Mathematical Interpretation ===")
 
 println("\nSub-Trajectory Balance enforces flow conservation on partial paths:")
 println("  For sub-trajectory s_i → s_j:")
-println("  ∏_{k=i}^{j-1} P_F(s_{k+1}|s_k) × F(s_i) = F(s_j)")
+println("  F(s_i) × ∏_{k=i}^{j-1} P_F(s_{k+1}|s_k) = F(s_j) × ∏_{k=i}^{j-1} P_B(s_k|s_{k+1})")
 println("")
-println("Benefits over Trajectory Balance:")
-println("  1. More frequent learning signals (O(T²) vs O(T))")
-println("  2. Better credit assignment for intermediate states")
-println("  3. Lower variance in gradient estimates")
-println("  4. Faster convergence in practice")
+println("What that gives over Trajectory Balance:")
+println("  1. One residual per pair of states (O(T²) vs O(T))")
+println("  2. A residual for intermediate states, not only for the whole trajectory")
+println("")
+println("Not established:")
+println("  That the gradients have lower variance, or that training converges faster.")
+println("  In this run, at 100 iterations, SUB_TRAJECTORY_BALANCE was still far from")
+println("  R(x)/Z: see its warning above for the measured numbers.")
 println("")
 println("Trade-offs:")
 println("  - Higher computational cost per trajectory")

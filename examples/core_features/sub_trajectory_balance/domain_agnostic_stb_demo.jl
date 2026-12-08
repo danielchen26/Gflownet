@@ -5,6 +5,8 @@ using GFlowNet
 using Statistics
 using Printf
 
+include(joinpath(@__DIR__, "..", "..", "convergence_assertions.jl"))
+
 # Define a simple counting domain for demonstration
 struct CountingState <: AbstractState
     count::Int
@@ -47,6 +49,23 @@ function GFlowNet.apply_action(action::CountingAction, state::CountingState)::Co
     return CountingState(new_count, is_terminal)
 end
 
+# The inverse of `apply_action`, which the library needs for backward probabilities: the
+# parent of `target` under `action` is the state `action.increment` below it. Without this
+# method the library takes P_B = 1 and the sampled law is biased toward counts reachable
+# by more sequences of increments; it warns about that when training starts.
+#
+# The parent must also be a state the domain HAS. No non-terminal state has a count in the
+# terminal band 40..60, because every action that lands there ends the trajectory: the
+# parent of 41 under +1 is therefore not CountingState(40, false). Naming that state anyway
+# puts part of P_B at 41 on a state no trajectory from 0 can visit, and the sampled law
+# is biased. `train_gflownet` refuses to train such a domain: it checks that every parent
+# of every reachable state is reachable.
+function GFlowNet.find_parent_for_action(target_state::CountingState, action::CountingAction)
+    parent_count = target_state.count - action.increment
+    (parent_count < 0 || 40 <= parent_count <= 60) && return nothing
+    return CountingState(parent_count, false)
+end
+
 # Define equality and hashing for proper caching
 Base.:(==)(a::CountingState, b::CountingState) = a.count == b.count && a.is_terminal == b.is_terminal
 Base.hash(s::CountingState, h::UInt) = hash((s.count, s.is_terminal), h)
@@ -59,7 +78,7 @@ println("=== Domain-Agnostic Sub-Trajectory Balance Demo ===\n")
 initial_state = CountingState(0, false)
 all_actions = [CountingAction(i) for i in [1, 2, 5, 10]]  # Different increment sizes
 
-println("Domain: Counting from 0 to terminal states (40-60)")
+println("Domain: Counting from 0; an action ends the trajectory when the new count lies in 40..60")
 println("Actions: Increment by $(join([a.increment for a in all_actions], ", "))")
 println("Reward: Gaussian centered at count=50\n")
 
@@ -121,6 +140,7 @@ config_tb = TrainingConfig(
     batch_size=16
 )
 history_tb = train_gflownet(model_tb, config_tb; verbose=false)
+assert_finite_iterations(history_tb, config_tb.n_iterations, "TRAJECTORY_BALANCE model")
 
 # Train with SUB_TRAJECTORY_BALANCE
 println("\n2. Training with SUB_TRAJECTORY_BALANCE...")
@@ -147,6 +167,7 @@ config_stb = TrainingConfig(
     sub_trajectory_length=4
 )
 history_stb = train_gflownet(model_stb, config_stb; verbose=false)
+assert_finite_iterations(history_stb, config_stb.n_iterations, "SUB_TRAJECTORY_BALANCE model")
 
 # Analyze results
 println("\n=== Training Results ===")
@@ -214,31 +235,53 @@ end
 # Mathematical explanation
 println("\n=== Mathematical Insight ===")
 println("""
-Sub-Trajectory Balance decomposes the learning problem:
+Both objectives balance the flow along a path. In logs, each residual is a squared
+difference:
 
-1. Full Trajectory Balance:
-   P_F(s₀→s₁→...→sₜ) × Z = R(sₜ)
-   
-2. Sub-Trajectory Balance (for each sub-path i→j):
-   P_F(sᵢ→...→sⱼ) × F(sᵢ) = F(sⱼ)
+1. Full Trajectory Balance, one residual per trajectory:
+   log Z + sum log P_F - log R(s_T) - sum log P_B
 
-Benefits:
-- More learning signals per trajectory (O(T²) vs O(T))
-- Better credit assignment to intermediate states
-- Lower variance gradients
-- Faster convergence for long trajectories
+2. Sub-Trajectory Balance, one residual per pair of states s_i, s_j on it:
+   log F(s_i) + sum log P_F - log F(s_j) - sum log P_B
+   with F(s_0) = Z and F(x) = R(x) at the two ends.
+
+What that gives:
+- One residual per pair of states up to the sub-trajectory length (O(T^2) vs O(T))
+- A residual for intermediate states, not only for the whole trajectory
+
+What this demo does not establish:
+- That the gradients have lower variance, or that training is faster or more stable.
+  In the repository's test both SUB_TRAJECTORY_BALANCE and TRAJECTORY_BALANCE sample from
+  R(x) / Z on every seed (TV 0.019-0.027 and 0.011-0.030 at 600 iterations;
+  test/theory/test_samples_proportional_to_reward.jl). SubTB was reported as "one seed in
+  three" while its loss clamped the flow network's output at zero gradient; that is repaired.
 
 Trade-offs:
 - Higher computational cost per trajectory
-- Requires accurate flow estimates at all states
+- Requires a flow estimate at every state
 """)
 
 println("\n=== Demo Complete ===")
 
 # Key takeaway
 println("""
-Key Takeaway: SUB_TRAJECTORY_BALANCE is domain-agnostic and works with
-any state/action types that implement the GFlowNet interface. It provides
-more stable training by learning from partial trajectories, making it
-especially valuable for domains with long trajectories or sparse rewards.
+The target law of this domain: a terminal count c is drawn in proportion to
+exp(-0.01 (c - 50)^2), the reward, so 0.99 at 49, 0.85 at 46 and 0.37 at 40.
+The distributions printed above are what 50 iterations gave; compare them with that.
+""")
+
+# The exact law, so the reader can compare it with the printed distributions.
+# Of the counts 40 to 60 only 40 to 49 are reachable from 0: a count of 50 or more would
+# need a non-terminal state inside the band to come from.
+weights = [exp(-0.01 * (c - 50)^2) for c in 40:49]
+println("Exact law, normalised:")
+for (k, c) in enumerate(40:49)
+    println("  Count $c: $(round(100 * weights[k] / sum(weights), digits=1))%")
+end
+
+println("""
+Key Takeaway: SUB_TRAJECTORY_BALANCE runs on any state and action types that implement
+the GFlowNet interface. This domain was defined in this file, including the parent lookup
+that backward probabilities need. Whether the objective trains well is a separate
+question, and the numbers above are one run of 50 iterations.
 """)
