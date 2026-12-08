@@ -1,0 +1,53 @@
+################ e57c1e7a  fix: revive the molecular-design domain; enforce max_atoms and max_bonds
+     examples/molecule_design/molecule_design_loss.png  | Bin 27382 -> 24056 bytes
+     .../molecule_design/molecule_design_rewards.png    | Bin 15064 -> 15472 bytes
+     examples/molecule_design/molecule_example.jl       |  99 +++------
+     src/GFlowNet.jl                                    |   1 +
+     src/applications/molecular_design.jl               | 240 ++++++++++++---------
+     5 files changed, 180 insertions(+), 160 deletions(-)
+---- message ----
+fix: revive the molecular-design domain; enforce max_atoms and max_bonds
+
+create_molecular_design_model was dead TWICE OVER: its body called create_dag,
+which exists nowhere in src/, and then unconditionally threw
+"Molecular design model needs to be updated to new API"
+(src/applications/molecular_design.jl:344). The rest of the domain was fine --
+state_to_features, reward, is_terminal_state, and all three is_applicable /
+apply_action pairs were implemented and working. Only the factory was missing, and
+examples/molecule_design/molecule_example.jl proved it by carrying a 39-line local
+replacement.
+
+Migrated rather than removed, because the domain is live in four docs
+(docs/src/applications/molecular_design.md, docs/src/guide/core_concepts.md,
+docs/src/api/core_types.md, examples/molecule_design/DOCUMENTATION.md) and all five
+of its types are exported. It is NOT a duplicate of the fragment-based domain in
+molecular_generation.jl -- no type, function or reward is shared.
+
+Three real defects fixed along the way:
+
+  max_bonds was accepted by the factory and NEVER READ ANYWHERE. There was no
+  bond-count check at all, so the documented limit did nothing.
+
+  max_atoms only sized the bond-action enumeration, while
+  is_applicable(::AddAtomAction, ...) hardcoded a cap of 20. Passing max_atoms=6
+  therefore did not stop the 7th atom. Both limits now live in a MOLECULE_CONFIG
+  Ref and are enforced in is_applicable, the same mechanism grid_world.jl already
+  uses for GRID_CONFIG.
+
+  lattice_size defaulted to a 3x3x3 grid, but apply_action(::AddAtomAction, ...)
+  records only action.atom_type and ignores action.position -- so 27 positions
+  produced 27 PARALLEL EDGES to an identical child state. That multiplied the
+  per-step is_applicable sweep by 27 and shifted mass from terminating to growing
+  without enlarging the state space. Parallel edges also mean multiple paths to the
+  same state, i.e. exactly the n(x) multiplicity that biases Trajectory Balance.
+  Default is now 1; callers who want the old behaviour pass lattice_size=3.
+
+Also removed base_reward(::MoleculeState), which was unreachable and CONTRADICTED
+the live reward: 1.0 + bonds/atoms (complexity-shaped, > 1) versus
+1.0 - 0.05|n - 12.5| (size-shaped, < 1). And rewrote state_to_features without
+mutation, so the domain no longer trips Zygote's "Mutating arrays is not supported"
+-- the same class of breakage fixed in policies.jl earlier.
+
+The example now calls the exported factory instead of hand-rolling one.
+Oracle suite 44/44.
+

@@ -1,0 +1,17 @@
+[test_exploration_improvements before] injected lines: 3
+[test_exploration_improvements after] injected lines: 3
+[test_flow_matching_comprehensive before] injected lines: 3
+[test_flow_matching_comprehensive after] injected lines: 3
+[test_flow_matching before] injected lines: 3
+[test_flow_matching after] injected lines: 3
+[test_multi_start before] injected lines: 3
+[test_multi_start after] injected lines: 3
+[test_exploration_improvements_injected_after] exit=1 banner=0 32s summary: Test Summary: | Pass Fail Total Time;
+[test_flow_matching_injected_after] exit=1 banner=0 58s summary: Test Summary: | Pass Fail Total Time; Edge Cases and Error Handling | 1 1 0.1s;
+[test_multi_start_injected_after] exit=1 banner=0 60s summary: Test Summary: | Pass Fail Total Time;
+[test_exploration_improvements_injected_before] exit=1 banner=1 33s summary: Test Summary: | Pass Fail Total Time;
+[test_flow_matching_injected_before] exit=1 banner=1 59s summary: Test Summary: | Pass Fail Total Time; Edge Cases and Error Handling | 1 1 0.1s;
+[test_multi_start_injected_before] exit=1 banner=1 60s summary: Test Summary: | Pass Fail Total Time;
+[test_flow_matching_comprehensive_injected_after] exit=1 banner=0 244s summary: Test Summary: | Pass Fail Total Time;
+[test_flow_matching_comprehensive_injected_before] exit=1 banner=1 236s summary: Test Summary: | Pass Fail Total Time;
+done 15:06:51

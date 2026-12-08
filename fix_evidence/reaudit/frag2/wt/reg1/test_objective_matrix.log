@@ -1,0 +1,7 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+Precompiling packages...
+  27700.0 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 31 seconds. 422 already precompiled.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+Test Summary: | Pass  Total     Time
+outer         |   64     64  4m29.3s

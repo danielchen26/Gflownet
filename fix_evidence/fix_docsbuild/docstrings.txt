@@ -1,0 +1,635 @@
+## AbstractAction
+   sig: AbstractAction
+   txt: Abstract base type for all actions in a GFlowNet domain.
+## AbstractState
+   sig: AbstractState
+   txt: Abstract base type for all states in a GFlowNet domain.
+## AddAtomAction
+   sig: AddAtomAction <: AbstractAction
+   txt: An action that adds an atom to the molecule.
+## AddBondAction
+   sig: AddBondAction <: AbstractAction
+   txt: An action that adds a bond between two atoms in the molecule.
+## AddEdgeAction
+   sig: AddEdgeAction <: DAGAction
+   txt: Action to add a directed edge to the DAG.
+## BackwardPolicy
+   sig: BackwardPolicy{M}
+   txt: Standard wrapper for backward policy neural network.
+## BalanceCondition
+   sig: BalanceCondition
+   txt: Enumeration of GFlowNet balance conditions.
+## ContinuousAction
+   sig: ContinuousAction <: AbstractAction
+   txt: Abstract type for continuous actions in GFlowNets.
+## ContinuousState
+   sig: ContinuousState <: AbstractState
+   txt: Abstract type for continuous state representations in GFlowNets.
+## CyclicFlowNetwork
+   sig: CyclicFlowNetwork
+   txt: Type representing a flow network that may contain cycles. This generalizes the standard DAG-based GFlowNets.
+## DAGAction
+   sig: DAGAction <: AbstractAction
+   txt: Action representation for causal DAG building.
+## DAGData
+   sig: DAGData
+   txt: Data structure for causal DAG information. Used with composition pattern to create domain-specific states.
+## DAGState
+   sig: DAGState <: AbstractState
+   txt: State representation for causal DAGs in GFlowNets.
+## ExperimentAction
+   sig: ExperimentAction <: AbstractAction
+   txt: Action representation for experiment selection.
+## ExperimentData
+   sig: ExperimentData
+   txt: Data structure for experimental information. Used with composition pattern to create domain-specific states.
+## ExperimentState
+   sig: ExperimentState <: AbstractState
+   txt: State representation for experiment design in active learning.
+## FlowComputationMethod
+   sig: FlowComputationMethod
+   txt: Enumeration of methods for computing flows in GFlowNet.
+## FlowEstimator
+   sig: FlowEstimator{M}
+   txt: Standard wrapper for flow estimation neural network.
+## ForwardPolicy
+   sig: ForwardPolicy{M}
+   txt: Standard wrapper for forward policy neural network.
+## GFlowNetLogger
+   sig: GFlowNetLogger
+   txt: A logger for tracking and recording GFlowNet training progress and performance.
+## GFlowNetModel
+   sig: GFlowNetModel
+   txt: Standard GFlowNet model using on-demand computation approach.
+## GaussianPolicy
+   sig: Gaussian distribution for continuous transitions.
+   txt: 
+## GridAction
+   sig: GridAction
+   txt: Abstract base type for grid world actions.
+## GridState
+   sig: GridState
+   txt: State representation for grid world environment.
+## ModelCheckpoint
+   sig: ModelCheckpoint
+   txt: Versioned checkpoint for GFlowNet models. Stores state dimension alongside parameters so that zero-pad migration can be performed on load.
+## MoleculeData
+   sig: MoleculeData
+   txt: Data structure for molecular information. Used with composition pattern to create domain-specific states.
+## MoleculeState
+   sig: MoleculeState <: AbstractState
+   txt: A state representing a molecule in construction.
+## MoveDown
+   sig: MoveDown <: GridAction
+   txt: Action to move down (decrease y by 1).
+## MoveLeft
+   sig: MoveLeft <: GridAction
+   txt: Action to move left (decrease x by 1).
+## MoveRight
+   sig: MoveRight <: GridAction
+   txt: Action to move right (increase x by 1).
+## MoveUp
+   sig: MoveUp <: GridAction
+   txt: Action to move up (increase y by 1).
+## MultiStartGFlowNetModel
+   sig: MultiStartGFlowNetModel
+   txt: GFlowNet model supporting multiple initial states with per-state partition functions.
+## ObjectiveConfig
+   sig: ObjectiveConfig
+   txt: Configuration for training objectives and loss computation.
+## OptimizationMethod
+   sig: OptimizationMethod
+   txt: Neural network optimization algorithms.
+## PartitionFunctionMethod
+   sig: PartitionFunctionMethod
+   txt: Methods for estimating the partition function Z = F(s₀).
+## RemoveEdgeAction
+   sig: RemoveEdgeAction <: DAGAction
+   txt: Action to remove an existing edge from the DAG.
+## ReplayBuffer
+   sig: ReplayBuffer
+   txt: Prioritized experience replay buffer for GFlowNet trajectories.
+## ReportData
+   sig: ReportData
+   txt: Structure to hold all data needed for generating an HTML report.
+## SamplingConfig
+   sig: SamplingConfig
+   txt: Configuration for trajectory sampling algorithms.
+## SamplingStrategy
+   sig: SamplingStrategy
+   txt: Enumeration of trajectory sampling strategies.
+## SelectExperimentAction
+   sig: SelectExperimentAction <: ExperimentAction
+   txt: Action to select a specific experiment.
+## Terminate
+   sig: Terminate <: GridAction
+   txt: Action to terminate trajectory at current position.
+## TerminateDAGAction
+   sig: TerminateDAGAction <: DAGAction
+   txt: Action to terminate DAG construction.
+## TerminateExperimentAction
+   sig: TerminateExperimentAction <: ExperimentAction
+   txt: Action to terminate the experiment selection process.
+## TerminateMoleculeAction
+   sig: TerminateMoleculeAction <: AbstractAction
+   txt: An action that marks the molecule as complete.
+## TrainingConfig
+   sig: TrainingConfig
+   txt: Comprehensive configuration for GFlowNet training.
+## TrainingHistory
+   sig: TrainingHistory
+   txt: Standard container for training metrics.
+## TrainingMetrics
+   sig: TrainingMetrics
+   txt: Comprehensive metrics collected during training.
+## TrainingObjective
+   sig: TrainingObjective
+   txt: Enumeration of GFlowNet training objectives.
+## TrainingState
+   sig: TrainingState
+   txt: Tracks the current state of training progress.
+## Trajectory
+   sig: Trajectory
+   txt: Standard trajectory representation for GFlowNet.
+## TrajectoryBalanceVariant
+   sig: TrajectoryBalanceVariant
+   txt: Variants of trajectory balance formulation.
+## add!
+   sig: add!(buffer::ReplayBuffer, trajectory::Trajectory, priority::Float64=1.0)
+   txt: Add trajectory to replay buffer with given priority.
+## add_metrics!
+   sig: add_metrics!(report::ReportData, metrics::Dict{String, Any})
+   txt: Add metrics to the report.
+## add_plot!
+   sig: add_plot!(report::ReportData, title::String, plot_path::String, description::String="")
+   txt: Add a plot to the report.
+## add_section!
+   sig: add_section!(report::ReportData, title::String, content::String)
+   txt: Add a text section to the report.
+## add_table!
+   sig: add_table!(report::ReportData, title::String, headers::Vector{String}, rows::Vector{Vector{String}})
+   txt: Add a table to the report.
+## analyze_grid_world_results
+   sig: analyze_grid_world_results(trajectories::Vector, grid_size::Int=5)
+   txt: Analyze trajectories from a grid world model and print statistics. Works with the standard on-demand approach.
+## analyze_objective_components
+   sig: analyze_objective_components(model::GFlowNetModel, trajectories::Vector{Trajectory};
+   sig: config::ObjectiveConfig = ObjectiveConfig())
+   txt: Analyze individual components of the training objective.
+## analyze_state_space
+   sig: analyze_state_space(initial_state::AbstractState, actions::Vector{<:AbstractAction}; max_states::Int=1000)
+   txt: Analyze state space properties for debugging.
+## analyze_trajectories_visual
+   sig: analyze_trajectories_visual(trajectories::Vector{Trajectory})
+   txt: Create visual analysis of trajectory properties.
+## analyze_trajectory_diversity
+   sig: analyze_trajectory_diversity(trajectories::Vector{Trajectory})
+   txt: Analyze the diversity of a collection of trajectories.
+## apply_action
+   sig: apply_action(action::AddAtomAction, state::MoleculeState)
+   txt: Apply action to state, returning new state
+## backward_transition_probability
+   sig: backward_transition_probability(model::GFlowNetModel, target_state::S, source_state::S) where {S}
+   txt: Compute P_B(s|s') - probability of having transitioned from source to target state.
+## balance_condition_requirements
+   sig: balance_condition_requirements(condition::BalanceCondition)::Vector{String}
+   txt: Get the model requirements for a specific balance condition.
+## benchmark_sampling
+   sig: benchmark_sampling(model, n_samples=100)
+   txt: Benchmark the sampling performance of a GFlowNet model.
+## check_balance_condition_compatibility
+   sig: check_balance_condition_compatibility(model::GFlowNetModel, condition::BalanceCondition)::Bool
+   txt: Check if a model is compatible with a specific balance condition.
+## clear!
+   sig: clear!(buffer::ReplayBuffer)
+   txt: Clear all trajectories from buffer.
+## clear_flow_cache!
+   sig: clear_flow_cache!()
+   txt: Clear the global flow cache.
+## clip_gradients!
+   sig: clip_gradients!(gradients, max_norm::Float64)
+   txt: Clip gradients by global norm to prevent exploding gradients.
+## combined_objective
+   sig: combined_objective(model::GFlowNetModel, trajectories::Vector{Trajectory},
+   sig: state_pairs::Vector{Tuple{S,S}}, states::Vector{S};
+   sig: config::ObjectiveConfig = ObjectiveConfig())::Float64 where {S<:AbstractState}
+   txt: Compute combined training objective using multiple balance conditions.
+## compute_backward_probability
+   sig: compute_backward_probability(policy::BackwardPolicy, target_state, source_state,
+   sig: parameters, states, all_actions)
+   txt: Compute P_B(s|s') using a learned backward policy without DAG.
+## compute_balance_loss
+   sig: compute_balance_loss(condition::BalanceCondition, model::GFlowNetModel, data)::Float64
+   txt: Unified interface for computing different balance condition losses.
+## compute_flow_estimate
+   sig: compute_flow_estimate(model::GFlowNetModel, state::AbstractState)::Float64
+   txt: Compute flow using direct flow estimator network Z(s).
+## compute_flow_logits
+   sig: compute_flow_logits(estimator::FlowEstimator, features::Vector{Float32}, parameters, states)
+   txt: Compute raw log-flow logits from flow estimator network.
+## compute_forward_logits
+   sig: compute_forward_logits(policy::ForwardPolicy, features::Vector{Float32}, parameters, states)
+   txt: Compute raw logits from forward policy network.
+## compute_gradients
+   sig: compute_gradients(objective_fn, model::GFlowNetModel)
+   txt: Compute gradients of objective function w.r.t. model parameters.
+## compute_next_state
+   sig: compute_next_state(action::AbstractAction, state::AbstractState)
+   txt: Compute next state from current state and action.
+## compute_training_objective
+   sig: compute_training_objective(objective::TrainingObjective, model::GFlowNetModel, data...;
+   sig: config::ObjectiveConfig = ObjectiveConfig())::Float64
+   txt: Unified interface for computing any training objective.
+## compute_trajectory_log_probability
+   sig: compute_trajectory_log_probability(model::GFlowNetModel, trajectory::Trajectory)
+   txt: Helper function to compute log probability of a trajectory.
+## compute_trajectory_priority
+   sig: compute_trajectory_priority(value::Float64)
+   txt: Compute priority for a trajectory based on a scalar value (reward or loss).
+## compute_trajectory_probability
+   sig: compute_trajectory_probability(model::GFlowNetModel, trajectory::Trajectory, params)
+   txt: Compute the log probability of a trajectory under the forward policy.
+## continuous_action_log_prob
+   sig: continuous_action_log_prob(policy::GaussianPolicy, state::ContinuousState, action, ps, st)
+   txt: Calculate the log probability of a continuous action under the policy.
+## count_reachable_states
+   sig: count_reachable_states(initial_state::AbstractState, actions::Vector{<:AbstractAction}; max_states::Int=1000)
+   txt: Count the number of reachable states for analysis.
+## create_backward_policy
+   sig: create_backward_policy(state_dim::Int, hidden_dim::Int, rng)
+   txt: Create backward policy neural network for computing P_B(s|s').
+## create_cyclic_network
+   sig: create_cyclic_network(initial_state::S, terminal_states::Vector{S},
+   sig: terminal_sink::S, actions::Vector{A},
+   sig: max_steps::Int=100) where {S<:AbstractState, A<:AbstractAction}
+   txt: Create a CyclicFlowNetwork that allows for cycles in state transitions. The max_steps parameter limits the maximum trajectory length to prevent infini
+## create_default_config
+   sig: create_default_config(objective::TrainingObjective = TRAJECTORY_BALANCE)::TrainingConfig
+   txt: Create default training configuration for a specific objective.
+## create_default_sampling_config
+   sig: create_default_sampling_config(; strategy=STOCHASTIC_SAMPLING)
+   txt: Create a default sampling configuration with standard settings.
+## create_experiment_actions
+   sig: create_experiment_actions(n_experiments::Int)
+   txt: Create a set of possible experiment selection actions.
+## create_exploration_sampling_config
+   sig: create_exploration_sampling_config(; temperature=1.0, epsilon=0.05)
+   txt: Create a sampling configuration for exploration with ε-uniform mixing.
+## create_fast_config
+   sig: create_fast_config()::TrainingConfig
+   txt: Create configuration optimized for fast training (development/testing).
+## create_flow_estimator
+   sig: create_flow_estimator(state_dim::Int, hidden_dim::Int, rng)
+   txt: Create flow estimation neural network following Lux patterns.
+## create_forward_policy
+   sig: create_forward_policy(state_dim::Int, hidden_dim::Int, n_actions::Int, rng)
+   txt: Create forward policy neural network following Lux patterns.
+## create_gaussian_policy
+   sig: create_gaussian_policy(input_dim::Int, hidden_dim::Int, action_dim::Int, rng=nothing)
+   txt: Create a Gaussian policy for continuous actions.
+## create_gflownet
+   sig: create_gflownet(initial_state, all_actions; kwargs...)
+   txt: Create a GFlowNet model using proper Lux+ComponentArray+Zygote patterns.
+## create_greedy_sampling_config
+   sig: create_greedy_sampling_config()
+   txt: Create a sampling configuration for greedy (deterministic) sampling.
+## create_grid_world
+   sig: create_grid_world(grid_size::Int=5)
+   txt: Create a grid world model with default settings. Convenience function for quick experimentation using on-demand approach.
+## create_grid_world_gflownet
+   sig: create_grid_world_gflownet(;
+   sig: grid_size::Int=5,
+   sig: reward_positions::Dict{Tuple{Int,Int},Float64}=Dict((3,3)=>10.0, (5,5)=>8.0),
+   sig: allow_all_moves::Bool=false,
+   sig: hidden_dim::Int=64,
+   sig: learning_rate::Float64=0.01,
+   sig: include_backward::Bool=false,
+   sig: partition_function_method::PartitionFunctionMethod=LEARNABLE_ESTIMATION,
+   sig: rng::AbstractRNG=Random.default_rng()
+   sig: )
+   txt: Create a complete GFlowNet model for grid world using implicit DAG approach.
+## create_initial_molecule_state
+   sig: create_initial_molecule_state()
+   txt: Create an empty initial molecule state.
+## create_mogfn_gflownet
+   sig: create_mogfn_gflownet(initial_state, all_actions; kwargs...)
+   txt: Create a MOGFN-PC (preference-conditioned) GFlowNet model (Gap 5, ICML 2023).
+## create_molecular_design_model
+   sig: create_molecular_design_model(; atom_types, lattice_size, max_atoms, max_bonds,
+   sig: hidden_dim, learning_rate, include_flow_estimator,
+   sig: partition_function_method, rng)
+   txt: Create a GFlowNet model for lattice-based molecular design.
+## create_multi_start_gflownet
+   sig: create_multi_start_gflownet(initial_states, all_actions; kwargs...)
+   txt: Create a multi-start GFlowNet model with multiple initial states.
+## create_optimizer
+   sig: create_optimizer(method::OptimizationMethod, learning_rate::Float64)
+   txt: Create optimizer instance for the specified method.
+## create_preference_encoder
+   sig: create_preference_encoder(n_objectives::Int, embed_dim::Int, rng)
+   txt: Create a preference encoder MLP that maps w ∈ R^K → R^d. Shared between forward policy, backward policy, and Z network.
+## create_reaction_gflownet
+   sig: create_reaction_gflownet(; kwargs...) → GFlowNetModel
+   txt: Create a GFlowNet model for reaction-based molecular generation. Uses a two-head architecture:
+## create_robust_config
+   sig: create_robust_config()::TrainingConfig
+   txt: Create configuration optimized for robust, stable training.
+## create_training_dashboard
+   sig: create_training_dashboard(model::GFlowNetModel, history::TrainingHistory, trajectories::Vector{Trajectory})
+   txt: Create a comprehensive dashboard showing training progress and results.
+## create_z_network
+   sig: create_z_network(embed_dim::Int, rng)
+   txt: Create a Z(w) network: maps preference embedding → scalar log Z(w). Replaces the scalar log_Z parameter in MOGFN mode.
+## cyclic_trajectory_balance_loss
+   sig: cyclic_trajectory_balance_loss(model, trajectories)
+   txt: Compute the trajectory balance loss modified for cyclic GFlowNets.
+## detailed_balance_loss
+   sig: detailed_balance_loss(model::GFlowNetModel, source_state, target_state)::Float64
+   txt: Compute detailed balance loss for a state transition.
+## edge_flow
+   sig: edge_flow(model::GFlowNetModel, source_state::AbstractState, target_state::AbstractState)::Float64
+   txt: Compute flow along edge from source to target state.
+## entropy_estimator
+   sig: entropy_estimator(model::GFlowNetModel, n_samples::Int=1000)
+   txt: Estimate the entropy of the distribution represented by the GFlowNet.
+## estimate_training_time
+   sig: estimate_training_time(config::TrainingConfig, model::GFlowNetModel)::Float64
+   txt: Estimate training time in seconds based on configuration and model size.
+## explore_state_space
+   sig: explore_state_space(initial_state::AbstractState, actions::Vector{<:AbstractAction}; max_states::Int=1000)
+   txt: Explore state space starting from initial state for analysis purposes.
+## filter_valid_trajectories
+   sig: filter_valid_trajectories(trajectories::Vector{Trajectory})
+   txt: Filter trajectories to only include valid ones (ending in terminal states).
+## find_parent_for_action
+   sig: find_parent_for_action(target_state, action)
+   txt: For a given target state and action, find the parent state that would produce target via action. Domain-specific implementation.
+## flow
+   sig: flow(model::GFlowNetModel, state::AbstractState; method::FlowComputationMethod=RECURSIVE_FLOW)::Float64
+   txt: Unified interface for computing flow F(s) using different methods.
+## flow_analysis
+   sig: flow_analysis(model::GFlowNetModel, state::AbstractState)
+   txt: Comprehensive flow analysis for debugging purposes.
+## flow_computation_benchmark
+   sig: flow_computation_benchmark(model::GFlowNetModel, n_samples::Int=100)
+   txt: Benchmark flow computation performance across different methods.
+## flow_estimate
+   sig: flow_estimate(estimator::FlowEstimator, state, parameters, states)
+   txt: Compute Z(s) - the estimated total flow through state s.
+## flow_matching_loss
+   sig: flow_matching_loss(model::GFlowNetModel, state)::Float64
+   txt: Compute flow matching loss for a single state.
+## flow_matching_loss_batch
+   sig: flow_matching_loss_batch(model::GFlowNetModel, states)::Float64
+   txt: Compute flow matching loss over a batch of states.
+## forward_action_probabilities
+   sig: forward_action_probabilities(policy::ForwardPolicy, state, actions,
+   sig: parameters, states)
+   txt: Compute probability distribution P_F(·|s) over all actions.
+## forward_probability
+   sig: forward_probability(policy::ForwardPolicy, state, action, parameters, states)
+   txt: Compute P_F(a|s) - the probability of taking action a from state s.
+## forward_transition_probability
+   sig: forward_transition_probability(model::GFlowNetModel, source_state::S, target_state::S) where {S}
+   txt: Compute P_F(s'|s) - probability of transitioning from source to target state.
+## gaussian_log_prob
+   sig: gaussian_log_prob(mean, log_std, action)
+   txt: Calculate the log probability of an action under a Gaussian distribution.
+## generate_html_report
+   sig: generate_html_report(report::ReportData)
+   txt: Generate the complete HTML report.
+## get_applicable_actions
+   sig: get_applicable_actions(state::AbstractState, all_actions::Vector{<:AbstractAction})
+   txt: Get actions applicable from a state using on-demand computation.
+## get_initial_state_distribution
+   sig: get_initial_state_distribution(model::MultiStartGFlowNetModel)
+   txt: Get the probability distribution over initial states.
+## get_last_metric
+   sig: get_last_metric(logger::GFlowNetLogger, metric_name::String)
+   txt: Get the most recent value of a metric.
+## get_metric
+   sig: get_metric(logger::GFlowNetLogger, metric_name::String)
+   txt: Get the full history of a metric.
+## get_next_states
+   sig: get_next_states(dag, state::AbstractState)
+   txt: Get all states reachable from the given state in one step.
+## get_objective_requirements
+   sig: get_objective_requirements(objective::TrainingObjective)::Vector{String}
+   txt: Get model component requirements for a training objective.
+## get_possible_actions
+   sig: get_applicable_actions(state::AbstractState, all_actions::Vector{<:AbstractAction})
+   txt: Get actions applicable from a state using on-demand computation.
+## get_previous_states
+   sig: get_previous_states(dag, state::AbstractState)
+   txt: Get all states that can reach the given state in one step.
+## get_root_state
+   sig: get_root_state(dag)
+   txt: Get the root (initial) state of the DAG.
+## get_terminal_states_for_backward_sampling
+   sig: get_terminal_states_for_backward_sampling(grid_size::Int, reward_positions::Dict)
+   txt: Get list of terminal states for backward sampling, each weighted by reward.
+## is_applicable
+   sig: is_applicable(action::AddAtomAction, state::MoleculeState)
+   txt: Check if action is applicable from state
+## is_terminal_state
+   sig: GFlowNet.is_terminal_state(state::MoleculeState)
+   txt: Check if state is terminal
+## is_valid_backward_transition
+   sig: is_valid_backward_transition(source_state, target_state, all_actions)
+   txt: Check if source*state can transition to target*state using any action.
+## is_valid_trajectory
+   sig: is_valid_trajectory(trajectory)
+   txt: Check if trajectory is valid.
+## is_valid_transition
+   sig: is_valid_transition(action::AbstractAction, state::AbstractState)
+   txt: Check if a state-action transition is valid.
+## kl_divergence
+   sig: kl_divergence(model::GFlowNetModel, target_function, n_samples::Int=1000)
+   txt: Estimate the KL divergence between the GFlowNet distribution and a target distribution.
+## load_checkpoint
+   sig: load_checkpoint(path::String, target_state_dim::Int)::ModelCheckpoint
+   txt: Load a checkpoint and zero-pad the first layer weights if the state dimension has changed.
+## log_iteration!
+   sig: log_iteration!(logger::GFlowNetLogger, loss::Real;
+   sig: reward_mean=nothing, reward_std=nothing, flow_consistency=nothing)
+   txt: Log metrics for a training iteration.
+## log_metric!
+   sig: log_metric!(logger::GFlowNetLogger, metric_name::String, value::Real)
+   txt: Log a metric value.
+## monitor_backward_policy_learning
+   sig: monitor_backward_policy_learning(model, validation_states; verbose=true)
+   txt: Monitor backward policy learning progress during training.
+## mutual_information
+   sig: mutual_information(model::GFlowNetModel, variable_indices1, variable_indices2, n_samples::Int=1000)
+   txt: Estimate the mutual information between two subsets of variables in the GFlowNet.
+## parameter_regularization_loss
+   sig: parameter_regularization_loss(model::GFlowNetModel)::Float64
+   txt: Compute L2 regularization loss for model parameters.
+## partition_function
+   sig: partition_function(model::GFlowNetModel)::Float64
+   txt: Compute the partition function Z = F(s₀) for the GFlowNet.
+## plot_multiple_trajectories
+   sig: plot_multiple_trajectories(trajectories::Vector{Trajectory}; max_trajectories=10)
+   txt: Plot multiple trajectories on the same plot for comparison.
+## plot_reward_distribution
+   sig: plot_reward_distribution(trajectories::Vector{Trajectory})
+   txt: Plot the distribution of rewards from trajectories.
+## plot_state_visitation
+   sig: plot_state_visitation(trajectories::Vector{Trajectory})
+   txt: Plot state visitation frequency for 2D state spaces. Works best with grid worlds or other 2D domains.
+## plot_training_progress
+   sig: plot_training_progress(history::TrainingHistory)
+   txt: Plot training progress including loss and gradient norms.
+## plot_trajectory
+   sig: plot_trajectory(trajectory::Trajectory; title="GFlowNet Trajectory")
+   txt: Plot a single trajectory showing the sequence of states and actions. Works with any domain by using state*to*features for coordinates.
+## policy_entropy_loss
+   sig: policy_entropy_loss(model::GFlowNetModel, trajectories::Vector{Trajectory})::Float64
+   txt: Compute policy entropy regularization loss.
+## reaction_state_dim
+   sig: reaction_state_dim(; n_reactions = 17, fp_dim = 1024, n_scalar_features = 8) → Int
+   txt: Feature-vector width for reaction-based molecular states: a Morgan fingerprint, a one-hot over reaction templates, and a block of scalar descriptors.
+## reward
+   sig: reward(state::MoleculeState)
+   txt: Compute reward for state (positive for terminals)
+## safe_model_call
+   sig: safe_model_call(model, features, parameters, states)
+   txt: Safe wrapper for neural network calls with proper validation and error handling.
+## sample_action_from_policy
+   sig: sample_action_from_policy(model, state, applicable_actions; config)
+   txt: Sample action from forward policy using Zygote-safe operations.
+## sample_backward_trajectories_from_terminals
+   sig: sample_backward_trajectories_from_terminals(model::GFlowNetModel, terminal_states::Vector,
+   sig: n_samples::Int; config = SamplingConfig())
+   txt: Sample backward trajectories from given terminal states. Terminal states should be sampled proportionally to their rewards.
+## sample_backward_trajectory
+   sig: sample_backward_trajectory(model::GFlowNetModel, terminal_state::AbstractState;
+   sig: config::SamplingConfig = SamplingConfig())
+   txt: Sample a trajectory backwards from a terminal state to the initial state using the backward policy.
+## sample_continuous_action
+   sig: sample_continuous_action(policy::GaussianPolicy, state::ContinuousState, ps, st, rng=nothing)
+   txt: Sample a continuous action from a Gaussian policy.
+## sample_cyclic_trajectory
+   sig: sample_cyclic_trajectory(model, rng=nothing)
+   txt: Sample a trajectory from a cyclic GFlowNet, with a maximum number of steps to prevent infinite loops.
+## sample_forward_action
+   sig: sample_forward_action(policy::ForwardPolicy, state, action_space,
+   sig: parameters, states; rng=nothing)
+   txt: Sample an action from the forward policy P_F(a|s).
+## sample_initial_state
+   sig: sample_initial_state(model::MultiStartGFlowNetModel)
+   txt: Sample an initial state based on the learned partition functions.
+## sample_mogfn_action
+   sig: sample_mogfn_action(model, state, applicable_actions, w_embed; config)
+   txt: Sample an action from MOGFN forward policy using [state*features; w*embed] input.
+## sample_mogfn_trajectory
+   sig: sample_mogfn_trajectory(model::GFlowNetModel, w::Vector{Float64};
+   sig: config::SamplingConfig = SamplingConfig())
+   txt: Sample a trajectory from a MOGFN-PC model conditioned on preference vector w.
+## sample_trajectory
+   sig: sample_trajectory(model::GFlowNetModel; config::SamplingConfig = SamplingConfig())
+   txt: Sample trajectory using Zygote-safe operations.
+## sample_trajectory_batch
+   sig: sample_trajectory_batch(model, batch_size; config)
+   txt: Sample multiple trajectories efficiently.
+## sample_uniform
+   sig: sample_uniform(buffer::ReplayBuffer, n::Int)
+   txt: Sample n trajectories uniformly (no prioritization).
+## sample_with_weights
+   sig: sample_with_weights(buffer::ReplayBuffer, n::Int)
+   txt: Sample n trajectories with importance weights for off-policy correction.
+## save_checkpoint
+   sig: save_checkpoint(path::String, model::GFlowNetModel, config::Dict;
+   sig: state_dim::Int, version::Int=1)
+   txt: Save a versioned checkpoint to disk.
+## save_html_report
+   sig: save_html_report(report::ReportData, filepath::String)
+   txt: Save the HTML report to a file.
+## save_metrics
+   sig: save_metrics(logger::GFlowNetLogger, filename::String)
+   txt: Save all metrics to a CSV file.
+## state_to_features
+   sig: state_to_features(state::MoleculeState)
+   txt: Convert state to feature vector - must return Vector{Float32}
+## sub_trajectory_balance_loss
+   sig: sub_trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajectory, params;
+   sig: sub_length::Int=5)::Float64
+   txt: Compute sub-trajectory balance loss for a trajectory by considering all sub-trajectories.
+## sub_trajectory_balance_loss_batch
+   sig: sub_trajectory_balance_loss_batch(model::GFlowNetModel, trajectories::Vector{Trajectory}, params;
+   sig: sub_length::Int=5)::Float64
+   txt: Compute average sub-trajectory balance loss over a batch of trajectories. DIFFERENTIABLE version that requires params.
+## train_gflownet
+   sig: train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose = false)
+   txt: Train GFlowNet using proper Lux+Zygote patterns with optional learnable partition function.
+## trajectory_balance_loss
+   sig: trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajectory;
+   sig: variant::TrajectoryBalanceVariant=STANDARD_TB)::Float64
+   txt: Compute trajectory balance loss for a single trajectory.
+## trajectory_balance_objective
+   sig: trajectory_balance_objective(model::GFlowNetModel, trajectories::Vector{Trajectory};
+   sig: config::ObjectiveConfig = ObjectiveConfig())::Float64
+   txt: Compute trajectory balance training objective for a batch of trajectories.
+## update_priorities!
+   sig: update_priorities!(buffer::ReplayBuffer, indices::Vector{Int}, new_priorities::Vector{Float64})
+   txt: Update priorities for sampled trajectories based on their TD errors.
+## validate_backward_policy_consistency
+   sig: validate_backward_policy_consistency(model, trajectories; tolerance=1e-3)
+   txt: Validate backward policy consistency across a batch of trajectories.
+## validate_backward_policy_normalization
+   sig: validate_backward_policy_normalization(model, state, all_actions; tolerance=1e-3)
+   txt: Check the defining invariant of a backward policy at one state:
+## validate_balance_conditions
+   sig: validate_balance_conditions(model::GFlowNetModel;
+   sig: n_trajectories::Int=10,
+   sig: n_state_pairs::Int=20,
+   sig: n_states::Int=20)
+   txt: Comprehensive validation of all balance conditions.
+## validate_flow_conservation
+   sig: validate_flow_conservation(model::GFlowNetModel, state::AbstractState; tolerance::Float64=1e-6)::Bool
+   txt: Validate flow conservation equation for a specific state.
+## validate_flow_consistency
+   sig: validate_flow_consistency(model::GFlowNetModel; sample_size::Int=min(50, length(model.dag.states)))::Float64
+   txt: Validate flow conservation across multiple states in the DAG.
+## validate_model_parameters
+   sig: validate_model_parameters(params, name::String)
+   txt: Validate model parameters for numerical issues.
+## validate_neural_network_input
+   sig: validate_neural_network_input(input, name::String)
+   txt: Validate neural network input for numerical issues.
+## validate_neural_network_output
+   sig: validate_neural_network_output(output, name::String)
+   txt: Validate neural network output for numerical issues.
+## validate_numerical_array
+   sig: validate_numerical_array(array, name::String; allow_empty=false, max_magnitude=1e6)
+   txt: General validation for numerical arrays used throughout GFlowNet.
+## validate_policy_consistency
+   sig: validate_policy_consistency(model::GFlowNetModel)
+   txt: Validate that all policies in the model are mathematically consistent.
+## validate_policy_output
+   sig: validate_policy_output(features, expected_length::Int)
+   txt: Validate features for policy network input.
+## validate_reward
+   sig: validate_reward(reward_value, state_description::String="state")
+   txt: Validate reward values for GFlowNet training.
+## validate_state_features
+   sig: validate_state_features(features, name::String)
+   txt: Validate state features for neural network input.
+## validate_state_for_policy
+   sig: validate_state_for_policy(state::AbstractState)
+   txt: Validate that a state is suitable for policy operations.
+## validate_training_config
+   sig: validate_training_config(config::TrainingConfig, model::GFlowNetModel)
+   txt: Validate that training configuration is compatible with model.
+## validate_trajectory_step
+   sig: validate_trajectory_step(current_state, action, next_state, applicable_actions)
+   txt: Validate a single trajectory step for consistency.
+## validate_z_gradients
+   sig: validate_z_gradients(model::GFlowNetModel, trajectories::Vector{Trajectory})
+   txt: Validate that the Z parameter is receiving gradients during training.
+## validate_z_learning
+   sig: validate_z_learning(model::GFlowNetModel, config::TrainingConfig)
+   txt: Validate that Z learning is configured and working correctly.
+## validate_z_mathematical_properties
+   sig: validate_z_mathematical_properties(model::GFlowNetModel, trajectories::Vector{Trajectory})
+   txt: Validate mathematical properties of learned Z parameter.

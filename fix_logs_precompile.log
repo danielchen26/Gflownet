@@ -1,0 +1,62 @@
+START Sun Dec  6 00:01:47 EST 2026
+Project GFlowNet v1.0.0
+Status `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/Project.toml`
+⌃ [336ed68f] CSV v0.10.15
+⌃ [861a8166] Combinatorics v1.0.3
+⌃ [b0b7db55] ComponentArrays v0.15.29
+⌃ [a93c6f00] DataFrames v1.7.0
+⌅ [864edb3b] DataStructures v0.18.22
+⌃ [31c24e10] Distributions v0.25.120
+⌃ [bd48cda9] GraphRecipes v0.5.14
+⌃ [86223c79] Graphs v1.13.0
+⌅ [cd3eb016] HTTP v1.10.17
+⌃ [0f8b85d8] JSON3 v1.14.3
+⌃ [b2108857] Lux v1.16.0
+⌃ [872c559c] NNlib v0.9.31
+⌃ [3bd65402] Optimisers v0.4.6
+⌃ [df9a0d86] Oxygen v1.7.5
+⌃ [91a5bcdd] Plots v1.40.17
+⌃ [6099a3de] PythonCall v0.9.31
+  [189a3867] Reexport v1.2.2
+⌃ [0aa819cd] SQLite v1.8.0
+⌃ [10745b16] Statistics v1.11.1
+⌃ [2913bbd2] StatsBase v0.34.5
+⌅ [e88e6eb3] Zygote v0.6.77
+  [ade2ca70] Dates v1.11.0
+  [37e2e46d] LinearAlgebra v1.12.0
+  [9a3f8284] Random v1.11.0
+  [9e88b42a] Serialization v1.11.0
+  [cf7118a7] UUIDs v1.11.0
+Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated`
+Warning The project dependencies or compat requirements have changed since the manifest was last resolved. It is recommended to `Pkg.resolve()` or consider `Pkg.update()` if necessary.
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+   3504.3 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 4 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+LOAD_OK 1.0.0
+END Sun Dec  6 00:01:54 EST 2026

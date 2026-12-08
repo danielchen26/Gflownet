@@ -1,0 +1,25 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_frag
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_frag
+exact table: nodes=107 edges=130 apply_action calls=130
+raw DAG: 107 nodes, 130 applicable (state, action) pairs, of which 0 leave the state unchanged; 41 terminal molecules
+stage of 300 iterations at lr 0.005 done: finite losses 300/300; Z = 28.4891
+  exact laws: TV(L_loss, R/Z) = 0.0032  TV(L_sampler, R/Z) = 0.0032  TV(L_loss, L_sampler) = 0.0
+stage of 300 iterations at lr 0.001 done: finite losses 300/300; Z = 28.5437
+training took 113.0 s
+after training:
+  exact laws: TV(L_loss, R/Z) = 0.0364  TV(L_sampler, R/Z) = 0.0364  TV(L_loss, L_sampler) = 0.0
+terminals: 41 canonical molecules; terminal states whose stored SMILES is not canonical: 0
+no-op probability mass per non-terminal state: max 0.0  mean 0.0  states with any: 0 of 66
+sum of laws: loss 1.0  sampler 1.0
+TV(L_sample, R/Z) = 0.0401   (20000 trajectories)
+TV(L_sample, L_sampler) = 0.0179
+TV(L_sample, L_loss) = 0.0179
+largest |L_loss - target| (abs, molecule, L_loss, L_sampler, target):
+   0.0052  c1ccc(Cc2ccccc2)cc1  loss 0.0207  sampler 0.0207  target 0.0259
+   0.0047  c1cc(-c2ccc(-c3ccsc3)cc2)cs1  loss 0.0277  sampler 0.0277  target 0.023
+   0.0043  c1ccc(-c2cccc(-c3ccccn3)n2)nc1  loss 0.0313  sampler 0.0313  target 0.027
+   0.0043  c1ccc(-c2ccc(-c3ccccn3)cc2)nc1  loss 0.0306  sampler 0.0306  target 0.0263
+   0.0036  c1ccc(-c2ccc(-c3ccsc3)cc2)nc1  loss 0.0286  sampler 0.0286  target 0.025
+   0.0034  c1ccc(-c2ccsc2)nc1  loss 0.0223  sampler 0.0223  target 0.0257
+DONE
+exit=0

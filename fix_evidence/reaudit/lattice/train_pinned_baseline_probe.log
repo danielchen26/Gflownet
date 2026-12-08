@@ -1,0 +1,7 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+SEED 11: iterations = 3, wall = 39.2 s
+  losses all finite = true (3/3)
+  final loss = 195.991365, mean(last50) = 198.074252
+  training-entry 'cannot enumerate parents' warning present = true
+  other captured messages = 0
+TRAIN_PINNED_DONE

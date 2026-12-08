@@ -1,0 +1,36 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+ERROR: Some tests did not pass: 62 passed, 2 failed, 0 errored, 0 broken.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+grid reward(s, w) defined before the test file; package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+MULTI_OBJECTIVE_TB needs a preference-scalarised reward: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_ci_final5/copy/test/core/test_objective_matrix.jl:140
+  Expression: err isa ArgumentError
+   Evaluated: nothing isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_ci_final5/copy/test/core/test_objective_matrix.jl:126
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_ci_final5/copy/test/core/test_objective_matrix.jl:140 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+MULTI_OBJECTIVE_TB needs a preference-scalarised reward: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_ci_final5/copy/test/core/test_objective_matrix.jl:141
+  Expression: occursin("reward(state, w::Vector{Float64})", sprint(showerror, err))
+   Evaluated: occursin("reward(state, w::Vector{Float64})", "nothing")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_ci_final5/copy/test/core/test_objective_matrix.jl:126
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_ci_final5/copy/test/core/test_objective_matrix.jl:141 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                                 | Pass  Fail  Total     Time
+outer                                                         |   62     2     64  1m18.6s
+  Objective x flag matrix has no silent NaN                   |   48           48  1m02.0s
+  MULTI_OBJECTIVE_TB needs a preference-scalarised reward     |    3     2      5    15.2s
+  compute_training_objective refuses what it does not compute |   11           11     1.3s
+RNG of the outermost testset: Xoshiro(0xf851ea9dc74c8805, 0x09f454295dabe006, 0xe02bdf17499d96a0, 0x525947d2383ac69d, 0xb77b394dd9ff8782)

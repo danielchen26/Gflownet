@@ -1,0 +1,256 @@
+diff --git a/docs/src/api/flow_computation.md b/docs/src/api/flow_computation.md
+--- a/docs/src/api/flow_computation.md
++++ b/docs/src/api/flow_computation.md
+@@ -204,4 +204,4 @@
+ - [Policies](policies.md) - Forward and backward policy functions
+ - [Mathematical Background](../guide/mathematical_background.md) - Theoretical foundations
+ - [Flow Consistency Theory](../theory/flow_consistency.md) - Mathematical theory behind flow conservation
+-- [Architecture Overview](../internals/architecture.md) - Implementation details
+\ No newline at end of file
++- [Architecture Overview](../internals/architecture/architecture.md) - Implementation details
+\ No newline at end of file
+diff --git a/docs/src/internals/README.md b/docs/src/internals/README.md
+--- a/docs/src/internals/README.md
++++ b/docs/src/internals/README.md
+@@ -22,15 +22,15 @@
+ - **[comprehensive_gflownet_rules.md](development_guides/comprehensive_gflownet_rules.md)** - Critical development rules (Zygote compatibility, etc.)
+ - **[known_limitations.md](development_guides/known_limitations.md)** - Current limitations and planned improvements
+ - **[roadmap.md](development_guides/roadmap.md)** - Project development roadmap and vision
+-- **[training_reorganization_plan.md](development_guides/training_reorganization_plan.md)** - Training system refactoring guide
+-- **[visualization_fixes_plan.md](development_guides/visualization_fixes_plan.md)** - Visualization improvement plan
++- **training_reorganization_plan.md** - Training system refactoring guide (file removed from repo as outdated)
++- **visualization_fixes_plan.md** - Visualization improvement plan (file removed from repo as outdated)
+ 
+ ## Quick Navigation
+ 
+ ### For Contributors
+ 1. Start with [comprehensive_gflownet_rules.md](development_guides/comprehensive_gflownet_rules.md) for critical rules
+ 2. Review [architecture.md](architecture/architecture.md) for system overview
+-3. Check [known_limitations.md](known_limitations.md) for areas needing work
++3. Check [known_limitations.md](development_guides/known_limitations.md) for areas needing work
+ 
+ ### For Implementers
+ 1. See implementation_notes/ for feature-specific guides
+diff --git a/docs/src/internals/architecture/architecture.md b/docs/src/internals/architecture/architecture.md
+--- a/docs/src/internals/architecture/architecture.md
++++ b/docs/src/internals/architecture/architecture.md
+@@ -94,7 +94,7 @@
+ - **SIMPLE_ESTIMATION**: Z = 1 (default, valid for fixed initial state)
+ - **LEARNABLE_ESTIMATION**: Z as trainable parameter (implemented)
+ - **SAMPLING_ESTIMATION**: Monte Carlo estimation (planned)
+-- See [Partition Function Analysis](../theory/partition_function.md)
++- See [Partition Function Analysis](../../theory/partition_function.md)
+ 
+ ### 3. Pure Functional State Transitions
+ - No in-place mutations (Zygote compatibility)
+@@ -178,7 +178,7 @@
+ 
+ ### Implementation Details
+ - **Location**: `src/core/flows.jl`
+-- **API Documentation**: [Flow Computation API](../api/flow_computation.md)
++- **API Documentation**: [Flow Computation API](../../api/flow_computation.md)
+ - **Zygote Compatible**: No mutations, pure functional
+ - **On-Demand**: Computes flows as needed, no pre-computation
+ - **Efficient**: Memoization prevents redundant calculations
+diff --git a/docs/src/internals/architecture/design_decisions.md b/docs/src/internals/architecture/design_decisions.md
+--- a/docs/src/internals/architecture/design_decisions.md
++++ b/docs/src/internals/architecture/design_decisions.md
+@@ -114,7 +114,7 @@
+ 
+ **Decision**: Keep multiple models for now, document multi-start as future enhancement when needed.
+ 
+-**Technical Note**: Implementing proper multi-start models requires flow functions to compute Z(s₀) for each initial state. See [Why Flow Functions Are Required for Multi-Start Models](flow_functions_multistart.md) for detailed explanation.
++**Technical Note**: Implementing proper multi-start models requires flow functions to compute Z(s₀) for each initial state. See [Why Flow Functions Are Required for Multi-Start Models](../implementation_notes/flow_functions_multistart.md) for detailed explanation.
+ 
+ ## Interface Design
+ 
+@@ -323,5 +323,5 @@
+ 
+ ## See Also
+ - [Architecture Analysis](architecture.md) - Current state
+-- [Known Limitations](known_limitations.md) - What's missing
+-- [Contributing](../contributing.md) - How to help
+\ No newline at end of file
++- [Known Limitations](../development_guides/known_limitations.md) - What's missing
++- [Contributing](../../../../CONTRIBUTING.md) - How to help
+\ No newline at end of file
+diff --git a/docs/src/manual/backward_policy.md b/docs/src/manual/backward_policy.md
+--- a/docs/src/manual/backward_policy.md
++++ b/docs/src/manual/backward_policy.md
+@@ -271,5 +271,5 @@
+ 
+ ## See Also
+ - [Training Objectives](objectives.md) - Using backward policy with different objectives
+-- [Architecture Analysis](../internals/architecture.md) - Implementation details
+-- [Mathematical Background](../theory/mathematical_background.md) - Theoretical foundations
+\ No newline at end of file
++- [Architecture Analysis](../internals/architecture/architecture.md) - Implementation details
++- [Mathematical Background](../guide/mathematical_background.md) - Theoretical foundations
+\ No newline at end of file
+diff --git a/docs/src/manual/developer_guide.md b/docs/src/manual/developer_guide.md
+--- a/docs/src/manual/developer_guide.md
++++ b/docs/src/manual/developer_guide.md
+@@ -435,5 +435,5 @@
+ ## See Also
+ - [Core Concepts](../guide/core_concepts.md) - Understanding GFlowNets
+ - [API Reference](../api/core_types.md) - Detailed type documentation
+-- [Testing Guide](../internals/testing.md) - Writing tests
++- [Testing Guide](../internals/development_guides/comprehensive_gflownet_rules.md) - Writing tests
+ - [Examples](../guide/examples.md) - Working examples
+\ No newline at end of file
+diff --git a/docs/src/manual/migration.md b/docs/src/manual/migration.md
+--- a/docs/src/manual/migration.md
++++ b/docs/src/manual/migration.md
+@@ -370,5 +370,5 @@
+ ## See Also
+ - [Training System](training_system.md) - Modern training interface
+ - [Developer Guide](developer_guide.md) - Implementing new domains
+-- [Architecture Analysis](../internals/architecture.md) - Why changes were made
++- [Architecture Analysis](../internals/architecture/architecture.md) - Why changes were made
+ - [Examples](../guide/examples.md) - Migrated examples
+\ No newline at end of file
+diff --git a/docs/src/manual/objectives.md b/docs/src/manual/objectives.md
+--- a/docs/src/manual/objectives.md
++++ b/docs/src/manual/objectives.md
+@@ -299,5 +299,5 @@
+ 
+ ## See Also
+ - [Training System](training_system.md) - How to configure training
+-- [Mathematical Background](../theory/training_objectives.md) - Theoretical details
++- [Mathematical Background](../guide/training_objectives.md) - Theoretical details
+ - [Examples](../guide/examples.md) - Working examples
+\ No newline at end of file
+diff --git a/docs/src/manual/overview.md b/docs/src/manual/overview.md
+--- a/docs/src/manual/overview.md
++++ b/docs/src/manual/overview.md
+@@ -13,7 +13,7 @@
+ 
+ ### Quick Links
+ - [Getting Started Guide](../guide/getting_started.md)
+-- [Mathematical Theory](../theory/mathematical_background.md)
++- [Mathematical Theory](../guide/mathematical_background.md)
+ - [API Reference](../api/core_types.md)
+ - [Example Walkthroughs](../guide/examples.md)
+ 
+@@ -88,7 +88,7 @@
+ 
+ ## 🔗 **See Also**
+ 
+-- [Theoretical Foundations](../theory/mathematical_background.md) - Mathematical details
+-- [Architecture Analysis](../internals/architecture.md) - Implementation decisions
++- [Theoretical Foundations](../guide/mathematical_background.md) - Mathematical details
++- [Architecture Analysis](../internals/architecture/architecture.md) - Implementation decisions
+ - [Examples](../guide/examples.md) - Working examples for various domains
+ - [API Reference](../api/core_types.md) - Detailed API documentation
+\ No newline at end of file
+diff --git a/docs/src/reference/core_concepts.md b/docs/src/reference/core_concepts.md
+--- a/docs/src/reference/core_concepts.md
++++ b/docs/src/reference/core_concepts.md
+@@ -409,6 +409,6 @@
+ ## Further Reading
+ 
+ For implementation details, see:
+-- [src/core/balance.jl](../../src/core/balance.jl) - Loss functions
+-- [src/training/objectives.jl](../../src/training/objectives.jl) - Objective enumeration
+-- [src/training/losses.jl](../../src/training/losses.jl) - Loss computation
++- [src/core/balance.jl](../../../src/core/balance.jl) - Loss functions
++- [src/training/objectives.jl](../../../src/training/objectives.jl) - Objective enumeration
++- [src/training/losses.jl](../../../src/training/losses.jl) - Loss computation
+diff --git a/docs/src/reference/project_structure.md b/docs/src/reference/project_structure.md
+--- a/docs/src/reference/project_structure.md
++++ b/docs/src/reference/project_structure.md
+@@ -302,9 +302,9 @@
+ - `docs/src/guide/getting_started.md` - Detailed guide
+ 
+ **API Reference**:
+-- [src/core/interface.jl](../../src/core/interface.jl) - Model creation API
+-- [src/training/training.jl](../../src/training/training.jl) - Training API
+-- [src/training/objectives.jl](../../src/training/objectives.jl) - Training objectives
++- [src/core/interface.jl](../../../src/core/interface.jl) - Model creation API
++- [src/training/training.jl](../../../src/training/training.jl) - Training API
++- [src/training/objectives.jl](../../../src/training/objectives.jl) - Training objectives
+ 
+ ### For Developers
+ 
+@@ -314,9 +314,9 @@
+ - `.skills/domain-implementation.md` - New domain workflow
+ 
+ **Core Implementation**:
+-- [src/core/types.jl](../../src/core/types.jl) - Type definitions
+-- [src/core/interface.jl](../../src/core/interface.jl) - High-level API
+-- [src/training/losses.jl](../../src/training/losses.jl) - Loss functions
++- [src/core/types.jl](../../../src/core/types.jl) - Type definitions
++- [src/core/interface.jl](../../../src/core/interface.jl) - High-level API
++- [src/training/losses.jl](../../../src/training/losses.jl) - Loss functions
+ 
+ ## Import Patterns
+ 
+diff --git a/docs/src/theory/flow_consistency.md b/docs/src/theory/flow_consistency.md
+--- a/docs/src/theory/flow_consistency.md
++++ b/docs/src/theory/flow_consistency.md
+@@ -152,6 +152,6 @@
+ - Approximation quality guarantees
+ 
+ ## See Also
+-- [Mathematical Background](mathematical_background.md) - Core GFlowNet theory
++- [Mathematical Background](../guide/mathematical_background.md) - Core GFlowNet theory
+ - [Training Objectives](../manual/objectives.md) - Practical implementation
+ - [Partition Function](partition_function.md) - Related concepts
+\ No newline at end of file
+diff --git a/examples/core_features/visualization/DEMO_RESULTS.md b/examples/core_features/visualization/DEMO_RESULTS.md
+--- a/examples/core_features/visualization/DEMO_RESULTS.md
++++ b/examples/core_features/visualization/DEMO_RESULTS.md
+@@ -34,7 +34,7 @@
+ 
+ **Plot**: `../../../test/visualization/results/real_training_demo/training_curves.png`
+ 
+-![Training Curves](../../../test/visualization/results/real_training_demo/training_curves.png)
++![Training Curves](../../../test/visualization/archive/results/real_training_demo/training_curves.png)
+ 
+ Key observations:
+ 1. **Loss is NOT constant** → Real optimization happening
+diff --git a/examples/feature_acquisition/DOCUMENTATION.md b/examples/feature_acquisition/DOCUMENTATION.md
+--- a/examples/feature_acquisition/DOCUMENTATION.md
++++ b/examples/feature_acquisition/DOCUMENTATION.md
+@@ -14,7 +14,7 @@
+ julia --project=../.. main.jl
+ ```
+ 
+-For comprehensive documentation on GFlowNets training and API, see [`docs/GFLOWNET_DOCUMENTATION.md`](../../docs/GFLOWNET_DOCUMENTATION.md).
++For comprehensive documentation on GFlowNets training and API, see [`docs/src/index.md`](../../docs/src/index.md).
+ 
+ ## Conceptual Overview
+ 
+@@ -716,9 +716,9 @@
+ - **Documentation Standards**: Aligns with consolidated documentation approach
+ 
+ For more details on the GFlowNet framework, training objectives, and API reference, see:
+-- [`docs/GFLOWNET_DOCUMENTATION.md`](../../docs/GFLOWNET_DOCUMENTATION.md) - Comprehensive framework documentation
++- [`docs/src/index.md`](../../docs/src/index.md) - Comprehensive framework documentation
+ - [`examples/README.md`](../README.md) - Overview of all examples
+-- [Cursor Rules](../../.cursor/rules/) - Development standards and patterns
++- [Claude Critical Context](../../.claude/critical_context/) - Development standards and patterns
+ 
+ ## Future Enhancements
+ 
+diff --git a/examples/feature_acquisition/README.md b/examples/feature_acquisition/README.md
+--- a/examples/feature_acquisition/README.md
++++ b/examples/feature_acquisition/README.md
+@@ -148,7 +148,7 @@
+ ## 📚 Further Reading
+ 
+ - **[`DOCUMENTATION.md`](DOCUMENTATION.md)** - Comprehensive technical details, mathematical framework, and advanced features
+-- **[`docs/GFLOWNET_DOCUMENTATION.md`](../../docs/GFLOWNET_DOCUMENTATION.md)** - Main framework documentation
++- **[`docs/src/index.md`](../../docs/src/index.md)** - Main framework documentation
+ - **[`examples/README.md`](../README.md)** - Overview of all examples
+ 
+ ## 🤝 Contributing
+@@ -160,7 +160,7 @@
+ - **Documentation**: Comprehensive and up-to-date
+ - **Testing**: Built-in integration verification
+ 
+-For development guidelines, see the [Cursor rules](../../.cursor/rules/) and main project documentation.
++For development guidelines, see the [Claude critical context](../../.claude/critical_context/) and main project documentation.
+ 
+ ---
+ 

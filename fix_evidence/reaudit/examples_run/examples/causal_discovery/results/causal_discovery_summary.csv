@@ -1,0 +1,8 @@
+statistic,without_replay_buffer,with_replay_buffer,exact_posterior
+draws,2000,5000,
+p_true_dag,0.0,0.2156,0.15190469238259025
+p_true_class,0.0,0.3988,0.3038093847651805
+p_complete_graph,1.0,0.0012,2.5039493686225084e-8
+mean_edges,10.0,5.4578,5.5186166054022685
+log_partition_function,,431.47503662109375,431.8207833384435
+total_variation_to_posterior,0.9999969952607559,0.23521830660834528,0

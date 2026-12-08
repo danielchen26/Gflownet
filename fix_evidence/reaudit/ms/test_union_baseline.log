@@ -1,0 +1,322 @@
+WARNING: Imported binding GFlowNet.union_parent_set was undeclared at import time during import to Main.
+WARNING: Imported binding GFlowNet.SUPER_SOURCE was undeclared at import time during import to Main.
+WARNING: Imported binding GFlowNet.backward_measure was undeclared at import time during import to Main.
+WARNING: Imported binding GFlowNet.log_backward_probability_union was undeclared at import time during import to Main.
+WARNING: Imported binding GFlowNet.reachable_union was undeclared at import time during import to Main.
+WARNING: Imported binding GFlowNet.check_root_initial_state was undeclared at import time during import to Main.
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+ERROR: LoadError: Some tests did not pass: 0 passed, 6 failed, 10 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:40
+A(c) excludes unreachable parents: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:44
+  Got exception outside of a @test
+  UndefVarError: `union_parent_set` not defined in `Main`
+  Suggestion: this global was defined as `GFlowNet.union_parent_set` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:49 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:51 [inlined]
+   [6] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [7] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [8] _start()
+     @ Base ./client.jl:550
+a nested start has the super-source in its parent set: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:70
+  Got exception outside of a @test
+  UndefVarError: `union_parent_set` not defined in `Main`
+  Suggestion: this global was defined as `GFlowNet.union_parent_set` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:73 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:75 [inlined]
+   [6] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [7] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [8] _start()
+     @ Base ./client.jl:550
+backward measure is 1 at every terminal (D and N): Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:85
+  Got exception outside of a @test
+  UndefVarError: `reachable_union` not defined in `Main`
+  Suggestion: this global was defined as `GFlowNet.reachable_union` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:89 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:103 [inlined]
+   [6] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [7] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [8] _start()
+     @ Base ./client.jl:550
+log_partition_function is the logsumexp: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:119
+  Test threw exception
+  Expression: ≈(GFlowNet.log_partition_function(model), log(exp(0.0) + exp(2.0)), atol = 1.0e-12)
+  UndefVarError: `log_partition_function` not defined in `GFlowNet`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] getproperty(x::Module, f::Symbol)
+     @ Base ./Base_compiler.jl:47
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:116 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:119 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+log_partition_function is the logsumexp: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:124
+  Test threw exception
+  Expression: ≈(GFlowNet.log_partition_function(model2), 1.5, atol = 1.0e-12)
+  UndefVarError: `log_partition_function` not defined in `GFlowNet`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] getproperty(x::Module, f::Symbol)
+     @ Base ./Base_compiler.jl:47
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:116 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:124 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+TB residual of a hand-built trajectory (uniform case): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:165
+  Expression: ≈(lossA, expectedA ^ 2, atol = 1.0e-10)
+   Evaluated: 3.5409666621577673 ≈ 1.4127663031514834 (atol=1.0e-10)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:145 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:165 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+TB residual of a hand-built trajectory (uniform case): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:172
+  Expression: ≈(abs(sqrt(lossA) - abs(retiredA)), log(2.0), atol = 1.0e-10)
+   Evaluated: 0.0 ≈ 0.6931471805599453 (atol=1.0e-10)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:145 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:172 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+TB residual of a hand-built trajectory (uniform case): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:185
+  Expression: ≈(lossB, expectedB ^ 2, atol = 1.0e-10)
+   Evaluated: 16.091752763290152 ≈ 6.891456303506512 (atol=1.0e-10)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:145 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:185 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+TB residual of a hand-built trajectory (uniform case): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:212
+  Expression: ≈(lossN, expectedN ^ 2, atol = 1.0e-10)
+   Evaluated: 7.24868107510469 ≈ 0.8110407430804101 (atol=1.0e-10)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:145 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:212 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+TB residual of a hand-built trajectory (uniform case): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:216
+  Expression: isinf(loss_not_a_start)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:145 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:216 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+single-start training refuses a non-root initial state: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:237
+  Expression: err isa ArgumentError
+   Evaluated: nothing isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:226 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:237 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+single-start training refuses a non-root initial state: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:238
+  Test threw exception
+  Expression: occursin("GridState(2, 2, false)", err.msg)
+  FieldError: type Nothing has no field `msg`; Nothing has no fields at all.
+  Stacktrace:
+   [1] getproperty(x::Nothing, f::Symbol)
+     @ Base ./Base_compiler.jl:54
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:226 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:238 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+single-start training refuses a non-root initial state: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:239
+  Test threw exception
+  Expression: occursin("GridState(1, 2, false)", err.msg)
+  FieldError: type Nothing has no field `msg`; Nothing has no fields at all.
+  Stacktrace:
+   [1] getproperty(x::Nothing, f::Symbol)
+     @ Base ./Base_compiler.jl:54
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:226 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:239 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+single-start training refuses a non-root initial state: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:240
+  Test threw exception
+  Expression: occursin("create_multi_start_gflownet", err.msg)
+  FieldError: type Nothing has no field `msg`; Nothing has no fields at all.
+  Stacktrace:
+   [1] getproperty(x::Nothing, f::Symbol)
+     @ Base ./Base_compiler.jl:54
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:226 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:240 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+single-start training refuses a non-root initial state: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:248
+  Test threw exception
+  Expression: isnothing(check_root_initial_state(model11))
+  UndefVarError: `check_root_initial_state` not defined in `Main`
+  Suggestion: this global was defined as `GFlowNet.check_root_initial_state` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:226 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:248 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+   [7] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:248 [inlined]
+single-start training refuses a non-root initial state: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:219
+  Got exception outside of a @test
+  UndefVarError: `check_root_initial_state` not defined in `Main`
+  Suggestion: this global was defined as `GFlowNet.check_root_initial_state` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:41
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:226 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/core/multi_start/test_multi_start_union.jl:249 [inlined]
+   [6] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [7] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [8] _start()
+     @ Base ./client.jl:550
+Test Summary:                                            | Fail  Error  Total     Time
+Multi-start union DAG                                    |    6     10     16  1m04.8s
+  A(c) excludes unreachable parents                      |           1      1     3.0s
+  a nested start has the super-source in its parent set  |           1      1     0.1s
+  backward measure is 1 at every terminal (D and N)      |           1      1     0.1s
+  log_partition_function is the logsumexp                |           2      2     0.4s
+  TB residual of a hand-built trajectory (uniform case)  |    5             5     7.7s
+  single-start training refuses a non-root initial state |    1      5      6    53.5s
+RNG of the outermost testset: Xoshiro(0x00c9304adc7ea5b9, 0x06c44ed86678d1c7, 0xdd992a6c05a49d05, 0x62718f2852f4fbff, 0x1a2edb0a70d31020)
+julia --project=$RE/baseline   45.41s user 1.12s system 64% cpu 1:12.37 total

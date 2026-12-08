@@ -1,0 +1,26 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+instance: fragment ids [1, 2, 5, 41, 42, 43, 44, 45, 4, 12]: 107 states, 130 edges, 40 rejected (state, action) pairs, 41 terminal molecules
+parents: complete table (107 states, 130 edges)
+stage of 100 iterations at lr 0.001 (entropy weight 0.0): finite losses 100/100; Z = 18.4659
+  exact laws: TV(L_loss, R/Z) = 0.07562  TV(L_sampler, R/Z) = 0.07545  no-op mass mean 0.0042 max 0.03755  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.0): finite losses 100/100; Z = 27.2024
+  exact laws: TV(L_loss, R/Z) = 0.02313  TV(L_sampler, R/Z) = 0.02328  no-op mass mean 0.00223 max 0.01819  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.0): finite losses 100/100; Z = 28.6962
+  exact laws: TV(L_loss, R/Z) = 0.00726  TV(L_sampler, R/Z) = 0.00784  no-op mass mean 0.002 max 0.01589  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.0): finite losses 100/100; Z = 28.8978
+  exact laws: TV(L_loss, R/Z) = 0.00256  TV(L_sampler, R/Z) = 0.00315  no-op mass mean 0.00198 max 0.01561  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.0): finite losses 100/100; Z = 28.9271
+  exact laws: TV(L_loss, R/Z) = 0.00205  TV(L_sampler, R/Z) = 0.00279  no-op mass mean 0.00197 max 0.01557  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.0): finite losses 100/100; Z = 28.9309
+  exact laws: TV(L_loss, R/Z) = 0.00111  TV(L_sampler, R/Z) = 0.00214  no-op mass mean 0.00198 max 0.01558  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.0): finite losses 100/100; Z = 28.9279
+  exact laws: TV(L_loss, R/Z) = 0.00055  TV(L_sampler, R/Z) = 0.00181  no-op mass mean 0.00199 max 0.01558  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.0): finite losses 100/100; Z = 28.9282
+  exact laws: TV(L_loss, R/Z) = 0.00031  TV(L_sampler, R/Z) = 0.00177  no-op mass mean 0.00199 max 0.01558  recorded edges = 130 / 130
+training took 120.3 s
+  exact laws: TV(L_loss, R/Z) = 0.00031  TV(L_sampler, R/Z) = 0.00177  no-op mass mean 0.00199 max 0.01558  recorded edges = 130 / 130
+TV(L_sample, R/Z) = 0.2819   (100 trajectories; noise floor about 0.2523)
+TV(L_sample, L_loss) = 0.2821
+DONE
+exit=0

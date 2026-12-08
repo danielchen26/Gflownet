@@ -1,0 +1,29 @@
+START 19:02:19
+┌ Warning: Unable to determine HTML(edit_link = ...) from remote HEAD branch, defaulting to "master".
+│ Calling `git remote` failed with an exception. Set JULIA_DEBUG=Documenter to see the error.
+│ Unless this is due to a configuration error, the relevant variable should be set explicitly.
+└ @ Documenter ~/.julia/packages/Documenter/eCrmY/src/utilities/utilities.jl:1032
+ERROR: LoadError: ArgumentError: Unable to automatically determine remote for main repo.
+> `repo` is not set, and the Git repository has invalid origin.
+Configure `repo` and/or `remotes` appropriately, or set `remotes = nothing` to disable remote source
+links altogether (e.g. if not working in a Git repository).
+  path: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix_docsbuild/cleanclone/clone
+Stacktrace:
+ [1] interpret_repo_and_remotes(; root::String, repo::String, remotes::Dict{Any, Any})
+   @ Documenter ~/.julia/packages/Documenter/eCrmY/src/documents.jl:693
+ [2] interpret_repo_and_remotes
+   @ ~/.julia/packages/Documenter/eCrmY/src/documents.jl:548 [inlined]
+ [3] Documenter.Document(; root::String, source::String, build::String, workdir::Symbol, format::Documenter.HTMLWriter.HTML, clean::Bool, doctest::Bool, linkcheck::Bool, linkcheck_ignore::Vector{Any}, linkcheck_timeout::Int64, linkcheck_useragent::String, checkdocs::Symbol, checkdocs_ignored_modules::Vector{Module}, doctestfilters::Vector{Regex}, warnonly::Vector{Symbol}, modules::Vector{Module}, pages::Vector{Pair{String, Any}}, pagesonly::Bool, expandfirst::Vector{String}, plugins::Vector{Documenter.Plugin}, repo::String, remotes::Dict{Any, Any}, sitename::String, authors::String, version::String, highlightsig::Bool, draft::Bool, meta::Dict{Symbol, Any}, treat_markdown_warnings_as_error::Bool, others::@Kwargs{})
+   @ Documenter ~/.julia/packages/Documenter/eCrmY/src/documents.jl:474
+ [4] makedocs(; debug::Bool, format::Documenter.HTMLWriter.HTML, kwargs::@Kwargs{sitename::String, clean::Bool, build::String, modules::Vector{Module}, doctest::Bool, warnonly::Vector{Symbol}, pages::Vector{Pair{String, Any}}})
+   @ Documenter ~/.julia/packages/Documenter/eCrmY/src/makedocs.jl:275
+ [5] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix_docsbuild/cleanclone/clone/docs/make.jl:4
+ [6] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [8] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix_docsbuild/cleanclone/clone/docs/make.jl:4
+exit=1 END 19:02:24

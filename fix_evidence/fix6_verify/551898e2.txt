@@ -1,0 +1,84 @@
+################ 551898e2  test: audit every skipped assertion; wire the visualization test into CI
+     .../grid_world/test_grid_world_versions.jl         | 199 ++++++----
+     test/applications/molecular/test_diversity.jl      |  34 +-
+     .../molecular/test_fragment_joining.jl             |  30 +-
+     test/applications/molecular/test_integration.jl    |   8 +-
+     test/applications/molecular/test_mogfn.jl          | 101 ++---
+     .../molecular/test_reaction_constraints.jl         | 440 ++++++++++-----------
+     .../applications/molecular/test_reward_function.jl |  69 ++--
+     test/applications/molecular/test_setup.jl          |  10 +-
+     .../core/detailed_balance/test_detailed_balance.jl |  19 +-
+     .../test_detailed_balance_summary.jl               | 182 ++++-----
+     test/core/policies/test_backward_policy.jl         | 151 ++++---
+     test/core/test_core_functions.jl                   |  68 +++-
+     test/core/test_core_interface.jl                   | 119 +++++-
+     test/debugging/diagnostics/test_feature_status.jl  | 330 +++++++---------
+     .../diagnostics/test_working_vs_broken_features.jl | 207 ----------
+     test/fixtures/molecular.jl                         |  23 ++
+     .../objectives/flow_matching/test_flow_matching.jl |   9 +-
+     test/runtests.jl                                   |  10 +-
+     test/visualization/TEST_RESULTS.md                 |  50 ++-
+     test/visualization/archive/README.md               |  32 +-
+     .../archive/manual_integration_test.jl             |  37 +-
+     .../archive/test_comprehensive_visualization.jl    |  42 +-
+     .../visualization/archive/test_epsilon_balanced.jl |  13 +
+     test/visualization/test_real_training_viz.jl       |  30 +-
+     .../visualization/test_subtb_vs_tb_hard_problem.jl |  25 +-
+     25 files changed, 1173 insertions(+), 1065 deletions(-)
+---- message ----
+test: audit every skipped assertion; wire the visualization test into CI
+
+47 assertions were skipped, so 47 behaviours were unverified. A skipped test is not
+a passing test, and this audit is what surfaced the inverted docking reward fixed in
+the previous commit.
+
+SKIPS THAT WERE HIDING DEFECTS
+
+  test_docking.jl -- 10 of 18 assertions fail under GFLOWNET_TEST_RDKIT=true. The
+  sign inversion in sigmoid_normalize; fixed separately.
+
+  test_real_training_viz.jl:110 -- `session.batch_size == 4`. TrainingSession has no
+  batch_size field (its fields are enumerated at
+  src/utils/visualization/core/training_session.jl:18-53); batch_size belongs to
+  TrainingConfig and is reached via session.config, which is how step! itself reads
+  it (:228, :237, :257). The assertion was wrong, not the code: the value is plumbed
+  correctly. Now `session.config.batch_size == 4`, still checking that 4 survives
+  config -> session. Nothing loosened.
+
+  test_real_training_viz.jl also ended its testset with an unconditional
+  "ALL TESTS PASSED!" banner, which printed on the very run that errored. Deleted.
+
+  test_subtb_vs_tb_hard_problem.jl:181 -- "Comparison Analysis" wrapped every
+  assertion in `if !isnothing(subtb_result)` with no else, so whenever SubTB threw
+  the testset ran ZERO assertions and reported green. Added the else branch, which
+  now warns with the reason.
+
+SKIPS THAT WERE STALE
+  Placeholder `@test_broken false` markers in test_core_interface.jl and the
+  debugging feature-status files, waiting on APIs that now exist. Replaced with real
+  assertions or deleted where the file itself was dead.
+
+SKIPS THAT ARE LEGITIMATE
+  RDKit-, docking- and oracle-dependent chemistry. These stay gated on
+  GFLOWNET_TEST_RDKIT, but every one of them now WARNS with a concrete reason via
+  test/fixtures/molecular.jl. A skip that prints nothing is indistinguishable from a
+  pass, which is how the docking inversion survived.
+
+  Worth stating plainly: the DEFAULT suite run does not verify chemistry. Run
+  GFLOWNET_TEST_RDKIT=true to include it. That is a deliberate trade -- RDKit is a
+  heavy optional dependency -- but it is now visible rather than silent.
+
+CI WIRING
+  test/visualization/test_real_training_viz.jl is now its own "Visualization" group.
+  It needs no server: it includes only the minimum prefix of unified_server.jl's
+  chain (adapters, metrics, training_session, grid_world), pulls in no RDKit, has
+  zero symbol collisions with GFlowNet, and runs in 55 s. 193 assertions, all
+  passing. It was previously unreferenced, which is why its one broken assertion
+  went unnoticed.
+
+  archive/test_comprehensive_visualization.jl is confirmed DEAD -- 0 passed,
+  1 errored, none of its 16 @test lines reachable. Left out of CI and documented as
+  such rather than silently rotting.
+
+Oracle suite 44/44.
+

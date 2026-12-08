@@ -1,0 +1,218 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/grid_world`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/grid_world
+📊 Plots.jl loaded - high-quality visualizations enabled
+💾 DataFrames/CSV loaded - data export enabled
+🎯 Grid World GFlowNet Example - Core Package Demo
+============================================================
+🕐 Started at: 13:20:48
+
+1️⃣ Creating Grid World with Core Package Functions
+==================================================
+   📦 Using create_grid_world_gflownet() from GFlowNet.jl...
+   ✅ Grid world model created successfully!
+   📊 Model details:
+      - Grid size: 5×5
+      - Reachable states: 49
+      - Parameters: 4612
+      - Actions: 3
+   📈 State Space Analysis:
+      - Total states: 49
+      - Terminal states: 24
+      - Complete exploration: true
+
+2️⃣ Training the GFlowNet Model
+==================================================
+   ⚙️  Training configuration:
+      - Objective: TRAJECTORY_BALANCE
+      - Iterations: 2000
+      - Batch size: 32
+      - Learning rate: 0.003
+      - Replay buffer: true
+   🚀 Starting training...
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 2000
+     - Batch size: 32
+     - Learning rate: 0.003
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+     - Replay buffer: 10000 capacity, 50% replay
+   Iteration 500:
+     - Loss: 0.0093
+     - Avg Loss (5): 0.0087
+     - Gradient norm: 1.3868
+     - Time: 0.265s
+     - Trajectories: 32
+     - Replay buffer size: 10000
+   Iteration 1000:
+     - Loss: -0.003
+     - Avg Loss (5): -0.0027
+     - Gradient norm: 0.7236
+     - Time: 0.078s
+     - Trajectories: 32
+     - Replay buffer size: 10000
+   Iteration 1500:
+     - Loss: -0.0009
+     - Avg Loss (5): -0.0027
+     - Gradient norm: 0.3556
+     - Time: 0.082s
+     - Trajectories: 32
+     - Replay buffer size: 10000
+   Iteration 2000:
+     - Loss: -0.0002
+     - Avg Loss (5): -0.0022
+     - Gradient norm: 0.7137
+     - Time: 0.08s
+     - Trajectories: 32
+     - Replay buffer size: 10000
+   ✅ Training completed:
+     - Final loss: -0.0002
+     - Total time: 182.2s
+     - Successful iterations: 2000/2000
+   ✓ [grid world main model] all 2000 iterations produced a finite loss
+   ✅ Training completed!
+      - Successful iterations: 2000/2000
+      - Final loss: -0.0002
+      - Total time: 182.2s
+      - Avg gradient norm: 1.2284
+
+3️⃣ Evaluating Model Performance
+==================================================
+   🎯 Sampling 3000 trajectories from the trained policy...
+Grid World Results Analysis:
+  Valid trajectories: 3000/3000
+  Mean reward: 31.47
+  Max reward: 50.0
+  Unique end positions: 24
+  Top positions:
+    (5, 5): 603 trajectories (20.1%) [reward: 50.0]
+    (1, 5): 509 trajectories (17.0%) [reward: 40.0]
+    (5, 1): 478 trajectories (15.9%) [reward: 40.0]
+    (3, 3): 407 trajectories (13.6%) [reward: 30.0]
+    (2, 4): 297 trajectories (9.9%) [reward: 20.0]
+   ✓ [learned Z] 230.1005 vs target 231.0 — relative error 0.39% <= 5.0%
+   ✓ [optimal-state share] share 0.201 within ±0.05 of the exact probability 0.2165 (binomial standard error 0.0075 at n = 3000)
+
+4️⃣ Comparing Different Grid World Configurations
+==================================================
+
+   🔧 Testing: Small & Fast
+      📝 Quick exploration on small grid
+   ✓ [Small & Fast model] all 20 iterations produced a finite loss
+      ✅ Success: 17 states, mean reward: 7.0
+
+   🔧 Testing: Large & Detailed
+      📝 Comprehensive exploration with more capacity
+   ✓ [Large & Detailed model] all 20 iterations produced a finite loss
+      ✅ Success: 31 states, mean reward: 2.55
+
+   🔧 Testing: Bidirectional
+      📝 All 4 directions + terminate (with cycles)
+   ✓ [Bidirectional model] all 20 iterations produced a finite loss
+      ✅ Success: 17 states, mean reward: 2.7
+
+5️⃣ Performance Summary
+==================================================
+   📊 Main Model Results:
+      - Valid trajectories: 3000/3000
+      - Mean reward: 31.47
+      - Max reward: 50.0
+      - High reward (≥30): 1997
+      - Very high reward (≥40): 1590
+      - Optimal reward (≥50): 603
+
+   🔄 Configuration Comparison:
+      - Large & Detailed: 17 states, max reward 10.0
+      - Small & Fast: 17 states, max reward 15.0
+      - Bidirectional: 17 states, max reward 15.0
+
+6️⃣ Generating Results
+==================================================
+📊 Generating comprehensive results with professional visualizations...
+   📁 Results directory: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/grid_world/results
+🧮 Analyzing GFlowNet performance...
+📈 Creating high-resolution visualizations...
+   ✅ Grid trajectory plot: grid_trajectories_2026-12-07_13-24-18.png
+   ✅ Reward distribution plot: reward_distribution_2026-12-07_13-24-18.png
+   ✅ Training progress plot: training_progress_2026-12-07_13-24-18.png
+   ✅ Position heatmap: position_heatmap_2026-12-07_13-24-18.png
+💾 Exporting raw data to CSV files...
+   📊 Starting CSV data export...
+   ✅ Trajectory data: trajectories_2026-12-07_13-24-18.csv (3000 trajectories)
+   ✅ Reward data: rewards_2026-12-07_13-24-18.csv (3000 rewards)
+   ✅ Training data: training_2026-12-07_13-24-18.csv (2000 iterations)
+   ✅ Position data: positions_2026-12-07_13-24-18.csv (24 unique positions)
+   📊 CSV export completed: 4 files generated
+   ✅ Successfully exported 4 CSV files
+📄 Generating professional HTML report...
+   ✅ HTML report: comprehensive_report_2026-12-07_13-24-18.html
+📝 Creating text summary...
+   ✅ Text summary: summary_2026-12-07_13-24-18.txt
+
+📋 Analysis Summary:
+   🎯 Performance: Excellent (86.3% success rate)
+   📊 Rewards: Mean 31.5, Max 50.0
+   🔍 Exploration: 24 unique positions discovered
+   🧮 GFlowNet Behavior: Correct proportional sampling
+   📈 Optimal Rate: 20.1% (✅ Correct)
+   🛤️  Path Analysis: 5.8 avg steps, 24 endpoints
+
+✅ Comprehensive results generated successfully:
+   📄 HTML Report: comprehensive_report_2026-12-07_13-24-18.html
+   📝 Text Summary: summary_2026-12-07_13-24-18.txt
+   📊 Visualizations: 4 high-resolution plots
+      - grid_trajectories_2026-12-07_13-24-18.png
+      - reward_distribution_2026-12-07_13-24-18.png
+      - training_progress_2026-12-07_13-24-18.png
+      - position_heatmap_2026-12-07_13-24-18.png
+   💾 CSV Data: 4 data export files
+      - trajectories_2026-12-07_13-24-18.csv
+      - rewards_2026-12-07_13-24-18.csv
+      - training_2026-12-07_13-24-18.csv
+      - positions_2026-12-07_13-24-18.csv
+   📁 All files saved in: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/grid_world/results
+   📄 Comprehensive report: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/grid_world/results/comprehensive_report_2026-12-07_13-24-18.html
+   📝 Text summary: results/grid_world_summary_2026-12-07_13-24-24.txt
+
+7️⃣ Usage Examples
+==================================================
+   📚 Key Takeaways - Optimized GFlowNet.jl Usage:
+
+   1️⃣ Optimal Model Creation:
+      model = create_grid_world_gflownet(grid_size=5, hidden_dim=64)
+
+   2️⃣ Strategic Rewards:
+      model = create_grid_world_gflownet(
+          reward_positions=Dict((5,5)=>50.0, (1,5)=>40.0, (5,1)=>40.0)
+      )
+
+   3️⃣ Training:
+      config = TrainingConfig(
+          objective=TRAJECTORY_BALANCE,
+          partition_function_method=LEARNABLE_ESTIMATION,
+          n_iterations=2000, batch_size=32, learning_rate=0.003,
+          use_replay_buffer=true
+      )
+      history = train_gflownet(model, config; verbose=true)
+
+   4️⃣ Sampling from the trained policy:
+      trajectories = [sample_trajectory(model) for _ in 1:3000]
+
+   5️⃣ Analysis:
+      analyze_grid_world_results(trajectories, grid_size)
+
+   ✨ Right / Up moves keep the state graph a DAG, which is what Trajectory Balance is stated for!
+   ✨ Learnable Z: the learned partition function equals the total reward, 231.0!
+   ✨ Terminal states are drawn in proportion to their reward, so the best cell comes up about 1 time in 5!
+
+
+🎯 Grid World Example Completed Successfully!
+📊 Demonstrates proper usage of GFlowNet.jl core functions
+🔧 High-level interface: create_grid_world_gflownet()
+🚀 Generic training: train_gflownet()
+📈 Built-in analysis: analyze_grid_world_results()
+✨ Production-ready GFlowNet development!
+============================================================

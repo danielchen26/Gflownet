@@ -1,0 +1,47 @@
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = Main.B2.Counter
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:644
+
+================ block B1 ================
+---- returned: (finite = true, n = 200, logZ = 3.8485115f0, Z = 46.923164f0, p55 = 0.122, last_loss = 0.14120374035448935)
+exact Z (sum of rewards of the reachable terminals) = 18.0 ; exact share of (5,5) = 8/18 = 0.4444444444444444
+
+================ block B2 ================
+---- returned: (finite = true, n = 200, Z = 13.806161f0, sampled = [0.066, 0.13, 0.2, 0.266, 0.338], lengths = [2, 3, 6])
+exact law: p(k) = k/15 = [0.06666666666666667, 0.13333333333333333, 0.2, 0.26666666666666666, 0.3333333333333333] ; Z = 15
+
+---------------- DETAILED_BALANCE without a backward policy
+---- FAILED: ArgumentError: DETAILED_BALANCE cannot be trained on this model. Missing: a backward policy (include_backward = true). DB enforces P_F(s'|s) F(s) = P_B(s|s') F(s'), so it needs P_B. A flow estimator is optional: with one, F is learned; without one, F is the recursive flow and carries no gradient. Z does not appear in DB at all.
+
+---------------- DETAILED_BALANCE with include_backward=true
+---- returned: (finite = true, n = 50)
+
+---------------- FLOW_MATCHING with include_flow_estimator=true
+---- returned: (finite = true, n = 50)
+
+---------------- replay buffer
+---- returned: (finite = true, n = 50)
+
+---------------- SUB_TRAJECTORY_BALANCE
+---- FAILED: ArgumentError: SUB_TRAJECTORY_BALANCE cannot be trained on this model. Missing: a backward policy (include_backward = true); a flow estimator (include_flow_estimator = true). SubTB balances log F(s_i) + sum log P_F against log F(s_j) + sum log P_B, anchored at F(s_0) = Z and F(x) = R(x). Under a fixed Z = 1 the root anchor contradicts the true partition function and the sampler collapses onto a single terminal state.
+
+---------------- SIMPLE_ESTIMATION
+---- returned: (finite = true, n = 5, has_logZ = false)
+
+---------------- the three snippets now on the page
+---- returned: ("MethodError: no method matching TrainingConfig(; objective::TrainingObjective, sub_trajectory_config::Dict{Symbol, Int64})\nThis method does not support all of t", "ArgumentError: partition_function_method = ADAPTIVE_ESTIMATION is NOT IMPLEMENTED -- it silently pins Z = 1. Use LEARNABLE_ESTIMATION to train Z as a parameter,", "UndefVarError: `GENERAL_TRAJECTORY_BALANCE` not defined in `Main.var\"##T#480\"`\nSuggestion: check for spelling errors or missing imports.", "UndefVarError: `create_grid_world_model` not defined in `Main.var\"##T#480\"`\nSuggestion: check for spelling errors or missing imports.")
+
+---- get_objective_requirements
+TRAJECTORY_BALANCE              forward_policy; learnable_log_Z
+DETAILED_BALANCE                forward_policy; backward_policy
+FLOW_MATCHING                   forward_policy; flow_estimator
+SUB_TRAJECTORY_BALANCE          forward_policy; backward_policy; flow_estimator; learnable_log_Z
+DIRECT_FLOW_OBJECTIVE           forward_policy
+COMBINED_OBJECTIVES             forward_policy
+TRAJECTORY_LIKELIHOOD_MAXIMIZATIONforward_policy; backward_policy; learnable_log_Z
+MULTI_OBJECTIVE_TB              forward_policy; preference_encoder; z_network

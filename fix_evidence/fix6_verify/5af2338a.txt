@@ -1,0 +1,49 @@
+################ 5af2338a  fix: add the missing sum log P_B term to the Trajectory Balance loss
+     src/training/losses.jl                     | 32 ++++++++++++++++---
+     test/theory/enumerate.jl                   | 51 ++++++++++++++++++++++++++++++
+     test/theory/test_reward_proportionality.jl | 43 ++++++++++++++-----------
+     3 files changed, 102 insertions(+), 24 deletions(-)
+---- message ----
+fix: add the missing sum log P_B term to the Trajectory Balance loss
+
+THE ROOT CAUSE. src/training/losses.jl computed
+
+    (log Z + sum log P_F - log R)^2
+
+omitting the `- sum log P_B` of the published TB objective (Malkin et al. 2022).
+That omission is equivalent to asserting P_B == 1 on every edge, i.e. that every
+state has exactly one parent. The grid and fragment DAGs are lattices, not trees,
+so the objective's optimum was biased by the path count n(x).
+
+This was not a convergence problem or a tuning problem. It was proven by
+constructing the exact analytic zero of the coded loss on a 3x3 grid: the loss
+reached 4.109e-33 (machine zero) at a policy whose terminal law equalled
+n(x)R(x)/sum_y n(y)R(y) to 1.11e-16. Even at the perfect global optimum the
+sampler was wrong.
+
+Measured, optimum of each objective against the theorem p(x) = R(x)/Z:
+
+  terminal  n(x)   target     uncorrected   corrected
+  (1,2)      1    0.052632     0.012821     0.052632
+  (2,2)      2    0.052632     0.025641     0.052632
+  (2,3)      3    0.105263     0.076923     0.105263
+  (3,3)      6    0.526316     0.769231     0.526316
+  worst deviation  0.7564  ->  0.0 (exactly)
+  Z at the optimum    78.0  ->  19.0 = Z_true
+
+The corrected derivation uses a fixed uniform P_B; TB is valid for ANY fixed
+P_B, so the terminal law at the optimum must be R(x)/Z whichever one is chosen,
+and that invariance is what the oracle now asserts.
+
+Confirmed the code path is live, not just the maths: on identical trajectories
+and parameters, TB loss with a backward policy is 10.654042 versus 20.950470
+without. Before this commit those two were identical, because P_B was ignored.
+
+When no backward policy exists the term is 0 and the old behaviour is
+reproduced -- kept explicit so it reads as a stated assumption rather than an
+omission.
+
+test/theory/test_reward_proportionality.jl now GREEN: 6/6 and 9/9, exit 0.
+It also keeps a contrast assertion that the uncorrected optimum still deviates
+by > 0.5, so the specific bug cannot silently return.
+

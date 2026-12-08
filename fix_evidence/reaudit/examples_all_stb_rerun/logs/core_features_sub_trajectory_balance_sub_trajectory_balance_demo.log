@@ -1,0 +1,138 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/sub_trajectory_balance`
+Precompiling packages...
+   4609.0 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 401 already precompiled.
+┌ Warning: CONVERGENCE CHECK NOT MET [STB loss] -- reported, NOT asserted.
+│   losses[1]      = 4.1849
+│   mean(last 25)  = 1.5175
+│   ratio          = 0.3626 (wanted <= 0.25)
+│ At this budget, 100 iterations at batch 16, SUB_TRAJECTORY_BALANCE is the
+│ slowest of the three objectives. Measured on this grid with this
+│ configuration, eight seeds (42, 7, 1..6), learning rate 0.01, exact law
+│ of the trained policy by dynamic programming:
+│   objective   loss ratio   TV from R/Z   log Z
+│   TB          0.07 - 0.18   0.21 - 0.25   3.3 - 3.5
+│   DB          0.02 - 0.08   0.19 - 0.21   not used
+│   SubTB       0.31 - 0.49   0.41 - 0.53   1.26 - 1.30
+│ with the true log Z at 4.37. At 800 iterations, seeds 42 and 7, SubTB
+│ reaches a ratio of 0.018 - 0.020 and TV 0.18 - 0.20, against TV 0.15 -
+│ 0.16 for TB and DB. At 3000 iterations its TV is 0.10 - 0.11, against
+│ 0.06 - 0.07 for TB and 0.015 - 0.020 for DB, and it took about nine
+│ times TB's wall-clock time. It trains, and it is the slowest of the
+│ three to approach R(x) / Z at every budget measured.
+│ On the package as the loss repair found it, three of these eight seeds
+│ froze at a ratio of 0.85 - 0.96 with the sampler on three or four
+│ terminals; on the other five the loss fell to 0.03 to 0.24 of its first
+│ value while the sampler's mean reward was 0.60 to 1.10 times the
+│ untrained one's. Logs: fix_evidence/reaudit/frag2/stb_demo_seeds.log,
+│ stb_demo_seeds_baseline.log and stb_demo_long.log.
+│ 
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/convergence_assertions.jl:337
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/sub_trajectory_balance
+=== Sub-Trajectory Balance (STB) Training Demo ===
+
+Configuration:
+  Grid size: 6 x 6
+  Training iterations: 100
+  Batch size: 16
+  Sub-trajectory length: 4
+
+Creating models...
+
+1. Training with TRAJECTORY_BALANCE...
+
+2. Training with SUB_TRAJECTORY_BALANCE...
+
+3. Training with DETAILED_BALANCE...
+
+=== Training Analysis ===
+   ✓ [TB training] all 100 iterations produced a finite loss
+
+TB Training:
+  Initial loss: 7.1036
+  Final loss: 1.1725
+  Reduction: 83.5%
+  Loss variance: 10.101567
+   ✓ [STB training] all 100 iterations produced a finite loss
+
+STB Training:
+  Initial loss: 4.1849
+  Final loss: 1.1899
+  Reduction: 71.6%
+  Loss variance: 0.339688
+   ✓ [DB training] all 100 iterations produced a finite loss
+
+DB Training:
+  Initial loss: 0.7498
+  Final loss: 0.0218
+  Reduction: 97.1%
+  Loss variance: 0.010801
+   ✓ [TB loss] loss fell 7.1036 → 1.2916 over the run (ratio 0.1818 <= 0.25)
+   ✓ [DB loss] loss fell 0.7498 → 0.0344 over the run (ratio 0.0459 <= 0.25)
+
+=== Trajectory Analysis ===
+
+TB Model:
+  Average trajectory length: 7.03
+  Unique terminal states: 35
+  Average reward: 2.3833
+  Reward std: 1.8978
+
+STB Model:
+  Average trajectory length: 5.24
+  Unique terminal states: 31
+  Average reward: 1.9167
+  Reward std: 1.6509
+
+DB Model:
+  Average trajectory length: 7.5
+  Unique terminal states: 35
+  Average reward: 2.5267
+  Reward std: 2.1144
+   ✓ [TB sampler] mean reward 1.697 (untrained) → 2.383 (trained) = 1.405x >= 1.2x
+   ✓ [DB sampler] mean reward 1.697 (untrained) → 2.527 (trained) = 1.489x >= 1.2x
+   · [STB sampler] mean reward gain over untrained: 1.13x (reported only -- see the SubTB warning above)
+
+=== Creating Visualizations ===
+
+Plots saved to: sub_trajectory_balance_comparison.png
+
+=== Sub-Trajectory Extraction Example ===
+
+Sample trajectory length: 5
+States: [(1, 1), (1, 2), (1, 3), (1, 4), (1, 4)]
+
+Sub-trajectories (length ≤ 4):
+  1. States 1-2: [(1, 1), (1, 2)]
+  2. States 1-3: [(1, 1), (1, 2), (1, 3)]
+  3. States 1-4: [(1, 1), (1, 2), (1, 3), (1, 4)]
+  4. States 1-5: [(1, 1), (1, 2), (1, 3), (1, 4), (1, 4)]
+  5. States 2-3: [(1, 2), (1, 3)]
+  6. States 2-4: [(1, 2), (1, 3), (1, 4)]
+  7. States 2-5: [(1, 2), (1, 3), (1, 4), (1, 4)]
+  8. States 3-4: [(1, 3), (1, 4)]
+  9. States 3-5: [(1, 3), (1, 4), (1, 4)]
+  10. States 4-5: [(1, 4), (1, 4)]
+  ... (further sub-trajectories omitted)
+
+=== Mathematical Interpretation ===
+
+Sub-Trajectory Balance enforces flow conservation on partial paths:
+  For sub-trajectory s_i → s_j:
+  F(s_i) × ∏_{k=i}^{j-1} P_F(s_{k+1}|s_k) = F(s_j) × ∏_{k=i}^{j-1} P_B(s_k|s_{k+1})
+
+What that gives over Trajectory Balance:
+  1. One residual per pair of states (O(T²) vs O(T))
+  2. A residual for intermediate states, not only for the whole trajectory
+
+Not established:
+  That the gradients have lower variance, or that training converges faster.
+  In this run, at 100 iterations, SUB_TRAJECTORY_BALANCE was still far from
+  R(x)/Z: see its warning above for the measured numbers.
+
+Trade-offs:
+  - Higher computational cost per trajectory
+  - Requires flow computation at intermediate states
+  - May over-emphasize short paths if sub_length is too small
+
+=== Demo Complete ===

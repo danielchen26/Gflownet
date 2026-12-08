@@ -1,0 +1,5 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+library: 50 fragments; states visited up to 3 fragments
+visited 13468 states; expanded 13213 non-terminal states of at most 2 fragments (by fragment count: [0 => 1, 1 => 10, 2 => 378])
+edges out of the expanded states: 15142; of those, 0 repeat the child of another action of the same state (0 unordered pairs); states with parallel edges: 0
+DONE

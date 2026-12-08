@@ -1,0 +1,9 @@
+=== RUN scratch test_estimate_training_time : 01:03:40 ===
+exit=0 for test_estimate_training_time
+=== RUN scratch test_summarize_performance : 01:04:41 ===
+exit=0 for test_summarize_performance
+=== RUN scratch test_checkpoint_migration : 01:07:28 ===
+exit=1 for test_checkpoint_migration
+=== RUN scratch test_reaction_factory : 01:08:59 ===
+exit=0 for test_reaction_factory
+ALL RUNS DONE 01:09:56

@@ -1,0 +1,1120 @@
+WARNING: Detected access to binding `Main.RDKitBridge` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+WARNING: Detected access to binding `RDKitBridge.init_rdkit!` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] Can't kekulize mol.  Unkekulized atoms: 9 10 11 12 13
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] DEPRECATION WARNING: please use MorganGenerator
+[12:55:39] Can't kekulize mol.  Unkekulized atoms: 9 10 11 12 13
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/metrics/_regression.py:918: UndefinedMetricWarning: R^2 score is not well-defined with less than two samples.
+  warnings.warn(msg, UndefinedMetricWarning)
+/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:686: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (500) reached and the optimization hasn't converged yet.
+  warnings.warn(
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline`
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+┌ Info: 5-objective docking reward not exercised: no docking target / proxy
+└   n_objectives = 4
+┌ Warning: Unknown docking target: nonexistent_target_xyz
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/python/rdkit_bridge.jl:1080
+┌ Warning: Unknown docking target: nonexistent_target_xyz
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/python/rdkit_bridge.jl:1080
+ERROR: Some tests did not pass: 43 passed, 0 failed, 1 errored, 0 broken.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+the proxy trains: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/molecular/test_docking.jl:180
+  Got exception outside of a @test
+  Python: AttributeError: 'MLPRegressor' object has no attribute '_best_coefs'
+  Python stacktrace:
+   [1] _fit_stochastic
+     @ sklearn.neural_network._multilayer_perceptron ~/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:697
+   [2] _fit
+     @ sklearn.neural_network._multilayer_perceptron ~/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:471
+   [3] fit
+     @ sklearn.neural_network._multilayer_perceptron ~/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/.pixi/envs/default/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:749
+   [4] _proxy_train
+     @ <string>:143
+  Stacktrace:
+    [1] pythrow()
+      @ PythonCall.Core ~/.julia/packages/PythonCall/83z4q/src/Core/err.jl:77
+    [2] errcheck
+      @ ~/.julia/packages/PythonCall/83z4q/src/Core/err.jl:10 [inlined]
+    [3] pycallargs(f::PythonCall.Py, args::PythonCall.Py)
+      @ PythonCall.Core ~/.julia/packages/PythonCall/83z4q/src/Core/builtins.jl:194
+    [4] #pycall#26
+      @ ~/.julia/packages/PythonCall/83z4q/src/Core/builtins.jl:213 [inlined]
+    [5] pycall
+      @ ~/.julia/packages/PythonCall/83z4q/src/Core/builtins.jl:203 [inlined]
+    [6] Py
+      @ ~/.julia/packages/PythonCall/83z4q/src/Core/Py.jl:363 [inlined]
+    [7] train_proxy!(fingerprints::Vector{Vector{Float32}}, docking_scores::Vector{Float64})
+      @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/python/rdkit_bridge.jl:1214
+    [8] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/molecular/test_docking.jl:19
+    [9] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [10] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/molecular/test_docking.jl:181 [inlined]
+   [11] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [12] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/molecular/test_docking.jl:204 [inlined]
+   [13] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [14] top-level scope
+      @ none:1
+   [15] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [16] macro expansion
+      @ none:1 [inlined]
+   [17] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [18] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [19] _start()
+      @ Base ./client.jl:550
+Test Summary:                                  | Pass  Error  Total   Time
+outer                                          |   43      1     44  20.8s
+  Docking Integration                          |   43      1     44  14.4s
+    sigmoid normalization                      |   18            18   0.1s
+    docking target configuration               |    3             3   0.0s
+    docking availability flags                 |    2             2   0.0s
+    compute_all_objectives length              |    6             6   0.3s
+    reward backward compatibility with docking |    5             5   0.1s
+    proxy dock fallback                        |    1             1   0.0s
+    DockingResult struct                       |    6             6   0.0s
+    set_docking_target! validation             |    2             2   0.0s
+    the proxy trains                           |           1      1  13.8s
+RNG of the outermost testset: Xoshiro(0xc5e9973e2ef2d9fa, 0xfda9036e04543b5d, 0x48079fc3905e3d9a, 0xe5fb27bb9a090175, 0x70e8d67b4405ca46)

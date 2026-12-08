@@ -1,0 +1,5 @@
+## zero-argument gradient, i.e. with respect to captured const globals
+baseline: gradient(() -> sum(abs2, x0)) -> ()
+baseline on a model: gradient(() -> sum(abs2, m.parameters.forward.layer_1.weight)) -> ()
+done
+exit=0

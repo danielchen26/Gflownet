@@ -1,0 +1,7 @@
+=== RUN scratch2 test_checkpoint_migration : 01:10:41 ===
+exit=1 for test_checkpoint_migration
+=== RUN scratch2 test_state_dim_consistency : 01:13:30 ===
+exit=0 for test_state_dim_consistency
+=== RUN scratch2 test_reaction_constraints : 01:13:56 ===
+exit=0 for test_reaction_constraints
+ALL RUNS DONE 01:14:21

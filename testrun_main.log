@@ -1,0 +1,525 @@
+START Sat Dec  5 23:18:11 EST 2026
+🧪 Running GFlowNet.jl Test Suite
+Started at: 2026-12-05T23:18:11.459
+============================================================
+
+------------------------------------------------------------
+📦 Testing: Mathematical Correctness
+------------------------------------------------------------
+  📄 theory/test_reward_proportionality.jl
+┌ Info: reward-proportionality (corrected TB)
+│   Z_true = 19.0
+└   worst_deviation = 0.0
+┌ Info: uncorrected objective, for contrast
+└   worst_deviation = 0.7564102564102564
+┌ Info: path-count bias
+│   Z_coded = 78.0
+│   Z_true = 19.0
+└   ratio = 4.105263157894737
+┌ Info: coded TB, forward-only P_B
+│   seed = 20260828
+│   Z_learned = 19.00231f0
+│   err_true = 0.00012156837864925987
+│   tv_correct = 0.023710526315789456
+└   tv_biased = 0.25423076923076926
+┌ Info: coded TB, forward-only P_B
+│   seed = 7
+│   Z_learned = 18.999546f0
+│   err_true = 2.3892051295230265e-5
+│   tv_correct = 0.01782894736842107
+└   tv_biased = 0.25573076923076926
+┌ Info: coded TB, forward-only P_B
+│   seed = 11
+│   Z_learned = 18.998999f0
+│   err_true = 5.2703054327713816e-5
+│   tv_correct = 0.02165789473684212
+└   tv_biased = 0.23498076923076924
+  📄 theory/test_objective_health.jl
+┌ Info: gradient norms
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   norms =
+│    Dict{Symbol, Float64} with 2 entries:
+│      :forward => 5.49767
+└      :log_Z   => 4.3068
+┌ Info: gradient norms
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   norms =
+│    Dict{Symbol, Float32} with 2 entries:
+│      :flow    => 2.42223
+└      :forward => 0.755028
+┌ Info: gradient norms
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   norms =
+│    Dict{Symbol, Float32} with 3 entries:
+│      :backward => 0.0216336
+│      :flow     => 1.61814
+└      :forward  => 0.647416
+┌ Info: gradient norms
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   norms =
+│    Dict{Symbol, Float64} with 2 entries:
+│      :flow    => 9.7606
+└      :forward => 11.2128
+┌ Info: reward sensitivity
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   loss_R10 = 5.532110800132631
+│   loss_R1000 = 12.746541140985345
+└   delta = 7.214430340852714
+┌ Info: reward sensitivity
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   loss_R10 = 1.2907965164396176
+│   loss_R1000 = 4.803373106060225
+└   delta = 3.5125765896206076
+┌ Info: reward sensitivity
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   loss_R10 = 0.8757085650288643
+│   loss_R1000 = 2.8610779417709455
+└   delta = 1.9853693767420812
+┌ Info: reward sensitivity
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   loss_R10 = 139.57033769215622
+│   loss_R1000 = 147.26423132407237
+└   delta = 7.693893631916154
+┌ Info: P_B normalisation
+│   worst_multi_parent = 5.960464477539063e-8
+└   worst_single_parent = 0.0
+  ✅ Completed in 185.18s
+
+------------------------------------------------------------
+📦 Testing: Sampling Accuracy
+------------------------------------------------------------
+  📄 theory/test_samples_proportional_to_reward.jl
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 7
+│   tv = 0.011157894736842103
+│   observed_max = 0.5306666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 11
+│   tv = 0.03008771929824563
+│   observed_max = 0.5483333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 20260827
+│   tv = 0.025456140350877222
+│   observed_max = 0.546
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 7
+│   tv = 0.016824561403508798
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 11
+│   tv = 0.02342105263157894
+│   observed_max = 0.5416666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 20260827
+│   tv = 0.020824561403508784
+│   observed_max = 0.5353333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 7
+│   tv = 0.015157894736842117
+│   observed_max = 0.5323333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 11
+│   tv = 0.02178947368421052
+│   observed_max = 0.5396666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 20260827
+│   tv = 0.016824561403508766
+│   observed_max = 0.5366666666666666
+└   target_max = 0.5263157894736842
+┌ Warning: KNOWN NOT ROBUST -- did not converge on this seed
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 7
+│   tv = 0.8947368421052633
+│   observed_max = 0.5136666666666667
+│   target_max = 0.5263157894736842
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/theory/test_samples_proportional_to_reward.jl:231
+┌ Warning: KNOWN NOT ROBUST -- did not converge on this seed
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 11
+│   tv = 0.894736842105263
+│   observed_max = 0.507
+│   target_max = 0.5263157894736842
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/theory/test_samples_proportional_to_reward.jl:231
+┌ Info: sampling accuracy (known-fragile objective, converged here)
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 20260827
+│   tv = 0.0191578947368421
+└   observed_max = 0.5426666666666666
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 7
+│   tv = 0.01712280701754388
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 11
+│   tv = 0.025456140350877187
+│   observed_max = 0.5406666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 20260827
+│   tv = 0.0225263157894737
+│   observed_max = 0.5333333333333333
+└   target_max = 0.5263157894736842
+  ✅ Completed in 954.39s
+
+------------------------------------------------------------
+📦 Testing: Neural Networks
+------------------------------------------------------------
+  📄 core/neural_networks/test_neural_networks.jl
+  ✅ Completed in 3.94s
+
+------------------------------------------------------------
+📦 Testing: Core Interface
+------------------------------------------------------------
+  📄 core/test_core_interface.jl
+  📄 core/test_exports.jl
+  📄 core/test_objective_matrix.jl
+  ✅ Completed in 19.88s
+
+------------------------------------------------------------
+📦 Testing: Core Functions
+------------------------------------------------------------
+  📄 core/test_core_functions.jl
+  ✅ Completed in 7.26s
+
+------------------------------------------------------------
+📦 Testing: Flow Computation
+------------------------------------------------------------
+  📄 core/flow_computation/test_flow_functions.jl
+Flow function tests completed!
+  ✅ Completed in 0.67s
+
+------------------------------------------------------------
+📦 Testing: Policies
+------------------------------------------------------------
+  📄 core/policies/test_backward_policy.jl
+  📄 core/policies/test_backward_contracts.jl
+  ✅ Completed in 1.78s
+
+------------------------------------------------------------
+📦 Testing: Training Infrastructure
+------------------------------------------------------------
+  📄 integration/test_training.jl
+┌ Warning: Model carries a learnable log_Z, so Z WILL be updated regardless of config.partition_function_method = SIMPLE_ESTIMATION. The model decides; the config field is not read when stepping log_Z.
+│   fix = "set partition_function_method = LEARNABLE_ESTIMATION on the TrainingConfig too, so the config describes what actually happens"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/src/training/configuration.jl:666
+  📄 training/test_replay_parity.jl
+  ✅ Completed in 7.33s
+
+------------------------------------------------------------
+📦 Testing: Training Reorganization
+------------------------------------------------------------
+  📄 reorganization/test_training_reorganization.jl
+
+🔧 Testing Training Code Reorganization...
+  Testing module structure...
+  Verifying function locations...
+  Testing backward policy validation...
+  Testing all training objectives...
+    Testing TRAJECTORY_BALANCE...
+    Testing DETAILED_BALANCE...
+    Testing FLOW_MATCHING...
+  Testing multi-start training...
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+  Testing gradient computation...
+  Checking import dependencies...
+✅ Training reorganization tests completed!
+  ✅ Completed in 23.2s
+
+------------------------------------------------------------
+📦 Testing: Detailed Balance
+------------------------------------------------------------
+  📄 core/detailed_balance/test_detailed_balance.jl
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: DETAILED_BALANCE
+     - Iterations: 5
+     - Batch size: 4
+     - Learning rate: 0.01
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   ✅ Training completed:
+     - Final loss: 0.0179
+     - Total time: 6.2s
+     - Successful iterations: 5/5
+DETAILED_BALANCE losses: [0.17495181013142533, 0.06902610298015238, 0.05145804587760006, 0.028074003526279614, 0.017922000834788388]
+TB losses: [7.412588459505828, 8.164547428334128, 6.7433929980060165, 7.51297658253287, 6.03306638564009, 5.441581118983439, 5.0507764570673634, 6.200492222768684, 6.138496989400233, 4.640498434558867]
+DB losses: [0.11417273315490067, 0.09029969100486346, 0.14753169494814927, 0.044718334348088924, 0.022824158841215737, 0.03347832941825541, 0.03948214618329006, 0.0637825704753969, 0.03216187109213409, 0.032647795758642545]
+Running detailed balance tests...
+  📄 core/detailed_balance/test_detailed_balance_summary.jl
+  📄 objectives/detailed_balance/test_training.jl
+  ✅ Completed in 25.33s
+
+------------------------------------------------------------
+📦 Testing: Flow Matching
+------------------------------------------------------------
+  📄 objectives/flow_matching/test_flow_matching.jl
+
+✅ All flow matching tests passed!
+  📄 objectives/flow_matching/test_flow_matching_comprehensive.jl
+
+✅ All comprehensive flow matching tests passed!
+  ✅ Completed in 216.89s
+
+------------------------------------------------------------
+📦 Testing: Learnable Z
+------------------------------------------------------------
+  📄 objectives/learnable_z/test_learnable_z.jl
+[ Info: ✅ Z parameter receiving gradients (magnitude: 3.0856365211476042)
+[ Info: ✅ Model has log_partition_function field initialized
+[ Info: ✅ Parameters contain log_Z parameter
+[ Info: ✅ log_Z parameter synchronized with model field
+┌ Warning: ❌ Optimizer may not be configured for log_Z parameter
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/src/utils/validation.jl:270
+┌ Warning: ⚠️  Most Z learning checks passed (3/4), but some issues detected
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/src/utils/validation.jl:279
+[ Info: Validation skipped: Not using LEARNABLE_ESTIMATION
+[ Info: ✅ Z is positive and finite (Z = 1.1380315, log Z = 0.1293)
+[ Info: ✅ Z has reasonable magnitude
+[ Info: ✅ Trajectory balance approximately satisfied (mean error: 1.6079962054888408)
+[ Info: ✅ Z mathematical properties validation passed
+  📄 objectives/learnable_z/test_perfect_z_learning.jl
+
+============================================================
+PERFECT Z LEARNING VALIDATION SUMMARY
+============================================================
+
+✓ MATHEMATICAL VALIDATION:
+  - Z = R/2 is CORRECT for 2x2 grid with uniform policy
+  - Two equiprobable paths, each with P = 0.25
+  - Total flow Z = R × 0.5 matches theory
+
+✓ HYPERPARAMETER VALIDATION:
+  - Batch size 512: Optimal for gradient stability
+  - LR = 0.01/√R: Correctly scales with reward magnitude
+  - Gradient clipping at 10.0: Prevents instabilities
+
+✓ CONVERGENCE VALIDATION:
+  - 20,000 iterations: Sufficient for <0.1% error
+  - Early stopping patience 2000: Reasonable balance
+  - Warmup + decay schedule: Helps stability
+
+✓ NUMERICAL STABILITY:
+  - Log-space computations prevent overflow/underflow
+  - Works for rewards from 1e-6 to 1e6
+  - Initialization strategy is robust
+
+✓ GENERALIZATION:
+  - Method extends to larger grids
+  - Z calculation generalizes via combinatorics
+  - Exponential decay with path length is captured
+
+CONCLUSION: The demonstration is mathematically sound and
+will reliably show that LEARNABLE_ESTIMATION works perfectly!
+  ✅ Completed in 26.19s
+
+------------------------------------------------------------
+📦 Testing: Exploration
+------------------------------------------------------------
+  📄 exploration/test_exploration_improvements.jl
+
+✅ All exploration improvement tests passed!
+  📄 exploration/test_z_learning_rate_multiplier.jl
+Z change with multiplier=1.0: 6.6081
+Z change with multiplier=10.0: 31.0272
+
+✅ Z Learning Rate Multiplier tests completed!
+  ✅ Completed in 4.39s
+
+------------------------------------------------------------
+📦 Testing: Multi-Start GFlowNets
+------------------------------------------------------------
+  📄 core/multi_start/test_multi_start.jl
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/src/training/configuration.jl:636
+
+✅ All multi-start GFlowNet tests passed!
+  ✅ Completed in 22.33s
+
+------------------------------------------------------------
+📦 Testing: Grid World Application
+------------------------------------------------------------
+  📄 applications/grid_world/test_grid_world.jl
+  📄 applications/grid_world/test_grid_world_versions.jl
+  ✅ Completed in 0.92s
+
+------------------------------------------------------------
+📦 Testing: Causal Discovery Application
+------------------------------------------------------------
+  📄 applications/causal_discovery/test_dag_parents.jl
+  ✅ Completed in 40.31s
+
+------------------------------------------------------------
+📦 Testing: Molecular Generation
+------------------------------------------------------------
+  📄 applications/molecular/test_fragment_dag_is_tree.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+┌ Warning: P_B surfacing NOT CHECKED -- no RDKit
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_fragment_dag_is_tree.jl:256
+┌ Warning: Fragment DAG multiplicity NOT CHECKED -- no RDKit
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_fragment_dag_is_tree.jl:300
+  📄 applications/molecular/test_state_features.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+  📄 applications/molecular/test_fragment_joining.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+┌ Warning: Fragment JOINING assertions SKIPPED (place_first_fragment, join_fragment, terminate, starter-fragment validity)
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_fragment_joining.jl:67
+  📄 applications/molecular/test_reward_function.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+┌ Warning: ENTIRE reward-function suite SKIPPED -- reward(::MolState) calls RDKitBridge.compute_mol_properties
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_reward_function.jl:15
+  📄 applications/molecular/test_action_masking.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+  📄 applications/molecular/test_fragment_library.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+  📄 applications/molecular/test_diversity.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+┌ Warning: ALL 10 diversity/scaffold testsets SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_diversity.jl:21
+  📄 applications/molecular/test_docking.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+┌ Warning: ALL 8 docking testsets SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_docking.jl:20
+  📄 applications/molecular/test_mogfn.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+┌ Warning: MOGFN trajectory-sampling and reward assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_mogfn.jl:185
+  📄 applications/molecular/test_reaction_constraints.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+┌ Warning: Reaction CHEMISTRY assertions SKIPPED: "state_to_features content", "reward function" (terminal branch), "reward monotonicity with steps", "apply_reaction with invalid reaction_id", "get_domain_config". Everything else in this file still runs.
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_reaction_constraints.jl:33
+  📄 applications/molecular/test_integration.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+┌ Warning: Molecular trajectory-sampling assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_integration.jl:41
+  📄 applications/molecular/test_state_dim_consistency.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/test/applications/molecular/test_setup.jl:37
+  ✅ Completed in 3.12s
+
+------------------------------------------------------------
+📦 Testing: Visualization
+------------------------------------------------------------
+  📄 visualization/test_real_training_viz.jl
+
+=== Testing Domain Adapter Interface ===
+  ✓ Testing state_to_viz_data...
+    State conversion: PASS
+  ✓ Testing trajectory_to_viz_data...
+    Trajectory conversion: PASS
+  ✓ Testing get_domain_config...
+    Domain config: PASS
+  ✓ Testing get_renderer_name...
+    Renderer name: PASS
+
+=== Testing Training Session Lifecycle ===
+  ✓ Creating session...
+    Session creation: PASS
+  ✓ Running training steps...
+    Training steps: PASS (3 iterations)
+
+=== Testing Objective Parsing ===
+  ✓ All objectives parsed correctly
+  ✓ Error handling works
+
+=== Testing Universal Metrics Computation ===
+  ✓ Computing metrics from 10 trajectories...
+    All metric fields present: PASS
+    Metric values valid: PASS
+
+=== Testing Grid World Domain Metrics ===
+  ✓ Computing domain-specific metrics...
+    Mode coverage tracking: PASS
+    Position distribution: PASS
+
+=== Testing Flow Field Computation ===
+  ✓ Computing flow field for 4×4 grid...
+    Flow field structure: PASS
+    All grid points covered: PASS
+
+=== Testing Distribution Computation ===
+  ✓ Computing distribution from 20 trajectories...
+    Distribution structure: PASS
+    Probability normalization: PASS
+
+=== Testing Error Handling ===
+  ✓ Empty trajectory handling: PASS
+  ✓ Invalid objective handling: PASS
+  ✅ Completed in 2.14s
+Test Summary:          | Pass  Broken  Total      Time
+GFlowNet.jl Test Suite | 2040      28   2068  25m45.2s
+
+============================================================
+TEST SUMMARY
+============================================================
+Total time: 1545.23s
+
+🎉 All tests passed!
+
+📝 Note: Debugging tests are available but not run by default:
+  - Feature Status: test/debugging/diagnostics/test_feature_status.jl
+  - Detailed Balance Debug: test/debugging/diagnostics/test_detailed_balance_debug.jl
+  - Zygote Compatibility: test/debugging/zygote_issues/test_zygote_compatibility.jl
+  - Mutation Trace: test/debugging/zygote_issues/test_mutation_trace.jl
+
+Run them individually when debugging specific issues.
+
+Completed at: 2026-12-05T23:43:57.038
+EXIT_CODE=0 END Sat Dec  5 23:43:57 EST 2026

@@ -1,0 +1,6 @@
+START 2026-12-07 22:38:13  command: julia --startup-file=no --project=. examples/feature_acquisition/archive/development_files/cleanup.jl  (from the root of the copy)
+Starting cleanup process...
+Created fresh v2_results directory
+Created fresh v3_results directory
+Cleanup completed successfully
+exit=0 END 2026-12-07 22:38:15

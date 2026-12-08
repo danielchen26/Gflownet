@@ -1,0 +1,15 @@
+setup: fragment placement for 8 fragments = 32 RDKit calls (excluded from per-node metrics)
+== /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/rcut/gt_A.json  max_fragments=8 kmax=4 ==
+algo      nodes id_true id_found    id_R    id_P | c_true c_found     c_R     c_P | cold_med cold_p90 warm_med   calls
+NT-ident    100     130      130  0.1231  0.1231 |    130     130  1.0000  1.0000 |     1.81     3.75     2.21      35
+NT-canon    100     130        0  0.0000     nan |    130     130  1.0000  1.0000 |     1.85     2.34     2.56      49
+T-ident      82     130        2  0.0154  1.0000 |    100       2  0.0200  1.0000 |   148.93   497.61   169.09    1162
+T-canon      82       0        0     nan     nan |    100     100  1.0000  1.0000 |   346.93   974.70   373.50    2710
+diagnostics per row: found-but-oracle-unreachable (ident / canon-set):
+  NT-ident: ident=114 canon_set=0
+  NT-canon: ident=0 canon_set=0
+  T-ident: ident=0 canon_set=0
+  T-canon: ident=0 canon_set=0
+TERMINAL over-count: forward-check-passing candidates=21534  oracle-ident-reachable=2  NOT reachable=21532
+no-oracle ident verdicts: 21534 agree=21534 disagree=0 unknown=0
+reach exactness probes: ident n=107 agree=10 disagree=97 unknown=0 (8.2s) | canon n=92 agree=92 disagree=0 unknown=0 (17.4s)

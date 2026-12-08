@@ -1,0 +1,12 @@
+lr0.003_it2000 seed=1 lr=0.003 iters=2000 batch=32 replay=1
+lr0.003_it2000 seed=2 lr=0.003 iters=2000 batch=32 replay=1
+lr0.003_it2000 seed=3 lr=0.003 iters=2000 batch=32 replay=1
+lr0.003_it2000 seed=6 lr=0.003 iters=2000 batch=32 replay=1
+lr0.003_it2000 seed=11 lr=0.003 iters=2000 batch=32 replay=1
+lr0.003_it2000 seed=42 lr=0.003 iters=2000 batch=32 replay=1
+lr0.005_it1500 seed=1 lr=0.005 iters=1500 batch=32 replay=1
+lr0.005_it1500 seed=2 lr=0.005 iters=1500 batch=32 replay=1
+lr0.005_it1500 seed=3 lr=0.005 iters=1500 batch=32 replay=1
+lr0.005_it1500 seed=6 lr=0.005 iters=1500 batch=32 replay=1
+lr0.005_it1500 seed=11 lr=0.005 iters=1500 batch=32 replay=1
+lr0.005_it1500 seed=42 lr=0.005 iters=1500 batch=32 replay=1

@@ -1,0 +1,4 @@
+## a preference-conditioned model keeps its encoder and Z network
+mogfn compute_gradients(training loss) == train_step! path: true   sum|g| = 262.23007
+done
+exit=0

@@ -1,0 +1,10 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+=== seed 11 ===
+train: wall = 85.5 s, losses finite = true, final = -0.0103, biased-P_B warning = true
+enumerate: 1061 states, 1084 edges, 530 terminals (0.3 s)
+DP: wall = 0.7 s, law mass = 1.0, non-terminal residual = 5.77179043
+  trajectory counts to terminals: max = 2, min = 1, terminals with n > 1 = 168/530
+  n(x)-law (P_B==1 fixed point): TV(nlaw, reward law) = 0.1644
+sample: 20000 trajectories in 1.4 s, distinct terminals hit = 530
+RESULT seed 11: TV(exact DP law, reward law) = 0.1644, TV(sampled, reward law) = 0.1631, TV(sampled, DP law) = 0.0645
+TV_SMALL_DONE

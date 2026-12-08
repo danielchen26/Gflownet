@@ -1,0 +1,13 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms
+┌ Warning: Assignment to `t` in soft scope is ambiguous because a global variable by the same name exists: `t` will be treated as a new local. Disambiguate by using `local t` to suppress this warning or `global t` to assign to the existing global variable.
+└ @ timing.jl:462
+grid (1,1): rep 1: verdict=nothing (root confirmed)  t=1070.84 ms
+grid (1,1): rep 2: verdict=nothing (root confirmed)  t=0.13 ms
+grid (1,1): rep 3: verdict=nothing (root confirmed)  t=0.06 ms
+grid (2,2): leak=(state = GridState(2, 2, false), parent = GridState(1, 2, false), states_visited = 8, action_calls_used = 8, reason = "parent is not reachable from the initial state, so the training objective normalises P_B over a set no trajectory from this initial state can visit")  t=2.05 ms
+grid (2,2), max_action_calls=5: (budget_exceeded = true, states_visited = 3, max_action_calls = 5)  t=7.81 ms
+validate_training_config on a budget-exceeded check cannot fire: leak tuple required -> budget_exceeded=true, so no ArgumentError
+causal discovery (empty graph): rep 1: verdict=nothing (root confirmed)  t=1159.50 ms
+causal discovery (empty graph): rep 2: verdict=nothing (root confirmed)  t=0.21 ms
+causal discovery (empty graph): rep 3: verdict=nothing (root confirmed)  t=0.17 ms
+DONE

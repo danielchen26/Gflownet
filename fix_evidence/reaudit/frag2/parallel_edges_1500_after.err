@@ -1,0 +1,89 @@
+
+[22745] signal 15: Terminated: 15
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_parallel_edges.jl:196
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+jl_lookup_generic_ at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/gf.c:4121 [inlined]
+ijl_apply_generic at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/gf.c:4206
+Dense at /Users/tianchichen/.julia/packages/Lux/FMMvw/src/layers/basic.jl:361 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+unknown function (ip: 0x1706801c3) at (unknown file)
+applychain at /Users/tianchichen/.julia/packages/Lux/FMMvw/src/layers/containers.jl (unknown line) [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+unknown function (ip: 0x1706401bf) at (unknown file)
+_compute_sub_trajectory_loss_differentiable at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:303 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+unknown function (ip: 0x170593bcf) at (unknown file)
+#92 at ./none (unknown line) [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+unknown function (ip: 0x1707502a3) at (unknown file)
+_foldl_impl at ./reduce.jl:49 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+unknown function (ip: 0x170500403) at (unknown file)
+mapfoldl_impl at ./reduce.jl:35 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+unknown function (ip: 0x1703185e3) at (unknown file)
+#sub_trajectory_balance_loss#83 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:147 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+sub_trajectory_balance_loss at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:121 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#119 at ./none (unknown line) [inlined]
+#∇map##0 at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:188 [inlined]
+iterate at ./generator.jl:48 [inlined]
+collect_to! at ./array.jl:848
+collect_to_with_first! at ./array.jl:826
+unknown function (ip: 0x170958347) at (unknown file)
+_collect at ./array.jl:820
+collect_similar at ./array.jl:732 [inlined]
+map at ./abstractarray.jl:3372 [inlined]
+∇map at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:188
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+sub_trajectory_balance_loss_batch at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:480 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#compute_trajectory_loss#332 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/losses.jl:61 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+compute_trajectory_loss at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/losses.jl:32 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#534 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:420 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+unknown function (ip: 0x164d4488f) at (unknown file)
+pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:90
+pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:88 [inlined]
+withgradient at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:205
+unknown function (ip: 0x164d1c9cb) at (unknown file)
+#train_step!#531 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:424
+train_step! at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:413 [inlined]
+main at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_parallel_edges.jl:175
+unknown function (ip: 0x11e501ae3) at (unknown file)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia.h:2391 [inlined]
+do_call at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/interpreter.c:123
+eval_stmt_value at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/interpreter.c:194
+eval_body at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/interpreter.c:689
+jl_interpret_toplevel_thunk at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/interpreter.c:898
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1035
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1047 [inlined]
+ijl_toplevel_eval_in at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+eval at ./boot.jl:489
+include_string at ./loading.jl:2870
+_include at ./loading.jl:2930
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_70416.1 at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia.h:2391 [inlined]
+true_main at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 4086608953 (Pool: 4086597984; Big: 10969); GC: 4308
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+Precompiling packages...
+   4007.2 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 422 already precompiled.

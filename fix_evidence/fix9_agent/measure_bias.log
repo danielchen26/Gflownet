@@ -1,0 +1,94 @@
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+=== setup done, RDKit initialized ===
+---- captured training-entry warning (BEFORE fix) ----
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = MolState
+│   fix = implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)
+└ @ GFlowNet /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:610
+
+contains 'cannot enumerate parents': true
+action set: 8 fragments + Terminate
+RAW identity (domain ==/hash): 107 nodes, 130 edges
+  non-terminal 66, terminal 41
+canonical-key merges: 15 raw nodes collapse (107 raw -> 92 canonical)
+  merged groups disagreeing on attachment_points: 0, labels: 0, n_fragments: 0
+CANONICAL identity: 92 nodes (41 terminal)
+canonical in-degree histogram (distinct parent nodes): [1 => 72, 2 => 15, 3 => 3, 4 => 1]
+canonical nodes with ONE parent node but >1 in-edges (same parent, several actions): 0
+canonical children having >1 distinct parent under ONE action: 4
+   ^^ upper bound on what a single-value find_parent_for_action(child, action) misses
+RAW children having >1 distinct raw parent under one single action: 19
+
+==== BIAS MEASUREMENT (independent enumeration) ====
+terminal molecules: 41   total trajectories: 65
+molecules reachable by >1 action sequence: 19 of 41
+Z_true             = 28.4957
+Z_PB1 (sum n*R)    = 45.4131
+ratio Z_PB1/Z_true = 1.5937
+TV(R/Z, nR/sum nR) = 0.1965
+multiplicity histogram over terminal molecules: [1 => 22, 2 => 15, 3 => 3, 4 => 1]
+
+per-molecule table (sorted by n_paths desc):
+  molecule                                    n(x)          R        R*n share_true
+  c1ccc(-c2ccccn2)cc1                            4     0.7239     2.8954     0.0254
+  c1ccc(-c2ccccc2)cc1                            3     0.7033     2.1098     0.0247
+  c1ccc(-c2ccsc2)cc1                             3     0.7104     2.1313     0.0249
+  c1ccccc1                                       3     0.5932     1.7795     0.0208
+  c1ccc(-c2ccc(-c3ccccn3)cc2)cc1                 2     0.7114     1.4229     0.0250
+  c1ccc(-c2ccc(-c3ccsc3)cc2)cc1                  2     0.6565     1.3131     0.0230
+  c1ccc(-c2ccc(-c3ccsc3)cc2)nc1                  2     0.7134     1.4267     0.0250
+  c1ccc(-c2cccc(-c3ccccn3)c2)cc1                 2     0.7114     1.4229     0.0250
+  c1ccc(-c2cccc(-c3ccccn3)n2)cc1                 2     0.7503     1.5006     0.0263
+  c1ccc(-c2cccc(-c3ccsc3)c2)cc1                  2     0.6565     1.3131     0.0230
+  c1ccc(-c2cccc(-c3ccsc3)c2)nc1                  2     0.7134     1.4267     0.0250
+  c1ccc(-c2cccc(-c3ccsc3)n2)cc1                  2     0.7134     1.4267     0.0250
+  c1ccc(-c2cccc(-c3ccsc3)n2)nc1                  2     0.7539     1.5077     0.0265
+  c1ccc(-c2ccccc2-c2ccccn2)cc1                   2     0.7114     1.4229     0.0250
+  c1ccc(-c2ccccc2-c2ccsc2)cc1                    2     0.6565     1.3131     0.0230
+  c1ccc(-c2ccccc2-c2ccsc2)nc1                    2     0.7134     1.4267     0.0250
+  c1ccc(Cc2ccccn2)cc1                            2     0.7583     1.5166     0.0266
+  c1ccc(Cc2ccsc2)cc1                             2     0.7454     1.4909     0.0262
+  c1ccc(Cc2ccsc2)nc1                             2     0.7669     1.5338     0.0269
+  C                                              1     0.4902     0.4902     0.0172
+  Cc1ccccc1                                      1     0.6153     0.6153     0.0216
+  Cc1ccccn1                                      1     0.6134     0.6134     0.0215
+  Cc1ccsc1                                       1     0.6242     0.6242     0.0219
+  c1cc(-c2ccc(-c3ccsc3)cc2)cs1                   1     0.6563     0.6563     0.0230
+  c1cc(-c2ccsc2)cc(-c2ccsc2)c1                   1     0.6563     0.6563     0.0230
+  c1cc(-c2ccsc2)nc(-c2ccsc2)c1                   1     0.7148     0.7148     0.0251
+  c1cc(Cc2ccsc2)cs1                              1     0.7525     0.7525     0.0264
+  c1ccc(-c2ccc(-c3ccccc3)cc2)cc1                 1     0.6563     0.6563     0.0230
+  c1ccc(-c2ccc(-c3ccccn3)cc2)nc1                 1     0.7503     0.7503     0.0263
+  c1ccc(-c2cccc(-c3ccccc3)c2)cc1                 1     0.6563     0.6563     0.0230
+  c1ccc(-c2cccc(-c3ccccc3)n2)cc1                 1     0.7114     0.7114     0.0250
+  c1ccc(-c2cccc(-c3ccccn3)c2)nc1                 1     0.7503     0.7503     0.0263
+  c1ccc(-c2cccc(-c3ccccn3)n2)nc1                 1     0.7704     0.7704     0.0270
+  c1ccc(-c2ccccc2-c2ccccc2)cc1                   1     0.6563     0.6563     0.0230
+  c1ccc(-c2ccccc2-c2ccccn2)nc1                   1     0.7503     0.7503     0.0263
+  c1ccc(-c2ccccn2)nc1                            1     0.7308     0.7308     0.0256
+  c1ccc(-c2ccsc2)c(-c2ccsc2)c1                   1     0.6563     0.6563     0.0230
+  c1ccc(-c2ccsc2)nc1                             1     0.7323     0.7323     0.0257
+  c1ccc(Cc2ccccc2)cc1                            1     0.7381     0.7381     0.0259
+  c1ccc(Cc2ccccn2)nc1                            1     0.7641     0.7641     0.0268
+  c1ccncc1                                       1     0.5867     0.5867     0.0206
+
+max reward spread among raw states of the same molecule: 0
+worst-ratio terminal state: "c1ccc(-c2ccccn2)cc1"  n(x) = 4
+
+order [41,1,2] raw smiles: C1:C:C:C(c2ccccc2-c2ccccc2):N:C:1
+order [41,2,1] raw smiles: C1:C:C:C(c2ccccc2-c2ccccn2):C:C:1
+  MolState ==    : false
+  canonical keys : ("c1ccc(-c2ccccc2-c2ccccn2)cc1", false) vs ("c1ccc(-c2ccccc2-c2ccccn2)cc1", false)
+
+all in-edges into canonical terminal ("c1ccccc1", true):
+  raw parent *C1:C:C:C:C:C:1*             via Terminate          (parent npaths 1)
+  raw parent *C1:C:C:C:C(*):C:1           via Terminate          (parent npaths 1)
+  raw parent *C1:C:C:C(*):C:C:1           via Terminate          (parent npaths 1)
+
+exhaustiveness check: depth-3 state n_fragments=3 attachments=Int64[] any fragment applicable=false
+
+=== measure_bias.jl finished ===

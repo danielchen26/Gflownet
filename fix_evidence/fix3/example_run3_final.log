@@ -1,0 +1,37 @@
+START 17:00:07
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/active_learning`
+Active learning with a GFlowNet
+============================================================
+Pool of 50 experiments; a batch selects at most 5.
+Best experiment: #15 (value 1.0); runner-up: #5 (0.9949)
+Exact law, in closed form:
+   batches: 259898500 ;  Z = 2.095e+08
+   P(batch contains the best experiment) = 0.12351
+   mean reward of a batch              = 0.82951
+   P(batch has 4 experiments)          = 0.02048
+   P(batch has 5 experiments)          = 0.9791
+A terminal state drawn uniformly from all 259898500 would contain the best experiment in 0.09956 of draws and have mean reward 0.80608.
+
+Training: TRAJECTORY_BALANCE, 2000 iterations, batch 32, learning rate 0.003, hidden width 128
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 2000
+     - Batch size: 32
+     - Learning rate: 0.003
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 500:
+     - Loss: 0.0316
+     - Avg Loss (5): 0.0716
+     - Gradient norm: 0.9437
+     - Time: 0.585s
+     - Trajectories: 32
+   Iteration 1000:
+     - Loss: -0.0046
+     - Avg Loss (5): -0.0102
+     - Gradient norm: 0.5281
+     - Time: 0.416s
+     - Trajectories: 32

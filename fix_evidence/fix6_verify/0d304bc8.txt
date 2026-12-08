@@ -1,0 +1,99 @@
+################ 0d304bc8  fix: TB dropped its sum log P_B term, so the sampler was biased by path multiplicity
+     src/core/balance.jl                                |  44 ++++--
+     src/training/configuration.jl                      |  64 +++++++--
+     src/training/losses.jl                             |  25 +++-
+     test/core/test_core_interface.jl                   |  23 +++-
+     test/objectives/learnable_z/test_learnable_z.jl    |  54 ++++++--
+     .../learnable_z/test_perfect_z_learning.jl         |  58 +++++---
+     test/theory/test_reward_proportionality.jl         | 152 ++++++++++++++++++++-
+     7 files changed, 348 insertions(+), 72 deletions(-)
+---- message ----
+fix: TB dropped its sum log P_B term, so the sampler was biased by path multiplicity
+
+ROOT CAUSE, and the measurement that appeared to confirm the wrong answer first.
+
+src/training/losses.jl compute_single_trajectory_loss -- the loss actually reached from
+train_step! -- skipped its backward term whenever model.backward_policy === nothing:
+
+    if !isnothing(model.backward_policy) && haskey(params, :backward)
+        log_backward_sum += log(max(pb, 1e-8))
+    end
+
+A comment above it called this "a stated assumption rather than an omission". Stating an
+assumption is not checking it. log P_B = 0 means P_B == 1, which is a distribution only
+when every state has exactly ONE parent. Grid world's (2,2) has two.
+
+The residual's zero then satisfies Z * P_F(tau) = R(x(tau)) per TRAJECTORY rather than
+per state, and summing over trajectories with sum_tau P_F(tau) = 1 gives
+
+    Z = sum_x n_paths(x) R(x)      instead of      Z = sum_x R(x)
+
+so the terminal law was n(x)R(x)/sum_y n(y)R(y): the sampler preferred states reachable
+by more paths, for purely structural reasons unrelated to reward.
+
+MEASURED, before and after, on the live path:
+
+    3x3 grid, R(3,3)=10, true Z = 19.0
+      before   Z = 77.928 / 78.338 / 77.666   (3 seeds)   TV to correct law 0.23-0.25
+      after    Z = 19.0004 / 19.0004 / 19.008              TV to correct law 0.017-0.021
+
+    2x2 grid, R(2,2)=10, true Z = 12.0
+      before   Z = 22.000
+      after    Z = 12.000
+
+    Descent from the wrong side, 3x3, log_Z initialised to 5.0 against a true 2.9444:
+      500 iters 2.9445, 1000 iters 2.9444, 1500 iters 2.9446
+
+The last one matters: reaching the same value from above and from below rules out a sign
+error in the separate log_Z step, which no single-sided run can distinguish from drift.
+
+WHY THIS SURVIVED
+
+Three other places in this repo already had the correct convention -- balance.jl's DB/FM
+residual, flows.jl's recursive flow, and enumerate.jl's corrected law -- so the live TB
+loss was the odd one out, not the norm.
+
+test/theory/test_reward_proportionality.jl already called the path-count bias "the bug
+that was fixed", asserted "the objective AS NOW CODED", and recorded "Before the P_B
+repair this was 0.7564. After, it is 0.0". Every one of its assertions exercised only the
+analytic helpers in enumerate.jl. It never called the coded loss, so it passed for a
+repair that had never been applied. That file now trains through train_step! on three
+seeds and asserts both directions: close to exact_Z(3) = 19.0 AND far from the biased
+78.0, plus TV closer to analytic_optimum_terminal_law_corrected than to the biased law.
+Reconstructed pre-repair, that testset fails 12 of 14 assertions while the two original
+analytic testsets still pass -- which is the vacuity, demonstrated rather than asserted.
+
+HOW I GOT IT WRONG FIRST
+
+I replaced the demo's invented Z = 4R with sum_x n_paths(x) R(x) and confirmed it at three
+operating points plus a control arm, each to within 0.8%. That was measuring the
+implementation against itself: the agreement was with the bug. The signature I should have
+read as suspicious was the DISSOCIATION -- my formula "explained" why the two P_B arms
+converged to different values, when the theorem says TB is valid for any fixed normalised
+P_B and the arms must AGREE. After the repair they do: 18.955 forward-only vs 19.008 with
+a learned P_B on the 3x3.
+
+TWO OTHER WRONG ORACLES REMOVED
+
+test_perfect_z_learning.jl asserted `reward * 0.5 == 5.0` and then, for four values,
+`r * 0.5 == r / 2.0` -- arithmetic about Float64, true for every r, touching no model. A
+tautology named as a partition-function check, and the third mutually inconsistent
+hand-rolled Z formula here. Replaced with enumeration against the live reward table, plus
+a check that Z is affine in R with slope 1, which is what rules out every c*R form.
+
+test_learnable_z.jl asserted `abs(final_z) < abs(initial_z)` with the comment "Should get
+closer to 0". Zero is Z = 1, the SIMPLE_ESTIMATION target; a learnable Z converges to
+log(19) = 2.9444 here. Its hyperparameters also diverged: learning_rate 0.1 with the
+default z multiplier 10 is an effective step of 1.0 on a log-scale parameter, measured
+5.0 -> 5.92 -> 7.72 -> 10.57 -> -22.52. Now asserts the gap to the enumerated log Z closes.
+
+test_core_interface.jl's atol on F(s_0) = 19.0 went 1e-6 -> 1e-4. That model has
+include_backward=true, so the recursion weights children by a P_B read from a Float32
+softmax; eps(Float32(19)) is 1.9e-6, so a 1e-6 bar sat below achievable precision and the
+result depended on inherited RNG state -- 18.999998828 in a full-suite run, exactly 19.0
+in isolation and 0.0e+00 deviation with a uniform P_B. 1e-4 is still five orders tighter
+than the 78.0 a structural error would produce.
+
+Suite: 1872 passed, 0 failed, 0 errored. Example convergence thresholds calibrated against
+the biased law are being re-derived from enumeration separately.
+

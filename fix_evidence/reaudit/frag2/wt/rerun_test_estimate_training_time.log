@@ -1,0 +1,8 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Info: estimate vs measured wall time
+│   estimate = 1.786331335703532
+│   n_iterations = 50
+└   wall = 2.070012125
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+Test Summary: | Pass  Total   Time
+outer         |   12     12  37.6s

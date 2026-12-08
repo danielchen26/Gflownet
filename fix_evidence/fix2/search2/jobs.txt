@@ -1,0 +1,18 @@
+r1_replay1000 seed=7 lr=0.01 iters=1000 batch=16 replay=1
+r2_replay1000_lr0.003 seed=7 lr=0.003 iters=1000 batch=16 replay=1
+r3_replay1000_b32 seed=7 lr=0.01 iters=1000 batch=32 replay=1
+r4_replay1000_nodecay seed=7 lr=0.01 iters=1000 batch=16 replay=1 eps_decay=0
+r5_db_backward seed=7 lr=0.003 iters=1000 batch=32 objective=DB backward=1 flow=1
+r6_fm seed=7 lr=0.003 iters=1000 batch=32 objective=FM flow=1
+r1_replay1000 seed=42 lr=0.01 iters=1000 batch=16 replay=1
+r2_replay1000_lr0.003 seed=42 lr=0.003 iters=1000 batch=16 replay=1
+r3_replay1000_b32 seed=42 lr=0.01 iters=1000 batch=32 replay=1
+r4_replay1000_nodecay seed=42 lr=0.01 iters=1000 batch=16 replay=1 eps_decay=0
+r5_db_backward seed=42 lr=0.003 iters=1000 batch=32 objective=DB backward=1 flow=1
+r6_fm seed=42 lr=0.003 iters=1000 batch=32 objective=FM flow=1
+r1_replay1000 seed=2026 lr=0.01 iters=1000 batch=16 replay=1
+r2_replay1000_lr0.003 seed=2026 lr=0.003 iters=1000 batch=16 replay=1
+r3_replay1000_b32 seed=2026 lr=0.01 iters=1000 batch=32 replay=1
+r4_replay1000_nodecay seed=2026 lr=0.01 iters=1000 batch=16 replay=1 eps_decay=0
+r5_db_backward seed=2026 lr=0.003 iters=1000 batch=32 objective=DB backward=1 flow=1
+r6_fm seed=2026 lr=0.003 iters=1000 batch=32 objective=FM flow=1

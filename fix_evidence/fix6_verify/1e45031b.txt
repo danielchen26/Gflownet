@@ -1,0 +1,87 @@
+################ 1e45031b  test: re-derive 8 demo thresholds from enumeration; several were satisfiable without training
+     .../extreme_mode_collapse_full_features.jl         | 192 +++++++++-----
+     .../core_features/extreme_mode_collapse_test.jl    | 156 ++++++++----
+     .../core_features/literature_methods_comparison.jl | 278 +++++++++++++++------
+     .../core_features/reward_shaping_8x8_tuning.jl     | 227 +++++++++++++----
+     .../reward_shaping_comprehensive_test.jl           | 219 ++++++++++++----
+     examples/core_features/reward_shaping_test.jl      | 206 ++++++++++-----
+     examples/core_features/tlm_larger_grid_test.jl     | 162 +++++++++---
+     examples/core_features/tlm_mode_collapse_test.jl   | 219 +++++++++++-----
+     .../visualization/demo_extended_training.jl        |  23 +-
+     .../visualization/demo_successful_training.jl      |  25 +-
+     10 files changed, 1233 insertions(+), 474 deletions(-)
+---- message ----
+test: re-derive 8 demo thresholds from enumeration; several were satisfiable without training
+
+Every convergence bar in these files was calibrated against the path-count-biased sampler
+that the previous commit repaired. They are re-derived from `analytic_optimum_terminal_law_
+corrected`, not widened, and the old value is recorded next to each new one.
+
+THE CONFIGS WERE HAND-TUNED TO THE BUG, AND THE TUNING IS VISIBLE AS AN EXACT IDENTITY
+
+  reward_shaping_test.jl        (5,5) 70 paths R=10   (1,5) 1 path R=700     700 = 70 x 10
+  reward_shaping_8x8_tuning.jl  (8,8) 3432 paths R=10 (1,8) 1 path R=34320   34320 = 3432 x 10
+
+Under the biased law both settings give the two peaks EXACTLY equal mass -- 39.954% each on
+the 5x5, which is precisely the (204,203) sweep table recorded in the file. The rewards were
+chosen to cancel the path count. Under the correct law the 5x5 becomes 1.335% / 93.458% and
+the 8x8 becomes 0.029% / 99.631%, so on the 8x8 the MAJORITY PEAK IDENTITY FLIPS: the corner
+the file calls the unreachable minority is the one that should now carry 498 of 500.
+
+Post-repair the 5x5 sampler reproduces the enumerated law to 0.31% on the dominant mode --
+measured [6, 469] of 500 against enumerated [6.6, 467.5] -- so those assertions are now tight
+share checks rather than count floors, with bars at 4 binomial s.d. The biased law sits 23x
+and 36x outside them, i.e. these assertions cannot pass under the old loss.
+
+SOME OLD BARS WERE SATISFIABLE WITHOUT LEARNING AT ALL
+
+The 8x8 file's three replay arms passed its `(8,8) >= 60 of 500` floor before the repair while
+not training -- measured loss ratios 0.63-0.95, both peaks under 1%. They passed because the
+bias parked 39-64% on the 3432-path corner regardless of what the network did. That bar was
+measuring path multiplicity and reporting it as learning. It is deleted rather than re-fitted:
+the correct-law expectation for that corner is 0.15 of 500, and no floor on a 0.029% share is
+falsifiable in one direction or safe in the other.
+
+Two bars were UNREACHABLE rather than merely wrong: 100 of 400 sat 4.3 binomial s.d. ABOVE the
+enumerated mean of 67.8 (tlm_mode_collapse_test.jl), and 30 of 300 sat 4.8 s.d. above 12.99
+(tlm_larger_grid_test.jl).
+
+WHERE NO THRESHOLD IS EARNED, THE COUNTS ARE REPORTED
+
+Grid 8 does not reach the enumerated law at any affordable budget: (1,8) climbs to 1-6%
+against 7.299% at 1200 iterations, seeds spread 2.50-6.25, no settling point. 50%-replay arms
+need roughly 4x the iterations generally (TV to the enumerated law 0.31-0.36 at 120, 0.058-
+0.111 at 1500). Those arms now keep only `count(isfinite, losses) == n_iterations`, which needs
+no threshold and catches the failure that actually occurred, and print their counts labelled as
+reported rather than thresholded. Same treatment for literature_methods_comparison.jl's two
+50%-replay arms, where a bar of 8 borrowed head room from the enumerated mean of 67.8 that the
+arm's own distribution does not have: its mean is 49.4 with sd 22.0, so the bar sat 1.88
+measured s.d. below rather than 8.0, and it duly failed a verification run. Mean minus three
+s.d. is negative there, so no count floor is earned.
+
+PREMISES REWRITTEN WHERE THEY DEPENDED ON THE BUG
+
+extreme_mode_collapse_test.jl advertised "70:1 Path Asymmetry" and "Expected sampling ratio
+70:1". That ratio WAS the bug -- 65.9% vs 0.9% under the biased law. The correct law is
+path-count invariant, so two equal-reward peaks get equal mass no matter how many paths reach
+them. The file now measures that invariance, keeps 70 vs 1 as the structural fact, and its
+"MODE COLLAPSE" diagnostic became a regression diagnostic pointing at the backward term. Its
+"structural asymmetry too extreme, try reward shaping" verdict is gone, and in
+tlm_larger_grid_test.jl path-ratio reward shaping is documented as an over-correction by
+exactly the path ratio rather than a fix.
+
+Budgets raised to converge rather than to clear a bar: 150 -> 400 on-policy, 120 -> 1500 for
+replay arms, with the TV ladder recorded.
+
+VISUALIZATION DEMOS: A 25-MINUTE HANG THAT LOOKED LIKE A TIMEOUT
+
+demo_successful_training.jl and demo_extended_training.jl both hit exit 124 at 1500 s alone,
+which reads as slow training. The stack said otherwise: `_atexit` -> `close(::Base.Async
+Condition)` -> `wait`. The work finished and the process could not exit. Both included the
+molecular chain to mirror unified_server.jl because `step!` mentions `MolecularAdapter`, which
+neither demo constructs; that chain pulls in PythonCall, whose interpreter teardown blocks
+Julia's atexit. Grid-world chain only now: exit 0 in 49 s and 59 s, with identical results
+(mean reward 2.17 -> 5.35, mode coverage 100%, loss 8.1 -> -0.01).
+
+30 of 30 examples now exit 0. Suite unchanged at 1872 passed, 0 failed, 0 errored.
+

@@ -1,0 +1,22 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+len(order) = 1061, len(seen) = 1061
+topology violations = 0
+total outflow = 4.20024911141112 (must be <= 1)
+late inflow (to already-processed states) = 0.0
+terminal mass raw = 1.0000000462558143
+residual = 4.200249111411122
+conservation: outflow - (term + residual) = -1.000000046255816
+inflow mass total = 5.200249157666935
+  n_atoms=0 n_bonds=0 complete=false: 1
+  n_atoms=1 n_bonds=0 complete=false: 2
+  n_atoms=1 n_bonds=0 complete=true: 2
+  n_atoms=2 n_bonds=0 complete=false: 4
+  n_atoms=2 n_bonds=0 complete=true: 4
+  n_atoms=2 n_bonds=1 complete=false: 12
+  n_atoms=2 n_bonds=1 complete=true: 12
+  n_atoms=3 n_bonds=0 complete=false: 8
+  n_atoms=3 n_bonds=0 complete=true: 8
+  n_atoms=3 n_bonds=1 complete=false: 72
+  n_atoms=3 n_bonds=1 complete=true: 72
+  n_atoms=3 n_bonds=2 complete=false: 432
+  n_atoms=3 n_bonds=2 complete=true: 432

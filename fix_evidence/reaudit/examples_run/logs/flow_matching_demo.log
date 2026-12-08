@@ -1,0 +1,139 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/flow_matching`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/flow_matching
+🌊 Flow Matching Objective Demonstration
+
+FLOW_MATCHING enforces: F(s) = Σ_{s'} P_F(s'|s) * F(s')
+This learns flows that satisfy conservation directly.
+
+Creating GFlowNet model...
+Training with FLOW_MATCHING objective...
+  - Directly optimizes flow conservation
+  - Neural network learns F(s) estimates
+  - No need for explicit flow computation during training
+
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: FLOW_MATCHING
+     - Iterations: 500
+     - Batch size: 32
+     - Learning rate: 0.001
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 50:
+     - Loss: 0.0567
+     - Avg Loss (5): 0.0797
+     - Gradient norm: 1.2823
+     - Time: 0.089s
+     - Trajectories: 32
+   Iteration 100:
+     - Loss: 0.0629
+     - Avg Loss (5): 0.0631
+     - Gradient norm: 0.2041
+     - Time: 0.069s
+     - Trajectories: 32
+   Iteration 150:
+     - Loss: 0.0538
+     - Avg Loss (5): 0.0458
+     - Gradient norm: 0.3122
+     - Time: 0.069s
+     - Trajectories: 32
+   Iteration 200:
+     - Loss: 0.0187
+     - Avg Loss (5): 0.0381
+     - Gradient norm: 0.6162
+     - Time: 0.069s
+     - Trajectories: 32
+   Iteration 250:
+     - Loss: 0.0128
+     - Avg Loss (5): 0.0347
+     - Gradient norm: 0.6301
+     - Time: 0.062s
+     - Trajectories: 32
+   Iteration 300:
+     - Loss: 0.0389
+     - Avg Loss (5): 0.0394
+     - Gradient norm: 0.8111
+     - Time: 0.071s
+     - Trajectories: 32
+   Iteration 350:
+     - Loss: 0.0341
+     - Avg Loss (5): 0.0324
+     - Gradient norm: 0.8686
+     - Time: 0.082s
+     - Trajectories: 32
+   Iteration 400:
+     - Loss: 0.0248
+     - Avg Loss (5): 0.0278
+     - Gradient norm: 0.3146
+     - Time: 0.071s
+     - Trajectories: 32
+   Iteration 450:
+     - Loss: 0.0277
+     - Avg Loss (5): 0.026
+     - Gradient norm: 0.2318
+     - Time: 0.067s
+     - Trajectories: 32
+   Iteration 500:
+     - Loss: 0.0215
+     - Avg Loss (5): 0.0216
+     - Gradient norm: 0.1662
+     - Time: 0.073s
+     - Trajectories: 32
+   ✅ Training completed:
+     - Final loss: 0.0215
+     - Total time: 58.7s
+     - Successful iterations: 500/500
+
+📊 Analyzing flow conservation...
+State GridState(1, 1, false):
+  NN estimate: 59.344
+  Expected:    28.5
+  Error:       30.8438
+State GridState(2, 2, false):
+  NN estimate: 28.157
+  Expected:    14.806
+  Error:       13.3505
+State GridState(3, 3, false):
+  NN estimate: 18.187
+  Expected:    8.884
+  Error:       9.3036
+State GridState(2, 4, false):
+  NN estimate: 6.859
+  Expected:    5.353
+  Error:       1.5064
+
+Mean conservation error: 13.7511
+
+🎯 Sampling trajectories...
+
+Trajectory statistics:
+  Mean reward: 3.94
+  Max reward:  10.0
+  Unique terminals: 23
+
+📊 Creating visualizations...
+
+✅ Results saved to flow_matching_results.png
+
+🔑 Key Insights:
+1. FLOW_MATCHING directly optimizes flow conservation
+2. Neural network learns to estimate F(s) values
+3. No backward policy needed (unlike DETAILED_BALANCE)
+4. Converges to satisfy F(s) = Σ P_F(s'|s) * F(s')
+5. Useful when you want explicit flow estimates
+
+🔍 Comparing neural network vs recursive flows...
+
+State GridState(1, 1, false):
+  NN flow:        59.344
+  Recursive flow: 57.0
+  Difference:     2.3438
+
+State GridState(2, 2, false):
+  NN flow:        28.157
+  Recursive flow: 16.5
+  Difference:     11.6565
+
+🎆 Flow matching demonstration complete!

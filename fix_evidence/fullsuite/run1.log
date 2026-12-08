@@ -1,0 +1,775 @@
+START 16:28:36
+🧪 Running GFlowNet.jl Test Suite
+Started at: 2026-12-06T16:28:36.319
+============================================================
+
+------------------------------------------------------------
+📦 Testing: Mathematical Correctness
+------------------------------------------------------------
+  📄 theory/test_reward_proportionality.jl
+┌ Info: reward-proportionality (corrected TB)
+│   Z_true = 19.0
+└   worst_deviation = 0.0
+┌ Info: uncorrected objective, for contrast
+└   worst_deviation = 0.7564102564102564
+┌ Info: path-count bias
+│   Z_coded = 78.0
+│   Z_true = 19.0
+└   ratio = 4.105263157894737
+┌ Info: coded TB, forward-only P_B
+│   seed = 20260828
+│   Z_learned = 19.00231f0
+│   err_true = 0.00012156837864925987
+│   tv_correct = 0.023710526315789456
+└   tv_biased = 0.25423076923076926
+┌ Info: coded TB, forward-only P_B
+│   seed = 7
+│   Z_learned = 18.999546f0
+│   err_true = 2.3892051295230265e-5
+│   tv_correct = 0.01782894736842107
+└   tv_biased = 0.25573076923076926
+┌ Info: coded TB, forward-only P_B
+│   seed = 11
+│   Z_learned = 18.998999f0
+│   err_true = 5.2703054327713816e-5
+│   tv_correct = 0.02165789473684212
+└   tv_biased = 0.23498076923076924
+  📄 theory/test_objective_health.jl
+┌ Info: gradient norms
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   norms =
+│    Dict{Symbol, Float32} with 2 entries:
+│      :flow    => 2.42223
+└      :forward => 0.755028
+┌ Info: gradient norms
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   norms =
+│    Dict{Symbol, Float32} with 3 entries:
+│      :backward => 0.0216336
+│      :flow     => 1.61814
+└      :forward  => 0.647416
+┌ Info: gradient norms
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   norms =
+│    Dict{Symbol, Float64} with 2 entries:
+│      :flow    => 9.7606
+└      :forward => 11.2128
+┌ Info: gradient norms
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   norms =
+│    Dict{Symbol, Float64} with 2 entries:
+│      :forward => 5.49767
+└      :log_Z   => 4.3068
+┌ Info: reward sensitivity
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   loss_R10 = 1.2907965164396176
+│   loss_R1000 = 4.803373106060225
+└   delta = 3.5125765896206076
+┌ Info: reward sensitivity
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   loss_R10 = 0.8757085650288643
+│   loss_R1000 = 2.8610779417709455
+└   delta = 1.9853693767420812
+┌ Info: reward sensitivity
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   loss_R10 = 139.57033769215622
+│   loss_R1000 = 147.26423132407237
+└   delta = 7.693893631916154
+┌ Info: reward sensitivity
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   loss_R10 = 5.532110800132631
+│   loss_R1000 = 12.746541140985345
+└   delta = 7.214430340852714
+┌ Info: P_B normalisation
+│   worst_multi_parent = 5.960464477539063e-8
+└   worst_single_parent = 0.0
+  ✅ Completed in 214.7s
+
+------------------------------------------------------------
+📦 Testing: Sampling Accuracy
+------------------------------------------------------------
+  📄 theory/test_samples_proportional_to_reward.jl
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 7
+│   tv = 0.011157894736842103
+│   observed_max = 0.5306666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 11
+│   tv = 0.03008771929824563
+│   observed_max = 0.5483333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 20260827
+│   tv = 0.025456140350877222
+│   observed_max = 0.546
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 7
+│   tv = 0.016824561403508798
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 11
+│   tv = 0.02342105263157894
+│   observed_max = 0.5416666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 20260827
+│   tv = 0.020824561403508784
+│   observed_max = 0.5353333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 7
+│   tv = 0.015157894736842117
+│   observed_max = 0.5323333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 11
+│   tv = 0.02178947368421052
+│   observed_max = 0.5396666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 20260827
+│   tv = 0.016824561403508766
+│   observed_max = 0.5366666666666666
+└   target_max = 0.5263157894736842
+┌ Warning: KNOWN NOT ROBUST -- did not converge on this seed
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 7
+│   tv = 0.8947368421052633
+│   observed_max = 0.5136666666666667
+│   target_max = 0.5263157894736842
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_samples_proportional_to_reward.jl:235
+┌ Warning: KNOWN NOT ROBUST -- did not converge on this seed
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 11
+│   tv = 0.894736842105263
+│   observed_max = 0.507
+│   target_max = 0.5263157894736842
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_samples_proportional_to_reward.jl:235
+┌ Info: sampling accuracy (known-fragile objective, converged here)
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 20260827
+│   tv = 0.0191578947368421
+└   observed_max = 0.5426666666666666
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 7
+│   tv = 0.01712280701754388
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 11
+│   tv = 0.025456140350877187
+│   observed_max = 0.5406666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 20260827
+│   tv = 0.0225263157894737
+│   observed_max = 0.5333333333333333
+└   target_max = 0.5263157894736842
+  ✅ Completed in 1712.75s
+
+------------------------------------------------------------
+📦 Testing: Neural Networks
+------------------------------------------------------------
+  📄 core/neural_networks/test_neural_networks.jl
+  ✅ Completed in 6.94s
+
+------------------------------------------------------------
+📦 Testing: Core Interface
+------------------------------------------------------------
+  📄 core/test_core_interface.jl
+  📄 core/test_exports.jl
+  📄 core/test_objective_matrix.jl
+  ✅ Completed in 29.11s
+
+------------------------------------------------------------
+📦 Testing: Core Functions
+------------------------------------------------------------
+  📄 core/test_core_functions.jl
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:578
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:578
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:578
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:578
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:578
+  ✅ Completed in 8.25s
+
+------------------------------------------------------------
+📦 Testing: Flow Computation
+------------------------------------------------------------
+  📄 core/flow_computation/test_flow_functions.jl
+Flow function tests completed!
+  ✅ Completed in 0.68s
+
+------------------------------------------------------------
+📦 Testing: Policies
+------------------------------------------------------------
+  📄 core/policies/test_backward_policy.jl
+  📄 core/policies/test_backward_contracts.jl
+  ✅ Completed in 1.74s
+
+------------------------------------------------------------
+📦 Testing: Training Infrastructure
+------------------------------------------------------------
+  📄 integration/test_training.jl
+┌ Warning: Model carries a learnable log_Z, so Z WILL be updated regardless of config.partition_function_method = SIMPLE_ESTIMATION. The model decides; the config field is not read when stepping log_Z.
+│   fix = "set partition_function_method = LEARNABLE_ESTIMATION on the TrainingConfig too, so the config describes what actually happens"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:674
+┌ Warning: checkpoint_frequency, early_stopping_patience are NOT USED: train_gflownet writes no checkpoints and never stops early. save_checkpoint is a separate call.
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:735
+  📄 training/test_replay_parity.jl
+  📄 training/test_inert_config_fields.jl
+  ✅ Completed in 16.14s
+
+------------------------------------------------------------
+📦 Testing: Training Reorganization
+------------------------------------------------------------
+  📄 reorganization/test_training_reorganization.jl
+
+🔧 Testing Training Code Reorganization...
+  Testing module structure...
+  Verifying function locations...
+  Testing backward policy validation...
+  Testing all training objectives...
+    Testing TRAJECTORY_BALANCE...
+    Testing DETAILED_BALANCE...
+    Testing FLOW_MATCHING...
+  Testing multi-start training...
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+  Testing gradient computation...
+  Checking import dependencies...
+✅ Training reorganization tests completed!
+  ✅ Completed in 17.79s
+
+------------------------------------------------------------
+📦 Testing: Detailed Balance
+------------------------------------------------------------
+  📄 core/detailed_balance/test_detailed_balance.jl
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: DETAILED_BALANCE
+     - Iterations: 5
+     - Batch size: 4
+     - Learning rate: 0.01
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   ✅ Training completed:
+     - Final loss: 0.0457
+     - Total time: 6.1s
+     - Successful iterations: 5/5
+DETAILED_BALANCE losses: [0.24625505537178013, 0.27768974758234777, 0.1077500395409544, 0.025454226966412856, 0.045732072461482184]
+TB losses: [7.7802386601022375, 10.389561642598487, 9.436585912517568, 5.191116807939096, 4.261804612662452, 8.00853378862154, 6.219489588783272, 5.780564971686563, 5.006805952270678, 3.645756393827812]
+DB losses: [0.20746705196309545, 0.26931136515441095, 0.29531169928177475, 0.327624315401936, 0.18466680346550113, 0.1645571126060279, 0.19837589359796848, 0.15202925834773665, 0.12093683112412702, 0.12103306957670858]
+Running detailed balance tests...
+  📄 core/detailed_balance/test_detailed_balance_summary.jl
+  📄 objectives/detailed_balance/test_training.jl
+  ✅ Completed in 22.96s
+
+------------------------------------------------------------
+📦 Testing: Flow Matching
+------------------------------------------------------------
+  📄 objectives/flow_matching/test_flow_matching.jl
+
+✅ All flow matching tests passed!
+  📄 objectives/flow_matching/test_flow_matching_comprehensive.jl
+
+✅ All comprehensive flow matching tests passed!
+  ✅ Completed in 203.08s
+
+------------------------------------------------------------
+📦 Testing: Learnable Z
+------------------------------------------------------------
+  📄 objectives/learnable_z/test_learnable_z.jl
+[ Info: ✅ Z parameter receiving gradients (magnitude: 3.0856365211476042)
+[ Info: ✅ Model has log_partition_function field initialized
+[ Info: ✅ Parameters contain log_Z parameter
+[ Info: ✅ log_Z parameter synchronized with model field
+┌ Warning: ❌ Optimizer may not be configured for log_Z parameter
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/validation.jl:270
+┌ Warning: ⚠️  Most Z learning checks passed (3/4), but some issues detected
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/validation.jl:279
+[ Info: Validation skipped: Not using LEARNABLE_ESTIMATION
+[ Info: ✅ Z is positive and finite (Z = 1.1380315, log Z = 0.1293)
+[ Info: ✅ Z has reasonable magnitude
+[ Info: ✅ Trajectory balance approximately satisfied (mean error: 1.6079962054888408)
+[ Info: ✅ Z mathematical properties validation passed
+  📄 objectives/learnable_z/test_perfect_z_learning.jl
+
+============================================================
+PERFECT Z LEARNING VALIDATION SUMMARY
+============================================================
+
+✓ MATHEMATICAL VALIDATION:
+  - Z = R/2 is CORRECT for 2x2 grid with uniform policy
+  - Two equiprobable paths, each with P = 0.25
+  - Total flow Z = R × 0.5 matches theory
+
+✓ HYPERPARAMETER VALIDATION:
+  - Batch size 512: Optimal for gradient stability
+  - LR = 0.01/√R: Correctly scales with reward magnitude
+  - Gradient clipping at 10.0: Prevents instabilities
+
+✓ CONVERGENCE VALIDATION:
+  - 20,000 iterations: Sufficient for <0.1% error
+  - Early stopping patience 2000: Reasonable balance
+  - Warmup + decay schedule: Helps stability
+
+✓ NUMERICAL STABILITY:
+  - Log-space computations prevent overflow/underflow
+  - Works for rewards from 1e-6 to 1e6
+  - Initialization strategy is robust
+
+✓ GENERALIZATION:
+  - Method extends to larger grids
+  - Z calculation generalizes via combinatorics
+  - Exponential decay with path length is captured
+
+CONCLUSION: The demonstration is mathematically sound and
+will reliably show that LEARNABLE_ESTIMATION works perfectly!
+  ✅ Completed in 24.66s
+
+------------------------------------------------------------
+📦 Testing: Direct Flow and Sub-Trajectory Balance
+------------------------------------------------------------
+  📄 objectives/direct_flow/test_direct_flow.jl
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = DirectFlowState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+  📄 objectives/sub_trajectory_balance/test_sub_trajectory_balance.jl
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = SubTBState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+  ✅ Completed in 19.41s
+
+------------------------------------------------------------
+📦 Testing: Exploration
+------------------------------------------------------------
+  📄 exploration/test_exploration_improvements.jl
+
+✅ All exploration improvement tests passed!
+  📄 exploration/test_z_learning_rate_multiplier.jl
+Z change with multiplier=1.0: 6.446
+Z change with multiplier=10.0: 25.4691
+
+✅ Z Learning Rate Multiplier tests completed!
+  ✅ Completed in 4.16s
+
+------------------------------------------------------------
+📦 Testing: Multi-Start GFlowNets
+------------------------------------------------------------
+  📄 core/multi_start/test_multi_start.jl
+
+✅ All multi-start GFlowNet tests passed!
+  ✅ Completed in 16.56s
+
+------------------------------------------------------------
+📦 Testing: Grid World Application
+------------------------------------------------------------
+  📄 applications/grid_world/test_grid_world.jl
+  📄 applications/grid_world/test_grid_world_versions.jl
+  ✅ Completed in 0.79s
+
+------------------------------------------------------------
+📦 Testing: Active Learning Application
+------------------------------------------------------------
+  📄 applications/active_learning/test_experiment_parents.jl
+  ✅ Completed in 6.31s
+
+------------------------------------------------------------
+📦 Testing: Causal Discovery Application
+------------------------------------------------------------
+  📄 applications/causal_discovery/test_dag_parents.jl
+  📄 applications/causal_discovery/test_bic_reward.jl
+  ✅ Completed in 34.16s
+
+------------------------------------------------------------
+📦 Testing: Molecular Generation
+------------------------------------------------------------
+  📄 applications/molecular/test_fragment_dag_is_tree.jl
+WARNING: Detected access to binding `Main.RDKitBridge` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+WARNING: Detected access to binding `RDKitBridge.init_rdkit!` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[17:07:41] DEPRECATION WARNING: please use MorganGenerator
+[17:07:42] DEPRECATION WARNING: please use MorganGenerator
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = MolState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+[17:07:43] DEPRECATION WARNING: please use MorganGenerator
+[17:07:43] DEPRECATION WARNING: please use MorganGenerator
+[17:07:43] DEPRECATION WARNING: please use MorganGenerator
+[17:07:43] DEPRECATION WARNING: please use MorganGenerator
+[17:07:43] DEPRECATION WARNING: please use MorganGenerator
+[17:07:43] DEPRECATION WARNING: please use MorganGenerator
+[17:07:43] DEPRECATION WARNING: please use MorganGenerator
+[17:07:43] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] Kekulization somehow screwed up valence on 22: 0!=1
+
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:49] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+┌ Info: FRAGMENT DAG MULTIPLICITY (exhaustive enumeration of [1, 2, 5, 41, 42, 43, 44, 45]).
+│ 
+│ 19 of 91 nodes have more than one parent;
+│ in-degree histogram [1 => 72, 2 => 15, 3 => 3, 4 => 1].
+│ 65 trajectories reach
+│ 41 terminal molecules.
+│ 
+│ P_B = 1 per edge therefore solves for p(x) proportional to n(x) R(x):
+│   Z_true = 28.4957  (measured when written 28.4957)
+│   Z_PB1  = 45.4131  (measured when written 45.4131)
+│   ratio  = 1.5937  (measured when written 1.5937)
+└   TV     = 0.1965  (measured when written 0.1965)
+  📄 applications/molecular/test_state_features.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+  📄 applications/molecular/test_fragment_joining.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+[17:07:50] DEPRECATION WARNING: please use MorganGenerator
+  📄 applications/molecular/test_reward_function.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+  📄 applications/molecular/test_action_masking.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+  📄 applications/molecular/test_fragment_library.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+  📄 applications/molecular/test_diversity.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+  📄 applications/molecular/test_docking.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+┌ Info: 5-objective docking reward not exercised: no docking target / proxy
+└   n_objectives = 4
+┌ Warning: Unknown docking target: nonexistent_target_xyz
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:1080
+┌ Warning: Unknown docking target: nonexistent_target_xyz
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:1080
+  📄 applications/molecular/test_mogfn.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[17:07:52] DEPRECATION WARNING: please use MorganGenerator
+[17:07:52] DEPRECATION WARNING: please use MorganGenerator
+[17:07:52] DEPRECATION WARNING: please use MorganGenerator
+[17:07:52] DEPRECATION WARNING: please use MorganGenerator
+[17:07:52] DEPRECATION WARNING: please use MorganGenerator
+[17:07:53] DEPRECATION WARNING: please use MorganGenerator
+[17:07:53] DEPRECATION WARNING: please use MorganGenerator
+[17:07:53] DEPRECATION WARNING: please use MorganGenerator
+[17:07:53] DEPRECATION WARNING: please use MorganGenerator
+[17:07:53] DEPRECATION WARNING: please use MorganGenerator
+[17:07:53] DEPRECATION WARNING: please use MorganGenerator
+[17:07:53] DEPRECATION WARNING: please use MorganGenerator
+[17:07:53] DEPRECATION WARNING: please use MorganGenerator
+[17:07:53] DEPRECATION WARNING: please use MorganGenerator
+  📄 applications/molecular/test_reaction_constraints.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+  📄 applications/molecular/test_integration.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[17:07:54] DEPRECATION WARNING: please use MorganGenerator
+[17:07:54] DEPRECATION WARNING: please use MorganGenerator
+[17:07:54] DEPRECATION WARNING: please use MorganGenerator
+[17:07:54] DEPRECATION WARNING: please use MorganGenerator
+[17:07:54] DEPRECATION WARNING: please use MorganGenerator
+  📄 applications/molecular/test_state_dim_consistency.jl
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+  ✅ Completed in 17.42s
+
+------------------------------------------------------------
+📦 Testing: Visualization
+------------------------------------------------------------
+  📄 visualization/test_real_training_viz.jl
+
+=== Testing Domain Adapter Interface ===
+  ✓ Testing state_to_viz_data...
+    State conversion: PASS
+  ✓ Testing trajectory_to_viz_data...
+    Trajectory conversion: PASS
+  ✓ Testing get_domain_config...
+    Domain config: PASS
+  ✓ Testing get_renderer_name...
+    Renderer name: PASS
+
+=== Testing Training Session Lifecycle ===
+  ✓ Creating session...
+    Session creation: PASS
+  ✓ Running training steps...
+    Training steps: PASS (3 iterations)
+
+=== Testing Objective Parsing ===
+  ✓ All objectives parsed correctly
+  ✓ Error handling works
+
+=== Testing Universal Metrics Computation ===
+  ✓ Computing metrics from 10 trajectories...
+    All metric fields present: PASS
+    Metric values valid: PASS
+
+=== Testing Grid World Domain Metrics ===
+  ✓ Computing domain-specific metrics...
+    Mode coverage tracking: PASS
+    Position distribution: PASS
+
+=== Testing Flow Field Computation ===
+  ✓ Computing flow field for 4×4 grid...
+    Flow field structure: PASS
+    All grid points covered: PASS
+
+=== Testing Distribution Computation ===
+  ✓ Computing distribution from 20 trajectories...
+    Distribution structure: PASS
+    Probability normalization: PASS
+
+=== Testing Error Handling ===
+  ✓ Empty trajectory handling: PASS
+  ✓ Invalid objective handling: PASS
+  ✅ Completed in 5.22s
+Test Summary:          | Pass  Total      Time
+GFlowNet.jl Test Suite | 2595   2595  39m22.9s
+
+============================================================
+TEST SUMMARY
+============================================================
+Total time: 2362.82s
+
+🎉 All tests passed!
+
+📝 Note: Debugging tests are available but not run by default:
+  - Feature Status: test/debugging/diagnostics/test_feature_status.jl
+  - Detailed Balance Debug: test/debugging/diagnostics/test_detailed_balance_debug.jl
+  - Zygote Compatibility: test/debugging/zygote_issues/test_zygote_compatibility.jl
+  - Mutation Trace: test/debugging/zygote_issues/test_mutation_trace.jl
+
+Run them individually when debugging specific issues.
+
+Completed at: 2026-12-06T17:07:59.531
+exit=0 END 17:07:59

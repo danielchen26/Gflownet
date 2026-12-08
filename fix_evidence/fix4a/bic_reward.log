@@ -1,0 +1,6 @@
+Started at: 2026-12-06T15:59:03.163
+Test Summary:                                                 | Pass  Total  Time
+applications/causal_discovery/test_bic_reward.jl [standalone] |   14     14  3.5s
+Finished at: 2026-12-06T15:59:06.818
+STANDALONE RESULT  applications/causal_discovery/test_bic_reward.jl  pass=0 fail=0 error=0 broken=0  EXIT 0
+exit=0

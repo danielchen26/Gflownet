@@ -1,0 +1,48 @@
+################ f0738406  test: assert every objective SAMPLES from R(x)/Z, not merely that it can learn
+     test/runtests.jl                                   |  32 ++++
+     test/theory/test_samples_proportional_to_reward.jl | 175 +++++++++++++++++++++
+     2 files changed, 207 insertions(+)
+---- message ----
+test: assert every objective SAMPLES from R(x)/Z, not merely that it can learn
+
+Upgrades the verification from "each objective can learn" to "each objective learns
+the right thing", by training all five to convergence on the 3x3 grid -- where
+Z = sum_x R(x) = 19 exactly -- and comparing the empirical terminal distribution
+against R(x)/Z.
+
+This distinction is not academic. test_objective_health.jl checks live gradients and
+reward sensitivity, and SUB_TRAJECTORY_BALANCE passed BOTH while being completely
+wrong: all component gradients live (forward 4.857, backward 2.938, flow 342.5), loss
+moved 3.09 under a 100x reward change, loss fell during training -- and the sampler
+put probability 1.000 on a single terminal state, TV 0.9474 from the target. Only
+comparison against an exactly enumerable target catches a wrong fixed point.
+
+MEASURED, 600 iterations, batch 32, lr 0.005, 3000 samples:
+
+  objective                             TV(p_hat, R/Z)
+  TRAJECTORY_BALANCE                        0.0344
+  DETAILED_BALANCE                          0.0215
+  FLOW_MATCHING                             0.0162
+  SUB_TRAJECTORY_BALANCE                    0.0201   (0.9474 before the F(s_0)=Z anchor)
+  TRAJECTORY_LIKELIHOOD_MAXIMIZATION        0.0145
+
+17 assertions, all passing. Every value sits between the 0.018 sampling-noise floor
+for 3000 samples and the 0.05 tolerance. The tolerance is set ABOVE the noise floor
+deliberately: a tighter one would be testing the RNG, not the objective.
+
+600 iterations is not generous, it is the smallest budget at which all five land under
+tolerance, with SubTB binding (0.0265 at 600, 0.0105 at 2000 in a separate sweep).
+Lowering it makes SubTB fail first, which is the right failure to get.
+
+Two assertions per objective, because TV alone is not enough: a sampler collapsed onto
+whichever terminal the target already favours could post a smallish TV. So the SHAPE is
+pinned as well -- no single state may exceed the target maximum by more than 0.15. That
+is the check that characterises the SubTB failure, 1.000 observed against a target
+maximum of 0.526.
+
+Wired in as its own "Sampling Accuracy" group rather than folded into the fast
+Mathematical Correctness group, since it trains for real and costs minutes.
+GFLOWNET_SKIP_SLOW=true omits it for local iteration -- and that is an implemented
+switch, not a documented intention: verified that it warns "convergence groups NOT RUN"
+with the group named, and that the remaining groups still execute.
+

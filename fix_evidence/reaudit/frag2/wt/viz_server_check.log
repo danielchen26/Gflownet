@@ -1,0 +1,52 @@
+
+[96593] signal 15: Terminated: 15
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/api/unified_server.jl:2006
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+kevent at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 113316364 (Pool: 113315403; Big: 961); GC: 35
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+Precompiling packages...
+   5047.9 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 6 seconds. 422 already precompiled.
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+[ Info: All 50 fragments validated successfully
+[ Info: RDKit initialized successfully — molecular domain available
+[ Info: Registered domain: grid_world => GridWorldAdapter
+[ Info: Registered domain: molecule => MolecularAdapter
+[ Info: Registered domain: reaction_molecule => ReactionMolecularAdapter
+┌ Info: Molecule database initialized
+└   path = "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/api/../../../../data/gflownet_molecules.db"
+┌ Info: Molecule database ready
+└   path = "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/api/../../../../data/gflownet_molecules.db"
+[ Info: Starting real GFlowNet training visualization server on 127.0.0.1:8080
+[ Info: Frontend: http://localhost:5173 (Vite dev server)
+[ Info: API base: http://127.0.0.1:8080/api/v2/
+[ Info: 
+[ Info: Available endpoints:
+[ Info:   POST /api/v2/training/start    - Start training session
+[ Info:   GET  /api/v2/training/state    - Get current training state
+[ Info:   GET  /api/v2/training/history  - Get training history
+[ Info:   GET  /api/v2/trajectories      - Get recent trajectories
+[ Info:   GET  /api/v2/analysis/flow     - Get flow field data
+[ Info:   GET  /api/v2/analysis/distribution - Get distribution data
+[ Info: 📦 Version 1.7.5 (2025-09-18)
+[ Info: ✅ Started server: http://127.0.0.1:8080
+[ Info: 📖 Documentation: http://127.0.0.1:8080/docs
+[ Info: 📊 Metrics: http://127.0.0.1:8080/docs/metrics
+[ Info: Listening on: 127.0.0.1:8080, thread id: 1
+[ Info: 2026-12-07T14:05:56-0500 - 127.0.0.1:54586 - "GET /health HTTP/1.1" 200
+[ Info: 2026-12-07T14:05:58-0500 - 127.0.0.1:54588 - "GET /api/v2/domains HTTP/1.1" 200
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+   ____                            
+  / __ \_  ____  ______ ____  ____ 
+ / / / / |/_/ / / / __ `/ _ \/ __ \
+/ /_/ />  </ /_/ / /_/ /  __/ / / /
+\____/_/|_|\__, /\__, /\___/_/ /_/ 
+          /____//____/   
+

@@ -1,0 +1,13 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn
+include_backward false, batch 32, seed 7, hidden_dim 128, preference_dim 32
+schedule: 1500 iterations at lr 0.005
+stage of 1500 iterations at lr 0.005 finished in 64.8 s (1500 in total); finite losses 1500 / 1500; mean of the last 100 0.040802
+   w = [1.0, 0.0]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.1128  Z from the network = 15.8152  slope of log(p/target) on log n(x) = -0.1889
+      per cell (law / target): (1, 2) 1.066  (1, 3) 1.064  (2, 1) 1.48  (2, 2) 1.16  (2, 3) 0.978  (3, 1) 1.647  (3, 2) 1.5  (3, 3) 0.81
+   w = [0.0, 1.0]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.1139  Z from the network = 13.9895  slope of log(p/target) on log n(x) = 0.5528
+      per cell (law / target): (1, 2) 0.664  (1, 3) 0.915  (2, 1) 0.717  (2, 2) 0.714  (2, 3) 1.173  (3, 1) 0.833  (3, 2) 0.989  (3, 3) 2.762
+   w = [0.5, 0.5]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0587  Z from the network = 14.7763  slope of log(p/target) on log n(x) = 0.0344
+      per cell (law / target): (1, 2) 0.887  (1, 3) 0.839  (2, 1) 1.098  (2, 2) 1.06  (2, 3) 1.011  (3, 1) 1.332  (3, 2) 1.186  (3, 3) 1.056
+   w = [0.8, 0.2]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0925  Z from the network = 15.3064  slope of log(p/target) on log n(x) = -0.146
+      per cell (law / target): (1, 2) 1.057  (1, 3) 0.964  (2, 1) 1.364  (2, 2) 1.25  (2, 3) 0.992  (3, 1) 1.522  (3, 2) 1.379  (3, 3) 0.821
+DONE

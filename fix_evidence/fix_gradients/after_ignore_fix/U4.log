@@ -1,0 +1,58 @@
+ERROR: LoadError: Mutating arrays is not supported -- called push!(Vector{Any}, ...)
+This error occurs when you ask Zygote to differentiate operations that change
+the elements of arrays in place (e.g. setting values with x .= ...)
+
+Possible fixes:
+- avoid mutating operations (preferred)
+- or read the documentation and solutions for this error
+  https://fluxml.ai/Zygote.jl/latest/limitations
+
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] _throw_mutation_error(f::Function, args::Vector{Any})
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/lib/array.jl:70
+  [3] (::Zygote.var"#705#706"{Vector{Any}})(::Nothing)
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/lib/array.jl:89
+  [4] (::Zygote.var"#707#708"{Zygote.var"#705#706"{Vector{Any}}})(Δ::Nothing)
+    @ Zygote ~/.julia/packages/ZygoteRules/CkVIK/src/adjoint.jl:72
+  [5] (::Zygote.Pullback{Tuple{typeof(GFlowNet.backward_parent_states), GridState, Vector{GridAction}}, Any})(Δ::Nothing)
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:110
+  [6] _standard_trajectory_balance_loss
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:630 [inlined]
+  [7] (::Zygote.Pullback{Tuple{typeof(GFlowNet._standard_trajectory_balance_loss), GFlowNetModel, Trajectory}, Any})(Δ::Float64)
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+  [8] (::Zygote.Pullback{Tuple{GFlowNet.var"##trajectory_balance_loss#113", TrajectoryBalanceVariant, typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Any})(Δ::Float64)
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:110
+  [9] (::Zygote.Pullback{Tuple{typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Tuple{Zygote.Pullback{Tuple{GFlowNet.var"##trajectory_balance_loss#113", TrajectoryBalanceVariant, typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Any}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, TrajectoryBalanceVariant}}}})(Δ::Float64)
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:110
+ [10] #32
+    @ ./none:-1 [inlined]
+ [11] (::Zygote.Pullback{Tuple{var"#32#33", Trajectory}, Tuple{Zygote.Pullback{Tuple{typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Tuple{Zygote.Pullback{Tuple{GFlowNet.var"##trajectory_balance_loss#113", TrajectoryBalanceVariant, typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Any}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, TrajectoryBalanceVariant}}}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, GFlowNetModel}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, typeof(trajectory_balance_loss)}}}})(Δ::Float64)
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+ [12] #∇map##3
+    @ ~/.julia/packages/Zygote/zowwZ/src/lib/array.jl:193 [inlined]
+ [13] #Generator##0
+    @ ./generator.jl:37 [inlined]
+ [14] iterate
+    @ ./generator.jl:48 [inlined]
+ [15] collect(itr::Base.Generator{Base.Iterators.Zip{Tuple{Vector{Tuple{Float64, Zygote.Pullback{Tuple{var"#32#33", Trajectory}, Tuple{Zygote.Pullback{Tuple{typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Tuple{Zygote.Pullback{Tuple{GFlowNet.var"##trajectory_balance_loss#113", TrajectoryBalanceVariant, typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Any}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, TrajectoryBalanceVariant}}}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, GFlowNetModel}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, typeof(trajectory_balance_loss)}}}}}}, FillArrays.Fill{Float64, 1, Tuple{Base.OneTo{Int64}}}}}, Base.var"#Generator##0#Generator##1"{Zygote.var"#∇map##3#∇map##4"}})
+    @ Base ./array.jl:790
+ [16] (::Zygote.Pullback{Tuple{var"#30#31"}, Tuple{Zygote.Pullback{Tuple{Type{Base.Generator}, var"#32#33", Vector{Trajectory}}, Tuple{Zygote.var"#389#390"{Zygote.Jnew{Base.Generator{Vector{Trajectory}, var"#32#33"}, Nothing, false}}}}, Zygote.var"#1031#1032"{Zygote.var"#1027#1028"{Vector{Float64}}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, Vector{Trajectory}}}, Zygote.var"#389#390"{Zygote.Jnew{var"#32#33", Nothing, false}}, Zygote.var"#collect_pullback#_pullback##9"{Zygote.var"#map_back#∇map##2"{var"#32#33", 1, Tuple{Vector{Trajectory}}, Tuple{Tuple{Base.OneTo{Int64}}}, Vector{Tuple{Float64, Zygote.Pullback{Tuple{var"#32#33", Trajectory}, Tuple{Zygote.Pullback{Tuple{typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Tuple{Zygote.Pullback{Tuple{GFlowNet.var"##trajectory_balance_loss#113", TrajectoryBalanceVariant, typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Any}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, TrajectoryBalanceVariant}}}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, GFlowNetModel}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, typeof(trajectory_balance_loss)}}}}}}}, Nothing}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, Type{var"#32#33"}}}}})(Δ::Float64)
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:110
+ [17] (::Zygote.var"#pullback##0#pullback##1"{Zygote.Pullback{Tuple{var"#30#31"}, Tuple{Zygote.Pullback{Tuple{Type{Base.Generator}, var"#32#33", Vector{Trajectory}}, Tuple{Zygote.var"#389#390"{Zygote.Jnew{Base.Generator{Vector{Trajectory}, var"#32#33"}, Nothing, false}}}}, Zygote.var"#1031#1032"{Zygote.var"#1027#1028"{Vector{Float64}}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, Vector{Trajectory}}}, Zygote.var"#389#390"{Zygote.Jnew{var"#32#33", Nothing, false}}, Zygote.var"#collect_pullback#_pullback##9"{Zygote.var"#map_back#∇map##2"{var"#32#33", 1, Tuple{Vector{Trajectory}}, Tuple{Tuple{Base.OneTo{Int64}}}, Vector{Tuple{Float64, Zygote.Pullback{Tuple{var"#32#33", Trajectory}, Tuple{Zygote.Pullback{Tuple{typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Tuple{Zygote.Pullback{Tuple{GFlowNet.var"##trajectory_balance_loss#113", TrajectoryBalanceVariant, typeof(trajectory_balance_loss), GFlowNetModel, Trajectory}, Any}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, TrajectoryBalanceVariant}}}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, GFlowNetModel}}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, typeof(trajectory_balance_loss)}}}}}}}, Nothing}, Zygote.var"#215#216"{Zygote.var"#213#214"{Zygote.Context{false}, GlobalRef, Type{var"#32#33"}}}}}})(Δ::Float64)
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:91
+ [18] gradient(::Function)
+    @ Zygote ~/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:148
+ [19] report(::String, ::Function)
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/fix_cg_check3.jl:14
+ [20] top-level scope
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/fix_cg_check3.jl:45
+ [21] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [22] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [23] _start()
+    @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/fix_cg_check3.jl:33
+variant U4

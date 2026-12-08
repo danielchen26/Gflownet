@@ -1,0 +1,11 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+Precompiling packages...
+    GFlowNet Being precompiled by another process (pid: 19593, pidfile: /Users/tianchichen/.julia/compiled/v1.12/GFlowNet/Zp2uH_MFUDu.ji.pidfile)
+   4171.3 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 422 already precompiled.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+
+✅ All flow matching tests passed!
+Test Summary: | Pass  Total   Time
+outer         |   43     43  52.2s

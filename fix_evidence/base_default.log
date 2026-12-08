@@ -1,0 +1,11 @@
+START 00:51:47
+MODEL	method=SIMPLE_ESTIMATION	has_log_Z=false
+VALIDATOR	method=SIMPLE_ESTIMATION	TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+CONTROLLED	method=SIMPLE_ESTIMATION	TV=0.1805	top_share=0.5148	target_top=0.5263	logZ=n/a (Z fixed at 1)
+PUBLIC	method=SIMPLE_ESTIMATION	TV=0.0748	top_share=0.5775	target_top=0.5263	logZ=n/a (Z fixed at 1)
+MODEL	method=LEARNABLE_ESTIMATION	has_log_Z=true
+CONTROLLED	method=LEARNABLE_ESTIMATION	TV=0.0118	top_share=0.5333	target_top=0.5263	logZ=2.9399
+PUBLIC	method=LEARNABLE_ESTIMATION	TV=0.0189	top_share=0.5390	target_top=0.5263	logZ=2.9444
+TARGET	Z=19.0000	logZ=2.9444	top=0.5263
+DONE
+END 00:54:41

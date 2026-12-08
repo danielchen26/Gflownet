@@ -1,0 +1,29 @@
+server ready: true
+=== 1. routes ===
+   GET /api/v2/health -> HTTP 200: error = — | status = ok
+   GET /api/v2/domains -> HTTP 200: grid_world available=true; molecule available=true; reaction_molecule available=false
+      unavailableReason: The reaction_molecule domain cannot train in this build: its model factory has no reaction state and action set to build from, so a session would start on a placeholder and never take a real step. Use the molecule domain (fragment-based).
+   GET /api/v2/training/state (no session) -> HTTP 200: has_session = false
+=== 2. molecule + one oracle, default objective, replay buffer on (the dashboard's default form) ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any["This session's model is preference-conditioned, so it is trained with MULTI_OBJECTIVE_TB. The request asked for TRAJECTORY_BALANCE, which cannot train this model.", "use_replay_buffer was requested but is off for this session: the replay buffer does not store the preference a trajectory was sampled under, so a replayed batch would be scored under the wrong one."] | session_id = 68066e8a-0dae-4d83-a00c-1b54ef7682c4
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any["This session's model is preference-conditioned, so it is trained with MULTI_OBJECTIVE_TB. The request asked for TRAJECTORY_BALANCE, which cannot train this model.", "use_replay_buffer was requested but is off for this session: the replay buffer does not store the preference a trajectory was sampled under, so a replayed batch would be scored under the wrong one."] | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [92.835, 159.6884, 145.1759, 101.4606, 89.6941, 94.8175]
+   GET /api/v2/trajectories -> HTTP 200
+=== 3. molecule + objective MULTI_OBJECTIVE_TB ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any[] | session_id = 047270db-c0e2-4d02-9a36-bc4b100694ed
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any[] | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [85.3787, 68.0077, 106.9955, 61.5215, 93.874, 141.2761]
+   GET /api/v2/trajectories -> HTTP 200
+=== 4. control: molecule + TRAJECTORY_BALANCE, no oracles ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = TRAJECTORY_BALANCE | use_replay_buffer = false | preference_conditioned = false | notices = Any[] | session_id = 01316fe8-b67a-46c1-97ea-eecfa966cd24
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = TRAJECTORY_BALANCE | use_replay_buffer = false | preference_conditioned = false | notices = Any[] | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [132.3057, 149.9482, 113.7724, 73.9122, 61.9502, 52.695]
+   GET /api/v2/trajectories -> HTTP 200
+=== 5. refused at creation: grid_world + MULTI_OBJECTIVE_TB (a plain model) ===
+   POST /api/v2/training/start -> HTTP 400: error = Failed to initialize model: ArgumentError: objective MULTI_OBJECTIVE_TB needs a preference-conditioned model, and domain "grid_world" builds a plain one. The molecule domain builds one when oracles are configured. | status = —
+=== 6. refused at the first step: grid_world + DIRECT_FLOW_OBJECTIVE (the library refuses that loss) ===
+   POST /api/v2/training/start -> HTTP 500: error = The first training step failed: ArgumentError: DIRECT_FLOW_OBJECTIVE is not implemented correctly and is disabled. Its loss was constant with respect to the model parameters, so training under it silently did nothing. Use TRAJECTORY_BALANCE. | status = — | session_id = 5bf84e80-3473-4a78-ae93-2623c46857f6
+=== 7. reaction domain ===
+=== 7. reaction_molecule ===
+   POST /api/v2/training/start -> HTTP 503: error = The reaction_molecule domain cannot train in this build: its model factory has no reaction state and action set to build from, so a session would start on a placeholder and never take a real step. Use the molecule domain (fragment-based). | status = — | available = false
+DONE

@@ -1,0 +1,152 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/docs`
+Precompiling packages...
+   4473.8 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 401 already precompiled.
+[ Info: SetupBuildDirectory: setting up build directory.
+[ Info: Doctest: skipped.
+[ Info: ExpandTemplates: expanding markdown templates.
+[ Info: CrossReferences: building cross-references.
+[ Info: CheckDocument: running document checks.
+┌ Warning: 105 docstrings not included in the manual:
+│ 
+│     GFlowNet.simulate_experiment_data :: Tuple{Int64, Int64}
+│     GFlowNet.get_next_states :: Tuple{Any, AbstractState}
+│     GFlowNet.create_reward_distribution_plot :: Tuple{Vector{Float64}}
+│     GFlowNet._compute_gradient_norm :: Tuple{Any}
+│     GFlowNet.generate_sections_html :: Tuple{ReportData}
+│     GFlowNet.any_invalid :: Tuple{Any}
+│     GFlowNet._validate_params_recursive :: Tuple{Any, String}
+│     GFlowNet.gaussian_log_prob :: Tuple{Any, Any, Any}
+│     GFlowNet._geometric_mean_trajectory_balance_loss :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.create_preference_encoder :: Tuple{Int64, Int64, Any}
+│     GFlowNet.create_optimizer :: Tuple{OptimizationMethod, Float64}
+│     GFlowNet._compute_parameter_norm_squared :: Tuple{Any}
+│     GFlowNet.distinct_children :: Tuple{Any, Any, Any}
+│     GFlowNet.compute_trajectory_log_probability :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.base_reward :: Tuple{DAGState}
+│     GFlowNet.sample_parent_from_backward_policy :: Tuple{GFlowNetModel, AbstractState, Vector{<:Tuple}}
+│     GFlowNet.log_partition_function :: Tuple{MultiStartGFlowNetModel}
+│     GFlowNet.get_previous_states :: Tuple{Any, AbstractState}
+│     GFlowNet.transition_log_probability :: NTuple{5, Any}
+│     GFlowNet.get_cache_key :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet.sample_mogfn_preference :: Tuple{Int64}
+│     GFlowNet.balance_condition_requirements :: Tuple{BalanceCondition}
+│     GFlowNet.compute_trajectory_probability :: Tuple{GFlowNetModel, Trajectory, Any}
+│     GFlowNet.has_cycle :: Tuple{Matrix{Bool}}
+│     GFlowNet.compute_trajectory_loss_multi_start :: Tuple{MultiStartGFlowNetModel, Vector{Tuple{Trajectory, Int64}}, Any, TrainingConfig}
+│     GFlowNet.compute_weighted_trajectory_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Vector{Float64}, Any, TrainingConfig}
+│     GFlowNet.compute_backward_logits :: Tuple{BackwardPolicy, Vector{Float32}, Vector, Any, Any}
+│     Base.:== :: Tuple{ExperimentState, ExperimentState}
+│     Base.:== :: Tuple{DAGState, DAGState}
+│     GFlowNet.log_backward_probability_union :: Tuple{MultiStartGFlowNetModel, Any, Any, Any}
+│     GFlowNet.create_initial_dag_state :: Union{Tuple{Int64}, Tuple{Int64, Vector{String}}}
+│     GFlowNet.logsumexp :: Tuple{AbstractVector}
+│     GFlowNet.SuperSource
+│     GFlowNet._backward_probability :: Tuple{GFlowNetModel, Any, Any}
+│     GFlowNet.backward_measure :: Tuple{MultiStartGFlowNetModel, AbstractState}
+│     GFlowNet.compute_single_trajectory_loss_multi_start :: Tuple{MultiStartGFlowNetModel, Trajectory, Int64, Any}
+│     GFlowNet.terminal_flow :: Tuple{AbstractState}
+│     GFlowNet.mogfn_n_objectives :: Tuple{GFlowNetModel}
+│     GFlowNet.compute_log_forward_probability :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.detailed_balance_loss_batch :: Tuple{GFlowNetModel, Any}
+│     GFlowNet.summarize_performance :: Union{Tuple{Any}, Tuple{Any, Any}}
+│     GFlowNet.direct_flow_loss :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.compute_tlm_backward_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Any}
+│     GFlowNet.compute_policy_entropy_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Any}
+│     GFlowNet._slice_categories :: Tuple{Any}
+│     GFlowNet.REACHABILITY_CACHE
+│     GFlowNet._probe_training_config :: Tuple{TrainingConfig}
+│     GFlowNet.scale_z_gradient :: Tuple{Any, Float64}
+│     GFlowNet.GFlowNet
+│     GFlowNet.compute_gradient_norm :: Tuple{Any}
+│     GFlowNet.find_parent_states :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet.create_dag_actions :: Tuple{Int64}
+│     GFlowNet.create_initial_experiment_state :: Tuple{Int64}
+│     GFlowNet._sampler_forward_logprob :: Tuple{GFlowNetModel, Any, Any, Dict}
+│     Base.isempty :: Tuple{Trajectory}
+│     Base.isempty :: Tuple{ReplayBuffer}
+│     GFlowNet._apply_gradient_step! :: Tuple{GFlowNetModel, Any, TrainingConfig}
+│     Base.length :: Tuple{Trajectory}
+│     Base.length :: Tuple{ReplayBuffer}
+│     GFlowNet._standard_trajectory_balance_loss :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.get_terminal_states_for_backward_sampling :: Tuple{Int64, Dict}
+│     GFlowNet.compute_trajectory_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Any, TrainingConfig}
+│     GFlowNet.train_step! :: Tuple{GFlowNetModel, Vector{Trajectory}, TrainingConfig}
+│     GFlowNet._objective_component_requirements :: Tuple{TrainingObjective}
+│     GFlowNet.get_root_state :: Tuple{Any}
+│     GFlowNet.cyclic_trajectory_balance_loss :: Tuple{Any, Any}
+│     GFlowNet.sample_action_multi_start :: Tuple{MultiStartGFlowNetModel, AbstractState, Vector{<:AbstractAction}}
+│     GFlowNet.compute_recursive_flow_memoized :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet._mogfn_backward_probability :: Tuple{GFlowNetModel, Any, Any, AbstractVector, Any}
+│     GFlowNet.generate_metrics_html :: Tuple{Dict{String, Any}}
+│     GFlowNet.sample_cyclic_trajectory :: Union{Tuple{Any}, Tuple{Any, Any}}
+│     GFlowNet.time_execution :: Tuple{Function}
+│     GFlowNet.optimizer_learning_rate :: Tuple{GFlowNetModel}
+│     GFlowNet.reset! :: Tuple{GFlowNetLogger}
+│     GFlowNet.TrajectoryBatch
+│     GFlowNet.create_experiment_actions :: Tuple{Int64}
+│     GFlowNet.backward_probability_union :: Tuple{MultiStartGFlowNetModel, Any, Any, Any}
+│     GFlowNet.precompile_objectives :: Tuple{}
+│     GFlowNet.get_applicable_actions_for_state :: Tuple{Any, Any}
+│     GFlowNet.DomainInterface
+│     GFlowNet.train_step_multi_start! :: Tuple{MultiStartGFlowNetModel, Vector{Tuple{Trajectory, Int64}}, TrainingConfig}
+│     GFlowNet.check_balance_condition_compatibility :: Tuple{GFlowNetModel, BalanceCondition}
+│     GFlowNet.generate_html_template :: Tuple{}
+│     GFlowNet.compute_mogfn_entropy_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, AbstractVector, Any}
+│     GFlowNet.union_parent_set :: Tuple{MultiStartGFlowNetModel, Any}
+│     GFlowNet._compute_sub_trajectory_loss_legacy :: Tuple{GFlowNetModel, Vector{<:AbstractState}, Trajectory, Int64}
+│     GFlowNet.check_root_initial_state :: Tuple{GFlowNetModel}
+│     GFlowNet.continuous_action_log_prob :: Tuple{GaussianPolicy, ContinuousState, Any, Any, Any}
+│     GFlowNet.molecule_limits :: Tuple{}
+│     GFlowNet.train_step_weighted! :: Tuple{GFlowNetModel, Vector{Trajectory}, Vector{Float64}, TrainingConfig}
+│     GFlowNet.compute_backward_policy_entropy_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Any}
+│     GFlowNet.logsumexp_stb :: Tuple{AbstractVector}
+│     GFlowNet.direct_flow_loss_batch :: Tuple{GFlowNetModel, Vector{Trajectory}}
+│     GFlowNet.is_cyclic_util :: Tuple{Matrix{Bool}, Int64, AbstractVector{Bool}, AbstractVector{Bool}}
+│     GFlowNet.create_grid_visualization :: Tuple{Vector{<:Trajectory}, Dict{Tuple{Int64, Int64}, Float64}, Int64}
+│     GFlowNet.create_training_progress_plot :: Tuple{Dict}
+│     GFlowNet.set_learning_rate! :: Tuple{GFlowNetModel, Real}
+│     GFlowNet._mogfn_sample_gamma :: Tuple{Float64}
+│     GFlowNet._migrate_params :: Tuple{ComponentArrays.ComponentArray, Symbol, Int64, Int64, Int64}
+│     GFlowNet._arithmetic_mean_trajectory_balance_loss :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.compute_single_trajectory_loss :: Tuple{GFlowNetModel, Trajectory, Any}
+│     GFlowNet._compute_sub_trajectory_loss_differentiable :: Tuple{GFlowNetModel, Vector{<:AbstractState}, Trajectory, Int64, Any}
+│     GFlowNet.compute_mogfn_single_trajectory_loss :: Tuple{GFlowNetModel, Trajectory, Vector{Float64}, AbstractVector, Any}
+│     GFlowNet.get_objective_requirements :: Tuple{TrainingObjective}
+│     GFlowNet._scale_gradients! :: Tuple{Any, Float64}
+│ 
+│ These are docstrings in the checked modules (configured with the modules keyword)
+│ that are not included in canonical @docs or @autodocs blocks.
+└ @ Documenter ~/.julia/packages/Documenter/eCrmY/src/utilities/utilities.jl:49
+[ Info: Populate: populating indices.
+[ Info: RenderDocument: rendering document.
+[ Info: HTMLWriter: rendering HTML pages.
+┌ Warning: overwriting '../docbuild/assets/themeswap.js'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/warner.js'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/documenter-light.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/documenter-dark.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/catppuccin-latte.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/catppuccin-frappe.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/catppuccin-macchiato.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/catppuccin-mocha.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: Generated HTML over size_threshold_warn limit: api/policies.md
+│     Generated file size: 108.05 (KiB)
+│     size_threshold_warn: 100.0 (KiB)
+│     size_threshold:      200.0 (KiB)
+│     HTML file:           api/policies.html
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:2067
+┌ Warning: Generated search index over size_threshold_warn limit:
+│     Generated file size: 611.44 (KiB)
+│     search_size_threshold_warn: 500.0 (KiB)
+│     Search index file:   ../docbuild/search_index.js
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:973
+[ Info: Automatic `version="1.0.0"` for inventory from ../Project.toml
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/docs

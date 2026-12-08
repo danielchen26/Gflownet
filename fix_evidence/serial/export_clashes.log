@@ -1,0 +1,4 @@
+packages loaded with `using` somewhere in test/: ["BenchmarkTools", "ComponentArrays", "Dates", "GFlowNet", "LinearAlgebra", "Logging", "Lux", "NNlib", "Optimisers", "Plots", "Printf", "Random", "Statistics", "Test", "Zygote"]
+could not load BenchmarkTools: ArgumentError: Package BenchmarkTools not found in current path.
+- Run `import Pkg; Pkg.add("BenchmarkTools")` to instal
+DONE

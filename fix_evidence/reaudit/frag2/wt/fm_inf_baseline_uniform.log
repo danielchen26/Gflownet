@@ -1,0 +1,11 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/GFlowNet.jl
+reward: the domain's (0.1 per completed molecule)
+  FM, flow network: loss = 0.0
+      gradient: nothing
+      train_step! returns Inf
+  FM, recursive flow: loss = 0.0
+      gradient: nothing
+      train_step! returns Inf
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline`
+END

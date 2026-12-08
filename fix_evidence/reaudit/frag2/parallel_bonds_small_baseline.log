@@ -1,0 +1,25 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/GFlowNet.jl
+lattice_size 2, max_bonds 1, max_atoms 3: 26 actions, 197 states (98 terminal), 486 edges, of which 266 repeat the child of another action of the same state; states by number of DISTINCT parents: 0 -> 1; 1 -> 172; 2 -> 24;  target classes 16; sum R = 9.8
+  backward_parent_states disagrees with the search on 196 states
+  target mass per class (C, O, bonds): 0,1,0=0.010,2,0=0.010,2,1=0.0310,3,0=0.010,3,1=0.0921,0,0=0.011,1,0=0.021,1,1=0.0611,2,0=0.0311,2,1=0.2762,0,0=0.012,0,1=0.0312,1,0=0.0312,1,1=0.2763,0,0=0.013,0,1=0.092
+  TB, uniform P_B       : after 200 iterations: TV(exact law, uniform) = 0.1698   43.4 s
+  TB, uniform P_B       : TV(exact law, uniform) = 0.1684   finite losses 400/400, mean of the last 100 0.0036, 51.2 s
+      law   0,1,0=0.00,2,0=0.0020,2,1=0.0040,3,0=0.0090,3,1=0.111,0,0=0.01,1,0=0.0021,1,1=0.0071,2,0=0.031,2,1=0.3382,0,0=0.0012,0,1=0.0042,1,0=0.0292,1,1=0.3423,0,0=0.0093,0,1=0.114
+  TB, learned P_B       : after 200 iterations: TV(exact law, uniform) = 0.1698   14.6 s
+  TB, learned P_B       : TV(exact law, uniform) = 0.1684   finite losses 400/400, mean of the last 100 0.0036, 23.4 s
+      law   0,1,0=0.00,2,0=0.0020,2,1=0.0040,3,0=0.0090,3,1=0.111,0,0=0.01,1,0=0.0021,1,1=0.0071,2,0=0.031,2,1=0.3382,0,0=0.0012,0,1=0.0042,1,0=0.0292,1,1=0.3423,0,0=0.0093,0,1=0.114
+  DB, flow network      : after 200 iterations: TV(exact law, uniform) = 0.0531   57.3 s
+  DB, flow network      : TV(exact law, uniform) = 0.0507   finite losses 400/400, mean of the last 100 0.0001, 87.2 s
+      law   0,1,0=0.0080,2,0=0.0090,2,1=0.0240,3,0=0.0080,3,1=0.0991,0,0=0.0081,1,0=0.0171,1,1=0.051,2,0=0.0251,2,1=0.2932,0,0=0.0092,0,1=0.0242,1,0=0.0252,1,1=0.2963,0,0=0.0083,0,1=0.097
+  DB, recursive flow    : after 200 iterations: TV(exact law, uniform) = 0.156   23.8 s
+  DB, recursive flow    : TV(exact law, uniform) = 0.194   finite losses 400/400, mean of the last 100 2.5791, 46.5 s
+      law   0,1,0=0.0030,2,0=0.0040,2,1=0.0490,3,0=0.0010,3,1=0.0561,0,0=0.0041,1,0=0.0121,1,1=0.1281,2,0=0.0051,2,1=0.2172,0,0=0.0062,0,1=0.0832,1,0=0.0062,1,1=0.2913,0,0=0.0023,0,1=0.132
+  FM, flow network      : after 200 iterations: TV(exact law, uniform) = 0.1837   3.6 s
+  FM, flow network      : TV(exact law, uniform) = 0.1837   finite losses 0/400, mean of the last 100 Inf, 4.1 s
+      law   0,1,0=0.0070,2,0=0.0020,2,1=0.00,3,0=0.0010,3,1=0.1021,0,0=0.0281,1,0=0.0131,1,1=0.0021,2,0=0.0081,2,1=0.3772,0,0=0.0142,0,1=0.0022,1,0=0.0272,1,1=0.3243,0,0=0.0123,0,1=0.082
+  FM, recursive flow    : after 200 iterations: TV(exact law, uniform) = 0.1837   0.9 s
+  FM, recursive flow    : TV(exact law, uniform) = 0.1837   finite losses 0/400, mean of the last 100 Inf, 1.4 s
+      law   0,1,0=0.0070,2,0=0.0020,2,1=0.00,3,0=0.0010,3,1=0.1021,0,0=0.0281,1,0=0.0131,1,1=0.0021,2,0=0.0081,2,1=0.3772,0,0=0.0142,0,1=0.0022,1,0=0.0272,1,1=0.3243,0,0=0.0123,0,1=0.082
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline`
+DONE

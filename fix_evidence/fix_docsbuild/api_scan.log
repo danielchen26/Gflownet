@@ -1,0 +1,527 @@
+modules scanned: 2; distinct names: 929
+markdown files scanned: 86
+
+== 1. SCREAMING_CASE names no module defines (337 lines)
+  docs/src/api/flow_computation.md:9  $$F(s) = \sum_{s'} P_F(s'|s) \cdot F(s')$$
+  docs/src/api/flow_computation.md:62  Computes flow along an edge: F(s→s') = P_F(s'|s) * F(s).
+  docs/src/api/flow_computation.md:122  - `transition_probs`: P_F(s'|s) for each next state
+  docs/src/api/flow_computation.md:132  F(s) = Σ_{s'} P_F(s'|s) * F(s')
+  docs/src/api/flow_computation.md:187  1. **Flow Conservation**: Well-trained models satisfy F(s) = Σ P_F(s'|s) * F(s')
+  docs/src/api/training.md:27  $$\mathcal{L}_{\text{DB}}(s, s') = \left( \log \frac{F(s')}{F(s)} - \log \frac{P_F(s'|s)}{P_B(s|s')} \right)^2$$
+  docs/src/api/training.md:27  $$\mathcal{L}_{\text{DB}}(s, s') = \left( \log \frac{F(s')}{F(s)} - \log \frac{P_F(s'|s)}{P_B(s|s')} \right)^2$$
+  docs/src/api/training.md:35  $$\mathcal{L}_{\text{TB}}(\tau) = \left( \log R(s_T) - \log F(s_0) - \sum_{t=0}^{T-1} \log P_F(s_{t+1}|s_t) \right)^2$$
+  docs/src/applications/grid_world.md:28  $$F(s) = \sum_{s' \in \text{Parents}(s)} F(s') \cdot P_F(s | s')$$
+  docs/src/applications/grid_world.md:30  where $P_F(s | s')$ is the forward transition probability from state $s'$ to state $s$.
+  docs/src/applications/grid_world.md:36  $$\prod_{t=0}^{T-1} P_F(s_{t+1} | s_t) \propto R(s_T)$$
+  docs/src/applications/grid_world.md:40  $$\mathcal{L}_{\text{TB}} = \left( \sum_{t=0}^{T-1} \log P_F(s_{t+1} | s_t) - \log R(s_T) + \log Z \right)^2$$
+  docs/src/applications/grid_world.md:65  pos_idx = (state.x - 1) * GRID_SIZE + state.y
+  docs/src/applications/grid_world.md:66  grid_size_sq = GRID_SIZE * GRID_SIZE
+  docs/src/applications/grid_world.md:66  grid_size_sq = GRID_SIZE * GRID_SIZE
+  docs/src/applications/grid_world.md:82  const REWARD_POSITIONS = [(5, 5) => 10.0, (3, 4) => 5.0, (2, 2) => 2.0]
+  docs/src/applications/grid_world.md:90  for ((x, y), r) in REWARD_POSITIONS
+  docs/src/guide/LEARNABLE_ESTIMATION_SUMMARY.md:43  $$Z \cdot P_F(\tau) = R(s_T) \cdot P_B(\tau)$$
+  docs/src/guide/LEARNABLE_ESTIMATION_SUMMARY.md:43  $$Z \cdot P_F(\tau) = R(s_T) \cdot P_B(\tau)$$
+  docs/src/guide/LEARNABLE_ESTIMATION_SUMMARY.md:80  The `log_P_B` term is not optional. Dropping it sets $P_B \equiv 1$ unnormalised, which is
+  docs/src/guide/LEARNABLE_ESTIMATION_SUMMARY.md:83  uniform-over-parents, $P_B = 1/|\text{parents}|$.
+  docs/src/guide/core_concepts.md:109  $$Z \cdot P_F(\tau) = R(s_\tau)$$
+  docs/src/guide/examples.md:263  push!(LOAD_PATH, joinpath(@__DIR__, "../.."))
+  docs/src/guide/getting_started.md:84  objective=GFlowNet.GENERAL_TRAJECTORY_BALANCE
+  docs/src/guide/learnable_partition_function.md:60  $$Z \cdot P_F(\tau) = R(s_T) \cdot P_B(\tau)$$
+  docs/src/guide/learnable_partition_function.md:60  $$Z \cdot P_F(\tau) = R(s_T) \cdot P_B(\tau)$$
+  docs/src/guide/learnable_partition_function.md:64  - $P_F(\tau)$ is the forward probability of trajectory $\tau$
+  docs/src/guide/learnable_partition_function.md:66  - $P_B(\tau)$ is the backward probability, which must be a normalised distribution over each state's parents
+  docs/src/guide/learnable_partition_function.md:84  `src/training/losses.jl` then uses uniform-over-parents, $P_B = 1/|\text{parents}|$.
+  docs/src/guide/learnable_partition_function.md:85  Omitting it sets $P_B \equiv 1$ unnormalised, valid only when every state has one parent.
+  docs/src/guide/mathematical_background.md:11  We designate a special initial state $s_0$ and a set of terminal states $S_T$.
+  docs/src/guide/mathematical_background.md:25  GFlowNets are designed to sample from a distribution defined by a reward function $R: S_T \rightarrow \mathbb{R}^+$. The terminal flow at each termina
+  docs/src/guide/mathematical_background.md:33  $$P_F(s' | s) = \frac{F(s, s')}{F(s)}$$
+  docs/src/guide/mathematical_background.md:41  $$P_B(s | s') = \frac{F(s, s')}{F(s')}$$
+  docs/src/guide/mathematical_background.md:51  - $Z = \sum_{s_T \in S_T} R(s_T)$ is the normalization constant
+  docs/src/guide/training_objectives.md:21  - **Simplified Trajectory Balance**: Uses the form without backward probabilities `P_B(τ)`
+  docs/src/guide/training_objectives.md:39  - $F(s) = \sum_{s'} P_F(s'|s) \cdot F(s')$ for non-terminal states
+  docs/src/guide/training_objectives.md:53  transition_prob = P_F(next_state|state)
+  docs/src/guide/training_objectives.md:98  $$F(s) \cdot P_F(s' | s) = F(s') \cdot P_B(s | s')$$
+  docs/src/guide/training_objectives.md:98  $$F(s) \cdot P_F(s' | s) = F(s') \cdot P_B(s | s')$$
+  docs/src/guide/training_objectives.md:102  - $P_F(s' | s)$ is the forward policy probability of transitioning from $s$ to $s'$
+  docs/src/guide/training_objectives.md:103  - $P_B(s | s')$ is the backward policy probability of transitioning from $s'$ to $s$
+  docs/src/guide/training_objectives.md:107  $$\mathcal{L}_{DB}(F) = \sum_{(s, s') \in \mathcal{A}} \left( \log F(s) + \log P_F(s' | s) - \log F(s') - \log P_B(s | s') \right)^2$$
+  docs/src/guide/training_objectives.md:107  $$\mathcal{L}_{DB}(F) = \sum_{(s, s') \in \mathcal{A}} \left( \log F(s) + \log P_F(s' | s) - \log F(s') - \log P_B(s | s') \right)^2$$
+  docs/src/guide/training_objectives.md:140  $$Z \cdot P_F(\tau) = R(s_{|\tau|-1}) \cdot P_B(\tau)$$
+  docs/src/guide/training_objectives.md:140  $$Z \cdot P_F(\tau) = R(s_{|\tau|-1}) \cdot P_B(\tau)$$
+  docs/src/guide/training_objectives.md:143  For problems with **deterministic backward paths** (where each state has exactly one parent), $P_B(\tau) = 1$, simplifying to:
+  docs/src/guide/training_objectives.md:145  $$Z \cdot P_F(\tau) = R(s_{|\tau|-1})$$
+  docs/src/guide/training_objectives.md:150  - $P_F(\tau) = \prod_{t=0}^{|\tau|-1} P_F(s_{t+1} | s_t)$ is the product of forward transition probabilities
+  docs/src/guide/training_objectives.md:150  - $P_F(\tau) = \prod_{t=0}^{|\tau|-1} P_F(s_{t+1} | s_t)$ is the product of forward transition probabilities
+  docs/src/guide/training_objectives.md:155  $$\mathcal{L}_{TB}(F) = \mathbb{E}_{\tau \sim \rho(\tau)} \left[ \left( \log Z + \sum_{t=0}^{|\tau|-1} \log P_F(s_{t+1} | s_t) - \log R(s_{|\tau|-1}) 
+  docs/src/guide/training_objectives.md:205  The simplified Trajectory Balance (without $P_B(\tau)$) is appropriate when:
+  docs/src/guide/training_objectives.md:281  For new domains with more complex state relationships, consider whether the simplified TB form is appropriate, or if the general form (with $P_B(\tau)
+  docs/src/guide/visualization/README.md:227  ENV["JULIA_DEBUG"] = "GFlowNet"
+  docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:57  - `CURRENT_SESSION` - Singleton training session
+  docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:58  - `TRAINING_TASK` - Async task for non-blocking training
+  docs/src/internals/architecture/architecture.md:24  - `ForwardPolicy`: P_F(a|s) - action selection
+  docs/src/internals/architecture/architecture.md:25  - `BackwardPolicy`: P_B(s|s') - fully implemented with joint state representation
+  docs/src/internals/architecture/architecture.md:56  - Loss: (log Z + log P_F(τ) - log R(s_T))²
+  docs/src/internals/architecture/architecture.md:61  - Loss: (log P_F(s→s') + log F(s) - log P_B(s'→s) - log F(s'))²
+  docs/src/internals/architecture/architecture.md:61  - Loss: (log P_F(s→s') + log F(s) - log P_B(s'→s) - log F(s'))²
+  docs/src/internals/architecture/architecture.md:62  - Uses joint state representation for P_B(s|s')
+  docs/src/internals/architecture/architecture.md:65  - Recursive flow: F(s) = Σ P_F(s'|s) F(s')
+  docs/src/internals/architecture/architecture.md:67  - Edge flows: F(s→s') = P_F(s'|s) F(s)
+  docs/src/internals/architecture/architecture.md:116  - Uses joint state representation: P_B(s|s') = σ(NN([features(s), features(s')]))
+  docs/src/internals/architecture/architecture.md:164  F(s) = Σ_{s'} P_F(s'|s) * F(s')  # Non-terminal states
+  docs/src/internals/architecture/architecture.md:179  - `F(s→s') = P_F(s'|s) * F(s)`
+  docs/src/internals/architecture/web_visualization_architecture.md:419  ENV["GFLOWNET_DEBUG"] = "true"
+  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:588  const DOMAIN_CACHE = LRU{StateType, ComputationResult}(maxsize=1000)
+  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:591  get!(DOMAIN_CACHE, state) do
+  docs/src/internals/implementation_notes/detailed_balance_implementation.md:12  - Outputs probability P_B(s|s') using sigmoid activation
+  docs/src/internals/implementation_notes/detailed_balance_implementation.md:18  - Implements the mathematical equation: P_F(s→s') F(s) = P_B(s'→s) F(s')
+  docs/src/internals/implementation_notes/detailed_balance_implementation.md:18  - Implements the mathematical equation: P_F(s→s') F(s) = P_B(s'→s) F(s')
+  docs/src/internals/implementation_notes/detailed_balance_implementation.md:71  P_F(s→s') × F(s) = P_B(s'→s) × F(s')
+  docs/src/internals/implementation_notes/detailed_balance_implementation.md:71  P_F(s→s') × F(s) = P_B(s'→s) × F(s')
+  docs/src/internals/implementation_notes/detailed_balance_implementation.md:75  - P_F(s→s'): Forward transition probability
+  docs/src/internals/implementation_notes/detailed_balance_implementation.md:76  - P_B(s'→s): Backward transition probability
+  docs/src/internals/implementation_notes/epsilon_exploration.md:19  3. **TB Loss Limitation**: TB loss `(log Z + log P_F(τ) - log R(s_T))²` can converge even when sampling is biased, because it optimizes only for visit
+  docs/src/internals/implementation_notes/epsilon_exploration.md:26  P(a|s) = (1 - ε) × P_F(a|s) + ε × Uniform(applicable_actions)
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:8  1. The policy $P_F(a|s)$ for action selection
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:26  - $Z(s_0)$ depends on the forward policy $P_F$
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:27  - As $P_F$ changes during training, the true $Z(s_0)$ changes
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:39  - $Z$ is defined as sum over all paths: $Z = \sum_\tau P_F(\tau)R(s_T)$
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:48  \sum_{s'} P_F(s'|s) F(s') & \text{otherwise}
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:57  3. **Gradient Flow**: Changes in $P_F$ automatically update $F$ (and thus $Z$)
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:64  $$P(\tau) = P(s_0^i) \times P_F(\tau|s_0^i) = \frac{Z(s_0^i)}{Z_{total}} \times P_F(\tau|s_0^i)$$
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:64  $$P(\tau) = P(s_0^i) \times P_F(\tau|s_0^i) = \frac{Z(s_0^i)}{Z_{total}} \times P_F(\tau|s_0^i)$$
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:73  $$L = E_{s_0 \sim P(s_0)} E_{\tau \sim P_F(\cdot|s_0)} \left[\left(\log P(s_0) + \log P_F(\tau|s_0) - \log R(s_T)\right)^2\right]$$
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:73  $$L = E_{s_0 \sim P(s_0)} E_{\tau \sim P_F(\cdot|s_0)} \left[\left(\log P(s_0) + \log P_F(\tau|s_0) - \log R(s_T)\right)^2\right]$$
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:87  function update!(s, P_F, next_states)
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:90  F_s += P_F(s'|s) * get_flow(s')
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:105  function loss(s, P_F, next_states)
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:107  target = ∑ P_F(s'|s) * network(s')  # Bootstrap
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:151  model_A = create_gflownet(StateA, ...)  # Z_A = 1
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:152  model_B = create_gflownet(StateB, ...)  # Z_B = 1
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:172  1. **$Z$ Depends on Policy**: $Z(s_0) = \sum_\tau P_F(\tau|s_0)R(s_T)$ changes as $P_F$ trains
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:172  1. **$Z$ Depends on Policy**: $Z(s_0) = \sum_\tau P_F(\tau|s_0)R(s_T)$ changes as $P_F$ trains
+  docs/src/internals/implementation_notes/flow_functions_multistart.md:183  3. **For Theory**: Develop better algorithms for joint $P(s_0)$, $P_F$ learning
+  docs/src/internals/implementation_notes/flow_matching_implementation.md:13  L_FM(s) = (Z(s) - F(s))²
+  docs/src/internals/implementation_notes/flow_matching_implementation.md:20  - F(s) = Σ_{s'} P_F(s'|s) * F(s') for non-terminal states
+  docs/src/internals/implementation_notes/flow_matching_implementation.md:33  expected_flow = Σ P_F(s'|s) * F(s')
+  docs/src/internals/implementation_notes/multi_start_gflownets.md:16  - Trajectory probability: P(τ | s₀ⁱ) = ∏ P_F(aₜ|sₜ)
+  docs/src/internals/implementation_notes/multi_start_gflownets.md:64  L_TB(τ) = (log Z(s₀ⁱ) + Σ log P_F - log R(s_T))²
+  docs/src/internals/implementation_notes/multi_start_gflownets.md:64  L_TB(τ) = (log Z(s₀ⁱ) + Σ log P_F - log R(s_T))²
+  docs/src/manual/backward_policy.md:42  2. Outputs P_B(source|target) directly
+  docs/src/manual/backward_policy.md:52  P_B(source|target) = sigmoid(network(input_features))
+  docs/src/manual/backward_policy.md:104  $$\log Z(s_0) + \sum \log P_F(s_{i+1}|s_i) - \log R(s_T) - \sum \log P_B(s_i|s_{i+1}) = 0$$
+  docs/src/manual/backward_policy.md:104  $$\log Z(s_0) + \sum \log P_F(s_{i+1}|s_i) - \log R(s_T) - \sum \log P_B(s_i|s_{i+1}) = 0$$
+  docs/src/manual/backward_policy.md:181  # Loss: (log P_F(τ) - log R(s_T))²
+  docs/src/manual/backward_policy.md:192  # Loss: (log P_F(τ) - log R(s_T) - log P_B(τ))²
+  docs/src/manual/backward_policy.md:192  # Loss: (log P_F(τ) - log R(s_T) - log P_B(τ))²
+  docs/src/manual/backward_policy.md:206  println("P_F($s2|$s1) = $p_forward")
+  docs/src/manual/backward_policy.md:210  println("P_B($s1|$s2) = $p_backward")
+  docs/src/manual/backward_policy.md:247  2. No explicit normalization guarantee for P_B
+  docs/src/manual/developer_guide.md:288  const FEATURE_CACHE = Dict{MyDomainState, Vector{Float32}}()
+  docs/src/manual/developer_guide.md:291  if haskey(FEATURE_CACHE, state)
+  docs/src/manual/developer_guide.md:292  return FEATURE_CACHE[state]
+  docs/src/manual/developer_guide.md:296  FEATURE_CACHE[state] = features
+  docs/src/manual/objectives.md:29  $$L = (\log Z + \log P_F(\tau) - \log R(s_T) - \log P_B(\tau))^2$$
+  docs/src/manual/objectives.md:29  $$L = (\log Z + \log P_F(\tau) - \log R(s_T) - \log P_B(\tau))^2$$
+  docs/src/manual/objectives.md:31  With a learned backward policy each $P_B$ comes from it. Without one, $P_B$ is uniform
+  docs/src/manual/objectives.md:31  With a learned backward policy each $P_B$ comes from it. Without one, $P_B$ is uniform
+  docs/src/manual/objectives.md:52  objective = GENERAL_TRAJECTORY_BALANCE  # Currently not available
+  docs/src/manual/objectives.md:105  objective = HIERARCHICAL_SUB_TB
+  docs/src/manual/objectives.md:130  objective = HIERARCHICAL_SUB_TB,
+  docs/src/manual/objectives.md:141  objective = ADAPTIVE_SUB_TB
+  docs/src/manual/objectives.md:166  objective = ADAPTIVE_SUB_TB,
+  docs/src/manual/objectives.md:177  objective = FLOW_CONSISTENCY
+  docs/src/manual/objectives.md:178  flow_mode = EDGE_LEVEL  # or STATE_LEVEL or MIXED_LEVEL
+  docs/src/manual/objectives.md:178  flow_mode = EDGE_LEVEL  # or STATE_LEVEL or MIXED_LEVEL
+  docs/src/manual/objectives.md:178  flow_mode = EDGE_LEVEL  # or STATE_LEVEL or MIXED_LEVEL
+  docs/src/manual/objectives.md:190  $$F(s) \cdot P_F(s \to s') = F(s') \cdot P_B(s' \to s)$$
+  docs/src/manual/objectives.md:190  $$F(s) \cdot P_F(s \to s') = F(s') \cdot P_B(s' \to s)$$
+  docs/src/manual/objectives.md:196  - `EDGE_LEVEL`: Focus on individual transitions
+  docs/src/manual/objectives.md:197  - `STATE_LEVEL`: Focus on state conservation
+  docs/src/manual/objectives.md:198  - `MIXED_LEVEL`: Combine both constraints
+  docs/src/manual/objectives.md:216  - Yes → Use `HIERARCHICAL_SUB_TB`
+  docs/src/manual/objectives.md:220  - Yes → Use `ADAPTIVE_SUB_TB`
+  docs/src/manual/objectives.md:261  objective = HIERARCHICAL_SUB_TB,
+  docs/src/manual/training_system.md:91  include_backward = false  # Trajectory balance works without one: P_B is then uniform over a state's parents
+  docs/src/reference/architecture.md:31  - `policies.jl` - Forward policy (P_F), backward policy (P_B), and partition function (Z)
+  docs/src/reference/architecture.md:31  - `policies.jl` - Forward policy (P_F), backward policy (P_B), and partition function (Z)
+  docs/src/reference/architecture.md:200  - Enforces: `Z · P_F(τ) = R(s_T)`
+  docs/src/reference/architecture.md:204  - Enforces: `P_F(s'|s) · F(s) = P_B(s|s') · F(s')`
+  docs/src/reference/architecture.md:204  - Enforces: `P_F(s'|s) · F(s) = P_B(s|s') · F(s')`
+  docs/src/reference/core_concepts.md:39  - **Forward Policy (P_F)**: Probability of taking action a in state s
+  docs/src/reference/core_concepts.md:40  - **Backward Policy (P_B)**: Probability of transitioning from s' to s (optional)
+  docs/src/reference/core_concepts.md:55  **Objective**: `Z · ∏ P_F(s'|s) = R(s_T)`
+  docs/src/reference/core_concepts.md:69  **Objective**: `P_F(s'|s) · F(s) = P_B(s|s') · F(s')`
+  docs/src/reference/core_concepts.md:69  **Objective**: `P_F(s'|s) · F(s) = P_B(s|s') · F(s')`
+  docs/src/reference/core_concepts.md:190  P_F(s → s') · F(s) = P_B(s' → s) · F(s')
+  docs/src/reference/core_concepts.md:190  P_F(s → s') · F(s) = P_B(s' → s) · F(s')
+  docs/src/reference/core_concepts.md:198  Z = Σ_{s_T ∈ S_T} R(s_T)
+  docs/src/reference/core_concepts.md:223  **Forward Policy**: `P_F(s' | s, a)` - probability of reaching s' from s via action a
+  docs/src/reference/core_concepts.md:225  **Backward Policy**: `P_B(s | s')` - probability of coming from s given you're in s'
+  docs/src/reference/core_concepts.md:231  P_B(s|s') = softmax(backward_network(features))
+  docs/src/reference/core_concepts.md:276  loss = (log(Z) + Σ log P_F(a_i|s_i) - log R(s_T))²
+  docs/src/reference/core_concepts.md:283  loss = Σ_{(s,s')} (log P_F(s'|s) + log F(s) - log P_B(s|s') - log F(s'))²
+  docs/src/reference/core_concepts.md:283  loss = Σ_{(s,s')} (log P_F(s'|s) + log F(s) - log P_B(s|s') - log F(s'))²
+  docs/src/reference/project_structure.md:48  ├── policies.jl         # P_F, P_B, Z policy functions
+  docs/src/reference/project_structure.md:48  ├── policies.jl         # P_F, P_B, Z policy functions
+  docs/src/reference/project_structure.md:69  - Forward policy: P_F(a|s)
+  docs/src/reference/project_structure.md:70  - Backward policy: P_B(s|s')  (for DETAILED_BALANCE)
+  docs/src/theory/flow_consistency.md:11  $$F(s) = \sum_{s': s \to s'} P_F(s'|s) \cdot F(s')$$
+  docs/src/theory/flow_consistency.md:15  - $P_F(s'|s)$ is the forward transition probability
+  docs/src/theory/flow_consistency.md:22  $$F(s) = R(s) \text{ for } s \in S_T$$
+  docs/src/theory/flow_consistency.md:26  $$F(s_0) = Z = \sum_{\tau: s_0 \to s_T} P_F(\tau) \cdot R(s_T)$$
+  docs/src/theory/flow_consistency.md:32  $$F(s) \cdot P_F(s'|s) = F(s') \cdot P_B(s|s')$$
+  docs/src/theory/flow_consistency.md:32  $$F(s) \cdot P_F(s'|s) = F(s') \cdot P_B(s|s')$$
+  docs/src/theory/flow_consistency.md:38  $$F(s) = \sum_{s': s' \to s} F(s') \cdot P_F(s|s')$$
+  docs/src/theory/flow_consistency.md:44  $$Z \cdot P_F(\tau) = R(s_T) \cdot P_B(\tau)$$
+  docs/src/theory/flow_consistency.md:44  $$Z \cdot P_F(\tau) = R(s_T) \cdot P_B(\tau)$$
+  docs/src/theory/flow_consistency.md:106  - Samples from $P_F$ provide unbiased gradient estimates
+  docs/src/theory/partition_function.md:21  $$Z = \sum_{\tau: s_0 \to x} R(x) \, P_B(\tau \mid x)$$
+  docs/src/theory/partition_function.md:26  - $P_B(\tau \mid x)$ is the backward probability of $\tau$ given its endpoint, so $\sum_{\tau \to x} P_B(\tau \mid x) = 1$
+  docs/src/theory/partition_function.md:26  - $P_B(\tau \mid x)$ is the backward probability of $\tau$ given its endpoint, so $\sum_{\tau \to x} P_B(\tau \mid x) = 1$
+  docs/src/theory/partition_function.md:29  Weighting trajectories by $P_F(\tau)$ instead of $P_B(\tau \mid x)$ does not give $Z$. That substitution is what produced the discredited "$Z = 4R$" c
+  docs/src/theory/partition_function.md:29  Weighting trajectories by $P_F(\tau)$ instead of $P_B(\tau \mid x)$ does not give $Z$. That substitution is what produced the discredited "$Z = 4R$" c
+  docs/src/theory/partition_function.md:35  $$Z \cdot P_F(\tau) = R(s_T) \cdot P_B(\tau)$$
+  docs/src/theory/partition_function.md:35  $$Z \cdot P_F(\tau) = R(s_T) \cdot P_B(\tau)$$
+  docs/src/theory/partition_function.md:38  $$\log Z + \sum \log P_F(s_{i+1}|s_i) = \log R(s_T) + \sum \log P_B(s_i|s_{i+1})$$
+  docs/src/theory/partition_function.md:38  $$\log Z + \sum \log P_F(s_{i+1}|s_i) = \log R(s_T) + \sum \log P_B(s_i|s_{i+1})$$
+  docs/src/theory/partition_function.md:130  $$Z = F(s_0) = \sum_{s': s_0 \to s'} P_F(s'|s_0) \cdot F(s')$$
+  docs/src/theory/partition_function.md:135  \sum_{s': s \to s'} P_F(s'|s) \cdot F(s') & \text{otherwise}
+  docs/src/theory/partition_function.md:140  1. **$Z$ depends on the policy $P_F$**: When $P_F$ changes during training, $Z$ changes
+  docs/src/theory/partition_function.md:140  1. **$Z$ depends on the policy $P_F$**: When $P_F$ changes during training, $Z$ changes
+  docs/src/theory/partition_function.md:152  - Use detailed balance: $P_F(s'|s)F(s) = P_B(s|s')F(s')$
+  docs/src/theory/partition_function.md:152  - Use detailed balance: $P_F(s'|s)F(s) = P_B(s|s')F(s')$
+  docs/src/theory/partition_function.md:314  Earlier revisions recorded an anomaly and left it open: the code learned roughly $4R$ (22.0 at $R = 10$), and the text concluded that "the implementat
+  docs/src/theory/partition_function.md:314  Earlier revisions recorded an anomaly and left it open: the code learned roughly $4R$ (22.0 at $R = 10$), and the text concluded that "the implementat
+  docs/src/theory/partition_function.md:314  Earlier revisions recorded an anomaly and left it open: the code learned roughly $4R$ (22.0 at $R = 10$), and the text concluded that "the implementat
+  docs/src/theory/partition_function.md:322  The loss now falls back to uniform-over-parents, $P_B = 1/|\text{parents}|$, when no backward policy is present. Measured after the repair: 2×2 forwar
+  docs/src/theory/partition_function.md:322  The loss now falls back to uniform-over-parents, $P_B = 1/|\text{parents}|$, when no backward policy is present. Measured after the repair: 2×2 forwar
+  docs/src/theory/partition_function.md:322  The loss now falls back to uniform-over-parents, $P_B = 1/|\text{parents}|$, when no backward policy is present. Measured after the repair: 2×2 forwar
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:17  - `Pkg.test()` must pass with **no** Python, no conda env, no network, and no RDKit. RDKit-dependent assertions run only when `ENV["GFLOWNET_TEST_RDKI
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:186  julia --project=. -e 'push!(LOAD_PATH, joinpath(pwd(), "src")); include("src/utils/visualization/api/unified_server.jl"); println("server loaded, rout
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:545  Three different guard idioms are in use for the same condition (`isdefined(Main, :RDKitBridge)` at `test_diversity.jl:10`, `@isdefined(RDKitBridge)` a
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:553  - Produces: `RDKIT_AVAILABLE::Bool` and `EXPECTED_FRAGMENT_COUNT::Int` in the `MolecularFixture` module. Consumed by all six molecular test files.
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:553  - Produces: `RDKIT_AVAILABLE::Bool` and `EXPECTED_FRAGMENT_COUNT::Int` in the `MolecularFixture` module. Consumed by all six molecular test files.
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:573  export RDKIT_AVAILABLE, EXPECTED_FRAGMENT_COUNT, rdkit_reason
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:573  export RDKIT_AVAILABLE, EXPECTED_FRAGMENT_COUNT, rdkit_reason
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:582  const EXPECTED_FRAGMENT_COUNT = 50
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:598  const RDKIT_AVAILABLE = _state[1]
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:612  using .MolecularFixture: RDKIT_AVAILABLE, EXPECTED_FRAGMENT_COUNT, rdkit_reason
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:612  using .MolecularFixture: RDKIT_AVAILABLE, EXPECTED_FRAGMENT_COUNT, rdkit_reason
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:614  if RDKIT_AVAILABLE
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:625  In each of `test_diversity.jl`, `test_docking.jl`, `test_fragment_joining.jl`, `test_reward_function.jl`, `test_integration.jl`, `test_mogfn.jl`: dele
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:631  Delete that line; the file already includes `test_setup.jl`, which now exports `RDKIT_AVAILABLE`. Then change each guard site from `_rdkit_available` 
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:631  Delete that line; the file already includes `test_setup.jl`, which now exports `RDKIT_AVAILABLE`. Then change each guard site from `_rdkit_available` 
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:638  @test length(FRAGMENT_LIBRARY) == 50
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:644  @test length(FRAGMENT_LIBRARY) == EXPECTED_FRAGMENT_COUNT
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:644  @test length(FRAGMENT_LIBRARY) == EXPECTED_FRAGMENT_COUNT
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:647  In `test_integration.jl:15`, replace the hardcoded `51` with `EXPECTED_FRAGMENT_COUNT + 1` and add a trailing comment naming what the `+1` is (the ter
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1035  `src/applications/molecular_generation.jl:127` is already correct — it reads `const STATE_DIM = compute_state_dim()  # 1042`, deriving from the functi
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1038  - `src/utils/visualization/domains/reaction_molecular.jl:21` — `const REACTION_STATE_DIM = 1049  # 1024 FP + 17 rxn one-hot + 8 scalars`
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1061  Expected: `STATE_DIM` is already a `compute_state_dim()` call; `interface.jl` has `n_reactions = 17`, `state_dim = 1049`, `fp_dim = 1024` as three ind
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1074  @test STATE_DIM == compute_state_dim()
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1075  @test STATE_DIM > 0
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1111  defaults to it, and the server-side `REACTION_STATE_DIM` calls it, so changing
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1149  const REACTION_STATE_DIM = 1049  # 1024 FP + 17 rxn one-hot + 8 scalars
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1157  const REACTION_STATE_DIM = GFlowNet.reaction_state_dim()
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1170  grep -rn "create_reaction_gflownet\|REACTION_STATE_DIM" src/ test/ scripts/ experiments/ examples/
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1172  julia --project=. -e 'push!(LOAD_PATH, joinpath(pwd(), "src")); include("src/utils/visualization/api/unified_server.jl"); println("server OK")'
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1242  julia --project=. -e 'push!(LOAD_PATH, joinpath(pwd(), "src")); include("src/utils/visualization/api/unified_server.jl"); println("server OK")'
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1288  SERVER_PID=$!
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1292  kill $SERVER_PID
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1494  - **`CondaPkg.toml` is never copied.** Only `Project.toml`, `src/`, and `start_server.jl` are. PythonCall therefore resolves an empty conda env: no RD
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1524  push!(LOAD_PATH, joinpath(@__DIR__, "src"))
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1596  unified_server.jl:36, RDKIT_AVAILABLE stayed false and the whole merged
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1725  GFLOWNET_TEST_TDC: 'false'
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2052  GFLOWNET_TEST_TDC=true  julia --project=. -e 'using Pkg; Pkg.test()'   # downloads TDC oracles
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2104  grep -rn "RELEASE_NOTES" --include=*.md . | grep -v node_modules
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2110  grep -rn "RELEASE_NOTES" --include=*.md . | grep -v node_modules | wc -l
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2123  git commit -m "docs: add CHANGELOG and CONTRIBUTING, retire RELEASE_NOTES
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2129  GFLOWNET_TEST_TDC gates and the runtests.jl registration requirement."
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2356  4. **Frontend deployment.** `.dockerignore:1` asserts the frontend is "deployed separately on Vercel", but there is no `vercel.json`, no build script,
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2378  **Type consistency.** `RDKIT_AVAILABLE` and `EXPECTED_FRAGMENT_COUNT` are defined in `test/fixtures/molecular.jl` (Task 7 step 2) and consumed by name
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2378  **Type consistency.** `RDKIT_AVAILABLE` and `EXPECTED_FRAGMENT_COUNT` are defined in `test/fixtures/molecular.jl` (Task 7 step 2) and consumed by name
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2378  **Type consistency.** `RDKIT_AVAILABLE` and `EXPECTED_FRAGMENT_COUNT` are defined in `test/fixtures/molecular.jl` (Task 7 step 2) and consumed by name
+  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2382  **Corrections applied after verifying every cited line number against the tree.** Four claims from reconnaissance did not survive checking and were re
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:7  **Architecture:** Build the analytic oracle first, because every fix below is accepted or rejected by it. Then repair in dependency order: `P_B` must 
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:25  - `Σ_{parents} P_B` measured `1.1967 … 1.2922` on 4 multi-parent states (must be `1.0`); single-parent states give `P_B ∈ [0.51, 0.68]` (must be `1.0`
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:25  - `Σ_{parents} P_B` measured `1.1967 … 1.2922` on 4 multi-parent states (must be `1.0`); single-parent states give `P_B ∈ [0.51, 0.68]` (must be `1.0`
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:26  - `flow(model, s0) = 2.218362209547` equals `E_{P_F}[R]` to `0.000e+00`, versus `Z_true = 19.0`.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:38  | E1 | `P_B` becomes a **softmax over the enumerated parent set**, not a per-edge sigmoid | A GFlowNet requires `Σ_{s∈parents(s')} P_B(s|s') = 1`. Per
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:38  | E1 | `P_B` becomes a **softmax over the enumerated parent set**, not a per-edge sigmoid | A GFlowNet requires `Σ_{s∈parents(s')} P_B(s|s') = 1`. Per
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:51  - `test/theory/test_backward_normalization.jl` — asserts `Σ_parents P_B = 1`.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:55  - `src/core/policies.jl` — `P_B` becomes a parent-set softmax; `validate_backward_policy_normalization` fixed to actually compute the sum.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:57  - `src/training/losses.jl` — TB gains `Σ log P_B`; FM moves to log-space with gradients attached; DB un-detaches flow; SubTB gains the `F(x)=R(x)` bou
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:104  `terminal_law(model)` must enumerate every complete trajectory and accumulate `∏ P_F` into its terminal cell. Assert the returned probabilities sum to
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:128  The coded TB loss `(log Z + Σ log P_F − log R)²` is zeroed by the policy
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:129  `P_F(s→s') ∝ u(s')` where `u` is the per-path mass `u(s) = Σ_{paths to s} 1` weighted by downstream reward. Concretely, define `w(s) = R(s)` if termin
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:129  `P_F(s→s') ∝ u(s')` where `u` is the per-path mass `u(s) = Σ_{paths to s} 1` weighted by downstream reward. Concretely, define `w(s) = R(s)` if termin
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:129  `P_F(s→s') ∝ u(s')` where `u` is the per-path mass `u(s) = Σ_{paths to s} 1` weighted by downstream reward. Concretely, define `w(s) = R(s)` if termin
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:167  # This assertion is expected to HOLD now and to BREAK once P_B is added --
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:185  ### Task 3: Gradient-coverage and P_B-normalisation tests — both must FAIL now
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:225  - [ ] **Step 3: Write the P_B normalisation test**
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:227  For every state with ≥2 parents on a 3×3 grid, assert `Σ_{parents} P_B = 1` within `1e-6`; also assert single-parent states give `P_B = 1`.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:227  For every state with ≥2 parents on a 3×3 grid, assert `Σ_{parents} P_B = 1` within `1e-6`; also assert single-parent states give `P_B = 1`.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:234  git commit -m "test: add failing gradient-coverage, reward-sensitivity and P_B tests"
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:239  ## Phase B — Make `P_B` a probability distribution
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:241  ### Task 4: `P_B` becomes a softmax over the enumerated parent set
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:243  `src/core/policies.jl:485-514` returns `clamp(sigmoid(logit), 1e-8, 1-1e-8)` for one `(parent, child)` edge. Independent sigmoids cannot sum to 1 over
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:250  - Produces: `compute_backward_probability(policy, parent, child, params, states, all_actions) -> Float64` satisfying `Σ_{p ∈ parents(child)} P_B(p|chi
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:254  Run the Task 3 P_B test. Expected: FAIL with sums in `[1.1967, 1.2922]`.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:270  length(parents) == 1 && return 1.0        # unique parent: P_B must be exactly 1
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:283  This must stay Zygote-differentiable — no mutation, no `Zygote.@ignore` around the logits. Note `length(parents) == 1 -> 1.0` is not a shortcut, it is
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:291  Run the Task 3 P_B test. Expected: PASS, all multi-parent sums `1.0 ± 1e-6`, all single-parent `P_B = 1.0`.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:291  Run the Task 3 P_B test. Expected: PASS, all multi-parent sums `1.0 ± 1e-6`, all single-parent `P_B = 1.0`.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:298  git commit -m "fix: P_B is now a distribution over parents, not a per-edge sigmoid
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:309  ### Task 5: Add `Σ log P_B` to the TB loss — the oracle must turn GREEN
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:311  This is the root cause. `src/training/losses.jl:484-486` computes `(log_Z + Σ log P_F − log R)²`, omitting `− Σ log P_B`, which makes the optimum `p(x
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:311  This is the root cause. `src/training/losses.jl:484-486` computes `(log_Z + Σ log P_F − log R)²`, omitting `− Σ log P_B`, which makes the optimum `p(x
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:322  In `compute_single_trajectory_loss`, accumulate `log P_B` alongside `log P_F` over the same transitions and subtract it:
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:322  In `compute_single_trajectory_loss`, accumulate `log P_B` alongside `log P_F` over the same transitions and subtract it:
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:328  Where `log_backward_sum` sums `log P_B(s_{i-1} | s_i)` over the trajectory. When the model has no backward policy, `P_B ≡ 1` and the term is `0` — tha
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:328  Where `log_backward_sum` sums `log P_B(s_{i-1} | s_i)` over the trajectory. When the model has no backward policy, `P_B ≡ 1` and the term is `0` — tha
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:347  git commit -m "fix: add the missing sum log P_B term to the TB loss
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:372  At construction under `LEARNABLE_ESTIMATION`, `log_Z = 0.0` starts ~20 nats from where it must be. Initialise it from a short unrolled estimate: sampl
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:386  `compute_recursive_flow` (`src/core/flows.jl:143-192`) computes `F(s) = Σ_{s'} P_F(s'|s) F(s')`. Since `Σ P_F = 1` this is a convex combination, so `F
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:386  `compute_recursive_flow` (`src/core/flows.jl:143-192`) computes `F(s) = Σ_{s'} P_F(s'|s) F(s')`. Since `Σ P_F = 1` this is a convex combination, so `F
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:386  `compute_recursive_flow` (`src/core/flows.jl:143-192`) computes `F(s) = Σ_{s'} P_F(s'|s) F(s')`. Since `Σ P_F = 1` this is a convex combination, so `F
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:399  (b) the true `Z = Σ_x R(x)` requires dividing by path multiplicity, i.e. the `P_B`-weighted recursion `F(s) = Σ_{s'} F(s')·P_B(s|s')`.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:399  (b) the true `Z = Σ_x R(x)` requires dividing by path multiplicity, i.e. the `P_B`-weighted recursion `F(s) = Σ_{s'} F(s')·P_B(s|s')`.
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:430  - [ ] **Step 2** Apply `F(x) = R(x)` when the sub-trajectory endpoint is terminal, and add the missing `Σ log P_B` over the sub-trajectory now that Ta
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:430  - [ ] **Step 2** Apply `F(x) = R(x)` when the sub-trajectory endpoint is terminal, and add the missing `Σ log P_B` over the sub-trajectory now that Ta
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:461  **Coverage.** Every proven defect maps to a task: missing `Σ log P_B` → Task 5; `P_B` unnormalised → Task 4; `flow()` = `E[R]` → Task 7; DB flow detac
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:461  **Coverage.** Every proven defect maps to a task: missing `Σ log P_B` → Task 5; `P_B` unnormalised → Task 4; `flow()` = `E[R]` → Task 7; DB flow detac
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:463  **Ordering.** Task 4 strictly precedes Task 5 (a `Σ log P_B` term is only meaningful once `P_B` is a distribution). Task 5 precedes Task 7 (the correc
+  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:463  **Ordering.** Task 4 strictly precedes Task 5 (a `Σ log P_B` term is only meaningful once `P_B` is a distribution). Task 5 precedes Task 7 (the correc
+  examples/active_learning/DOCUMENTATION.md:101  selected = zeros(Float32, N_EXPERIMENTS)
+  examples/active_learning/DOCUMENTATION.md:106  Float32(length(state.experiments) / MAX_EXPERIMENTS),
+  examples/active_learning/DOCUMENTATION.md:118  return maximum(EXPERIMENT_VALUES[][state.experiments])
+  examples/causal_discovery/DOCUMENTATION.md:88  probability `P_B` uniform over a state's parents. With that choice a Trajectory Balance
+  examples/causal_discovery/DOCUMENTATION.md:131  return exp(bic(state.adjacency_matrix) - BIC_EMPTY[])
+  examples/causal_discovery/DOCUMENTATION.md:135  with `bic(adjacency) = N_SAMPLES * log(GFlowNet.reward(dag, DATA[]))`, the library's
+  examples/core_features/flow_matching/README.md:9  F(s) = Σ_{s'∈children(s)} P_F(s'|s) * F(s')
+  examples/core_features/flow_matching/README.md:14  L_FM(s) = (Z(s) - Σ_{s'} P_F(s'|s) * F(s'))²
+  examples/core_features/flow_matching/README.md:14  L_FM(s) = (Z(s) - Σ_{s'} P_F(s'|s) * F(s'))²
+  examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md:34  `log_backward_sum` accumulates log P_B per transition: the learned backward policy when
+  examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md:35  one is configured, otherwise uniform-over-parents, P_B = 1/|parents|.
+  examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md:46  L = E_τ[(log Z + log P_F(τ) - log P_B(τ) - log R(s_T))²]
+  examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md:46  L = E_τ[(log Z + log P_F(τ) - log P_B(τ) - log R(s_T))²]
+  examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md:51  - P_F(τ) is the forward trajectory probability
+  examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md:52  - P_B(τ) is the backward trajectory probability, normalised over each state's parents
+  examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md:55  Dropping the P_B term sets P_B ≡ 1 unnormalised, which is a distribution only when every
+  examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md:55  Dropping the P_B term sets P_B ≡ 1 unnormalised, which is a distribution only when every
+  examples/core_features/learnable_partition_function/README.md:41  (log Z + log P_F(τ) - log P_B(τ) - log R(s_T))² → 0
+  examples/core_features/learnable_partition_function/README.md:41  (log Z + log P_F(τ) - log P_B(τ) - log R(s_T))² → 0
+  examples/core_features/learnable_partition_function/README.md:46  - P_F(τ) is the forward trajectory probability
+  examples/core_features/learnable_partition_function/README.md:47  - P_B(τ) is the backward trajectory probability, normalised over each state's parents
+  examples/core_features/learnable_partition_function/README.md:50  The P_B term is required. Dropping it sets P_B ≡ 1 unnormalised, which is a distribution
+  examples/core_features/learnable_partition_function/README.md:50  The P_B term is required. Dropping it sets P_B ≡ 1 unnormalised, which is a distribution
+  examples/core_features/learnable_partition_function/README.md:52  `src/training/losses.jl` now uses uniform-over-parents, P_B = 1/|parents|, when no backward
+  examples/core_features/learnable_partition_function/README.md:79  trajectory balance requires of any fixed normalised P_B
+  examples/core_features/learnable_partition_function/README.md:135  3. **Z values change during training**: As the policy P_F changes, so do the Z values
+  examples/core_features/objective_comparison/README.md:10  - Loss: `(log Z + log P_F(τ) - log R(s_T))²`
+  examples/core_features/objective_comparison/README.md:15  - Loss: `(log P_F(s→s') + log F(s) - log P_B(s'→s) - log F(s'))²`
+  examples/core_features/objective_comparison/README.md:15  - Loss: `(log P_F(s→s') + log F(s) - log P_B(s'→s) - log F(s'))²`
+  examples/core_features/objective_comparison/README.md:66  Z · P_F(τ) = R(s_T)
+  examples/core_features/objective_comparison/README.md:72  P_F(s→s') · F(s) = P_B(s'→s) · F(s')
+  examples/core_features/objective_comparison/README.md:72  P_F(s→s') · F(s) = P_B(s'→s) · F(s')
+  examples/core_features/objective_comparison/README.md:76  - `P_F(s→s')`: Forward transition probability
+  examples/core_features/objective_comparison/README.md:77  - `P_B(s'→s)`: Backward transition probability
+  examples/core_features/objective_comparison/README.md:85  P_B(s|s') = σ(NN(features))
+  examples/feature_acquisition/archive/ARCHIVE_README.md:53  - **Advanced Objectives**: `ADAPTIVE_SUB_TB` for sparse critical decisions
+  examples/feature_acquisition/archive/ARCHIVE_README.md:66  objective = ADAPTIVE_SUB_TB,
+  examples/grid_world/README.md:101  gets cycles. The library does handle cyclic graphs: with no backward policy, P_B is
+  README.md:28  P_F(τ) ∝ R(s_terminal)
+  README.md:49  │   ├── policies.jl               # Policy functions (P_F, P_B, Z)
+  README.md:49  │   ├── policies.jl               # Policy functions (P_F, P_B, Z)
+  README.md:145  A3["policies.jl<br/>P_F, P_B, Z"]
+  README.md:145  A3["policies.jl<br/>P_F, P_B, Z"]
+  README.md:202  - **Policy Functions**: Forward policy P_F, backward policy P_B, flow estimator Z
+  README.md:202  - **Policy Functions**: Forward policy P_F, backward policy P_B, flow estimator Z
+  README.md:396  GFLOWNET_TEST_TDC=true   julia --project=. -e 'using Pkg; Pkg.test()'  # network
+  CONTRIBUTING.md:38  GFLOWNET_TEST_TDC=true   julia --project=. -e 'using Pkg; Pkg.test()'   # downloads oracles
+
+== 2. call names neither Base nor the package defines (330 lines)
+  _gflownet    docs/src/internals/architecture/design_decisions.md:234  docs/src/manual/migration.md:11  docs/src/reference/project_structure.md:154
+  _load_rdkit    docs/superpowers/plans/2026-08-25-repo-consolidation.md:584  docs/superpowers/plans/2026-08-25-repo-consolidation.md:595
+  action_to_string    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:47
+  add_causal_edge!    docs/src/api/directed_acyclic_graph.md:214
+  add_edge!    docs/src/api/directed_acyclic_graph.md:12  docs/src/api/directed_acyclic_graph.md:22  docs/src/api/directed_acyclic_graph.md:69  docs/src/api/directed_acyclic_graph.md:70  docs/src/api/directed_acyclic_graph.md:73  docs/src/api/directed_acyclic_graph.md:74  (+6)
+  add_node!    docs/src/api/directed_acyclic_graph.md:11
+  add_state!    docs/src/manual/migration.md:77
+  all_dags    examples/causal_discovery/DOCUMENTATION.md:142
+  analytic_optimum_terminal_law    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:141
+  analyze_domain_results    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:303  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:539
+  append!    docs/src/guide/examples.md:158  docs/src/guide/examples.md:161
+  apply_action_to_data    docs/src/manual/developer_guide.md:133
+  apply_optimizer!    docs/src/api/training.md:9  docs/src/api/training.md:108  docs/src/api/training.md:145  docs/src/manual/migration.md:39  examples/README.md:211
+  backward_policy_network    docs/src/reference/core_concepts.md:337
+  backward_transition_logits    docs/src/api/policies.md:32
+  backward_transition_prob    docs/src/api/flow_networks.md:20  docs/src/api/policies.md:33
+  batch_process_states    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:597
+  bic    examples/causal_discovery/DOCUMENTATION.md:135
+  cached_expensive_computation    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:590
+  calculate_domain_specific_reward    docs/src/manual/developer_guide.md:105
+  calculate_logp    docs/src/guide/examples.md:144
+  calculate_qed    docs/src/guide/examples.md:143
+  can_terminate    docs/src/manual/developer_guide.md:350
+  check_action_validity    docs/src/manual/developer_guide.md:125
+  check_constraints    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:323
+  check_domain_constraints    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:151
+  check_preconditions    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:324
+  children    examples/core_features/flow_matching/README.md:9
+  clamp    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:243
+  compute_backward_log_prob    docs/src/manual/backward_policy.md:119
+  compute_backward_probability    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:250
+  compute_detailed_balance_loss    docs/src/reference/project_structure.md:131
+  compute_distribution_data    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:45
+  compute_diversity    docs/src/manual/developer_guide.md:312
+  compute_domain_metrics    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:43
+  compute_domain_objective    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:347
+  compute_domain_reward    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:141
+  compute_efficiency    docs/src/manual/developer_guide.md:313
+  compute_features    docs/src/manual/developer_guide.md:295
+  compute_flow    docs/src/internals/implementation_notes/flow_functions_multistart.md:142
+  compute_flow_field    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:44
+  compute_flow_matching_loss    docs/src/reference/project_structure.md:132
+  compute_forward_log_prob    docs/src/manual/backward_policy.md:111
+  compute_gflownet_metrics    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:20
+  compute_gradient    docs/src/api/training.md:107
+  compute_loss_and_grad    docs/src/api/training.md:8  docs/src/api/training.md:142  docs/src/manual/migration.md:36  examples/README.md:210
+  compute_new_field1    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:159
+  compute_new_field2    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:160
+  compute_once    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:579
+  compute_quality    docs/src/manual/developer_guide.md:311
+  compute_state_dim    docs/superpowers/plans/2026-08-25-repo-consolidation.md:16  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1035  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1061  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1074  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2091  docs/superpowers/plans/2026-08-25-repo-consolidation.md:2382  (+1)
+  compute_velocity_from_policy    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:48
+  connect    docs/superpowers/plans/2026-08-25-repo-consolidation.md:1403
+  create_action_space    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:199
+  create_all_actions    docs/src/manual/developer_guide.md:193
+  create_and_use_policy    docs/src/api/policies.md:61
+  create_any_domain_gflownet    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:508
+  create_custom_backward_policy    docs/src/manual/backward_policy.md:221
+  create_custom_forward_policy    docs/src/manual/developer_guide.md:385
+  create_dag    docs/src/api/directed_acyclic_graph.md:7
+  create_domain_actions    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:511
+  create_domain_initial_state    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:510
+  create_grid_dag    docs/src/api/directed_acyclic_graph.md:102
+  create_grid_world_model    docs/src/guide/getting_started.md:48
+  create_grid_world_model_and_adapter    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:62
+  create_initial_data    docs/src/manual/developer_guide.md:189
+  create_initial_state    docs/src/api/policies.md:70  docs/src/guide/core_concepts.md:17  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:196
+  create_mlp    docs/src/manual/migration.md:81
+  create_model    docs/src/api/training.md:53
+  create_model_and_adapter    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:61  docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:298
+  create_my_domain_gflownet    docs/src/guide/examples.md:273  docs/src/manual/developer_guide.md:181  docs/src/manual/developer_guide.md:215  docs/src/manual/migration.md:218  docs/src/manual/migration.md:240  docs/src/manual/migration.md:345
+  create_policy_network    docs/src/api/policies.md:41
+  create_session    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:27  docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:258
+  create_small_grid_dag    docs/src/api/directed_acyclic_graph.md:36
+  create_test_actions    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:370
+  create_test_state    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:369
+  create_your_domain_gflownet    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:188  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:259  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:424  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:436  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:444  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:472  (+2)
+  create_your_domain_model_and_adapter    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:297
+  determine_if_terminal    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:332
+  determine_new_value    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:331
+  determine_terminal    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:580
+  dfs_has_cycle    docs/src/applications/causal_discovery.md:74  docs/src/applications/causal_discovery.md:81  docs/src/applications/causal_discovery.md:96
+  efficient_apply_action    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:577
+  embed_2d    docs/src/internals/architecture/web_visualization_architecture.md:332
+  encode_categorical    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:315
+  enumerate_states    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:72  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:72  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:72  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:72  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:72
+  error    docs/superpowers/plans/2026-08-25-repo-consolidation.md:427
+  estimate_partition_function    docs/src/guide/core_concepts.md:85  docs/src/guide/training_objectives.md:185  docs/src/guide/training_objectives.md:189  docs/src/manual/migration.md:43  docs/src/manual/migration.md:273
+  exact_Z    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:98  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:109  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:109  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:109  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:138
+  example_sampling    docs/src/api/flow_networks.md:54
+  exp    examples/causal_discovery/DOCUMENTATION.md:131
+  expensive_domain_computation    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:592
+  explore_dag!    docs/src/manual/migration.md:78
+  extract_feature_1    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:127  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:127
+  extract_features    docs/src/manual/developer_guide.md:372  docs/src/manual/developer_guide.md:376
+  f    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:69
+  filter    docs/src/manual/developer_guide.md:336
+  flow_estimator_network    docs/src/reference/core_concepts.md:344
+  forward_policy_network    docs/src/reference/core_concepts.md:330
+  forward_transition_logits    docs/src/api/policies.md:23
+  forward_transition_prob    docs/src/api/flow_networks.md:19  docs/src/api/policies.md:24  docs/src/api/policies.md:74  docs/src/guide/training_objectives.md:165
+  get_actions_to_states    docs/src/manual/migration.md:111
+  get_domain_config    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:41
+  get_edges    docs/src/api/directed_acyclic_graph.md:16
+  get_facility    docs/src/guide/examples.md:127
+  get_flow    docs/src/internals/implementation_notes/flow_functions_multistart.md:90
+  get_next_states_compat    docs/src/manual/migration.md:330
+  get_nodes    docs/src/api/directed_acyclic_graph.md:15
+  get_parent_states    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:258  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:268
+  get_renderer_name    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:42
+  get_valid_actions    examples/feature_acquisition/DOCUMENTATION.md:66  examples/feature_acquisition/README.md:81
+  gradient    docs/src/manual/migration.md:146
+  grid    examples/feature_acquisition/archive/development_files/fix_summary.md:19  examples/feature_acquisition/archive/development_files/fix_summary.md:43
+  has_edge    docs/src/api/directed_acyclic_graph.md:14
+  has_ingredients    docs/src/guide/examples.md:129
+  include    docs/src/internals/architecture/web_visualization_architecture.md:368  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1211  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1235  examples/core_features/visualization/DEMO_RESULTS.md:290
+  is_acyclic    docs/src/api/directed_acyclic_graph.md:20  docs/src/api/directed_acyclic_graph.md:205  docs/src/api/directed_acyclic_graph.md:222
+  is_terminal    docs/src/api/core_types.md:77  docs/src/reference/core_concepts.md:207  docs/src/reference/core_concepts.md:212
+  is_valid_causal_dag    docs/src/api/directed_acyclic_graph.md:203
+  layout    examples/feature_acquisition/archive/development_files/fix_summary.md:34
+  load_model    docs/src/manual/training_system.md:236
+  log    docs/src/theory/partition_function.md:189
+  loss    docs/src/internals/implementation_notes/flow_functions_multistart.md:105  docs/src/manual/migration.md:147
+  max    docs/src/reference/core_concepts.md:215
+  mean    docs/src/manual/training_system.md:116  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:372  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:372
+  model    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:45
+  monitor_z_callback    docs/src/guide/learnable_partition_function.md:125
+  n    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:16  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:16  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:52  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:166  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:181  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:350  (+2)
+  network    docs/src/internals/implementation_notes/flow_functions_multistart.md:106  docs/src/internals/implementation_notes/flow_functions_multistart.md:107
+  normalize_features    docs/src/guide/examples.md:164
+  normalize_value    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:314
+  open    docs/superpowers/plans/2026-08-25-repo-consolidation.md:1661  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1761
+  p    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:5  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:13  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:15  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:15  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:15  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:15  (+5)
+  parents    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:38
+  parents_of    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:76  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:76  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:100
+  parse_objective    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:26
+  partition_function    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:393
+  path_counts    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:85  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:163
+  path_ratio    docs/src/internals/implementation_notes/reward_shaping_results.md:131  docs/src/internals/implementation_notes/reward_shaping_results.md:132  docs/src/internals/implementation_notes/reward_shaping_results.md:133  docs/src/internals/implementation_notes/reward_shaping_results.md:134
+  paths    docs/src/internals/implementation_notes/reward_shaping_results.md:12  docs/src/internals/implementation_notes/reward_shaping_results.md:19
+  plot    docs/src/api/partition_function.md:200  docs/src/guide/learnable_partition_function.md:139  docs/src/guide/learnable_partition_function.md:261  docs/src/guide/learnable_partition_function.md:262  docs/src/guide/learnable_partition_function.md:263  docs/src/manual/training_system.md:162  (+2)
+  plot_inventory_levels    docs/src/guide/examples.md:234
+  plot_service_levels    docs/src/guide/examples.md:233
+  println    docs/src/api/training.md:74  docs/src/guide/examples.md:222  docs/src/guide/learnable_partition_function.md:256  docs/src/internals/development_guides/comprehensive_gflownet_rules.md:299  docs/superpowers/plans/2026-08-25-repo-consolidation.md:423  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1507  (+1)
+  push!    docs/src/manual/developer_guide.md:78  docs/src/manual/developer_guide.md:79
+  pyimport    docs/superpowers/plans/2026-08-25-repo-consolidation.md:1511  README.md:277  CONTRIBUTING.md:17
+  rdkit_reason    docs/superpowers/plans/2026-08-25-repo-consolidation.md:601  docs/superpowers/plans/2026-08-25-repo-consolidation.md:617
+  remove_edge!    docs/src/api/directed_acyclic_graph.md:13  docs/src/api/directed_acyclic_graph.md:23
+  sample    docs/src/internals/implementation_notes/flow_functions_multistart.md:125  docs/src/internals/implementation_notes/flow_functions_multistart.md:156  docs/src/internals/implementation_notes/flow_functions_multistart.md:158
+  sample_action    docs/src/api/flow_networks.md:25  docs/src/api/policies.md:25  docs/src/api/policies.md:71
+  sample_batch    docs/src/api/training.md:96
+  sample_categorical    docs/src/internals/implementation_notes/multi_start_gflownets.md:53
+  sample_initial    docs/src/internals/implementation_notes/flow_functions_multistart.md:122
+  sample_prev_state    docs/src/api/policies.md:34
+  sample_trajectory_from_state    docs/src/internals/implementation_notes/multi_start_gflownets.md:57
+  sample_trajectory_with_constraints    docs/src/manual/developer_guide.md:403
+  save_model    docs/src/manual/training_system.md:233
+  serialize_molecule_state    docs/src/internals/architecture/web_visualization_architecture.md:330
+  should_be_terminal    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:161
+  should_terminate    docs/src/manual/developer_guide.md:134
+  sigmoid    docs/src/manual/backward_policy.md:52  docs/src/manual/backward_policy.md:52  docs/src/manual/backward_policy.md:95
+  simple_partition_function    docs/src/guide/core_concepts.md:90
+  softmax    docs/src/reference/core_concepts.md:231
+  sqrt    examples/grid_world/README.md:71
+  start_real_training_server    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:160  docs/src/internals/architecture/web_visualization_architecture.md:309  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1529
+  state_features    examples/core_features/objective_comparison/README.md:84  examples/core_features/objective_comparison/README.md:84
+  state_to_viz_data    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:39
+  step!    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:28  docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:80  docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:122  docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:263
+  terminal_law    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:104
+  topological_sort    docs/src/api/directed_acyclic_graph.md:236
+  train!    docs/src/api/training.md:7  docs/src/api/training.md:65
+  train_domain_model    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:528
+  train_with_multiple_objectives    docs/src/api/training.md:83
+  trajectory_to_viz_data    docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md:40
+  transform    docs/src/internals/development_guides/comprehensive_gflownet_rules.md:59
+  u    docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:129  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:129  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:129  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:129  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:129  docs/superpowers/plans/2026-08-26-gfn-core-math-repair.md:129  (+4)
+  update!    docs/src/internals/implementation_notes/flow_functions_multistart.md:87
+  useBackendHealth    docs/superpowers/plans/2026-08-25-repo-consolidation.md:1317  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1345
+  useQuery    docs/superpowers/plans/2026-08-25-repo-consolidation.md:1346
+  useState    docs/superpowers/plans/2026-08-25-repo-consolidation.md:1310  docs/superpowers/plans/2026-08-25-repo-consolidation.md:1310
+  validate_Z_convergence    docs/src/api/partition_function.md:165
+  validate_Z_learning    docs/src/api/partition_function.md:155
+  visualize_trajectories    docs/src/guide/examples.md:230
+  z_network    docs/src/internals/implementation_notes/flow_functions_multistart.md:34

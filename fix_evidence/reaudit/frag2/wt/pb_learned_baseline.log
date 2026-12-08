@@ -1,0 +1,23 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline`
+┌ Warning: Assignment to `same` in soft scope is ambiguous because a global variable by the same name exists: `same` will be treated as a new local. Disambiguate by using `local same` to suppress this warning or `global same` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_pb_learned.jl:71
+ERROR: LoadError: UndefVarError: `same` not defined in local scope
+Suggestion: check for an assignment to a local variable that shadows a global of the same name.
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_pb_learned.jl:71
+ [2] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [3] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [4] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_pb_learned.jl:68
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/GFlowNet.jl
+B.backward_policy is nothing: false   B has :backward parameters: true   A has :backward parameters: false
+forward parameters of A and B differ by: 0.0
+one-atom C state: 0 parents (distinct children of root: 2)   uniform Inf
+two-atom C,O state: 0 parents (distinct children of root: 2)   uniform Inf
+completed C,O molecule: 0 parents (distinct children of root: 2)   uniform Inf
+the two models sample the same states: true

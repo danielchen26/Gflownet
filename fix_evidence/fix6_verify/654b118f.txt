@@ -1,0 +1,82 @@
+################ 654b118f  test: add real convergence assertions to 15 demos; fix 5 defects they exposed
+     examples/convergence_assertions.jl                 | 279 +++++++++++++++++++++
+     .../extreme_mode_collapse_full_features.jl         |  80 ++++--
+     .../core_features/extreme_mode_collapse_test.jl    |  85 +++++--
+     .../learnable_z_comprehensive_demo.jl              |  53 +++-
+     .../core_features/literature_methods_comparison.jl | 128 ++++++++--
+     .../core_features/mode_collapse_verification.jl    |  34 ++-
+     .../objective_comparison/objective_comparison.jl   |  78 ++++--
+     .../core_features/reward_shaping_8x8_tuning.jl     |  59 ++++-
+     .../reward_shaping_comprehensive_test.jl           |  49 +++-
+     examples/core_features/reward_shaping_test.jl      |  69 ++++-
+     .../sub_trajectory_balance_comparison.png          | Bin 0 -> 94616 bytes
+     .../sub_trajectory_balance_demo.jl                 | 164 ++++++++++--
+     examples/core_features/tlm_larger_grid_test.jl     |  62 ++++-
+     examples/core_features/tlm_mode_collapse_test.jl   |  82 ++++--
+     examples/cycle_problem_demo.jl                     |  73 +++++-
+     examples/grid_world/grid_world.jl                  |  30 ++-
+     .../reorganization/test_training_reorganization.jl |  10 +-
+     17 files changed, 1157 insertions(+), 178 deletions(-)
+---- message ----
+test: add real convergence assertions to 15 demos; fix 5 defects they exposed
+
+Fourteen example scripts could not be verified because they exceeded a 300 s budget,
+so they were unverified rather than known-good. Budgets cut and a REAL convergence
+assertion added to each -- not `@test true`, and every threshold backed by a measured
+value recorded in the file.
+
+THE ANTI-SILENT-FAILURE GATE, on every trained run:
+
+    count(isfinite, history.losses) == n_iterations
+
+This needs no threshold and it is the one that matters, because train_gflownet catches
+per-iteration exceptions and records NaN. A run can therefore "complete", return a
+history, and let the caller print a success banner while every single iteration failed.
+That is not hypothetical: examples/core_features/visualization/demo_real_training.jl
+was doing exactly that.
+
+DEFECTS THE ASSERTIONS EXPOSED
+
+  sub_trajectory_balance_demo.jl trained on NOTHING. The model lacked a flow estimator,
+  so all 200 SubTB iterations threw and were swallowed into NaN; the analysis block was
+  guarded by `if !isempty(losses)` so it printed nothing, plotted an all-NaN curve and
+  exited 0. It also needed a learnable Z, which the new validation caught: 0/100 finite
+  losses.
+
+  cycle_problem_demo.jl learned NOTHING -- trained mean reward identical to untrained,
+  8.125 vs 8.125, with the loss rising. TB under the old SIMPLE_ESTIMATION default. With
+  a learnable Z: 3.025 -> 15.575, a 5.1x improvement.
+
+  objective_comparison.jl had two latent crashes: `GridWorldState` used three times when
+  only GridState exists, and `"=" * 60` twice.
+
+  learnable_z_comprehensive_demo.jl asserted `theoretical_z_2x2(reward) = 4.0 * reward`,
+  a formula with no derivation. Z is DEFINED as sum_x R(x) and is enumerable, so this was
+  asserting a belief. Enumerated truth for its own config -- reward only at (2,2), the
+  other three cells on the distance-based default:
+
+      R      true Z    demo formula    error
+      1.0      3.0          4.0        1.3x
+      5.0      7.0         20.0        2.9x
+     10.0     12.0         40.0        3.3x
+
+  All three wrong. R = 1 "passed" only because 33% < the 35% bar. I had been trying to
+  make training converge to a target that was never right.
+
+  The replay buffer PREVENTS reward-shaping from covering modes: with replay, 800
+  iterations leave the minority mode at 29/500; without, 400 iterations give 148/500. A
+  4x budget does not rescue it. Asserted on the non-replay configurations and reported
+  for replay rather than smoothed over.
+
+  SIMPLE_ESTIMATION loss is not a progress statistic at all -- it RISES (28.02 -> 36.94
+  three-action, 165.75 -> 2023.38 five-action) because the residual has a floor. Those
+  scripts assert "sampler beats untrained" instead; a loss-decrease assertion would have
+  been asserting something false.
+
+Also fixed test_training_reorganization.jl, which built ONE model shape for three
+objectives, so FLOW_MATCHING trained with no flow estimator at all.
+
+Plots now write next to their own script rather than into the repo root.
+
+Full suite: 1859 passed, 0 failed, 0 errored.
+

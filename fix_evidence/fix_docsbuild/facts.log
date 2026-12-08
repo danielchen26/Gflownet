@@ -1,0 +1,44 @@
+## methods of create_mogfn_gflownet
+   create_mogfn_gflownet(initial_state::AbstractState, all_actions::Vector{<:AbstractAction}; state_dim, hidden_dim, learning_rate, n_objectives, preference_dim, include_backward, rng) @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/interface.jl:383
+## methods of create_multi_start_gflownet
+   create_multi_start_gflownet(initial_states::Vector{<:AbstractState}, all_actions::Vector{<:AbstractAction}; state_dim, hidden_dim, learning_rate, include_backward, initialize_log_z, rng) @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/multi_start.jl:251
+## methods of create_reaction_gflownet
+   create_reaction_gflownet(; n_reactions, fp_dim, n_scalar_features, state_dim, hidden_dim, learning_rate, initial_state, all_actions, rng) @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/interface.jl:994
+## methods of create_grid_world
+   create_grid_world() @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/applications/grid_world.jl:298
+   create_grid_world(grid_size::Int64) @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/applications/grid_world.jl:298
+## methods of create_molecular_design_model
+   create_molecular_design_model(; atom_types, lattice_size, max_atoms, max_bonds, hidden_dim, learning_rate, include_flow_estimator, partition_function_method, rng) @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/applications/molecular_design.jl:341
+## methods of train_gflownet
+   train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose) @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:72
+   train_gflownet(model::MultiStartGFlowNetModel, config::TrainingConfig; verbose, callback) @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/multi_start_training.jl:209
+## CyclicFlowNetwork docstring:
+```julia
+CyclicFlowNetwork
+```
+
+Type representing a flow network that may contain cycles. This generalizes the standard DAG-based GFlowNets.
+
+## FlowEstimator docstring:
+```julia
+FlowEstimator{M}
+```
+
+Standard wrapper for flow estimation neural network.
+
+# Fields
+
+  * `model::M` - Lux neural network that estimates state flows
+
+## grid 5x5 default: reachable states 49; terminal states 24; sum of rewards of terminal states 57.0; partition_function(model) = 57.0 ; flow at a reward-bearing terminal = 8.0 ; reward there = 8.0
+   log_Z property present with LEARNABLE: true ; exp(log_Z) before training = 1.0
+   model fields: (:initial_state, :all_actions, :forward_policy, :backward_policy, :flow_estimator, :log_partition_function, :parameters, :optimizer, :states, :preference_encoder, :z_network)
+## FLOW_MATCHING without a flow estimator -> ArgumentError: FLOW_MATCHING cannot be trained on this model. Missing: a flow estimator (include_flow_estimator = true). FM enforces sum over parents of F(p) P_F(s|p) = F(s) with F(x) = R(x), so F must exist and be trainable. P_B does not appear in the residua
+## DETAILED_BALANCE without a backward policy -> ArgumentError: DETAILED_BALANCE cannot be trained on this model. Missing: a backward policy (include_backward = true). DB enforces P_F(s'|s) F(s) = P_B(s|s') F(s'), so it needs P_B. A flow estimator is optional: with one, F is learned; without one, F is the re
+## SUB_TRAJECTORY_BALANCE on a default model -> ArgumentError: SUB_TRAJECTORY_BALANCE cannot be trained on this model. Missing: a backward policy (include_backward = true); a flow estimator (include_flow_estimator = true). SubTB balances log F(s_i) + sum log P_F against log F(s_j) + sum log P_B, anchored at
+## DIRECT_FLOW_OBJECTIVE -> ArgumentError: DIRECT_FLOW_OBJECTIVE cannot be trained. DIRECT_FLOW_OBJECTIVE is disabled: its loss was constant with respect to the parameters, so Zygote returned nothing and training under it did nothing. Use TRAJECTORY_BALANCE.
+## SUB_TRAJECTORY_BALANCE with both -> trained; finite = true
+## backtick-free check of fields used by the old pages
+   has model.log_partition_function: true ; has model.partition_function_method: false ; has model.initial_state: true ; has model.all_actions: true
+   TrainingHistory fields: (:losses, :gradient_norms, :iteration_times)
+   flow_analysis keys: (:flow_value, :is_terminal, :next_states, :transition_probs, :next_flows, :conservation_check, :conservation_error)

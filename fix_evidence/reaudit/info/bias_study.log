@@ -1,0 +1,103 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info
+=== seed 7 ===
+  seed 7: 117.4 s, final loss -0.0065, TV(empirical 3000, R/Z) = 0.0185
+  exact law (sum = 1.000000): (1, 2): 0.0529, (1, 3): 0.0525, (2, 1): 0.052, (2, 2): 0.0529, (2, 3): 0.1055, (3, 1): 0.0518, (3, 2): 0.1051, (3, 3): 0.5273
+  exact: H = 1.58425  KL(R/Z) = 0.00001  MI([1],[2]) = 0.06287  MI([1],[3]) = 0.00000
+  cell (3, 3): exact p = 0.52734 | ratio p_hat = 0.52825 (walk sd 4.45e-03) | literal p_hat = 56.7376 | R/Z = 0.52632
+  cell (2, 3): exact p = 0.10548 | ratio p_hat = 0.10542 (walk sd 5.93e-04) | literal p_hat = 5.1282 | R/Z = 0.10526
+  cell (1, 2): exact p = 0.05289 | ratio p_hat = 0.05289 (walk sd 0.00e+00) | literal p_hat = 1.0000 | R/Z = 0.05263
+  n= 1000 K= 20: entropy ratio -0.00600 (corr +0.07707) literal -4.08157 | KL ratio +0.00002 (corr -0.08305) literal +4.07559 (corr +5.07155)   [estimate minus exact]
+  n= 1000 K=100: entropy ratio +0.03743 (corr +0.05381) literal -3.99778 | KL ratio -0.00056 (corr -0.01694) literal +4.03466 (corr +5.02496)   [estimate minus exact]
+  n=10000 K= 20: entropy ratio -0.00454 (corr +0.07860) literal -4.07942 | KL ratio -0.00000 (corr -0.08314) literal +4.07488 (corr +5.07225)   [estimate minus exact]
+  n=10000 K=100: entropy ratio +0.00806 (corr +0.02414) literal -4.05522 | KL ratio -0.00007 (corr -0.01615) literal +4.06320 (corr +5.02490)   [estimate minus exact]
+  MI n= 1000: I([1],[2]) plain -0.02081 (corr +0.00220) vs exact +0.06287 | I([1],[3]) independent = 0.00000
+  MI n=10000: I([1],[2]) plain -0.00402 (corr -0.00363) vs exact +0.06287 | I([1],[3]) independent = 0.00000
+=== seed 11 ===
+  seed 11: 37.1 s, final loss -0.0069, TV(empirical 3000, R/Z) = 0.0221
+  exact law (sum = 1.000000): (1, 2): 0.0528, (1, 3): 0.0524, (2, 1): 0.0525, (2, 2): 0.0529, (2, 3): 0.1052, (3, 1): 0.0527, (3, 2): 0.1058, (3, 3): 0.5255
+  exact: H = 1.58804  KL(R/Z) = 0.00000  MI([1],[2]) = 0.06264  MI([1],[3]) = 0.00000
+  cell (3, 3): exact p = 0.52555 | ratio p_hat = 0.52573 (walk sd 1.84e-03) | literal p_hat = 53.6913 | R/Z = 0.52632
+  cell (2, 3): exact p = 0.10519 | ratio p_hat = 0.10521 (walk sd 2.52e-04) | literal p_hat = 5.0955 | R/Z = 0.10526
+  cell (1, 2): exact p = 0.05284 | ratio p_hat = 0.05284 (walk sd 0.00e+00) | literal p_hat = 1.0000 | R/Z = 0.05263
+  n= 1000 K= 20: entropy ratio +0.01053 (corr +0.09466) literal -4.06523 | KL ratio +0.00011 (corr -0.08402) literal +4.07588 (corr +5.09226)   [estimate minus exact]
+  n= 1000 K=100: entropy ratio +0.00637 (corr +0.02248) literal -4.05777 | KL ratio -0.00002 (corr -0.01612) literal +4.06412 (corr +5.02798)   [estimate minus exact]
+  n=10000 K= 20: entropy ratio +0.00015 (corr +0.08374) literal -4.06842 | KL ratio -0.00005 (corr -0.08364) literal +4.06851 (corr +5.07397)   [estimate minus exact]
+  n=10000 K=100: entropy ratio +0.01933 (corr +0.03557) literal -4.03818 | KL ratio +0.00004 (corr -0.01620) literal +4.05755 (corr +5.03435)   [estimate minus exact]
+  MI n= 1000: I([1],[2]) plain -0.00414 (corr +0.01283) vs exact +0.06264 | I([1],[3]) independent = 0.00000
+  MI n=10000: I([1],[2]) plain -0.00302 (corr -0.00731) vs exact +0.06264 | I([1],[3]) independent = 0.00000
+=== seed 20260827 ===
+  seed 20260827: 34.8 s, final loss -0.0067, TV(empirical 3000, R/Z) = 0.0198
+  exact law (sum = 1.000000): (1, 2): 0.0525, (1, 3): 0.0523, (2, 1): 0.0531, (2, 2): 0.0528, (2, 3): 0.1049, (3, 1): 0.0532, (3, 2): 0.1059, (3, 3): 0.5253
+  exact: H = 1.58871  KL(R/Z) = 0.00001  MI([1],[2]) = 0.06276  MI([1],[3]) = -0.00000
+  cell (3, 3): exact p = 0.52532 | ratio p_hat = 0.52507 (walk sd 1.33e-03) | literal p_hat = 54.4218 | R/Z = 0.52632
+  cell (2, 3): exact p = 0.10486 | ratio p_hat = 0.10486 (walk sd 6.44e-05) | literal p_hat = 5.2632 | R/Z = 0.10526
+  cell (1, 2): exact p = 0.05251 | ratio p_hat = 0.05251 (walk sd 0.00e+00) | literal p_hat = 1.0000 | R/Z = 0.05263
+  n= 1000 K= 20: entropy ratio -0.01146 (corr +0.07156) literal -4.08112 | KL ratio -0.00012 (corr -0.08314) literal +4.06954 (corr +5.06405)   [estimate minus exact]
+  n= 1000 K=100: entropy ratio -0.06515 (corr -0.04976) literal -4.16673 | KL ratio -0.00031 (corr -0.01569) literal +4.10127 (corr +4.99438)   [estimate minus exact]
+  n=10000 K= 20: entropy ratio +0.01110 (corr +0.09530) literal -4.04768 | KL ratio -0.00004 (corr -0.08424) literal +4.05874 (corr +5.07532)   [estimate minus exact]
+  n=10000 K=100: entropy ratio -0.00166 (corr +0.01438) literal -4.07111 | KL ratio +0.00002 (corr -0.01601) literal +4.06947 (corr +5.02608)   [estimate minus exact]
+  MI n= 1000: I([1],[2]) plain -0.00835 (corr +0.00460) vs exact +0.06276 | I([1],[3]) independent = 0.00000
+  MI n=10000: I([1],[2]) plain +0.00554 (corr -0.00057) vs exact +0.06276 | I([1],[3]) independent = 0.00000
+=== seed 13 ===
+  seed 13: 31.1 s, final loss -0.0014, TV(empirical 3000, R/Z) = 0.0412
+  exact law (sum = 1.000000): (1, 2): 0.0604, (1, 3): 0.0556, (2, 1): 0.0569, (2, 2): 0.056, (2, 3): 0.1004, (3, 1): 0.0584, (3, 2): 0.1139, (3, 3): 0.4985
+  exact: H = 1.64572  KL(R/Z) = 0.00241  MI([1],[2]) = 0.06620  MI([1],[3]) = 0.00000
+  cell (3, 3): exact p = 0.49845 | ratio p_hat = 0.49707 (walk sd 1.90e-02) | literal p_hat = 52.6316 | R/Z = 0.52632
+  cell (2, 3): exact p = 0.10043 | ratio p_hat = 0.09992 (walk sd 3.36e-03) | literal p_hat = 5.4795 | R/Z = 0.10526
+  cell (1, 2): exact p = 0.06035 | ratio p_hat = 0.06035 (walk sd 0.00e+00) | literal p_hat = 1.0000 | R/Z = 0.05263
+  n= 1000 K= 20: entropy ratio +0.01845 (corr +0.10603) literal -3.99463 | KL ratio +0.00309 (corr -0.08449) literal +4.01617 (corr +5.10052)   [estimate minus exact]
+  n= 1000 K=100: entropy ratio +0.03473 (corr +0.05170) literal -3.94775 | KL ratio +0.00276 (corr -0.01422) literal +3.98523 (corr +5.03953)   [estimate minus exact]
+  n=10000 K= 20: entropy ratio -0.01256 (corr +0.07340) literal -4.04514 | KL ratio -0.00021 (corr -0.08617) literal +4.03237 (corr +5.08326)   [estimate minus exact]
+  n=10000 K=100: entropy ratio -0.00252 (corr +0.01408) literal -4.02610 | KL ratio +0.00040 (corr -0.01620) literal +4.02398 (corr +5.03907)   [estimate minus exact]
+  MI n= 1000: I([1],[2]) plain +0.02841 (corr +0.00079) vs exact +0.06620 | I([1],[3]) independent = 0.00000
+  MI n=10000: I([1],[2]) plain +0.00049 (corr +0.00449) vs exact +0.06620 | I([1],[3]) independent = 0.00000
+=== seed 17 ===
+  seed 17: 33.5 s, final loss -0.0066, TV(empirical 3000, R/Z) = 0.0208
+  exact law (sum = 1.000000): (1, 2): 0.0486, (1, 3): 0.0488, (2, 1): 0.0524, (2, 2): 0.0504, (2, 3): 0.1007, (3, 1): 0.0556, (3, 2): 0.1064, (3, 3): 0.5372
+  exact: H = 1.56334  KL(R/Z) = 0.00065  MI([1],[2]) = 0.06118  MI([1],[3]) = 0.00000
+  cell (3, 3): exact p = 0.53718 | ratio p_hat = 0.53651 (walk sd 7.79e-03) | literal p_hat = 51.2821 | R/Z = 0.52632
+  cell (2, 3): exact p = 0.10069 | ratio p_hat = 0.10068 (walk sd 5.41e-05) | literal p_hat = 5.1613 | R/Z = 0.10526
+  cell (1, 2): exact p = 0.04861 | ratio p_hat = 0.04861 (walk sd 6.97e-18) | literal p_hat = 1.0000 | R/Z = 0.05263
+  n= 1000 K= 20: entropy ratio -0.00120 (corr +0.08101) literal -4.07874 | KL ratio +0.00033 (corr -0.08189) literal +4.07786 (corr +5.05880)   [estimate minus exact]
+  n= 1000 K=100: entropy ratio -0.01493 (corr +0.00071) literal -4.10107 | KL ratio -0.00204 (corr -0.01768) literal +4.08410 (corr +5.00077)   [estimate minus exact]
+  n=10000 K= 20: entropy ratio +0.00153 (corr +0.08389) literal -4.07908 | KL ratio +0.00018 (corr -0.08218) literal +4.08079 (corr +5.06447)   [estimate minus exact]
+  n=10000 K=100: entropy ratio +0.01131 (corr +0.02721) literal -4.06480 | KL ratio -0.00038 (corr -0.01629) literal +4.07573 (corr +5.02022)   [estimate minus exact]
+  MI n= 1000: I([1],[2]) plain +0.00052 (corr -0.01211) vs exact +0.06118 | I([1],[3]) independent = 0.00000
+  MI n=10000: I([1],[2]) plain -0.00052 (corr -0.00312) vs exact +0.06118 | I([1],[3]) independent = 0.00000
+
+================ ACROSS-SEED SUMMARY (estimate minus exact) ================
+ent_literal_10000_100             mean -4.05108  se 0.00836  (n=5)
+ent_literal_10000_20              mean -4.06395  se 0.00744  (n=5)
+ent_literal_1000_100              mean -4.05422  se 0.03833  (n=5)
+ent_literal_1000_20               mean -4.06026  se 0.01668  (n=5)
+ent_ratio_10000_100               mean +0.00690  se 0.00411  (n=5)
+ent_ratio_10000_20                mean -0.00086  se 0.00387  (n=5)
+ent_ratio_1000_100                mean -0.00031  se 0.01886  (n=5)
+ent_ratio_1000_20                 mean +0.00206  se 0.00547  (n=5)
+ent_ratio_corr_10000_100          mean +0.02308  se 0.00407  (n=5)
+ent_ratio_corr_10000_20           mean +0.08299  se 0.00363  (n=5)
+ent_ratio_corr_1000_100           mean +0.01579  se 0.01911  (n=5)
+ent_ratio_corr_1000_20            mean +0.08607  se 0.00628  (n=5)
+kl_literal_10000_100              mean +4.05799  se 0.00903  (n=5)
+kl_literal_10000_20               mean +4.06306  se 0.00850  (n=5)
+kl_literal_1000_100               mean +4.05388  se 0.02043  (n=5)
+kl_literal_1000_20                mean +4.06301  se 0.01179  (n=5)
+kl_literal_corr_10000_100         mean +5.02892  se 0.00341  (n=5)
+kl_literal_corr_10000_20          mean +5.07385  se 0.00301  (n=5)
+kl_literal_corr_1000_100          mean +5.01752  se 0.00856  (n=5)
+kl_literal_corr_1000_20           mean +5.07744  se 0.00810  (n=5)
+kl_ratio_10000_100                mean +0.00000  se 0.00012  (n=5)
+kl_ratio_10000_20                 mean -0.00003  se 0.00006  (n=5)
+kl_ratio_1000_100                 mean -0.00003  se 0.00078  (n=5)
+kl_ratio_1000_20                  mean +0.00069  se 0.00061  (n=5)
+kl_ratio_corr_10000_100           mean -0.01617  se 0.00005  (n=5)
+kl_ratio_corr_10000_20            mean -0.08388  se 0.00066  (n=5)
+kl_ratio_corr_1000_100            mean -0.01613  se 0.00059  (n=5)
+kl_ratio_corr_1000_20             mean -0.08332  se 0.00045  (n=5)
+mi12_1000                         mean -0.00088  se 0.00813  (n=5)
+mi12_10000                        mean -0.00031  se 0.00167  (n=5)
+mi12_corr_1000                    mean +0.00166  se 0.00403  (n=5)
+mi12_corr_10000                   mean -0.00203  se 0.00195  (n=5)
+mi13_ind_1000                     mean +0.00000  se 0.00000  (n=5)
+mi13_ind_10000                    mean +0.00000  se 0.00000  (n=5)
+BIAS STUDY DONE

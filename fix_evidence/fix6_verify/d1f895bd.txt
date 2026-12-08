@@ -1,0 +1,55 @@
+################ d1f895bd  fix: make DB, FM and SubTB actually see the reward; disable DIRECT_FLOW
+     src/core/balance.jl    |  20 +++++-
+     src/training/losses.jl | 172 +++++++++++++++++++++++++++++++++----------------
+     2 files changed, 132 insertions(+), 60 deletions(-)
+---- message ----
+fix: make DB, FM and SubTB actually see the reward; disable DIRECT_FLOW
+
+All three flow-based objectives were reward-blind. Measured by evaluating each
+loss on fixed trajectories at R=10 and again at R=1000:
+
+  objective                before        after
+  DETAILED_BALANCE         0.0           1.551534
+  FLOW_MATCHING            0.0           2.379019
+  SUB_TRAJECTORY_BALANCE   0.0           3.094874
+
+A delta of exactly 0.0 under a 100x reward change means the objective was
+optimising something with no connection to the task.
+
+DETAILED_BALANCE (Task 8)
+  flow() was called under Zygote.@ignore, so the flow network had a gradient
+  norm of exactly 0: DB's entire content is that F adjusts until in-flow equals
+  out-flow, and F could not move. Now uses the differentiable flow_estimator,
+  with the boundary condition F(x) = R(x) at terminal x. Flow gradient
+  0 -> 1.412. Note the first attempt attached the gradient but dropped the
+  reward, which the sensitivity test caught -- hence the explicit boundary.
+
+FLOW_MATCHING (Task 9)
+  Three defects. (1) The policy was inside Zygote.@ignore, so P_F got a
+  gradient norm of 0.004535 against TB's 9.923, and that residual came only
+  from the entropy term, which pushes the sampler toward uniform. FM could not
+  learn a reward-seeking policy at all. (2) The residual was computed in raw
+  flow space, so it scaled as O(R^2). (3) There was no in-flow over parents and
+  no R(s) term. Rewritten as the log-space conservation law
+  sum_p F(p) P_F(s|p) = F(s) with F(x) = R(x), using logsumexp. Forward
+  gradient 0.004535 -> 1.688, a 372x increase.
+
+SUB_TRAJECTORY_BALANCE (Task 10)
+  The terminal boundary F(x) = R(x) was missing, so the objective compared two
+  raw flow-network outputs and any constant network minimised it. Boundary
+  added at both endpoints.
+
+DIRECT_FLOW_OBJECTIVE (Task 11)
+  Now throws instead of silently doing nothing. It called direct_flow_loss_batch
+  without params and wrapped log Z in Zygote.@ignore, so the loss was constant
+  in the differentiation variable, Zygote returned nothing and train_step!
+  short-circuited to (Inf, 0.0). It is also not a published objective. The enum
+  value is kept rather than removed to avoid a wide conflict with the
+  option-flow-development branch; the error names TRAJECTORY_BALANCE as the
+  replacement.
+
+Honesty note recorded in the code: this estimator produces STATE flows, while
+Bengio et al. 2021 parameterise EDGE flows F(s,a). What is implemented is the
+state-flow form of the same conservation law -- same fixed point, but not
+literally the paper's objective, and the docs must not claim otherwise.
+

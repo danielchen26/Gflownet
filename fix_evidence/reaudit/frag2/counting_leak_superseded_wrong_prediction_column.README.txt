@@ -1,0 +1,5 @@
+Superseded 2026-12-07 13:31: the per-terminal "B" and "law B R / sum" columns and the line "TV(prediction, R / Z)" in this log are WRONG.
+The recursion ran over the states in breadth-first order, which is not a topological order of this domain
+(the state 5 is reached in one action, its parents 3 and 4 in two), so parents not yet processed counted as 0.
+The trained-law columns "TV(law, R / Z)" are unaffected (that dynamic programming runs over the counts).
+Re-measured with the recursion in count order in counting_leak.log.

@@ -1,0 +1,113 @@
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = CountingState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+=== Domain-Agnostic Sub-Trajectory Balance Demo ===
+
+Domain: Counting from 0 to terminal states (40-60)
+Actions: Increment by 1, 2, 5, 10
+Reward: Gaussian centered at count=50
+
+=== Sub-Trajectory Extraction Example ===
+
+Sample trajectory:
+  State 1: count=0, terminal=false
+  State 2: count=2, terminal=false
+  State 3: count=4, terminal=false
+  State 4: count=5, terminal=false
+  State 5: count=10, terminal=false
+  State 6: count=12, terminal=false
+  State 7: count=14, terminal=false
+  State 8: count=15, terminal=false
+  State 9: count=20, terminal=false
+  State 10: count=25, terminal=false
+  State 11: count=30, terminal=false
+  State 12: count=31, terminal=false
+  State 13: count=41, terminal=true
+
+Sub-trajectories (max length 3):
+  Sub-trajectory 1: states 1-2, counts: [0, 2]
+  Sub-trajectory 2: states 1-3, counts: [0, 2, 4]
+  Sub-trajectory 3: states 1-4, counts: [0, 2, 4, 5]
+  Sub-trajectory 4: states 2-3, counts: [2, 4]
+  Sub-trajectory 5: states 2-4, counts: [2, 4, 5]
+  ... (and more)
+
+=== Training Comparison ===
+
+1. Training with TRAJECTORY_BALANCE...
+
+2. Training with SUB_TRAJECTORY_BALANCE...
+
+=== Training Results ===
+
+TRAJECTORY_BALANCE Results:
+  Mean terminal count: 41.71 ± 2.38
+  Mean trajectory length: 18.21
+  Mean reward: 0.5008
+  Terminal state distribution:
+    Count 40: 42.4%
+    Count 41: 24.8%
+    Count 42: 8.0%
+    Count 43: 7.2%
+    Count 44: 5.2%
+    Count 45: 2.4%
+    Count 46: 2.6%
+    Count 47: 2.2%
+    Count 48: 1.8%
+    Count 49: 3.4%
+
+SUB_TRAJECTORY_BALANCE Results:
+  Mean terminal count: 43.22 ± 2.71
+  Mean trajectory length: 7.05
+  Mean reward: 0.6222
+  Terminal state distribution:
+    Count 40: 22.0%
+    Count 41: 14.0%
+    Count 42: 12.2%
+    Count 43: 7.6%
+    Count 44: 8.6%
+    Count 45: 13.6%
+    Count 46: 4.8%
+    Count 47: 10.0%
+    Count 48: 4.8%
+    Count 49: 2.4%
+
+=== Loss Analysis ===
+
+TRAJECTORY_BALANCE:
+  Initial loss: 242.7674
+  Final loss: 66.6629
+  Loss variance: 3181.281231
+
+SUB_TRAJECTORY_BALANCE:
+  Initial loss: 11.9456
+  Final loss: 142.5553
+  Loss variance: 1512.968995
+
+=== Mathematical Insight ===
+Sub-Trajectory Balance decomposes the learning problem:
+
+1. Full Trajectory Balance:
+   P_F(s₀→s₁→...→sₜ) × Z = R(sₜ)
+   
+2. Sub-Trajectory Balance (for each sub-path i→j):
+   P_F(sᵢ→...→sⱼ) × F(sᵢ) = F(sⱼ)
+
+Benefits:
+- More learning signals per trajectory (O(T²) vs O(T))
+- Better credit assignment to intermediate states
+- Lower variance gradients
+- Faster convergence for long trajectories
+
+Trade-offs:
+- Higher computational cost per trajectory
+- Requires accurate flow estimates at all states
+
+
+=== Demo Complete ===
+Key Takeaway: SUB_TRAJECTORY_BALANCE is domain-agnostic and works with
+any state/action types that implement the GFlowNet interface. It provides
+more stable training by learning from partial trajectories, making it
+especially valuable for domains with long trajectories or sparse rewards.
+

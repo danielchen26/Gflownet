@@ -1,0 +1,37 @@
+[ Info: SetupBuildDirectory: setting up build directory.
+[ Info: Doctest: skipped.
+[ Info: ExpandTemplates: expanding markdown templates.
+ERROR: LoadError: UndefVarError: `no_such_function_xyz` not defined in `Main`
+Suggestion: check for spelling errors or missing imports.
+Stacktrace:
+  [1] (::var"#14#15")(t::Function)
+    @ Main ./none:1
+  [2] runner(::Type{Documenter.Expanders.AutoDocsBlocks}, node::MarkdownAST.Node{Nothing}, page::Documenter.Page, doc::Documenter.Document)
+    @ Documenter ~/.julia/packages/Documenter/eCrmY/src/expander_pipeline.jl:673
+  [3] dispatch(::Type{Documenter.Expanders.ExpanderPipeline}, ::MarkdownAST.Node{Nothing}, ::Vararg{Any})
+    @ Documenter.Selectors ~/.julia/packages/Documenter/eCrmY/src/utilities/Selectors.jl:170
+  [4] expand(doc::Documenter.Document)
+    @ Documenter ~/.julia/packages/Documenter/eCrmY/src/expander_pipeline.jl:60
+  [5] runner(::Type{Documenter.Builder.ExpandTemplates}, doc::Documenter.Document)
+    @ Documenter ~/.julia/packages/Documenter/eCrmY/src/builder_pipeline.jl:224
+  [6] dispatch(::Type{Documenter.Builder.DocumentPipeline}, x::Documenter.Document)
+    @ Documenter.Selectors ~/.julia/packages/Documenter/eCrmY/src/utilities/Selectors.jl:170
+  [7] #105
+    @ ~/.julia/packages/Documenter/eCrmY/src/makedocs.jl:283 [inlined]
+  [8] withenv(::Documenter.var"#105#106"{Documenter.Document}, ::Pair{String, Nothing}, ::Vararg{Pair{String, Nothing}})
+    @ Base ./env.jl:265
+  [9] #103
+    @ ~/.julia/packages/Documenter/eCrmY/src/makedocs.jl:282 [inlined]
+ [10] cd(f::Documenter.var"#103#104"{Documenter.Document}, dir::String)
+    @ Base.Filesystem ./file.jl:112
+ [11] makedocs(; debug::Bool, format::Documenter.HTMLWriter.HTML, kwargs::@Kwargs{sitename::String, clean::Bool, build::String, modules::Vector{Module}, doctest::Bool, warnonly::Vector{Symbol}, pages::Vector{Pair{String, Any}}})
+    @ Documenter ~/.julia/packages/Documenter/eCrmY/src/makedocs.jl:281
+ [12] top-level scope
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/docs/make.jl:4
+ [13] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [14] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [15] _start()
+    @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/docs/make.jl:4

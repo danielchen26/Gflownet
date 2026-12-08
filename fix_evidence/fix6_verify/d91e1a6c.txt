@@ -1,0 +1,32 @@
+################ d91e1a6c  fix: surface the real log Z in the dashboard instead of a hardcoded 0.000
+     src/utils/visualization/core/metrics.jl                          | 9 ++++++++-
+     .../visualization/web/src/visualizations/GFlowNetFlowField.tsx   | 3 ++-
+     2 files changed, 10 insertions(+), 2 deletions(-)
+---- message ----
+fix: surface the real log Z in the dashboard instead of a hardcoded 0.000
+
+The dashboard's "Mean log Z" readout was a fabricated constant. `mean_log_Z` was
+CONSUMED at unified_server.jl:721 as
+
+    get(universal_metrics, "mean_log_Z", 0.0)
+
+but compute_gflownet_metrics never PRODUCED that key, so the fallback fired every
+time and the panel displayed 0.000 for the entire life of every run.
+
+That hid the single quantity whose convergence was most broken. log Z used to be
+updated by scaling its gradient and handing it to Adam, which is a provable
+no-op, so it crawled at exactly the base learning rate and needed thousands of
+iterations to travel to log Z_true. Anyone diagnosing that from the UI would have
+seen a flat 0.000 and concluded Z was not a learnable parameter at all.
+
+compute_gflownet_metrics already computed Z = exp(model.log_partition_function)
+for the "partition_function" key, so the value was one line away the whole time.
+
+Also corrected the label: log Z is a single scalar parameter, not a mean over
+states, so "Mean log Z" was doubly wrong.
+
+Verified end to end on a live 6x6 TRAJECTORY_BALANCE run through the app:
+  API  /api/v2/training/state -> log_Z 10.4115 -> 10.5393 -> 10.6344 (moving)
+  UI   Flow view              -> "log Z: 10.852", stale label gone, no page errors
+  tsc --noEmit clean, vite build succeeds.
+

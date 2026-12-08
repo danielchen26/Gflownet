@@ -1,0 +1,31 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+server ready: true
+=== 1. routes ===
+   GET /api/v2/health -> HTTP 200: error = — | status = ok
+   GET /api/v2/domains -> HTTP 200: grid_world available=true; molecule available=true; reaction_molecule available=false
+      unavailableReason: The reaction_molecule domain cannot train in this build: its model factory has no reaction state and action set to build from, so a session would start on a placeholder and never take a real step. Use the molecule domain (fragment-based).
+   GET /api/v2/training/state (no session) -> HTTP 200: has_session = false
+=== 2. molecule + one oracle, default objective, replay buffer on (the dashboard's default form) ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any["This session's model is preference-conditioned, so it is trained with MULTI_OBJECTIVE_TB. The request asked for TRAJECTORY_BALANCE, which cannot train this model.", "use_replay_buffer was requested but is off for this session: the replay buffer does not store the preference a trajectory was sampled under, so a replayed batch would be scored under the wrong one.", "Backward parents are recorded as trajectories are sampled: P_B is uniform over the parents seen so far, so the sampled law is proportional to the reward on the paths sampled so far."] | session_id = 6621ec40-659d-482f-8b06-164be5740383 | parent_enumeration_mode = discovered
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any["This session's model is preference-conditioned, so it is trained with MULTI_OBJECTIVE_TB. The request asked for TRAJECTORY_BALANCE, which cannot train this model.", "use_replay_buffer was requested but is off for this session: the replay buffer does not store the preference a trajectory was sampled under, so a replayed batch would be scored under the wrong one.", "Backward parents are recorded as trajectories are sampled: P_B is uniform over the parents seen so far, so the sampled law is proportional to the reward on the paths sampled so far."] | parent_enumeration_mode = discovered | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [187.1985, 156.4837, 130.1564, 117.8695, 150.3797, 136.0195]
+   GET /api/v2/trajectories -> HTTP 200
+=== 3. molecule + objective MULTI_OBJECTIVE_TB ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any["Backward parents are recorded as trajectories are sampled: P_B is uniform over the parents seen so far, so the sampled law is proportional to the reward on the paths sampled so far."] | session_id = 65220513-d9d4-4270-9801-6cb00e1649d9 | parent_enumeration_mode = discovered
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any["Backward parents are recorded as trajectories are sampled: P_B is uniform over the parents seen so far, so the sampled law is proportional to the reward on the paths sampled so far."] | parent_enumeration_mode = discovered | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [116.3051, 77.7292, 144.3714, 107.2912, 105.2004, 111.5956]
+   GET /api/v2/trajectories -> HTTP 200
+=== 4. control: molecule + TRAJECTORY_BALANCE, no oracles ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = TRAJECTORY_BALANCE | use_replay_buffer = false | preference_conditioned = false | notices = Any["Backward parents are recorded as trajectories are sampled: P_B is uniform over the parents seen so far, so the sampled law is proportional to the reward on the paths sampled so far."] | session_id = 3eaed3b0-b19e-4158-a0d0-646cdcd61419 | parent_enumeration_mode = discovered
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = TRAJECTORY_BALANCE | use_replay_buffer = false | preference_conditioned = false | notices = Any["Backward parents are recorded as trajectories are sampled: P_B is uniform over the parents seen so far, so the sampled law is proportional to the reward on the paths sampled so far."] | parent_enumeration_mode = discovered | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [148.8931, 185.3508, 92.289, 96.6346, 69.1654, 75.3489]
+   GET /api/v2/trajectories -> HTTP 200
+=== 5. refused at creation: grid_world + MULTI_OBJECTIVE_TB (a plain model) ===
+   POST /api/v2/training/start -> HTTP 400: error = Failed to initialize model: ArgumentError: objective MULTI_OBJECTIVE_TB needs a preference-conditioned model, and domain "grid_world" builds a plain one. The molecule domain builds one when oracles are configured. | status = —
+=== 6. refused at the first step: grid_world + DIRECT_FLOW_OBJECTIVE (the library refuses that loss) ===
+   POST /api/v2/training/start -> HTTP 500: error = The first training step failed: ArgumentError: DIRECT_FLOW_OBJECTIVE is not implemented correctly and is disabled. Its loss was constant with respect to the model parameters, so training under it silently did nothing. Use TRAJECTORY_BALANCE. | status = — | session_id = 8782f166-cd08-41cd-99e8-4498775512a5
+=== 7. reaction domain ===
+=== 7. reaction_molecule ===
+   POST /api/v2/training/start -> HTTP 503: error = The reaction_molecule domain cannot train in this build: its model factory has no reaction state and action set to build from, so a session would start on a placeholder and never take a real step. Use the molecule domain (fragment-based). | status = — | available = false
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+DONE

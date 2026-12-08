@@ -1,0 +1,44 @@
+GFlowNet Grid World Analysis Summary
+Generated: 2026-12-06_01-54-26
+==================================================
+
+EXECUTIVE SUMMARY
+--------------------
+Performance Level: Excellent
+Success Rate: 86.3%
+Mean Reward: 31.47
+Maximum Reward: 50.0
+Valid Trajectories: 3000/3000
+
+GFLOWNET MATHEMATICAL ANALYSIS
+------------------------------
+Proportional Sampling: Correct proportional sampling
+Optimal Rate: 20.1%
+Expected Range: 16.6-26.6%
+Mathematical Consistency: ✅ Correct
+
+TRAJECTORY PATTERNS
+------------------
+Average Path Length: 5.8 steps
+Path Length Range: 2-9 steps
+Unique Endpoints: 24 positions
+Top Destination: (5, 5) (603 visits)
+
+FILES GENERATED
+--------------
+HTML Report: comprehensive_report_2026-12-06_01-54-26.html
+Text Summary: summary_2026-12-06_01-54-26.txt
+Visualizations:
+  - grid_trajectories_2026-12-06_01-54-26.png
+  - position_heatmap_2026-12-06_01-54-26.png
+  - reward_distribution_2026-12-06_01-54-26.png
+  - training_progress_2026-12-06_01-54-26.png
+
+CSV Data Files:
+  - positions_2026-12-06_01-54-26.csv
+  - rewards_2026-12-06_01-54-26.csv
+  - training_2026-12-06_01-54-26.csv
+  - trajectories_2026-12-06_01-54-26.csv
+
+==================================================
+Analysis completed successfully using GFlowNet.jl high-level interface

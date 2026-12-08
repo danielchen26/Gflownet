@@ -1,0 +1,12 @@
+## model with a flow estimator and no backward policy
+parameter layout: FlatAxis()
+flow matching, all coordinates                             max|AD| = 7.06684  max|AD-FD| = 0.000341
+## model with a backward policy and a flow estimator
+parameter layout: FlatAxis()
+db_frozen equals the library value at theta: 1.1102230246251565e-16
+fm_frozen equals the library value at theta: 0.0
+detailed balance: Zygote vs finite differences, flows frozen max|AD| = 0.148565  max|AD-FD| = 9.18e-6
+flow matching: Zygote vs finite differences, flows frozen  max|AD| = 7.12108  max|AD-FD| = 0.000506
+flow matching: Zygote vs finite differences, flows recomputed max|AD| = 7.12108  max|AD-FD| = 11.1
+done
+exit=0

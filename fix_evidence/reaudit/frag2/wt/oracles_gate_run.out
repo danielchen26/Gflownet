@@ -1,0 +1,5 @@
+START 2026-12-07 16:22:41
+[A] exit=1 | outer | 1 1 1.9s | package fix_evidence/reaudit_ci_final8/copy/src/GFlowNet.jl
+[B] exit=1 | outer | 1 1 1.9s | package Gflownet/src/GFlowNet.jl
+[C] exit=0 | outer | 49 49 4.9s | package Gflownet/src/GFlowNet.jl
+END 2026-12-07 16:22:59

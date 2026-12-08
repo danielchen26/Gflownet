@@ -1,0 +1,31 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+lattice_size 2, max_bonds 1: 35 actions, 805 states (402 terminal), 2358 edges, of which 1386 repeat the child of another action of the same state; states by number of parents: 0 -> 11 -> 6068 -> 309 -> 168; target classes 26; sum R = 40.2
+  backward_parent_states disagrees with the search on 198 states
+  target mass per class (C, O, bonds): 0,1,0=0.0020,2,0=0.0020,2,1=0.0070,3,0=0.0020,3,1=0.0220,4,0=0.0020,4,1=0.0451,0,0=0.0021,1,0=0.0051,1,1=0.0151,2,0=0.0071,2,1=0.0671,3,0=0.011,3,1=0.1792,0,0=0.0022,0,1=0.0072,1,0=0.0072,1,1=0.0672,2,0=0.0152,2,1=0.2693,0,0=0.0023,0,1=0.0223,1,0=0.013,1,1=0.1794,0,0=0.0024,0,1=0.045
+  TB, uniform P_B       : after 200 iterations: TV(exact law, uniform) = 0.0298   92.0 s
+  TB, uniform P_B       : after 400 iterations: TV(exact law, uniform) = 0.0209   120.9 s
+  TB, uniform P_B       : TV(exact law, uniform) = 0.0038   finite losses 600/600, mean of the last 100 0.0009, 147.4 s
+      law   0,1,0=0.0020,2,0=0.0030,2,1=0.0080,3,0=0.0020,3,1=0.0220,4,0=0.0020,4,1=0.0441,0,0=0.0021,1,0=0.0051,1,1=0.0151,2,0=0.0071,2,1=0.0681,3,0=0.011,3,1=0.1782,0,0=0.0032,0,1=0.0082,1,0=0.0072,1,1=0.0682,2,0=0.0152,2,1=0.2673,0,0=0.0033,0,1=0.0223,1,0=0.013,1,1=0.184,0,0=0.0034,0,1=0.045
+  TB, learned P_B       : after 200 iterations: TV(exact law, uniform) = 0.022   87.4 s
+  TB, learned P_B       : after 400 iterations: TV(exact law, uniform) = 0.0095   167.1 s
+  TB, learned P_B       : TV(exact law, uniform) = 0.006   finite losses 600/600, mean of the last 100 0.0008, 246.8 s
+      law   0,1,0=0.0020,2,0=0.0030,2,1=0.0070,3,0=0.0020,3,1=0.0220,4,0=0.0020,4,1=0.0461,0,0=0.0021,1,0=0.0051,1,1=0.0151,2,0=0.0071,2,1=0.0671,3,0=0.0091,3,1=0.1822,0,0=0.0032,0,1=0.0082,1,0=0.0072,1,1=0.0672,2,0=0.0142,2,1=0.273,0,0=0.0023,0,1=0.0223,1,0=0.0093,1,1=0.1784,0,0=0.0024,0,1=0.044
+  DB, flow network      : after 200 iterations: TV(exact law, uniform) = 0.0246   348.5 s
+  DB, flow network      : after 400 iterations: TV(exact law, uniform) = 0.009   569.6 s
+  DB, flow network      : TV(exact law, uniform) = 0.007   finite losses 600/600, mean of the last 100 0.0005, 692.3 s
+      law   0,1,0=0.0020,2,0=0.0030,2,1=0.0080,3,0=0.0020,3,1=0.0220,4,0=0.0030,4,1=0.0461,0,0=0.0021,1,0=0.0051,1,1=0.0151,2,0=0.0071,2,1=0.0671,3,0=0.011,3,1=0.182,0,0=0.0032,0,1=0.0082,1,0=0.0072,1,1=0.0652,2,0=0.0152,2,1=0.2693,0,0=0.0023,0,1=0.0213,1,0=0.013,1,1=0.1814,0,0=0.0024,0,1=0.045
+  DB, recursive flow    : after 200 iterations: TV(exact law, uniform) = 0.0089   163.8 s
+  DB, recursive flow    : after 400 iterations: TV(exact law, uniform) = 0.0047   319.5 s
+  DB, recursive flow    : TV(exact law, uniform) = 0.0018   finite losses 600/600, mean of the last 100 0.0001, 446.9 s
+      law   0,1,0=0.0030,2,0=0.0030,2,1=0.0080,3,0=0.0020,3,1=0.0220,4,0=0.0020,4,1=0.0451,0,0=0.0021,1,0=0.0051,1,1=0.0151,2,0=0.0081,2,1=0.0671,3,0=0.011,3,1=0.1782,0,0=0.0032,0,1=0.0082,1,0=0.0072,1,1=0.0672,2,0=0.0152,2,1=0.2683,0,0=0.0023,0,1=0.0223,1,0=0.013,1,1=0.1794,0,0=0.0034,0,1=0.045
+  FM, flow network      : after 200 iterations: TV(exact law, uniform) = 0.0134   37.8 s
+  FM, flow network      : after 400 iterations: TV(exact law, uniform) = 0.009   55.9 s
+  FM, flow network      : TV(exact law, uniform) = 0.0098   finite losses 600/600, mean of the last 100 0.0008, 75.3 s
+      law   0,1,0=0.0020,2,0=0.0030,2,1=0.0080,3,0=0.0020,3,1=0.0220,4,0=0.0020,4,1=0.0461,0,0=0.0021,1,0=0.0051,1,1=0.0151,2,0=0.0071,2,1=0.0671,3,0=0.011,3,1=0.1822,0,0=0.0032,0,1=0.0082,1,0=0.0062,1,1=0.0642,2,0=0.0142,2,1=0.2713,0,0=0.0023,0,1=0.0213,1,0=0.0093,1,1=0.1794,0,0=0.0024,0,1=0.046
+  FM, recursive flow    : after 200 iterations: TV(exact law, uniform) = 0.0151   34.0 s
+  FM, recursive flow    : after 400 iterations: TV(exact law, uniform) = 0.0035   68.1 s
+  FM, recursive flow    : TV(exact law, uniform) = 0.0021   finite losses 600/600, mean of the last 100 0.0002, 92.1 s
+      law   0,1,0=0.0030,2,0=0.0030,2,1=0.0080,3,0=0.0020,3,1=0.0220,4,0=0.0020,4,1=0.0451,0,0=0.0021,1,0=0.0051,1,1=0.0151,2,0=0.0071,2,1=0.0671,3,0=0.011,3,1=0.1792,0,0=0.0032,0,1=0.0082,1,0=0.0072,1,1=0.0682,2,0=0.0152,2,1=0.2683,0,0=0.0023,0,1=0.0223,1,0=0.013,1,1=0.1794,0,0=0.0024,0,1=0.045
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+DONE

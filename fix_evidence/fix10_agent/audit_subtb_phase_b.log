@@ -1,0 +1,5 @@
+override lam=1.0    seed=7        finite=600/600 finalloss=    169.6607 TV=  0.8947 topstate=(2, 1) share=0.513 (exact 0.526) logZ=  -8.517
+override lam=1.0    seed=11       finite=600/600 finalloss=    169.6608 TV=  0.8947 topstate=(2, 1) share=0.507 (exact 0.526) logZ=  -8.517
+override lam=1.0    seed=20260827 finite=600/600 finalloss=      0.0000 TV=  0.0265 topstate=(3, 3) share=0.547 (exact 0.526) logZ=   2.944
+override lam=2.0    seed=7        finite=600/600 finalloss=    141.3840 TV=  0.8947 topstate=(2, 1) share=0.512 (exact 0.526) logZ=  -5.447
+override lam=2.0    seed=11       finite=600/600 finalloss=    141.3840 TV=  0.8947 topstate=(2, 1) share=0.507 (exact 0.526) logZ=  -5.447

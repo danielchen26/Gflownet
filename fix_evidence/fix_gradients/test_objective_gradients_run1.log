@@ -1,0 +1,23 @@
+ERROR: LoadError: Some tests did not pass: 14 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:181
+Test Summary:                                         | Pass  Total   Time
+compute_gradients is the training loop's own gradient |   12     12  33.0s
+Test Summary:                                  | Pass  Total   Time
+trajectory balance objective is differentiable |   20     20  11.2s
+detailed balance and flow matching hold the recursive flows fixed: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:216
+  Expression: objgrad_worst_fd_error(live_db, model.parameters, db_gradients; block = :backward) > 0.01 * objgrad_scale(db_gradients)
+   Evaluated: 0.0012445542758142691 > 0.0014856469631195069
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:182
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:216 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                                     | Pass  Fail  Total  Time
+detailed balance and flow matching hold the recursive flows fixed |   14     1     15  6.8s
+RNG of the outermost testset: Xoshiro(0x8acfef634380f22f, 0xcc653c32a22459a3, 0x0bbaa18835f6cceb, 0xe9a3f94ce75c05e0, 0x8e209cbe8b4428cf)
+exit=1

@@ -1,0 +1,34 @@
+ERROR: Some tests did not pass: 58 passed, 0 failed, 1 errored, 0 broken.
+test_objective_gradients.jl: Error During Test at none:1
+  Got exception outside of a @test
+  LoadError: ParseError:
+  # Error @ /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:278:121
+      @test (@test_logs (:warn, r"must end in terminal state") (:warn, r"No valid") trajectory_balance_objective(model, [cut])) == 0.0
+      @test (@test_logs (:warn, r"must end in terminal state") (:warn, r"must end in terminal state") (:warn, r"No valid")
+  #                                                                                                                       └ ── Expected `)` or `,`
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:278
+   [2] include(mapexpr::Function, mod::Module, _path::String)
+     @ Base ./Base.jl:307
+   [3] top-level scope
+     @ none:1
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ none:1 [inlined]
+   [6] eval(m::Module, e::Any)
+     @ Core ./boot.jl:489
+   [7] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:283
+   [8] _start()
+     @ Base ./client.jl:550
+  in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:278
+Test Summary:                                                       | Pass  Error  Total   Time
+test_objective_gradients.jl                                         |   58      1     59  56.3s
+  compute_gradients is the training loop's own gradient             |   12            12  32.9s
+  trajectory balance objective is differentiable                    |   20            20  11.3s
+  detailed balance and flow matching hold the recursive flows fixed |   15            15   6.3s
+  entropy and the combined objectives are differentiable            |   11            11   5.0s
+RNG of the outermost testset: Xoshiro(0x251c64338e8b8638, 0xc1ed741e2b46aa6f, 0x3490ae32c65a39e1, 0xa21ecfb09fcd4966, 0xe08fd5604ebfa8b4)
+exit=1

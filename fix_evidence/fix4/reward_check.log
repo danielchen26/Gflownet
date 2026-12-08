@@ -1,0 +1,14 @@
+n = 1000 samples.  The package returns exp(BIC / n).
+true adjacency (rows: child; cols: parent):
+[0 0 0 0 0; 0 0 0 0 0; 1 0 0 0 0; 1 1 0 0 0; 0 1 1 0 0]
+
+graph				BIC by package	BIC reference	difference	parentless nodes	omitted term per parentless node
+empty graph                       	       0.00	   -7094.69	   7094.69	5		-1418.94  -> predicted difference 7094.69
+   reward: package 1   reference 0.000829496   ratio 1205.5518   predicted by the omission exp(-5 * -1418.94 / n) = 1205.5518
+true graph                        	   -3870.92	   -6708.79	   2837.88	2		-1418.94  -> predicted difference 2837.88
+   reward: package 0.0208393   reference 0.00122014   ratio 17.0795   predicted by the omission exp(-2 * -1418.94 / n) = 17.0795
+true graph minus edge (3,1)       	   -3883.79	   -6721.67	   2837.88	2		-1418.94  -> predicted difference 2837.88
+   reward: package 0.0205727   reference 0.00120453   ratio 17.0795   predicted by the omission exp(-2 * -1418.94 / n) = 17.0795
+true graph plus false edge (0,0)  	   -3870.92	   -6708.79	   2837.88	2		-1418.94  -> predicted difference 2837.88
+   reward: package 0.0208393   reference 0.00122014   ratio 17.0795   predicted by the omission exp(-2 * -1418.94 / n) = 17.0795
+DONE

@@ -1,0 +1,32 @@
+START 16:22:02
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery`
+Causal discovery with a GFlowNet
+============================================================
+Generated 1000 observations of 5 variables from the graph X1→X3 X1→X4 X2→X4 X2→X5 X3→X5
+Enumerating every DAG on 5 nodes to compute the exact posterior...
+ERROR: LoadError: ArgumentError: invalid index: nothing of type Nothing
+Stacktrace:
+  [1] to_index(i::Nothing)
+    @ Base ./indices.jl:315
+  [2] to_index(A::Vector{Float64}, i::Nothing)
+    @ Base ./indices.jl:292
+  [3] to_indices
+    @ ./indices.jl:368 [inlined]
+  [4] to_indices
+    @ ./indices.jl:360 [inlined]
+  [5] getindex
+    @ ./abstractarray.jl:1342 [inlined]
+  [6] exact_posterior(true_graph::Matrix{Bool})
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery/causal_discovery.jl:169
+  [7] main()
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery/causal_discovery.jl:307
+  [8] top-level scope
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery/causal_discovery.jl:414
+  [9] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [10] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [11] _start()
+    @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery/causal_discovery.jl:413
+exit=1 END 16:22:20

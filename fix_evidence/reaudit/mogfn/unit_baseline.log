@@ -1,0 +1,182 @@
+ERROR: Some tests did not pass: 7 passed, 4 failed, 3 errored, 0 broken.
+without a backward network: uniform over parents, residual evaluated by hand: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:56
+  Got exception outside of a @test
+  MethodError: no method matching compute_trajectory_loss(::GFlowNetModel, ::Vector{Trajectory}, ::ComponentArrays.ComponentVector{Float32, Vector{Float32}, Tuple{ComponentArrays.Axis{(forward = ViewAxis(1:515, Axis(layer_1 = ViewAxis(1:192, Axis(weight = ViewAxis(1:176, ShapedAxis((16, 11))), bias = ViewAxis(177:192, Shaped1DAxis((16,))))), layer_2 = ViewAxis(193:464, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(465:515, Axis(weight = ViewAxis(1:48, ShapedAxis((3, 16))), bias = ViewAxis(49:51, Shaped1DAxis((3,))))))), preference = ViewAxis(516:611, Axis(layer_1 = ViewAxis(1:24, Axis(weight = ViewAxis(1:16, ShapedAxis((8, 2))), bias = ViewAxis(17:24, Shaped1DAxis((8,))))), layer_2 = ViewAxis(25:96, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))))), z_net = ViewAxis(612:692, Axis(layer_1 = ViewAxis(1:72, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))), layer_2 = ViewAxis(73:81, Axis(weight = ViewAxis(1:8, ShapedAxis((1, 8))), bias = ViewAxis(9:9, Shaped1DAxis((1,))))))))}}}, ::TrainingConfig; preference::Vector{Float64})
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    compute_trajectory_loss(::GFlowNetModel, ::Vector{Trajectory}, ::Any, ::TrainingConfig) got unsupported keyword argument "preference"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/losses.jl:31
+  
+  Stacktrace:
+    [1] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:50
+    [2] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [3] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:57 [inlined]
+    [4] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [5] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:78 [inlined]
+    [6] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+    [7] top-level scope
+      @ none:1
+    [8] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [9] macro expansion
+      @ none:1 [inlined]
+   [10] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [11] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [12] _start()
+      @ Base ./client.jl:550
+with a backward network: a distribution over the parents that the loss trains: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:82
+  Got exception outside of a @test
+  UndefVarError: `_mogfn_backward_probability` not defined in `GFlowNet`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+    [1] getproperty
+      @ ./Base_compiler.jl:47 [inlined]
+    [2] (::var"#10#11"{Vector{Float32}, ComponentArrays.ComponentVector{Float32, Vector{Float32}, Tuple{ComponentArrays.Axis{(forward = ViewAxis(1:515, Axis(layer_1 = ViewAxis(1:192, Axis(weight = ViewAxis(1:176, ShapedAxis((16, 11))), bias = ViewAxis(177:192, Shaped1DAxis((16,))))), layer_2 = ViewAxis(193:464, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(465:515, Axis(weight = ViewAxis(1:48, ShapedAxis((3, 16))), bias = ViewAxis(49:51, Shaped1DAxis((3,))))))), backward = ViewAxis(516:1044, Axis(layer_1 = ViewAxis(1:240, Axis(weight = ViewAxis(1:224, ShapedAxis((16, 14))), bias = ViewAxis(225:240, Shaped1DAxis((16,))))), layer_2 = ViewAxis(241:512, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(513:529, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), preference = ViewAxis(1045:1140, Axis(layer_1 = ViewAxis(1:24, Axis(weight = ViewAxis(1:16, ShapedAxis((8, 2))), bias = ViewAxis(17:24, Shaped1DAxis((8,))))), layer_2 = ViewAxis(25:96, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))))), z_net = ViewAxis(1141:1221, Axis(layer_1 = ViewAxis(1:72, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))), layer_2 = ViewAxis(73:81, Axis(weight = ViewAxis(1:8, ShapedAxis((1, 8))), bias = ViewAxis(9:9, Shaped1DAxis((1,))))))))}}}, GFlowNetModel, GridState})(p::GridState)
+      @ Main ./none:-1
+    [3] iterate
+      @ ./generator.jl:48 [inlined]
+    [4] collect(itr::Base.Generator{Vector{Any}, var"#10#11"{Vector{Float32}, ComponentArrays.ComponentVector{Float32, Vector{Float32}, Tuple{ComponentArrays.Axis{(forward = ViewAxis(1:515, Axis(layer_1 = ViewAxis(1:192, Axis(weight = ViewAxis(1:176, ShapedAxis((16, 11))), bias = ViewAxis(177:192, Shaped1DAxis((16,))))), layer_2 = ViewAxis(193:464, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(465:515, Axis(weight = ViewAxis(1:48, ShapedAxis((3, 16))), bias = ViewAxis(49:51, Shaped1DAxis((3,))))))), backward = ViewAxis(516:1044, Axis(layer_1 = ViewAxis(1:240, Axis(weight = ViewAxis(1:224, ShapedAxis((16, 14))), bias = ViewAxis(225:240, Shaped1DAxis((16,))))), layer_2 = ViewAxis(241:512, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(513:529, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), preference = ViewAxis(1045:1140, Axis(layer_1 = ViewAxis(1:24, Axis(weight = ViewAxis(1:16, ShapedAxis((8, 2))), bias = ViewAxis(17:24, Shaped1DAxis((8,))))), layer_2 = ViewAxis(25:96, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))))), z_net = ViewAxis(1141:1221, Axis(layer_1 = ViewAxis(1:72, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))), layer_2 = ViewAxis(73:81, Axis(weight = ViewAxis(1:8, ShapedAxis((1, 8))), bias = ViewAxis(9:9, Shaped1DAxis((1,))))))))}}}, GFlowNetModel, GridState}})
+      @ Base ./array.jl:790
+    [5] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:50
+    [6] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [7] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:83 [inlined]
+    [8] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [9] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:94 [inlined]
+   [10] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [11] top-level scope
+      @ none:1
+   [12] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [13] macro expansion
+      @ none:1 [inlined]
+   [14] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [15] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [16] _start()
+      @ Base ./client.jl:550
+the loss scores the batch under the preference it is given: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:118
+  Got exception outside of a @test
+  MethodError: no method matching compute_trajectory_loss(::GFlowNetModel, ::Vector{Trajectory}, ::ComponentArrays.ComponentVector{Float32, Vector{Float32}, Tuple{ComponentArrays.Axis{(forward = ViewAxis(1:515, Axis(layer_1 = ViewAxis(1:192, Axis(weight = ViewAxis(1:176, ShapedAxis((16, 11))), bias = ViewAxis(177:192, Shaped1DAxis((16,))))), layer_2 = ViewAxis(193:464, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(465:515, Axis(weight = ViewAxis(1:48, ShapedAxis((3, 16))), bias = ViewAxis(49:51, Shaped1DAxis((3,))))))), preference = ViewAxis(516:611, Axis(layer_1 = ViewAxis(1:24, Axis(weight = ViewAxis(1:16, ShapedAxis((8, 2))), bias = ViewAxis(17:24, Shaped1DAxis((8,))))), layer_2 = ViewAxis(25:96, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))))), z_net = ViewAxis(612:692, Axis(layer_1 = ViewAxis(1:72, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))), layer_2 = ViewAxis(73:81, Axis(weight = ViewAxis(1:8, ShapedAxis((1, 8))), bias = ViewAxis(9:9, Shaped1DAxis((1,))))))))}}}, ::TrainingConfig; preference::Vector{Float64})
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    compute_trajectory_loss(::GFlowNetModel, ::Vector{Trajectory}, ::Any, ::TrainingConfig) got unsupported keyword argument "preference"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/losses.jl:31
+  
+  Stacktrace:
+    [1] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:50
+    [2] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [3] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:119 [inlined]
+    [4] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [5] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:125 [inlined]
+    [6] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+    [7] top-level scope
+      @ none:1
+    [8] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [9] macro expansion
+      @ none:1 [inlined]
+   [10] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [11] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [12] _start()
+      @ Base ./client.jl:550
+refusals that name the cause: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:147
+  Expression: err isa ArgumentError
+   Evaluated: DimensionMismatch("incompatible dimensions for matrix multiplication: tried to multiply a matrix of size (16, 11) with a matrix of size (3, 1). The second dimension of the first matrix: 11, does not match the first dimension of the second matrix: 3.") isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:50
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:136 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:147 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+refusals that name the cause: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:148
+  Expression: occursin("sample_mogfn_trajectory", sprint(showerror, err))
+   Evaluated: occursin("sample_mogfn_trajectory", "DimensionMismatch: incompatible dimensions for matrix multiplication: tried to multiply a matrix of size (16, 11) with a matrix of size (3, 1). The second dimension of the first matrix: 11, does not match the first dimension of the second matrix: 3.")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:50
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:136 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:148 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+refusals that name the cause: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:159
+  Expression: err isa ArgumentError
+   Evaluated: nothing isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:50
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:136 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:159 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+refusals that name the cause: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:160
+  Expression: occursin("use_replay_buffer", sprint(showerror, err))
+   Evaluated: occursin("use_replay_buffer", "nothing")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:50
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:136 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/core/test_mogfn_backward_term.jl:160 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                                                     | Pass  Fail  Error  Total   Time
+outer                                                                             |    7     4      3     14  46.8s
+  MOGFN backward term                                                             |    7     4      3     14  43.3s
+    without a backward network: uniform over parents, residual evaluated by hand  |    6            1      7   6.1s
+    with a backward network: a distribution over the parents that the loss trains |    1            1      2   0.7s
+    the loss scores the batch under the preference it is given                    |                 1      1   0.0s
+    refusals that name the cause                                                  |          4             4  36.5s
+RNG of the outermost testset: Xoshiro(0x6558325c2ba3673b, 0xe0f9abf4318ae6ad, 0x02537699224dfb60, 0x64016e59701ca310, 0xcff08ba87c927992)

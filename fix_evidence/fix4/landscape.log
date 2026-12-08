@@ -1,0 +1,32 @@
+penalty per edge: 3.454 nats
+BIC gain over the empty graph:  empty 0 ;  true graph 431.44 (p = 0.1104) ;  complete DAG 416.32 (p = 3.00e-08)
+the true graph plus each false edge, one at a time (edge, gain, change from the true graph):
+   1->2   gain 429.84   change -1.60
+   1->5   gain 428.06   change -3.37
+   2->1   gain 429.84   change -1.60
+   2->3   gain 428.01   change -3.42
+   3->2   gain 428.49   change -2.95
+   3->4   gain 427.99   change -3.45
+   4->3   gain 428.01   change -3.42
+   4->5   gain 428.24   change -3.20
+   5->4   gain 428.12   change -3.32
+one path from the true graph to the complete DAG, adding the false edges in enumeration order:
+   add 1->2  edges 6  gain 429.84
+   add 1->5  edges 7  gain 426.46
+   add 2->3  edges 8  gain 423.04
+   add 3->4  edges 9  gain 419.59
+   add 4->5  edges 10  gain 416.32
+mass by number of edges:
+    0 edges:     1 DAGs   mass 0.0000   best gain 0.00
+    1 edges:    20 DAGs   mass 0.0000   best gain 189.41
+    2 edges:   180 DAGs   mass 0.0000   best gain 350.60
+    3 edges:   940 DAGs   mass 0.0000   best gain 410.46
+    4 edges:  3050 DAGs   mass 0.0062   best gain 427.45
+    5 edges:  6180 DAGs   mass 0.5032   best gain 431.44
+    6 edges:  7960 DAGs   mass 0.4076   best gain 429.84
+    7 edges:  6540 DAGs   mass 0.0764   best gain 426.64
+    8 edges:  3330 DAGs   mass 0.0063   best gain 423.22
+    9 edges:   960 DAGs   mass 0.0002   best gain 419.77
+   10 edges:   120 DAGs   mass 0.0000   best gain 416.32
+DAGs within 15 nats of the best gain: 2022, carrying mass 1.0
+DONE

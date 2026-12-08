@@ -1,0 +1,3 @@
+override lam=0.5    seed=20260827 finite=600/600 finalloss=      0.0000 TV=  0.0235 topstate=(3, 3) share=0.540 (exact 0.526) logZ=   2.944
+override lam=2.0    seed=20260827 finite=600/600 finalloss=      0.0000 TV=  0.0228 topstate=(3, 3) share=0.539 (exact 0.526) logZ=   2.944
+=== PHASE B DONE ===

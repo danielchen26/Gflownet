@@ -1,0 +1,6 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+budget 600 oracle calls, batch 16, hidden 64, seeds [3, 5, 7]; 600 evaluations in the last run
+current     top-1 1.0  top-10 mean 1.0  mean oracle score of evaluated molecules: first quarter 0.102, last quarter 0.087
+on_oracle   top-1 1.0  top-10 mean 1.0  mean oracle score of evaluated molecules: first quarter 0.19, last quarter 0.463
+per seed (top-10 mean): current [1.0, 1.0, 1.0]  on_oracle [1.0, 1.0, 1.0]
+DONE

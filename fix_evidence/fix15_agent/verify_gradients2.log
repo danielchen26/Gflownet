@@ -1,0 +1,12 @@
+=== 1. CONTROL: TB branch of compute_trajectory_loss (the differentiable path train_step! uses) ===
+trajectory states=5 terminal=true
+loss = 0.9431994609190908
+  grad[:forward] norm = 12.556365248977505
+
+=== 2. SUBTB on a fully-equipped model, via compute_trajectory_loss ===
+loss = 211.3198820302078
+  grad[:forward] norm = 24.10731668277568
+  grad[:backward] norm = 0.0
+  grad[:flow] norm = 22.826785658751906
+  grad[:log_Z] norm = 9.797041755765278
+DONE

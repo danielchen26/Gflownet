@@ -1,0 +1,32 @@
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = TestState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:610
+ERROR: LoadError: MethodError: no method matching iterate(::Test.TestCounts)
+The function `iterate` exists, but no method is defined for this combination of argument types.
+
+Closest candidates are:
+  iterate(!Matched::Compiler.BitSetBoundedMinPrioritySet, Any...)
+   @ Base ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/Compiler/src/inferencestate.jl:68
+  iterate(!Matched::Base.EnvDict)
+   @ Base env.jl:216
+  iterate(!Matched::Base.EnvDict, !Matched::Any)
+   @ Base env.jl:216
+  ...
+
+Stacktrace:
+ [1] indexed_iterate(I::Test.TestCounts, i::Int64)
+   @ Base ./tuple.jl:165
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/run_test_file.jl:23
+ [3] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [4] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [5] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/run_test_file.jl:23
+Started at: 2026-12-06T15:13:07.918
+Test Summary:                                           | Pass  Total   Time
+objectives/direct_flow/test_direct_flow.jl [standalone] |   18     18  28.1s
+Finished at: 2026-12-06T15:13:36.207

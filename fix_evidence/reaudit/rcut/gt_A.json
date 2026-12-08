@@ -1,0 +1,1631 @@
+{
+ "fragment_ids": [
+  1,
+  2,
+  5,
+  41,
+  42,
+  43,
+  44,
+  45
+ ],
+ "max_fragments": 8,
+ "n_canonical_nodes": 91,
+ "n_terminal_canonical": 41,
+ "n_nonterminal_canonical": 50,
+ "n_walk_calls": 66,
+ "defect_edges": 0,
+ "canonical": {
+  "[\"*c1ccccc1*\", false]": {
+   "parents": [
+    "[\"\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ]
+  },
+  "[\"*c1ccccc1-c1ccccc1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1C1:C:C:C:C:C:1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccccc2)cc1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1ccccc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2ccccc2-c2ccccc2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccccc2-c2ccccc2)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2ccccc2-c2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccccn2)cc1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1ccccc1\", false]",
+    "[\"*c1ccccc1-c1ccccn1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2ccccc2-c2ccccc2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccccc2-c2ccccn2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccccn2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccccc2-c2ccccn2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2ccccc2-c2ccccn2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccsc2)cc1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1ccccc1\", false]",
+    "[\"*c1ccccc1-c1ccsc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2ccccc2-c2ccccc2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccccc2-c2ccsc2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccsc2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccccc2-c2ccsc2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2ccccc2-c2ccsc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1ccc(-c2ccccc2)cc1\", false]",
+    "[\"*c1cccc(-c2ccccc2)c1\", false]",
+    "[\"*c1ccccc1-c1ccccc1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"c1ccc(-c2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1ccccc1-c1ccccn1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1C1:C:C:C:C:N:1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccccn2)nc1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1ccccn1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2ccccc2-c2ccccn2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccccn2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccccc2-c2ccccn2)nc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2ccccc2-c2ccccn2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccsc2)nc1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1ccccn1\", false]",
+    "[\"*c1ccccc1-c1ccsc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2ccccc2-c2ccccn2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccccc2-c2ccsc2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccsc2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccccc2-c2ccsc2)nc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2ccccc2-c2ccsc2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccn2)cc1\", true]": {
+   "parents": [
+    "[\"*c1ccc(-c2ccccn2)cc1\", false]",
+    "[\"*c1cccc(-c2ccccc2)n1\", false]",
+    "[\"*c1cccc(-c2ccccn2)c1\", false]",
+    "[\"*c1ccccc1-c1ccccn1\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"c1ccc(-c2ccccn2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1ccccc1-c1ccsc1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1C1:C:C:S:C:1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccsc2)c(-c2ccsc2)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1ccsc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2ccccc2-c2ccsc2):C:S:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccsc2)c(-c2ccsc2)c1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccsc2)c(-c2ccsc2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2ccsc2)c(-c2ccsc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccsc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1ccc(-c2ccsc2)cc1\", false]",
+    "[\"*c1cccc(-c2ccsc2)c1\", false]",
+    "[\"*c1ccccc1-c1ccsc1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"c1ccc(-c2ccsc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccc(*)cc1\", false]",
+    "[\"*c1cccc(*)c1\", false]",
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"c1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(*):C:1\", false, [0, 6], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccc2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1cccc(C2:C:C:C:C:C:2)c1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccc3)c2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)c2)cc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2)c1\", false]",
+    "[\"*c1cccc(-c2ccccn2)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccc3)c2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccccn3)c2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)c2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccccn3)c2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccccn3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)c2)cc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2)c1\", false]",
+    "[\"*c1cccc(-c2ccsc2)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2cccc(-c3ccccc3)c2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccsc3)c2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)c2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccsc3)c2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccsc3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccn2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1cccc(C2:C:C:C:C:N:2)c1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)c2)nc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccn2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccn3)c2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)c2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccccn3)c2)nc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccccn3)c2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)c2)nc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccn2)c1\", false]",
+    "[\"*c1cccc(-c2ccsc2)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2cccc(-c3ccccn3)c2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccsc3)c2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)c2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccsc3)c2)nc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccsc3)c2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccsc2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1cccc(C2:C:C:S:C:2)c1\", false, [0], []]"
+   ]
+  },
+  "[\"c1cc(-c2ccsc2)cc(-c2ccsc2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccsc2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2cccc(-c3ccsc3)c2):C:S:1\", false, [], []]"
+   ]
+  },
+  "[\"c1cc(-c2ccsc2)cc(-c2ccsc2)c1\", true]": {
+   "parents": [
+    "[\"c1cc(-c2ccsc2)cc(-c2ccsc2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1cc(-c2ccsc2)cc(-c2ccsc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1ccc(*)cc1\", false]": {
+   "parents": [
+    "[\"\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C(*):C:C:1\", false, [0, 5], []]"
+   ]
+  },
+  "[\"*c1ccc(-c2ccccc2)cc1\", false]": {
+   "parents": [
+    "[\"*c1ccc(*)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccc(C2:C:C:C:C:C:2)cc1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccccc3)cc2)cc1\", false]": {
+   "parents": [
+    "[\"*c1ccc(-c2ccccc2)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2ccc(-c3ccccc3)cc2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccccc3)cc2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccc(-c3ccccc3)cc2)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2ccc(-c3ccccc3)cc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)cc1\", false]": {
+   "parents": [
+    "[\"*c1ccc(-c2ccccc2)cc1\", false]",
+    "[\"*c1ccc(-c2ccccn2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2ccc(-c3ccccc3)cc2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccc(-c3ccccn3)cc2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)cc1\", false]": {
+   "parents": [
+    "[\"*c1ccc(-c2ccccc2)cc1\", false]",
+    "[\"*c1ccc(-c2ccsc2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2ccc(-c3ccccc3)cc2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccc(-c3ccsc3)cc2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1ccc(-c2ccccn2)cc1\", false]": {
+   "parents": [
+    "[\"*c1ccc(*)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccc(C2:C:C:C:C:N:2)cc1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)nc1\", false]": {
+   "parents": [
+    "[\"*c1ccc(-c2ccccn2)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2ccc(-c3ccccn3)cc2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)nc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)nc1\", false]": {
+   "parents": [
+    "[\"*c1ccc(-c2ccccn2)cc1\", false]",
+    "[\"*c1ccc(-c2ccsc2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2ccc(-c3ccccn3)cc2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccc(-c3ccsc3)cc2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)nc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1ccc(-c2ccsc2)cc1\", false]": {
+   "parents": [
+    "[\"*c1ccc(*)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccc(C2:C:C:S:C:2)cc1\", false, [0], []]"
+   ]
+  },
+  "[\"c1cc(-c2ccc(-c3ccsc3)cc2)cs1\", false]": {
+   "parents": [
+    "[\"*c1ccc(-c2ccsc2)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2ccc(-c3ccsc3)cc2):C:S:1\", false, [], []]"
+   ]
+  },
+  "[\"c1cc(-c2ccc(-c3ccsc3)cc2)cs1\", true]": {
+   "parents": [
+    "[\"c1cc(-c2ccc(-c3ccsc3)cc2)cs1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1cc(-c2ccc(-c3ccsc3)cc2)cs1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(*)n1\", false]": {
+   "parents": [
+    "[\"\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(*):N:1\", false, [0, 6], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccc2)n1\", false]": {
+   "parents": [
+    "[\"*c1cccc(*)n1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1cccc(C2:C:C:C:C:C:2)n1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccc3)n2)cc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2)n1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccc3)n2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccc3)n2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccccc3)n2)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccccc3)n2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)n2)cc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2)n1\", false]",
+    "[\"*c1cccc(-c2ccccn2)n1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccc3)n2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccccn3)n2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)n2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccccn3)n2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccccn3)n2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)n2)cc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2)n1\", false]",
+    "[\"*c1cccc(-c2ccsc2)n1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2cccc(-c3ccccc3)n2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccsc3)n2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)n2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccsc3)n2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccsc3)n2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccn2)n1\", false]": {
+   "parents": [
+    "[\"*c1cccc(*)n1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1cccc(C2:C:C:C:C:N:2)n1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)n2)nc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccn2)n1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccn3)n2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)n2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccccn3)n2)nc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccccn3)n2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)n2)nc1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccn2)n1\", false]",
+    "[\"*c1cccc(-c2ccsc2)n1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2cccc(-c3ccccn3)n2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccsc3)n2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)n2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(-c2cccc(-c3ccsc3)n2)nc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccsc3)n2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccn2)nc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccn2)n1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2ccccn2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccsc2)n1\", false]": {
+   "parents": [
+    "[\"*c1cccc(*)n1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1cccc(C2:C:C:S:C:2)n1\", false, [0], []]"
+   ]
+  },
+  "[\"c1cc(-c2ccsc2)nc(-c2ccsc2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccsc2)n1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(c2cccc(-c3ccsc3)n2):C:S:1\", false, [], []]"
+   ]
+  },
+  "[\"c1cc(-c2ccsc2)nc(-c2ccsc2)c1\", true]": {
+   "parents": [
+    "[\"c1cc(-c2ccsc2)nc(-c2ccsc2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1cc(-c2ccsc2)nc(-c2ccsc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccsc2)nc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccsc2)n1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2ccsc2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccncc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(*)n1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccncc1\", true, [], []]"
+   ]
+  },
+  "[\"*C*\", false]": {
+   "parents": [
+    "[\"\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C*\", false, [0, 2], []]"
+   ]
+  },
+  "[\"*Cc1ccccc1\", false]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CC1:C:C:C:C:C:1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccccc2)cc1\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(Cc2ccccc2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(Cc2ccccc2)cc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(Cc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccccn2)cc1\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1\", false]",
+    "[\"*Cc1ccccn1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(Cc2ccccc2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(Cc2ccccn2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccccn2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(Cc2ccccn2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(Cc2ccccn2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccsc2)cc1\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1\", false]",
+    "[\"*Cc1ccsc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(Cc2ccccc2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(Cc2ccsc2):C:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccsc2)cc1\", true]": {
+   "parents": [
+    "[\"c1ccc(Cc2ccsc2)cc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(Cc2ccsc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"Cc1ccccc1\", true]": {
+   "parents": [
+    "[\"*Cc1ccccc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1ccccn1\", false]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CC1:C:C:C:C:N:1\", false, [0], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccccn2)nc1\", false]": {
+   "parents": [
+    "[\"*Cc1ccccn1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C:C(Cc2ccccn2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccccn2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(Cc2ccccn2)nc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(Cc2ccccn2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccsc2)nc1\", false]": {
+   "parents": [
+    "[\"*Cc1ccccn1\", false]",
+    "[\"*Cc1ccsc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(Cc2ccccn2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(Cc2ccsc2):N:C:1\", false, [], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccsc2)nc1\", true]": {
+   "parents": [
+    "[\"c1ccc(Cc2ccsc2)nc1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(Cc2ccsc2)nc1\", true, [], []]"
+   ]
+  },
+  "[\"Cc1ccccn1\", true]": {
+   "parents": [
+    "[\"*Cc1ccccn1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1ccccn1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1ccsc1\", false]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CC1:C:C:S:C:1\", false, [0], []]"
+   ]
+  },
+  "[\"c1cc(Cc2ccsc2)cs1\", false]": {
+   "parents": [
+    "[\"*Cc1ccsc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"C1:C:C(Cc2ccsc2):C:S:1\", false, [], []]"
+   ]
+  },
+  "[\"c1cc(Cc2ccsc2)cs1\", true]": {
+   "parents": [
+    "[\"c1cc(Cc2ccsc2)cs1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1cc(Cc2ccsc2)cs1\", true, [], []]"
+   ]
+  },
+  "[\"Cc1ccsc1\", true]": {
+   "parents": [
+    "[\"*Cc1ccsc1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1ccsc1\", true, [], []]"
+   ]
+  },
+  "[\"C\", true]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"C\", true, [], []]"
+   ]
+  }
+ },
+ "ident_a": {
+  "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"\", false, [], []]"
+   ],
+   "canonical": "[\"*c1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1C1:C:C:C:C:C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*c1ccccc1-c1ccccc1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccccc2-c2ccccc2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1C1:C:C:C:C:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccccc2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2ccccc2-c2ccccc2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccccc2)cc1\", true]"
+  },
+  "[\"C1:C:C:C(c2ccccc2-c2ccccc2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1C1:C:C:C:C:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccccn2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccccn2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2ccccc2-c2ccccc2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccccc2-c2ccccn2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccccn2)cc1\", true]"
+  },
+  "[\"C1:C:C(c2ccccc2-c2ccccc2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1C1:C:C:C:C:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccsc2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccsc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2ccccc2-c2ccccc2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccccc2-c2ccsc2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccsc2)cc1\", true]"
+  },
+  "[\"c1ccc(-c2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:C:C:C:2)cc1\", false, [0], []]",
+    "[\"*c1cccc(C2:C:C:C:C:C:2)c1\", false, [0], []]",
+    "[\"*c1ccccc1C1:C:C:C:C:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2)cc1\", true]"
+  },
+  "[\"*c1ccccc1C1:C:C:C:C:N:1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*c1ccccc1-c1ccccn1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccccc2-c2ccccn2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1C1:C:C:C:C:N:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccccn2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccccc2-c2ccccn2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1C1:C:C:C:C:N:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccccn2)nc1\", false]"
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccccn2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2ccccc2-c2ccccn2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccccn2)nc1\", true]"
+  },
+  "[\"C1:C:C(c2ccccc2-c2ccccn2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1C1:C:C:C:C:N:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccsc2)nc1\", false]"
+  },
+  "[\"c1ccc(-c2ccccc2-c2ccsc2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2ccccc2-c2ccccn2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccccc2-c2ccsc2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccsc2)nc1\", true]"
+  },
+  "[\"c1ccc(-c2ccccn2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:C:C:N:2)cc1\", false, [0], []]",
+    "[\"*c1cccc(C2:C:C:C:C:C:2)n1\", false, [0], []]",
+    "[\"*c1cccc(C2:C:C:C:C:N:2)c1\", false, [0], []]",
+    "[\"*c1ccccc1C1:C:C:C:C:N:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccn2)cc1\", true]"
+  },
+  "[\"*c1ccccc1C1:C:C:S:C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*c1ccccc1-c1ccsc1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccccc2-c2ccsc2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1C1:C:C:S:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccsc2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccccc2-c2ccsc2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1C1:C:C:S:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2-c2ccsc2)nc1\", false]"
+  },
+  "[\"C1:C:C(c2ccccc2-c2ccsc2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1C1:C:C:S:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccsc2)c(-c2ccsc2)c1\", false]"
+  },
+  "[\"c1ccc(-c2ccsc2)c(-c2ccsc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2ccccc2-c2ccsc2):C:S:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccsc2)c(-c2ccsc2)c1\", true]"
+  },
+  "[\"c1ccc(-c2ccsc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:S:C:2)cc1\", false, [0], []]",
+    "[\"*c1cccc(C2:C:C:S:C:2)c1\", false, [0], []]",
+    "[\"*c1ccccc1C1:C:C:S:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccsc2)cc1\", true]"
+  },
+  "[\"c1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C(*):C:C:1\", false, [0, 5], []]",
+    "[\"*C1:C:C:C:C(*):C:1\", false, [0, 6], []]",
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"c1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(*):C:1\", false, [0, 6], []]": {
+   "parents": [
+    "[\"\", false, [], []]"
+   ],
+   "canonical": "[\"*c1cccc(*)c1\", false]"
+  },
+  "[\"*c1cccc(C2:C:C:C:C:C:2)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(*):C:1\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccc2)c1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccccc3)c2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:C:2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccc3)c2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", true]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccccc3)c2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:C:2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)c2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccc3)c2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccccn3)c2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)c2)cc1\", true]"
+  },
+  "[\"C1:C:C(c2cccc(-c3ccccc3)c2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:C:2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)c2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2cccc(-c3ccccc3)c2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccsc3)c2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)c2)cc1\", true]"
+  },
+  "[\"*c1cccc(C2:C:C:C:C:N:2)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(*):C:1\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccn2)c1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccccn3)c2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:N:2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)c2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccccn3)c2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:N:2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)c2)nc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)c2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccn3)c2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)c2)nc1\", true]"
+  },
+  "[\"C1:C:C(c2cccc(-c3ccccn3)c2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:N:2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)c2)nc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)c2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2cccc(-c3ccccn3)c2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccsc3)c2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)c2)nc1\", true]"
+  },
+  "[\"*c1cccc(C2:C:C:S:C:2)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(*):C:1\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccsc2)c1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccsc3)c2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:S:C:2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)c2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccsc3)c2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:S:C:2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)c2)nc1\", false]"
+  },
+  "[\"C1:C:C(c2cccc(-c3ccsc3)c2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:S:C:2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1cc(-c2ccsc2)cc(-c2ccsc2)c1\", false]"
+  },
+  "[\"c1cc(-c2ccsc2)cc(-c2ccsc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2cccc(-c3ccsc3)c2):C:S:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1cc(-c2ccsc2)cc(-c2ccsc2)c1\", true]"
+  },
+  "[\"*C1:C:C:C(*):C:C:1\", false, [0, 5], []]": {
+   "parents": [
+    "[\"\", false, [], []]"
+   ],
+   "canonical": "[\"*c1ccc(*)cc1\", false]"
+  },
+  "[\"*c1ccc(C2:C:C:C:C:C:2)cc1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C(*):C:C:1\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*c1ccc(-c2ccccc2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccc(-c3ccccc3)cc2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:C:C:C:2)cc1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccccc3)cc2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2ccc(-c3ccccc3)cc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2ccc(-c3ccccc3)cc2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccccc3)cc2)cc1\", true]"
+  },
+  "[\"C1:C:C:C(c2ccc(-c3ccccc3)cc2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:C:C:C:2)cc1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2ccc(-c3ccccc3)cc2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccc(-c3ccccn3)cc2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)cc1\", true]"
+  },
+  "[\"C1:C:C(c2ccc(-c3ccccc3)cc2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:C:C:C:2)cc1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2ccc(-c3ccccc3)cc2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccc(-c3ccsc3)cc2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)cc1\", true]"
+  },
+  "[\"*c1ccc(C2:C:C:C:C:N:2)cc1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C(*):C:C:1\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*c1ccc(-c2ccccn2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccc(-c3ccccn3)cc2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:C:C:N:2)cc1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccc(-c3ccccn3)cc2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:C:C:N:2)cc1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)nc1\", false]"
+  },
+  "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2ccc(-c3ccccn3)cc2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccccn3)cc2)nc1\", true]"
+  },
+  "[\"C1:C:C(c2ccc(-c3ccccn3)cc2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:C:C:N:2)cc1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)nc1\", false]"
+  },
+  "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2ccc(-c3ccccn3)cc2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2ccc(-c3ccsc3)cc2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)nc1\", true]"
+  },
+  "[\"*c1ccc(C2:C:C:S:C:2)cc1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C(*):C:C:1\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*c1ccc(-c2ccsc2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccc(-c3ccsc3)cc2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:S:C:2)cc1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2ccc(-c3ccsc3)cc2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:S:C:2)cc1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccc(-c3ccsc3)cc2)nc1\", false]"
+  },
+  "[\"C1:C:C(c2ccc(-c3ccsc3)cc2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccc(C2:C:C:S:C:2)cc1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1cc(-c2ccc(-c3ccsc3)cc2)cs1\", false]"
+  },
+  "[\"c1cc(-c2ccc(-c3ccsc3)cc2)cs1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2ccc(-c3ccsc3)cc2):C:S:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1cc(-c2ccc(-c3ccsc3)cc2)cs1\", true]"
+  },
+  "[\"*C1:C:C:C:C(*):N:1\", false, [0, 6], []]": {
+   "parents": [
+    "[\"\", false, [], []]"
+   ],
+   "canonical": "[\"*c1cccc(*)n1\", false]"
+  },
+  "[\"*c1cccc(C2:C:C:C:C:C:2)n1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(*):N:1\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccc2)n1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccccc3)n2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:C:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccc3)n2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccc3)n2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccc3)n2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccc3)n2)cc1\", true]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccccc3)n2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:C:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)n2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)n2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccc3)n2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccccn3)n2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)n2)cc1\", true]"
+  },
+  "[\"C1:C:C(c2cccc(-c3ccccc3)n2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:C:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)n2)cc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)n2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2cccc(-c3ccccc3)n2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccsc3)n2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)n2)cc1\", true]"
+  },
+  "[\"*c1cccc(C2:C:C:C:C:N:2)n1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(*):N:1\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccn2)n1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccccn3)n2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:N:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)n2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccccn3)n2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:N:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)n2)nc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccn3)n2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(c2cccc(-c3ccccn3)n2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccn3)n2)nc1\", true]"
+  },
+  "[\"C1:C:C(c2cccc(-c3ccccn3)n2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:N:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)n2)nc1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccsc3)n2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2cccc(-c3ccccn3)n2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(c2cccc(-c3ccsc3)n2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)n2)nc1\", true]"
+  },
+  "[\"c1ccc(-c2ccccn2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:C:C:N:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccn2)nc1\", true]"
+  },
+  "[\"*c1cccc(C2:C:C:S:C:2)n1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(*):N:1\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccsc2)n1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccsc3)n2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:S:C:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)n2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(c2cccc(-c3ccsc3)n2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:S:C:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccsc3)n2)nc1\", false]"
+  },
+  "[\"C1:C:C(c2cccc(-c3ccsc3)n2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:S:C:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1cc(-c2ccsc2)nc(-c2ccsc2)c1\", false]"
+  },
+  "[\"c1cc(-c2ccsc2)nc(-c2ccsc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(c2cccc(-c3ccsc3)n2):C:S:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1cc(-c2ccsc2)nc(-c2ccsc2)c1\", true]"
+  },
+  "[\"c1ccc(-c2ccsc2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1cccc(C2:C:C:S:C:2)n1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccsc2)nc1\", true]"
+  },
+  "[\"c1ccncc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(*):N:1\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"c1ccncc1\", true]"
+  },
+  "[\"*C*\", false, [0, 2], []]": {
+   "parents": [
+    "[\"\", false, [], []]"
+   ],
+   "canonical": "[\"*C*\", false]"
+  },
+  "[\"*CC1:C:C:C:C:C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"*Cc1ccccc1\", false]"
+  },
+  "[\"C1:C:C:C(Cc2ccccc2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccccc2)cc1\", false]"
+  },
+  "[\"c1ccc(Cc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(Cc2ccccc2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccccc2)cc1\", true]"
+  },
+  "[\"C1:C:C:C(Cc2ccccc2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccccn2)cc1\", false]"
+  },
+  "[\"c1ccc(Cc2ccccn2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(Cc2ccccc2):N:C:1\", false, [], []]",
+    "[\"C1:C:C:C(Cc2ccccn2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccccn2)cc1\", true]"
+  },
+  "[\"C1:C:C(Cc2ccccc2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccsc2)cc1\", false]"
+  },
+  "[\"c1ccc(Cc2ccsc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(Cc2ccccc2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(Cc2ccsc2):C:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccsc2)cc1\", true]"
+  },
+  "[\"Cc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1ccccc1\", true]"
+  },
+  "[\"*CC1:C:C:C:C:N:1\", false, [0], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"*Cc1ccccn1\", false]"
+  },
+  "[\"C1:C:C:C(Cc2ccccn2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C:N:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccccn2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(Cc2ccccn2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C:N:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccccn2)nc1\", false]"
+  },
+  "[\"c1ccc(Cc2ccccn2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C:C(Cc2ccccn2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccccn2)nc1\", true]"
+  },
+  "[\"C1:C:C(Cc2ccccn2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C:N:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccsc2)nc1\", false]"
+  },
+  "[\"c1ccc(Cc2ccsc2)nc1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(Cc2ccccn2):C:S:1\", false, [], []]",
+    "[\"C1:C:C:C(Cc2ccsc2):N:C:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccsc2)nc1\", true]"
+  },
+  "[\"Cc1ccccn1\", true, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C:N:1\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1ccccn1\", true]"
+  },
+  "[\"*CC1:C:C:S:C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"*Cc1ccsc1\", false]"
+  },
+  "[\"C1:C:C:C(Cc2ccsc2):C:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:S:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccsc2)cc1\", false]"
+  },
+  "[\"C1:C:C:C(Cc2ccsc2):N:C:1\", false, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:S:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccsc2)nc1\", false]"
+  },
+  "[\"C1:C:C(Cc2ccsc2):C:S:1\", false, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:S:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"c1cc(Cc2ccsc2)cs1\", false]"
+  },
+  "[\"c1cc(Cc2ccsc2)cs1\", true, [], []]": {
+   "parents": [
+    "[\"C1:C:C(Cc2ccsc2):C:S:1\", false, [], []]"
+   ],
+   "canonical": "[\"c1cc(Cc2ccsc2)cs1\", true]"
+  },
+  "[\"Cc1ccsc1\", true, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:S:C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1ccsc1\", true]"
+  },
+  "[\"C\", true, [], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"C\", true]"
+  }
+ }
+}

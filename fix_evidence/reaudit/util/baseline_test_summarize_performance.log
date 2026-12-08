@@ -1,0 +1,25 @@
+ERROR: LoadError: Some tests did not pass: 1 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/utils/test_summarize_performance.jl:22
+summarize_performance: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/utils/test_summarize_performance.jl:22
+  Got exception outside of a @test
+  FieldError: type GFlowNetModel has no field `dag`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+  Stacktrace:
+   [1] getproperty
+     @ ./Base_compiler.jl:54 [inlined]
+   [2] summarize_performance(model::GFlowNetModel, n_samples::Int64)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/logging.jl:195
+   [3] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/utils/test_summarize_performance.jl:23
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/utils/test_summarize_performance.jl:35 [inlined]
+   [6] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [7] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [8] _start()
+     @ Base ./client.jl:550
+Test Summary:         | Pass  Error  Total     Time
+summarize_performance |    1      1      2  2m09.8s
+RNG of the outermost testset: Xoshiro(0x4234a635170d3a3e, 0x467c7cc1c0260857, 0xbbd31ace076b0507, 0x9c1e6183b57c21de, 0x059e4d1a72fb5978)

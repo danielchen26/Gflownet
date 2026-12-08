@@ -1,0 +1,4 @@
+test_oracles exit=0 seconds=8
+test_pmo exit=0 seconds=7
+test_reaction_factory exit=0 seconds=27
+test_detailed_balance_comprehensive exit=0 seconds=44

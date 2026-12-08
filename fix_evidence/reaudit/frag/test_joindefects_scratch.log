@@ -1,0 +1,56 @@
+WARNING: Detected access to binding `Main.RDKitBridge` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+WARNING: Detected access to binding `RDKitBridge.init_rdkit!` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+[01:14:43] DEPRECATION WARNING: please use MorganGenerator
+[01:14:44] SMARTS Parse Error: syntax error while parsing: this-is-not-a-molecule
+[01:14:44] SMARTS Parse Error: check for mistakes around position 1:
+[01:14:44] this-is-not-a-molecule
+[01:14:44] ^
+[01:14:44] SMARTS Parse Error: Failed parsing SMARTS 'this-is-not-a-molecule' for input: 'this-is-not-a-molecule'
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+  11656.6 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 14 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_frag/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+Test Summary:                                                      | Pass  Total  Time
+fragment join honors atom-index attachment points and fails loudly |   12     12  3.3s
+EXIT=0

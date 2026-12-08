@@ -1,0 +1,34 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features
+======================================================================
+REWARD SHAPING TEST - p(x) proportional to R(x), independent of path count
+======================================================================
+
+Theory: p(x) = R(x)/Z, with Z = 749.0 and NO dependence on #paths(x)
+  Peak (5,5): R=10,  70 paths -> 10/749  = 1.3351% of samples
+  Peak (1,5): R=700,  1 path  -> 700/749 = 93.4579% of samples
+  -> the sampling ratio should be R(1,5)/R(5,5) = 70:1, not 1:1
+  (a trajectory balance loss missing its backward term gives 39.954% each,
+   which is the 1:1 result this script used to report)
+
+Training with reward shaping (R(1,5)=700)... done!
+   ✓ [reward shaping] all 800 iterations produced a finite loss
+   ✓ [reward shaping] loss fell 5.9885 → 0.0338 (ratio 0.0056 <= 0.5)
+
+Results (n = 2000):
+  Peak (5,5) R=10:  19 / 2000 (0.95%) vs enumerated 1.34% = 26.7
+  Peak (1,5) R=700: 1892 / 2000 (94.6%) vs enumerated 93.46% = 1869.2
+  Other terminals:  89 / 2000 (enumerated 5.21% = 104.1)
+   ✓ [reward shaping (1,5) share] 0.946 vs target 0.9346 — relative error 1.22% <= 2.5%
+   ✓ [reward shaping (5,5) share] 0.0095 vs target 0.0134 — relative error 28.84% <= 80.0%
+   ✓ [reward shaping mode coverage] every mode drew >= 5/2000 samples (counts = [19, 1892])
+
+  Sampling ratio (1,5):(5,5) = 99.6:1
+  Reward ratio  R(1,5)/R(5,5) = 70.0:1
+  (the ratio is noisy because its denominator is a ~27-count mode;
+   the asserted quantities above are the two shares, not this ratio)
+
+RESULT: reward shaping controls the terminal law as specified.
+  R=700 against R=10 buys a 70:1 sampling ratio, and the 70:1 path
+  asymmetry between the two peaks does not enter the answer at all.
+

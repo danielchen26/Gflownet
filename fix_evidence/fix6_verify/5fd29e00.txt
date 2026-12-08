@@ -1,0 +1,59 @@
+################ 5fd29e00  perf: memoize the chemical-space projection, drop dead SVG rendering, cache the domain list
+     src/utils/visualization/api/unified_server.jl      | 29 +++++++++++++++++++++-
+     src/utils/visualization/core/domain_registry.jl    | 21 ++++++++++++++++
+     src/utils/visualization/domains/molecular.jl       | 20 +++++++++++----
+     .../visualization/domains/reaction_molecular.jl    | 10 ++++----
+     4 files changed, 69 insertions(+), 11 deletions(-)
+---- message ----
+perf: memoize the chemical-space projection, drop dead SVG rendering, cache the domain list
+
+Three changes, all on the single cooperative Oxygen thread that serves every
+endpoint AND runs the training loop, so work removed here shows up as latency
+removed everywhere.
+
+1. PROJECTION MEMO (the actual cause of the multi-second endpoint latencies)
+   The frontend polls /api/v2/molecular/space every 10 s with method=umap
+   (web/src/pages/ChemicalSpaceExplorer.tsx:34, :23) and every request refit UMAP
+   from scratch -- rdkit_bridge.jl built a fresh reducer and called fit_transform
+   unconditionally, with no cache anywhere in the path. Each poll stalled the
+   thread, which is why /api/v2/domain/info measured 4.08 s despite a handler that
+   is sub-millisecond and makes zero Python crossings.
+
+   Keyed on (method, number of molecules with fingerprints). Sound because the
+   molecule list is APPEND-ONLY: domains/molecular.jl only pushes, and there is no
+   deleteat!/resize! anywhere, so a changed count is exactly the condition
+   requiring recomputation. The previous commit added random_state=42 so a cached
+   embedding equals what a refit would produce.
+
+   Measured, training stopped, 200 molecules, method=umap:
+     rep1  18.35 s  cached=false   (first call: Julia JIT + the real UMAP fit)
+     rep2   0.08 s  cached=true
+     rep3   0.03 s  cached=true
+     rep4   0.03 s  cached=true
+
+2. DEAD SVG RENDERING REMOVED FROM THE TRAINING LOOP
+   RDKitBridge.mol_to_svg ran once per molecule per iteration in
+   store_molecules_from_trajectories! -- measured 0.53 ms per molecule, 8.5 ms per
+   iteration at batch_size 16 -- and NOTHING read the result. Repo-wide, svg_2d is
+   only ever written (domains/molecular.jl, domains/reaction_molecular.jl, and the
+   SQLite column) plus declared once in a TypeScript interface
+   (web/src/services/api.ts:493). The dashboard draws structures client-side from
+   SMILES via @rdkit/rdkit: MoleculeCard.tsx:89 passes smiles=, never svg.
+
+   So this was a Python round-trip per molecule producing a string that was
+   persisted per row, shipped in every molecule payload, and never displayed.
+   The key is kept as nothing so the DB insert and the TS interface stay valid.
+
+   Verified in the browser after the change: the Candidates view renders 321 SVG
+   elements, 110 of them structure-bearing, with Reward and QED fields present and
+   no crash -- confirming the structures come from the client, not the server.
+
+3. DOMAIN LIST MEMO
+   list_domains() rebuilt a temporary instance of all three adapters plus six
+   metadata calls and a sort on every call. GET /api/v2/domains paid that TWICE per
+   request (directly and again via builtin_domain_count), and get_domain_info is
+   implemented as list_domains plus a linear scan. Microsecond-scale, so it was
+   never the bottleneck, but it is pure waste on a shared thread. Invalidated
+   explicitly in register_domain!/unregister_domain!, which run once at startup, so
+   the output stays byte-identical.
+

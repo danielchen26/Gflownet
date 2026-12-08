@@ -1,0 +1,101 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+🔄 Cycle Problem Demo
+=========================
+🎯 Comparing 3-action vs 5-action models
+
+🔬 EXPERIMENT: Action Space Comparison
+===================================
+1️⃣ Creating 3-Action Model (Acyclic)
+   Actions: MoveRight, MoveUp, Terminate
+   ✅ Model created: 3 actions
+
+2️⃣ Creating 5-Action Model (Can Cycle)
+   Actions: MoveRight, MoveLeft, MoveUp, MoveDown, Terminate
+   ✅ Model created: 5 actions
+
+🚀 Training Both Models
+=========================
+⚡ Training 3-Action Model...
+⚡ Training 5-Action Model...
+
+📊 Sampling & Analysis
+====================
+🎯 Sampling from 3-Action Model...
+🎯 Sampling from 5-Action Model...
+
+🔍 Cycle Detection
+====================
+🔄 CYCLE ANALYSIS RESULTS:
+   Model           | Total Cycles | Wasted Steps | Avg Length | Efficiency
+   ----------------------------------------------------------------------
+   3-Action        |     0        |     0        |     6.6    |    1.589
+   5-Action        |     136      |     136      |     11.0   |    0.664
+
+🗺️  Exploration Analysis
+=========================
+📍 EXPLORATION COVERAGE:
+   3-Action Model: 12 unique positions reached
+   5-Action Model: 13 unique positions reached
+
+   📊 3-Action - Top 3 Destinations:
+      1. (4,4): 17 visits (42.5%) → reward 20.0
+      2. (3,4): 5 visits (12.5%) → reward 2.0
+      3. (2,2): 4 visits (10.0%) → reward 1.0
+
+   📊 5-Action - Top 3 Destinations:
+      1. (4,4): 8 visits (20.0%) → reward 20.0
+      2. (3,1): 4 visits (10.0%) → reward 1.0
+      3. (2,1): 4 visits (10.0%) → reward 1.0
+
+🏆 Performance Comparison
+=========================
+📈 TRAINING PERFORMANCE:
+   ✓ [3-action model] all 25 iterations produced a finite loss
+   ✓ [5-action model] all 25 iterations produced a finite loss
+   Model           | Success Rate | Final Loss | Training Time
+   -------------------------------------------------------
+   3-Action        |    25/25     |   0.856    |    26.7s
+   5-Action        |    25/25     |   0.571    |    10.9s
+
+🎯 REWARD PERFORMANCE:
+   Model           | Mean Reward | Max Reward | High Reward % | Std Dev
+   -----------------------------------------------------------------
+   ✓ [3-action sampler] mean reward 3.325 (untrained) → 10.525 (trained) = 3.165x >= 1.2x
+   3-Action        |    10.5     |     20.0     |     47.5%      |   8.9
+   5-Action        |    7.3     |     20.0     |     25.0%      |   7.6
+
+💡 Key Insights
+===============
+🔍 PROBLEM DEMONSTRATED:
+   ✅ CYCLE PROBLEM: 5-action model has 136 more cycles
+   ⚠️  WASTED COMPUTATION: 136 extra wasted steps
+   ✅ EXPLORATION BENEFIT: 5-action model reaches 1 more positions
+
+🎯 Solution: Acyclic Rate Framework
+   • acyclic_rate ∈ [0.0, 1.0] controls cycle frequency
+   • Keep 5-action exploration, eliminate wasted cycles
+   • Tunable exploration vs efficiency balance
+
+🚀 Demo Results:
+✅ CLEAR RESULT: 3-action model is more efficient but limited exploration
+
+⚡ OPTIMIZATION OPPORTUNITY:
+   • Eliminating cycles could save 30.9% computation
+   • Maintain exploration benefits while improving efficiency
+   • Acyclic rate = 0.8 would reduce cycles by ~80%
+
+💾 Summary
+==========
+📊 EXPERIMENT RESULTS:
+   3-Action Model: 0 cycles, 10.5 mean reward, 12 positions
+   5-Action Model: 136 cycles, 7.3 mean reward, 13 positions
+
+🎯 KEY FINDING: Cycle problem confirmed!
+🔧 SOLUTION: Acyclic rate framework needed for optimal performance
+
+========================================
+🔄 Cycle Problem Demo Complete!
+✅ Cycle problem clearly demonstrated
+🎯 Acyclic rate framework needed
+========================================

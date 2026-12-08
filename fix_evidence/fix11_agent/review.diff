@@ -1,0 +1,365 @@
+154,156c154,206
+<             # trajectory_balance_loss uses flow which uses get_next_states
+<             # Skip the actual test
+<             @test true
+---
+>             # Contract (src/core/balance.jl:505-533): takes (model, trajectory),
+>             # throws ArgumentError for empty trajectories (:508-510), trajectories
+>             # with fewer than 2 states (:512-514) and trajectories not ending in a
+>             # terminal state (:519-522); otherwise returns the non-negative squared
+>             # residual log Z + Σ log P_F - log R - Σ log P_B (:629-633).
+>             traj = Trajectory(
+>                 [GridState(1, 1, false), GridState(2, 1, false), GridState(2, 2, false),
+>                  GridState(2, 2, true)],
+>                 AbstractAction[MoveRight(), MoveUp(), Terminate()]
+>             )
+>             @test GFlowNet.is_valid_trajectory(traj)
+> 
+>             loss = trajectory_balance_loss(model, traj)
+>             @test loss isa Float64
+>             @test isfinite(loss)
+>             @test loss >= 0.0  # docstring :501 "Non-negative: L_TB(τ) ≥ 0"
+> 
+>             # Documented throws, balance.jl:508-522.
+>             @test_throws ArgumentError trajectory_balance_loss(
+>                 model, Trajectory([GridState(1, 1, false)], AbstractAction[]))
+>             @test_throws ArgumentError trajectory_balance_loss(
+>                 model, Trajectory([GridState(1, 1, false), GridState(2, 1, false)],
+>                                   AbstractAction[MoveRight()]))  # ends non-terminal
+> 
+>             # Recompute the documented residual (:629-633) from the exported
+>             # pieces and require agreement. The interior state (2,2,false) has TWO
+>             # parents, so the uniform-P_B term -log(1/2) is load-bearing here
+>             # (this is the P_B convention fixed at balance.jl:596-605).
+>             logZ = isnothing(model.log_partition_function) ? 0.0 : model.log_partition_function
+>             s1, s2, s3, s4 = traj.states
+>             expected = (logZ
+>                         + log(GFlowNet.forward_transition_probability(model, s1, s2))
+>                         + log(GFlowNet.forward_transition_probability(model, s2, s3))
+>                         + log(GFlowNet.forward_transition_probability(model, s3, s4))
+>                         - log(reward(s4))
+>                         - log(1.0 / length(GFlowNet.backward_parent_states(s2, model.all_actions)))
+>                         - log(1.0 / length(GFlowNet.backward_parent_states(s3, model.all_actions)))
+>                         - log(1.0 / length(GFlowNet.backward_parent_states(s4, model.all_actions))))^2
+>             @test loss ≈ expected rtol=1e-8
+> 
+>             # Variant dispatch (:524-536): GEOMETRIC_MEAN_TB is the standard loss
+>             # divided by max(n_transitions, 1) = 3 (:645-652).
+>             @test trajectory_balance_loss(model, traj; variant=GEOMETRIC_MEAN_TB) ≈
+>                   loss / 3 rtol=1e-10
+> 
+>             # The sampled trajectories from the group scope must also produce
+>             # finite non-negative losses (holds for any seed).
+>             for sampled in filter(GFlowNet.is_valid_trajectory, trajectories)
+>                 sampled_loss = trajectory_balance_loss(model, sampled)
+>                 @test sampled_loss isa Float64
+>                 @test isfinite(sampled_loss)
+>                 @test sampled_loss >= 0.0
+>             end
+160,162c210,241
+<             # detailed_balance_loss requires backward_policy which model doesn't have
+<             # Skip the actual test
+<             @test true
+---
+>             # Contract (src/core/balance.jl:696-754): requires a backward policy
+>             # (ArgumentError at :699-701 otherwise), requires source and target to
+>             # be connected by one action (:703-716, ArgumentError otherwise), and
+>             # returns the squared residual of
+>             # log P_F(s'|s) + log F(s) - log P_B(s|s') - log F(s') (:746-753).
+>             @test_throws ArgumentError detailed_balance_loss(
+>                 model, GridState(1, 1, false), GridState(2, 1, false))
+> 
+>             db_model = create_grid_world_gflownet(grid_size=2, hidden_dim=8,
+>                                                   include_backward=true)
+>             @test !isnothing(db_model.backward_policy)
+> 
+>             src_state = GridState(1, 1, false)
+>             tgt_state = GridState(2, 1, false)
+> 
+>             # (2,2,false) is not reachable from (1,1,false) in one action (:714-716).
+>             @test_throws ArgumentError detailed_balance_loss(
+>                 db_model, src_state, GridState(2, 2, false))
+> 
+>             loss = detailed_balance_loss(db_model, src_state, tgt_state)
+>             @test loss isa Float64
+>             @test isfinite(loss)
+>             @test loss >= 0.0
+> 
+>             # Recompute the documented residual (:746-753) with the exported
+>             # pieces and require agreement.
+>             pf = GFlowNet.forward_transition_probability(db_model, src_state, tgt_state)
+>             pb = GFlowNet.backward_transition_probability(db_model, tgt_state, src_state)
+>             fs = flow(db_model, src_state)
+>             ft = flow(db_model, tgt_state)
+>             @test pf > 0 && pb > 0 && fs > 0 && ft > 0
+>             @test loss ≈ (log(pf) + log(fs) - log(pb) - log(ft))^2 rtol=1e-8
+166,168c245,277
+<             # flow_matching_loss uses get_next_states which doesn't exist
+<             # Skip the actual test
+<             @test true
+---
+>             # Contract (src/core/balance.jl:819-875): requires a flow estimator
+>             # (ArgumentError at :822-824 otherwise); terminal states return
+>             # exactly 0.0 (:826-829); otherwise returns (Z(s) - Σ_a P_F(a|s) F(s'))²
+>             # summed over the applicable actions (:831-873).
+>             @test_throws ArgumentError flow_matching_loss(model, GridState(1, 1, false))
+> 
+>             fm_model = create_grid_world_gflownet(grid_size=2, hidden_dim=8,
+>                                                   include_flow_estimator=true)
+>             @test !isnothing(fm_model.flow_estimator)
+> 
+>             @test flow_matching_loss(fm_model, GridState(2, 2, true)) == 0.0
+> 
+>             fm_state = GridState(1, 1, false)
+>             loss = flow_matching_loss(fm_model, fm_state)
+>             @test loss isa Float64
+>             @test isfinite(loss)
+>             @test loss >= 0.0
+> 
+>             # Recompute the documented residual (:831-873) with the exported
+>             # pieces and require agreement.
+>             estimated = GFlowNet.flow_estimate(fm_model.flow_estimator, fm_state,
+>                                                fm_model.parameters.flow, fm_model.states.flow)
+>             probs = GFlowNet.forward_action_probabilities(
+>                 fm_model.forward_policy, fm_state, fm_model.all_actions,
+>                 fm_model.parameters.forward, fm_model.states.forward)
+>             applicable = GFlowNet.get_applicable_actions(fm_state, fm_model.all_actions)
+>             expected_flow = 0.0
+>             for (i, action) in enumerate(fm_model.all_actions)
+>                 if action in applicable
+>                     expected_flow += probs[i] * flow(fm_model, GFlowNet.apply_action(action, fm_state))
+>                 end
+>             end
+>             @test loss ≈ (estimated - expected_flow)^2 rtol=1e-8
+172,174c281,319
+<             # compute_balance_loss has a different signature - it takes model and data
+<             # Skip this test as it's unclear what 'data' should be for each condition
+<             @test true
+---
+>             # Contract (src/core/balance.jl:937-969): dispatches on the
+>             # BalanceCondition to the matching per-condition loss and throws
+>             # ArgumentError when `data` has the wrong shape for that condition
+>             # (:945, :954, :963).
+>             traj = Trajectory(
+>                 [GridState(1, 1, false), GridState(2, 1, false), GridState(2, 1, true)],
+>                 AbstractAction[MoveRight(), Terminate()]
+>             )
+> 
+>             # TRAJECTORY_BALANCE: single trajectory and Vector{Trajectory} must
+>             # agree with trajectory_balance_loss by construction (:939-946).
+>             @test compute_balance_loss(TRAJECTORY_BALANCE_CONDITION, model, traj) ==
+>                   trajectory_balance_loss(model, traj)
+>             @test compute_balance_loss(TRAJECTORY_BALANCE_CONDITION, model, [traj, traj]) ≈
+>                   trajectory_balance_loss(model, traj)
+>             @test_throws ArgumentError compute_balance_loss(
+>                 TRAJECTORY_BALANCE_CONDITION, model, "not a trajectory")
+> 
+>             # The group model has neither backward policy nor flow estimator, so
+>             # the DB and FM dispatches must throw (via balance.jl:700 and :823).
+>             @test_throws ArgumentError compute_balance_loss(
+>                 DETAILED_BALANCE_CONDITION, model,
+>                 (GridState(1, 1, false), GridState(2, 1, false)))
+>             @test_throws ArgumentError compute_balance_loss(
+>                 FLOW_MATCHING_CONDITION, model, GridState(1, 1, false))
+> 
+>             # On a model that carries both components the dispatch must agree with
+>             # the direct calls (:948-964).
+>             full_model = create_grid_world_gflownet(grid_size=2, hidden_dim=8,
+>                                                     include_backward=true,
+>                                                     include_flow_estimator=true)
+>             pair = (GridState(1, 1, false), GridState(2, 1, false))
+>             @test compute_balance_loss(DETAILED_BALANCE_CONDITION, full_model, pair) ≈
+>                   detailed_balance_loss(full_model, pair[1], pair[2])
+>             @test compute_balance_loss(FLOW_MATCHING_CONDITION, full_model,
+>                                        GridState(1, 1, false)) ≈
+>                   flow_matching_loss(full_model, GridState(1, 1, false))
+>             @test_throws ArgumentError compute_balance_loss(
+>                 FLOW_MATCHING_CONDITION, full_model, "not a state")
+184,186c329,347
+<             # flow function uses get_next_states which doesn't exist
+<             # Skip this test
+<             @test true
+---
+>             # Contract (src/core/flows.jl:408-440): RECURSIVE_FLOW (the default)
+>             # returns the memoized recursive flow, DIRECT_FLOW requires a flow
+>             # estimator and throws ArgumentError without one (:370-372), and
+>             # MIXED_FLOW falls back to the recursive value when there is no
+>             # estimator (:434-436).
+>             f_state = flow(model, state)
+>             @test f_state isa Float64
+>             @test isfinite(f_state)
+>             @test f_state > 0.0
+> 
+>             # Terminal boundary condition F(s) = R(s) (flows.jl:82-117, :196-198).
+>             @test flow(model, terminal) ≈ reward(terminal)
+> 
+>             # Memoized and exact recursive computations must agree by construction
+>             # (flows.jl:316 "matching compute_recursive_flow exactly").
+>             @test f_state ≈ GFlowNet.compute_recursive_flow(model, state) rtol=1e-10
+> 
+>             @test_throws ArgumentError flow(model, state; method=DIRECT_FLOW)
+>             @test flow(model, state; method=MIXED_FLOW) ≈ f_state rtol=1e-10
+190,192c351,363
+<             # This function exists but uses get_next_states which doesn't exist
+<             # Skip this test
+<             @test true
+---
+>             # Contract (src/core/flows.jl:124-231): exact unmemoized recursion with
+>             # F(terminal) = R(s) as base case (:196-198) and
+>             # F(s) = Σ_{s'} P_B(s|s') F(s') elsewhere; throws ArgumentError on a
+>             # cyclic state graph (:185-194).
+>             cf = GFlowNet.compute_recursive_flow(model, state)
+>             @test cf isa Float64
+>             @test isfinite(cf)
+>             @test cf > 0.0
+> 
+>             # Base case and agreement with the memoized entry point used by
+>             # flow() (flows.jl:411-412).
+>             @test GFlowNet.compute_recursive_flow(model, terminal) ≈ reward(terminal)
+>             @test cf ≈ flow(model, state) rtol=1e-10
+196,198c367,388
+<             # This function exists but uses get_root_state which doesn't exist
+<             # Skip this test
+<             @test true
+---
+>             # Contract (src/core/flows.jl:500-526): Z = F(s₀), the flow of the
+>             # initial state (:522-526). Under the uniform-over-parents P_B used by
+>             # the recursive flow this equals the summed reward over REACHABLE
+>             # terminal states -- flows.jl:146 "F(s0) = Z = sum_x R(x)"; the
+>             # regression note at flows.jl:569-572 records 19.0 for this exact 3x3
+>             # default-reward grid, against 2.2184 for the old defective value.
+>             z = partition_function(model)
+>             @test z isa Float64
+>             @test isfinite(z)
+>             @test z > 0.0
+> 
+>             # Z is F(s0) by definition (:522-526): the same call, bit-identical.
+>             @test z == flow(model, model.initial_state)
+> 
+>             # And it satisfies the documented closed form. Enumerate the reachable
+>             # terminal states instead of hardcoding 19.0 so the assertion tracks
+>             # the reward configuration.
+>             reachable = GFlowNet.explore_state_space(model.initial_state, model.all_actions;
+>                                                      max_states=200)
+>             z_exact = sum(reward(s) for s in reachable if GFlowNet.is_terminal_state(s))
+>             @test z_exact > 0.0
+>             @test z ≈ z_exact rtol=1e-8
+202,204c392,428
+<             # This function exists but uses get_next_states which doesn't exist
+<             # Skip this test
+<             @test true
+---
+>             # Contract (src/core/flows.jl:556-606): terminal states are trivially
+>             # conserved (:557-560); otherwise checks the P_B-weighted conservation
+>             # law F(s) = Σ_{s'} P_B(s|s') F(s') (:563-599) and returns a Bool.
+>             @test validate_flow_conservation(model, state) isa Bool
+>             @test validate_flow_conservation(model, state)
+>             @test validate_flow_conservation(model, terminal)  # boundary: always true
+>             @test validate_flow_conservation(model, model.initial_state)
+> 
+>             # Recompute the implemented law (flows.jl:576-593) from exported
+>             # pieces. NOTE: the docstring at :538-539 still prints the P_F-weighted
+>             # form, but the implementation comment (:565-572) states that the
+>             # P_B-weighted law is the one that actually holds; a P_F-weighted
+>             # "conservation" check would fail here, which is exactly the
+>             # historical defect (partition_function = 2.2184 instead of 19.0)
+>             # this assertion guards against.
+>             mid = GridState(2, 2, false)
+>             left_side = flow(model, mid)
+>             right_side = 0.0
+>             for action in GFlowNet.get_applicable_actions(mid, model.all_actions)
+>                 child = GFlowNet.apply_action(action, mid)
+>                 parents = GFlowNet.backward_parent_states(child, model.all_actions)
+>                 back_prob = isempty(parents) ? 1.0 : 1.0 / length(parents)
+>                 right_side += back_prob * flow(model, child)
+>             end
+>             @test left_side ≈ right_side rtol=1e-10
+> 
+>             # A cyclic state graph has no finite flow; both the exact recursion
+>             # (:185-194) and its memoized twin (:286-294) must refuse with
+>             # ArgumentError. allow_all_moves=true is the documented way to build
+>             # such a graph for grid world. Created LAST in this group because
+>             # model construction resets the global GRID_CONFIG that the 3x3
+>             # assertions above depend on.
+>             cyclic = create_grid_world_gflownet(grid_size=2, hidden_dim=8,
+>                                                 allow_all_moves=true)
+>             @test_throws ArgumentError GFlowNet.compute_recursive_flow(
+>                 cyclic, cyclic.initial_state)
+>             @test_throws ArgumentError flow(cyclic, cyclic.initial_state)
+210,212c434,450
+<             # validate_reward doesn't exist with this behavior - it's probably internal
+<             # Skip these tests
+<             @test true
+---
+>             # Contract (src/utils/validation.jl:57-75): returns the reward value
+>             # unchanged (:74) when finite and strictly positive; throws
+>             # ArgumentError for NaN (:58-60), ±Inf (:62-64) and non-positive
+>             # rewards (:66-68); warns (but returns) above 1e10 (:70-72).
+>             @test GFlowNet.validate_reward(0.5, "test") == 0.5
+>             @test GFlowNet.validate_reward(1e-8, "test") == 1e-8
+>             @test GFlowNet.validate_reward(2.0) == 2.0  # description defaults to "state"
+> 
+>             @test_throws ArgumentError GFlowNet.validate_reward(NaN, "test")
+>             @test_throws ArgumentError GFlowNet.validate_reward(Inf, "test")
+>             @test_throws ArgumentError GFlowNet.validate_reward(-Inf, "test")
+>             @test_throws ArgumentError GFlowNet.validate_reward(0.0, "test")
+>             @test_throws ArgumentError GFlowNet.validate_reward(-1.5, "test")
+> 
+>             # A real grid terminal reward satisfies the same contract.
+>             r = reward(GridState(2, 2, true))
+>             @test GFlowNet.validate_reward(r, "grid terminal") == r
+245,247c483,495
+<             # This function doesn't exist with this signature
+<             # Skip this test
+<             @test true
+---
+>             # Contract (src/utils/validation.jl:89-91): delegates to
+>             # validate_numerical_array with allow_empty=false -- returns nothing
+>             # for a finite non-empty feature vector, throws ArgumentError for
+>             # empty, NaN or Inf entries.
+>             @test isnothing(GFlowNet.validate_state_features(Float32[0.0, 0.5, 1.0], "features"))
+>             @test_throws ArgumentError GFlowNet.validate_state_features(Float32[], "features")
+>             @test_throws ArgumentError GFlowNet.validate_state_features([0.5, NaN], "features")
+>             @test_throws ArgumentError GFlowNet.validate_state_features([0.5, Inf], "features")
+> 
+>             # The real feature pipeline produces vectors that pass validation.
+>             features = GFlowNet.state_to_features(GridState(2, 2, false))
+>             @test isnothing(GFlowNet.validate_state_features(features,
+>                                                              "state_to_features output"))
+251,253c499,530
+<             # This function doesn't exist with this signature
+<             # Skip this test
+<             @test true
+---
+>             # Contract (src/training/configuration.jl:513-742): returns nothing
+>             # when the config matches the model (:741); throws ArgumentError for
+>             # unimplemented partition-function methods (:553-559), for objectives
+>             # declared untrainable (:566-572), and for objectives whose required
+>             # components the model lacks (:628-652).
+>             plain_model = create_grid_world_gflownet(grid_size=2, hidden_dim=4)
+> 
+>             # The default LEARNABLE model with TB + LEARNABLE_ESTIMATION is valid.
+>             ok_config = TrainingConfig(objective=TRAJECTORY_BALANCE,
+>                                        partition_function_method=LEARNABLE_ESTIMATION,
+>                                        verbose=false)
+>             @test isnothing(validate_training_config(ok_config, plain_model))
+> 
+>             # SAMPLING_ESTIMATION is not implemented and must be refused (:553-559).
+>             @test_throws ArgumentError validate_training_config(
+>                 TrainingConfig(objective=TRAJECTORY_BALANCE,
+>                                partition_function_method=SAMPLING_ESTIMATION,
+>                                verbose=false),
+>                 plain_model)
+> 
+>             # DIRECT_FLOW_OBJECTIVE is declared untrainable (refuse=true, :566-572).
+>             @test_throws ArgumentError validate_training_config(
+>                 TrainingConfig(objective=DIRECT_FLOW_OBJECTIVE, verbose=false),
+>                 plain_model)
+> 
+>             # DETAILED_BALANCE requires a backward policy (:631-633) and
+>             # FLOW_MATCHING a flow estimator (:634-636); the plain model has
+>             # neither component.
+>             @test_throws ArgumentError validate_training_config(
+>                 TrainingConfig(objective=DETAILED_BALANCE, verbose=false), plain_model)
+>             @test_throws ArgumentError validate_training_config(
+>                 TrainingConfig(objective=FLOW_MATCHING, verbose=false), plain_model)

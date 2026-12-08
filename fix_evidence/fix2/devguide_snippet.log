@@ -1,0 +1,5 @@
+VALIDATOR	warnings=0	
+RUN	seed=1	finite=1000/1000	Zhat=50.83	Z=51.00	rel_err=0.329%	share(5,5)=0.206	exact=0.1961	TV=0.0598
+RUN	seed=2	finite=1000/1000	Zhat=50.91	Z=51.00	rel_err=0.180%	share(5,5)=0.179	exact=0.1961	TV=0.0606
+RUN	seed=3	finite=1000/1000	Zhat=50.86	Z=51.00	rel_err=0.267%	share(5,5)=0.190	exact=0.1961	TV=0.0656
+DONE

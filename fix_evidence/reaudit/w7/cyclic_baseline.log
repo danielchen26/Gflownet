@@ -1,0 +1,109 @@
+ERROR: Some tests did not pass: 7 passed, 6 failed, 0 errored, 0 broken.
+unexported, and refuse with a reason: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:21
+  Expression: !(:sample_cyclic_trajectory in exported)
+   Evaluated: !(sample_cyclic_trajectory in [:ADAM, :ADAMW, :ADAPTIVE_ESTIMATION, :AbstractAction, :AbstractState, :AddAtomAction, :AddBondAction, :AddEdgeAction, :BackwardPolicy, :BalanceCondition  …  :validate_policy_output, :validate_reward, :validate_state_features, :validate_state_for_policy, :validate_training_config, :validate_trajectory_step, :validate_z_gradients, :validate_z_learning, :validate_z_mathematical_properties, :visualize_molecule])
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:18
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:21 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:21 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unexported, and refuse with a reason: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:22
+  Expression: !(:cyclic_trajectory_balance_loss in exported)
+   Evaluated: !(cyclic_trajectory_balance_loss in [:ADAM, :ADAMW, :ADAPTIVE_ESTIMATION, :AbstractAction, :AbstractState, :AddAtomAction, :AddBondAction, :AddEdgeAction, :BackwardPolicy, :BalanceCondition  …  :validate_policy_output, :validate_reward, :validate_state_features, :validate_state_for_policy, :validate_training_config, :validate_trajectory_step, :validate_z_gradients, :validate_z_learning, :validate_z_mathematical_properties, :visualize_molecule])
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:18
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:21 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:22 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unexported, and refuse with a reason: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:35
+  Expression: err isa ArgumentError
+   Evaluated: FieldError(GFlowNetModel, :dag) isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:18
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:21 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:35 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unexported, and refuse with a reason: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:36
+  Expression: occursin("not implemented", sprint(showerror, err))
+   Evaluated: occursin("not implemented", "FieldError: type GFlowNetModel has no field `dag`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:18
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:21 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:36 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unexported, and refuse with a reason: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:44
+  Expression: err isa ArgumentError
+   Evaluated: nothing isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:18
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:21 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:44 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unexported, and refuse with a reason: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:45
+  Expression: occursin("not implemented", sprint(showerror, err))
+   Evaluated: occursin("not implemented", "nothing")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:18
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:21 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/core/test_cyclic_unexported.jl:45 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                    | Pass  Fail  Total  Time
+outer                                            |    7     6     13  6.6s
+  cyclic GFlowNet functions                      |    7     6     13  3.2s
+    unexported, and refuse with a reason         |    2     6      8  2.9s
+    create_cyclic_network still builds the graph |    5            5  0.3s
+RNG of the outermost testset: Random.Xoshiro(0x072d4b4aa038e172, 0xb9560bfa2815508e, 0x104dcb9a751c7428, 0xe29c3920ca50191d, 0xb6f9f922ea37c7af)

@@ -1,0 +1,16 @@
+start 14:12:45 cap 900s
+snapshotted 151 tracked files present
+core_features_sub_trajectory_balance_sub_trajectory_balance_demo: exit=0 in 90 s; from examples/core_features/sub_trajectory_balance; ERROR lines 0; NaN/Inf lines 0
+core_features_learnable_partition_function_learnable_z_comprehensive_demo: exit=0 in 70 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+core_features_extreme_mode_collapse_full_features: exit=0 in 161 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+core_features_literature_methods_comparison: exit=0 in 45 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+core_features_reward_shaping_8x8_tuning: exit=0 in 90 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+core_features_tlm_larger_grid_test: exit=0 in 75 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+active_learning_active_learning: exit=0 in 1078 s; from examples/active_learning; ERROR lines 0; NaN/Inf lines 0
+runs ended 14:39:35
+restored 3 tracked files; removed 0 files the runs created
+status diff: 0 lines; file-list diff: 0 lines
+==> /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/examples_all_b/status_diff.txt <==
+
+==> /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/examples_all_b/files_diff.txt <==
+end 14:39:35

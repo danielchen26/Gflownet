@@ -1,0 +1,42 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_lattice
+n_actions = 12
+reachable states = 1061
+reachable edges (s, applicable a, child) = 1084
+states with >= 2 reachable parents = 24 (max parents of one state = 2)
+COMPLETENESS: edges checked = 1084, hook returns the edge's source = 1084, wrong-or-nothing = 0 (of which returned nothing = 0)
+EXACTNESS: children with >= 1 reachable parent = 1060
+  backward_parent_states returned 1084 parent entries in total; children with empty hook set = 0
+  hook parents NOT reachable (extra) = 0
+  reachable parents MISSING from hook set = 0
+  children with any mismatch = 0
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+   6228.3 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 7 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+BF_RESULT: PASS (parents complete and exact)
+BF_DONE

@@ -1,0 +1,67 @@
+################ e7308bda  fix: the P_B repair was inert in causal discovery; DAG parent enumeration was missing
+     .../causal_discovery/test_dag_parents.jl           | 142 +++++++++++++++++++++
+     test/runtests.jl                                   |   7 +
+     2 files changed, 149 insertions(+)
+---- message ----
+fix: the P_B repair was inert in causal discovery; DAG parent enumeration was missing
+
+The trajectory-balance repair reached grid world and nothing else, and the reason is a default
+that returns nothing.
+
+The repaired losses read
+
+    n_parents = length(backward_parent_states(child, model.all_actions))
+    n_parents > 1 && (log_backward_sum += -log(n_parents))
+
+`backward_parent_states` enumerates parents via `find_parent_for_action`, whose default
+implementation returns `nothing`. Only grid_world and molecular_generation defined overrides,
+so for causal discovery the parent set came back EMPTY, the guard never fired, log P_B stayed
+identically 0, and the loss was bit-for-bit the pre-repair one. The comment block above that
+code cites the grid's 77.928-vs-19.0 measurement as the defect being fixed; the fix reached one
+domain.
+
+MEASURED before these methods existed, 1000 iterations at batch 32, lr 0.005, z multiplier 10:
+
+    Z_true   = sum over terminals of R(x)       = 13.667470
+    Z_biased = sum over terminals of n(x) R(x)  = 30.864859
+    learned Z                                  = 30.881821
+
+0.055% from the BIASED value, 126% from the true one, with the sampled terminal law 0.0271 in
+total variation from the biased law and 0.2727 from R(x)/Z. That is the grid's pre-repair
+signature reproduced in a second domain AFTER the repair.
+
+WHAT WAS ADDED
+
+`find_parent_for_action` methods for DAGState against AddEdgeAction, RemoveEdgeAction and
+TerminateDAGAction. The structure is the reason P_B == 1 was never valid here: edges commute,
+so a state with k edges is reached by removing any one of them and therefore has k parents.
+Verified directly -- 0, 1, 2 and 3 edges give 0, 1, 2 and 3 parents.
+
+AFTER, two seeds:
+
+    seed 20260828  learned Z = 13.6435   0.18% from true, 55.80% from biased
+    seed 7         learned Z = 13.6679   0.00% from true, 55.72% from biased
+
+The oracle in the new test is built here rather than taken from the audit that found this: it
+walks the reachable state space, counts distinct action sequences per terminal, and computes
+both candidate partition functions. It independently reproduces 13.667470 and 30.864859, and
+pins the state space at 50 reachable / 25 terminal so a domain change announces itself here
+instead of as a mysterious shift in the Z assertion.
+
+The Z assertion checks BOTH directions -- within 3% of Z_true AND more than 30% from Z_biased.
+Closeness to the true value alone would pass a model that learned nothing under a loose
+tolerance, and distance from the biased value alone is weak. The pair is what distinguishes
+converging to the right value from converging to the wrong one, and its absence is what let the
+inert repair look fine.
+
+Two seeds, not one: the sampling-accuracy work in this repo already turned up an objective that
+converged on 1 of 3 seeds and looked correct on whichever was tried first.
+
+STILL OUTSTANDING, and recorded rather than hidden: molecular_design and active_learning have
+no parent enumeration either, so the repair remains inert there. molecular_generation has
+overrides that deliberately return nothing for fragment joins, justified by a tree invariant an
+audit has since disproven -- adding the terminate action to the same 8 fragments its test uses
+gives 19 multi-path terminals out of 41.
+
+Suite: 2006 passed, 0 failed, 0 errored.
+

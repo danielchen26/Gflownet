@@ -1,0 +1,397 @@
+ERROR: Some tests did not pass: 5 passed, 6 failed, 11 errored, 0 broken.
+the objective the dashboard offers can be named: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:82
+  Test threw exception
+  Expression: parse_objective("MULTI_OBJECTIVE_TB") == MULTI_OBJECTIVE_TB
+  Unknown objective: MULTI_OBJECTIVE_TB. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE
+  Stacktrace:
+   [1] error(s::String)
+     @ Base ./error.jl:44
+   [2] parse_objective(name::String)
+     @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:92
+   [3] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:82 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [7] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:82 [inlined]
+   [8] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+the objective the dashboard offers can be named: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:83
+  Test threw exception
+  Expression: parse_objective("mogfn") == MULTI_OBJECTIVE_TB
+  Unknown objective: mogfn. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE
+  Stacktrace:
+   [1] error(s::String)
+     @ Base ./error.jl:44
+   [2] parse_objective(name::String)
+     @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:92
+   [3] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:82 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [7] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:83 [inlined]
+   [8] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:91
+  Expression: session.config.objective == MULTI_OBJECTIVE_TB
+   Evaluated: Trajectory Balance == MOGFN-PC (Gap 5)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:88 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:91 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:92
+  Expression: session.config.mogfn_n_objectives == 2
+   Evaluated: 4 == 2
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:88 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:92 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:93
+  Expression: session.config.use_replay_buffer == false
+   Evaluated: true == false
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:88 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:93 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:94
+  Expression: session.replay_buffer === nothing
+   Evaluated: ReplayBuffer(Trajectory[#undef, #undef, #undef, #undef, #undef, #undef, #undef, #undef, #undef, #undef  …  #undef, #undef, #undef, #undef, #undef, #undef, #undef, #undef, #undef, #undef], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0  …  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 10000, 0.6, 0, 1) === nothing
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:88 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:94 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:95
+  Test threw exception
+  Expression: any((n->begin
+            #= /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:95 =#
+            occursin("MULTI_OBJECTIVE_TB", n) && occursin("TRAJECTORY_BALANCE", n)
+        end), session.notices)
+  FieldError: type TrainingSession has no field `notices`, available fields: `id`, `created_at`, `model`, `config`, `adapter`, `is_training`, `is_paused`, `current_iteration`, `total_iterations`, `losses`, `gradient_norms`, `rewards`, `trajectory_buffer`, `max_buffer_size`, `replay_buffer`, `last_error`, `error_count`, `start_time`, `iteration_times`
+  Stacktrace:
+   [1] getproperty(x::TrainingSession, f::Symbol)
+     @ Base ./Base_compiler.jl:54
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:88 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:95 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+   [8] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:95 [inlined]
+a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:96
+  Test threw exception
+  Expression: any((n->begin
+            #= /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:96 =#
+            occursin("use_replay_buffer", n)
+        end), session.notices)
+  FieldError: type TrainingSession has no field `notices`, available fields: `id`, `created_at`, `model`, `config`, `adapter`, `is_training`, `is_paused`, `current_iteration`, `total_iterations`, `losses`, `gradient_norms`, `rewards`, `trajectory_buffer`, `max_buffer_size`, `replay_buffer`, `last_error`, `error_count`, `start_time`, `iteration_times`
+  Stacktrace:
+   [1] getproperty(x::TrainingSession, f::Symbol)
+     @ Base ./Base_compiler.jl:54
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:88 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:96 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+   [8] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:96 [inlined]
+a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:97
+  Test threw exception
+  Expression: length(session.notices) == 2
+  FieldError: type TrainingSession has no field `notices`, available fields: `id`, `created_at`, `model`, `config`, `adapter`, `is_training`, `is_paused`, `current_iteration`, `total_iterations`, `losses`, `gradient_norms`, `rewards`, `trajectory_buffer`, `max_buffer_size`, `replay_buffer`, `last_error`, `error_count`, `start_time`, `iteration_times`
+  Stacktrace:
+   [1] getproperty(x::TrainingSession, f::Symbol)
+     @ Base ./Base_compiler.jl:54
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:88 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:97 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:99
+  Test threw exception
+  Expression: session.preference_reward === nothing
+  FieldError: type TrainingSession has no field `preference_reward`, available fields: `id`, `created_at`, `model`, `config`, `adapter`, `is_training`, `is_paused`, `current_iteration`, `total_iterations`, `losses`, `gradient_norms`, `rewards`, `trajectory_buffer`, `max_buffer_size`, `replay_buffer`, `last_error`, `error_count`, `start_time`, `iteration_times`
+  Stacktrace:
+   [1] getproperty(x::TrainingSession, f::Symbol)
+     @ Base ./Base_compiler.jl:54
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:88 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:99 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:87
+  Got exception outside of a @test
+  Unknown objective: MULTI_OBJECTIVE_TB. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE
+  Stacktrace:
+    [1] error(s::String)
+      @ Base ./error.jl:44
+    [2] parse_objective(name::String)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:92
+    [3] create_session(config::Dict{String, Any}; model_factory::Function)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:130
+    [4] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+    [5] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [6] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:88 [inlined]
+    [7] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [8] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:102 [inlined]
+    [9] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [10] top-level scope
+      @ none:1
+   [11] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [12] macro expansion
+      @ none:1 [inlined]
+   [13] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [14] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [15] _start()
+      @ Base ./client.jl:550
+MULTI_OBJECTIVE_TB on a plain model is refused with the reason: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:116
+  Expression: err isa ArgumentError
+   Evaluated: ErrorException("Unknown objective: MULTI_OBJECTIVE_TB. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE") isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:109 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:116 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+MULTI_OBJECTIVE_TB on a plain model is refused with the reason: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:117
+  Expression: occursin("preference-conditioned", sprint(showerror, err))
+   Evaluated: occursin("preference-conditioned", "Unknown objective: MULTI_OBJECTIVE_TB. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:109 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:117 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+the steps run: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:120
+  Got exception outside of a @test
+  Unknown objective: MULTI_OBJECTIVE_TB. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE
+  Stacktrace:
+    [1] error(s::String)
+      @ Base ./error.jl:44
+    [2] parse_objective(name::String)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:92
+    [3] create_session(config::Dict{String, Any}; model_factory::Function)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:130
+    [4] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+    [5] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [6] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:121 [inlined]
+    [7] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [8] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:121 [inlined]
+    [9] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [10] top-level scope
+      @ none:1
+   [11] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [12] macro expansion
+      @ none:1 [inlined]
+   [13] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [14] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [15] _start()
+      @ Base ./client.jl:550
+each batch is scored under the preference it was sampled with: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:135
+  Got exception outside of a @test
+  Unknown objective: MULTI_OBJECTIVE_TB. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE
+  Stacktrace:
+    [1] error(s::String)
+      @ Base ./error.jl:44
+    [2] parse_objective(name::String)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:92
+    [3] create_session(config::Dict{String, Any}; model_factory::Function)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:130
+    [4] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+    [5] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [6] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:136 [inlined]
+    [7] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [8] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:136 [inlined]
+    [9] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [10] top-level scope
+      @ none:1
+   [11] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [12] macro expansion
+      @ none:1 [inlined]
+   [13] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [14] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [15] _start()
+      @ Base ./client.jl:550
+the session's own reward reaches the loss and the metrics: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:157
+  Got exception outside of a @test
+  Unknown objective: MULTI_OBJECTIVE_TB. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE
+  Stacktrace:
+    [1] error(s::String)
+      @ Base ./error.jl:44
+    [2] parse_objective(name::String)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:92
+    [3] create_session(config::Dict{String, Any}; model_factory::Function)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/utils/visualization/core/training_session.jl:130
+    [4] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+    [5] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [6] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:158 [inlined]
+    [7] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [8] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:158 [inlined]
+    [9] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [10] top-level scope
+      @ none:1
+   [11] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [12] macro expansion
+      @ none:1 [inlined]
+   [13] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [14] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [15] _start()
+      @ Base ./client.jl:550
+a plain session is untouched: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:182
+  Test threw exception
+  Expression: isempty(session.notices)
+  FieldError: type TrainingSession has no field `notices`, available fields: `id`, `created_at`, `model`, `config`, `adapter`, `is_training`, `is_paused`, `current_iteration`, `total_iterations`, `losses`, `gradient_norms`, `rewards`, `trajectory_buffer`, `max_buffer_size`, `replay_buffer`, `last_error`, `error_count`, `start_time`, `iteration_times`
+  Stacktrace:
+   [1] getproperty(x::TrainingSession, f::Symbol)
+     @ Base ./Base_compiler.jl:54
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:81
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:176 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_mogfn_session.jl:182 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+Test Summary:                                                                                       | Pass  Fail  Error  Total   Time
+outer                                                                                               |    5     6     11     22  25.7s
+  training session with a preference-conditioned model                                              |    5     6     11     22  22.9s
+    the objective the dashboard offers can be named                                                 |    1            2      3   0.6s
+    a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said |          4      5      9   1.9s
+    MULTI_OBJECTIVE_TB on a plain model is refused with the reason                                  |          2             2   0.3s
+    the steps run                                                                                   |                 1      1   0.0s
+    each batch is scored under the preference it was sampled with                                   |                 1      1   0.0s
+    the session's own reward reaches the loss and the metrics                                       |                 1      1   0.0s
+    a plain session is untouched                                                                    |    4            1      5  20.2s
+RNG of the outermost testset: Xoshiro(0xceefa517db47db13, 0xf56dc23a76cb250d, 0xb30b6632d042eb96, 0x01034ecd13ce7a84, 0x35891260db9d3dc4)

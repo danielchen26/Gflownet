@@ -1,0 +1,83 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+
+======================================================================
+TASK 1: estimate_training_time on baseline
+======================================================================
+THREW: FieldError: type GFlowNetModel has no field `dag`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+train_gflownet 50 iters (hidden 32, batch 16): 36.373 s; all finite: true
+
+======================================================================
+TASK 2: summarize_performance on baseline
+======================================================================
+300 TB iters: all finite losses: true  last loss: -0.0054
+THREW: UndefVarError: `summarize_performance` not defined in `Main`
+Suggestion: check for spelling errors or missing imports.
+learned Z = 18.8515 (true 19)   F_rec(s0) = 19.0000   F_theta(s0) = 0.7132
+mean reward of sampler = 6.0525 (the OLD broken Z_estimate)
+flow_consistency = |F_theta - F_rec|/F_rec = 0.962461
+
+======================================================================
+TASK 3: checkpoint migration on baseline
+======================================================================
+10 iters finite: true
+old state_dim = 3
+
+-- ComponentArrays structure probe --
+typeof(getdata(ca)) = Vector{Float32}
+typeof(getaxes(ca)) = Tuple{ComponentArrays.Axis{(forward = ViewAxis(1:387, Axis(layer_1 = ViewAxis(1:64, Axis(weight = ViewAxis(1:48, ShapedAxis((16, 3))), bias = ViewAxis(49:64, Shaped1DAxis((16,))))), layer_2 = ViewAxis(65:336, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(337:387, Axis(weight = ViewAxis(1:48, ShapedAxis((3, 16))), bias = ViewAxis(49:51, Shaped1DAxis((3,))))))), backward = ViewAxis(388:788, Axis(layer_1 = ViewAxis(1:112, Axis(weight = ViewAxis(1:96, ShapedAxis((16, 6))), bias = ViewAxis(97:112, Shaped1DAxis((16,))))), layer_2 = ViewAxis(113:384, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(385:401, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), flow = ViewAxis(789:1141, Axis(layer_1 = ViewAxis(1:64, Axis(weight = ViewAxis(1:48, ShapedAxis((16, 3))), bias = ViewAxis(49:64, Shaped1DAxis((16,))))), layer_2 = ViewAxis(65:336, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(337:353, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), log_Z = 1142)}}
+NamedTuple(ca) works
+
+baseline load_checkpoint(path, 4): state_dim field = 4
+size forward.layer_1.weight after load: (16, 3)  (a real migration would give (16, 4))
+fresh new_model forward.weight size: (16, 4)
+baseline: params=ckpt.params then sample_trajectory -> THREW: DimensionMismatch: incompatible dimensions for matrix multiplication: tried to multiply a matrix of size (16, 3) with a matrix of size (4, 1). The second dimension of the first matrix: 3, does not match the first dimension of the second matrix: 4.
+stale optimizer + resized params update: THREW: DimensionMismatch: array could not be broadcast to match destination
+
+======================================================================
+TASK 3b: MOGFN checkpoint migration on baseline
+======================================================================
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_kSoh3M/ckpt_baseline.bin"
+│   version = 1
+└   state_dim = 3
+┌ Info: Migrating checkpoint
+│   from_dim = 3
+└   to_dim = 4
+[ Info: Migrated forward.layer_1.weight: (16, 3) → (16, 4)
+[ Info: Migrated backward.layer_1.weight: (16, 6) → (16, 8)
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_kSoh3M/ckpt_mogfn_baseline.bin"
+│   version = 1
+└   state_dim = 2
+┌ Info: Migrating checkpoint
+│   from_dim = 2
+└   to_dim = 3
+ERROR: LoadError: DimensionMismatch: array could not be broadcast to match destination
+Stacktrace:
+  [1] check_broadcast_shape
+    @ ./broadcast.jl:559 [inlined]
+  [2] check_broadcast_shape
+    @ ./broadcast.jl:560 [inlined]
+  [3] check_broadcast_axes
+    @ ./broadcast.jl:562 [inlined]
+  [4] instantiate
+    @ ./broadcast.jl:316 [inlined]
+  [5] materialize!
+    @ ./broadcast.jl:905 [inlined]
+  [6] materialize!(dest::SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, bc::Base.Broadcast.Broadcasted{Base.Broadcast.DefaultArrayStyle{2}, Nothing, typeof(identity), Tuple{Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}}})
+    @ Base.Broadcast ./broadcast.jl:902
+  [7] _migrate_params(params::ComponentArrays.ComponentVector{Float32, Vector{Float32}, Tuple{ComponentArrays.Axis{(forward = ViewAxis(1:482, Axis(layer_1 = ViewAxis(1:176, Axis(weight = ViewAxis(1:160, ShapedAxis((16, 10))), bias = ViewAxis(161:176, Shaped1DAxis((16,))))), layer_2 = ViewAxis(177:448, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(449:482, Axis(weight = ViewAxis(1:32, ShapedAxis((2, 16))), bias = ViewAxis(33:34, Shaped1DAxis((2,))))))), backward = ViewAxis(483:979, Axis(layer_1 = ViewAxis(1:208, Axis(weight = ViewAxis(1:192, ShapedAxis((16, 12))), bias = ViewAxis(193:208, Shaped1DAxis((16,))))), layer_2 = ViewAxis(209:480, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(481:497, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), preference = ViewAxis(980:1075, Axis(layer_1 = ViewAxis(1:24, Axis(weight = ViewAxis(1:16, ShapedAxis((8, 2))), bias = ViewAxis(17:24, Shaped1DAxis((8,))))), layer_2 = ViewAxis(25:96, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))))), z_net = ViewAxis(1076:1156, Axis(layer_1 = ViewAxis(1:72, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))), layer_2 = ViewAxis(73:81, Axis(weight = ViewAxis(1:8, ShapedAxis((1, 8))), bias = ViewAxis(9:9, Shaped1DAxis((1,))))))))}}}, component::Symbol, old_input_dim::Int64, new_input_dim::Int64)
+    @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/checkpoint.jl:125
+  [8] load_checkpoint(path::String, target_state_dim::Int64)
+    @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/checkpoint.jl:76
+  [9] top-level scope
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/util/probe_baseline.jl:202
+ [10] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [11] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [12] _start()
+    @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/util/probe_baseline.jl:202
+MOGFN 10 iters finite: true
+MOGFN forward.weight size when saved: (16, 10)  backward: (16, 12)

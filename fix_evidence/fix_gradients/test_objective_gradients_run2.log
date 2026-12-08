@@ -1,0 +1,66 @@
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+ERROR: Some tests did not pass: 77 passed, 3 failed, 0 errored, 0 broken.
+wrappers skip what they cannot score: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:276
+  Expression: trajectory_balance_objective(model, [cut])
+  Log Pattern: (:warn, r"must end in terminal state")
+  Captured Logs: 
+    LogRecord(Warn, "Failed to compute trajectory balance for trajectory: ArgumentError(\"Trajectory must end in terminal state for trajectory balance\")", GFlowNet, :objectives, :GFlowNet_b2f54d77, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl", 123, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+    LogRecord(Warn, "No valid trajectory balance losses computed", GFlowNet, :objectives, :GFlowNet_a5ad23a8, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl", 128, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+
+Stacktrace:
+ [1] backtrace()
+   @ Base ./error.jl:124
+ [2] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [3] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:272
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:276 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+wrappers skip what they cannot score: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:276
+  Expression: #= /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:276 =# @test_logs((:warn, r"must end in terminal state"), trajectory_balance_objective(model, [cut])) == clean
+   Evaluated: 0.0 == 8.699821569526248
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:272
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:276 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+wrappers skip what they cannot score: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:277
+  Expression: trajectory_balance_objective(model, [cut, cut])
+  Log Pattern: (:warn, r"must end in terminal state") (:warn, r"No valid")
+  Captured Logs: 
+    LogRecord(Warn, "Failed to compute trajectory balance for trajectory: ArgumentError(\"Trajectory must end in terminal state for trajectory balance\")", GFlowNet, :objectives, :GFlowNet_b2f54d77, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl", 123, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+    LogRecord(Warn, "Failed to compute trajectory balance for trajectory: ArgumentError(\"Trajectory must end in terminal state for trajectory balance\")", GFlowNet, :objectives, :GFlowNet_b2f54d77, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl", 123, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+    LogRecord(Warn, "No valid trajectory balance losses computed", GFlowNet, :objectives, :GFlowNet_a5ad23a8, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl", 128, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:272
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_objective_gradients.jl:277 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+Test Summary:                                                       | Pass  Fail  Total     Time
+test_objective_gradients.jl                                         |   77     3     80  1m05.6s
+  compute_gradients is the training loop's own gradient             |   12           12    32.8s
+  trajectory balance objective is differentiable                    |   20           20    11.2s
+  detailed balance and flow matching hold the recursive flows fixed |   15           15     6.4s
+  entropy and the combined objectives are differentiable            |   11           11     5.0s
+  wrappers skip what they cannot score                              |   11     3     14     1.8s
+  the call forms that ended the Julia process with signal 11        |    6            6     0.7s
+  compute_gradients carries the preference encoder and Z network    |    2            2     7.4s
+RNG of the outermost testset: Xoshiro(0xf57dbe14b78ca265, 0x32cf1307652ba8d5, 0x06f1f47cf44e23fc, 0xd191232a0c49542b, 0x6b9cb3c202979dfd)
+exit=1

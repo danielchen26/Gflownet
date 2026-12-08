@@ -1,0 +1,362 @@
+START 17:34:42
+[ Info: SetupBuildDirectory: setting up build directory.
+[ Info: Doctest: skipped.
+[ Info: ExpandTemplates: expanding markdown templates.
+[ Info: CrossReferences: building cross-references.
+[ Info: CheckDocument: running document checks.
+┌ Warning: 329 docstrings not included in the manual:
+│ 
+│     GFlowNet.simulate_experiment_data :: Tuple{Int64, Int64}
+│     GFlowNet.generate_html_report :: Tuple{ReportData}
+│     GFlowNet.create_default_config :: Union{Tuple{}, Tuple{TrainingObjective}}
+│     GFlowNet.kl_divergence :: Union{Tuple{GFlowNetModel, Any}, Tuple{GFlowNetModel, Any, Int64}}
+│     GFlowNet.combined_objective :: Union{Tuple{S}, Tuple{GFlowNetModel, Vector{Trajectory}, Array{Tuple{S, S}, 1}, Vector{S}}} where S<:AbstractState
+│     GFlowNet.get_next_states :: Tuple{Any, AbstractState}
+│     GFlowNet.forward_action_probabilities :: Tuple{ForwardPolicy, Vararg{Any, 4}}
+│     GFlowNet.detailed_balance_loss :: Tuple{GFlowNetModel, Any, Any}
+│     GFlowNet.TrainingObjective
+│     GFlowNet.sample_action_from_policy :: Tuple{GFlowNetModel, AbstractState, Vector{<:AbstractAction}}
+│     GFlowNet.validate_flow_consistency :: Tuple{GFlowNetModel}
+│     GFlowNet.is_terminal_state
+│     GFlowNet.is_terminal_state :: Tuple{MoleculeState}
+│     GFlowNet.is_terminal_state :: Tuple{GridState}
+│     GFlowNet.is_terminal_state :: Tuple{ExperimentState}
+│     GFlowNet.is_terminal_state :: Tuple{DAGState}
+│     GFlowNet.forward_probability :: Tuple{ForwardPolicy, Vararg{Any, 5}}
+│     GFlowNet.validate_z_mathematical_properties :: Tuple{GFlowNetModel, Vector{Trajectory}}
+│     GFlowNet.GFlowNetUtils.export_training_history :: Tuple{TrainingHistory}
+│     GFlowNet.validate_policy_consistency :: Tuple{GFlowNetModel}
+│     GFlowNet.create_reward_distribution_plot :: Tuple{Vector{Float64}}
+│     GFlowNet._compute_gradient_norm :: Tuple{Any}
+│     GFlowNet.detailed_balance_objective :: Union{Tuple{S}, Tuple{GFlowNetModel, Array{Tuple{S, S}, 1}}} where S<:AbstractState
+│     GFlowNet.plot_reward_distribution :: Tuple{Vector{Trajectory}}
+│     GFlowNet.TrainingHistory
+│     GFlowNet.sample_initial_state :: Tuple{MultiStartGFlowNetModel}
+│     GFlowNet.generate_sections_html :: Tuple{ReportData}
+│     GFlowNet.reachable_parent_count :: Tuple{MultiStartGFlowNetModel, Any, Int64}
+│     GFlowNet.FlowEstimator
+│     GFlowNet.sample_mogfn_trajectory :: Tuple{GFlowNetModel, Vector{Float64}}
+│     GFlowNet.GFlowNetUtils.export_trajectory_data :: Tuple{Trajectory}
+│     GFlowNet.any_invalid :: Tuple{Any}
+│     GFlowNet.RemoveEdgeAction
+│     GFlowNet.load_checkpoint :: Tuple{String, Int64}
+│     GFlowNet.create_backward_policy :: Tuple{Int64, Int64, Any}
+│     GFlowNet._validate_params_recursive :: Tuple{Any, String}
+│     GFlowNet.gaussian_log_prob :: Tuple{Any, Any, Any}
+│     GFlowNet.analyze_objective_components :: Tuple{GFlowNetModel, Vector{Trajectory}}
+│     GFlowNet._geometric_mean_trajectory_balance_loss :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.create_preference_encoder :: Tuple{Int64, Int64, Any}
+│     GFlowNet.flow_matching_loss :: Tuple{GFlowNetModel, Any}
+│     GFlowNet.TrainingConfig
+│     GFlowNet.flow_computation_benchmark :: Union{Tuple{GFlowNetModel}, Tuple{GFlowNetModel, Int64}}
+│     GFlowNet.validate_model_parameters :: Tuple{Any, String}
+│     GFlowNet.CyclicFlowNetwork
+│     GFlowNet.create_optimizer :: Tuple{OptimizationMethod, Float64}
+│     GFlowNet._compute_parameter_norm_squared :: Tuple{Any}
+│     GFlowNet.validate_policy_output :: Tuple{Any, Int64}
+│     GFlowNet.is_valid_trajectory :: Tuple{Trajectory}
+│     GFlowNet.flow_estimate :: Tuple{FlowEstimator, Any, Any, Any}
+│     GFlowNet.sample_with_weights :: Tuple{ReplayBuffer, Int64}
+│     GFlowNet.compute_trajectory_log_probability :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.base_reward :: Tuple{DAGState}
+│     GFlowNet.is_valid_backward_transition :: Tuple{Any, Any, Any}
+│     GFlowNet.sample_parent_from_backward_policy :: Tuple{GFlowNetModel, AbstractState, Vector{<:Tuple}}
+│     GFlowNet.get_previous_states :: Tuple{Any, AbstractState}
+│     GFlowNet.create_z_network :: Tuple{Int64, Any}
+│     GFlowNet.get_cache_key :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet.create_molecular_design_model :: Tuple{}
+│     GFlowNet.balance_condition_requirements :: Tuple{BalanceCondition}
+│     GFlowNet.compute_trajectory_probability :: Tuple{GFlowNetModel, Trajectory, Any}
+│     GFlowNet.count_frequencies :: Tuple{Any}
+│     GFlowNet.has_cycle :: Tuple{Matrix{Bool}}
+│     GFlowNet.explore_state_space :: Tuple{AbstractState, Vector{<:AbstractAction}}
+│     GFlowNet.compute_trajectory_loss_multi_start :: Tuple{MultiStartGFlowNetModel, Vector{Tuple{Trajectory, Int64}}, Any, TrainingConfig}
+│     GFlowNet.DAGData
+│     GFlowNet.create_gaussian_policy :: Union{Tuple{Int64, Int64, Int64}, Tuple{Int64, Int64, Int64, Any}}
+│     GFlowNet.find_closest_terminal :: Tuple{Any, Any}
+│     GFlowNet.TerminateExperimentAction
+│     GFlowNet.validate_trajectory_step :: NTuple{4, Any}
+│     GFlowNet.compute_weighted_trajectory_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Vector{Float64}, Any, TrainingConfig}
+│     GFlowNet.save_checkpoint :: Tuple{String, Any, Dict}
+│     GFlowNet.validate_reward :: Union{Tuple{Any}, Tuple{Any, String}}
+│     GFlowNet.PartitionFunctionMethod
+│     GFlowNet.count_reachable_states :: Tuple{GridState, Vector{GridAction}}
+│     GFlowNet.count_reachable_states :: Tuple{AbstractState, Vector{<:AbstractAction}}
+│     GFlowNet.compute_backward_logits :: Tuple{BackwardPolicy, Vector{Float32}, Vector, Any, Any}
+│     GFlowNet.validate_neural_network_input :: Tuple{Any, String}
+│     GFlowNet.add_section! :: Tuple{ReportData, String, String}
+│     GFlowNet.create_flow_estimator :: Tuple{Int64, Int64, Any}
+│     GFlowNet.AbstractAction
+│     GFlowNet.trajectory_balance_objective :: Tuple{GFlowNetModel, Vector{Trajectory}}
+│     GFlowNet.MoveUp
+│     GFlowNet.plot_training_progress :: Tuple{TrainingHistory}
+│     GFlowNet.DAGState
+│     GFlowNet.log_metric! :: Tuple{GFlowNetLogger, String, Real}
+│     Base.:== :: Tuple{ExperimentState, ExperimentState}
+│     Base.:== :: Tuple{DAGState, DAGState}
+│     GFlowNet.validate_state_for_policy :: Tuple{AbstractState}
+│     GFlowNet.clip_gradients! :: Tuple{Any, Float64}
+│     GFlowNet.entropy_estimator :: Union{Tuple{GFlowNetModel}, Tuple{GFlowNetModel, Int64}}
+│     GFlowNet.TerminateDAGAction
+│     GFlowNet.analyze_trajectory_diversity :: Tuple{Vector{Trajectory}}
+│     GFlowNet.ExperimentData
+│     GFlowNet.GFlowNetModel
+│     GFlowNet.log_iteration! :: Tuple{GFlowNetLogger, Real}
+│     GFlowNet.create_initial_dag_state :: Union{Tuple{Int64}, Tuple{Int64, Vector{String}}}
+│     GFlowNet.plot_trajectory :: Tuple{Trajectory}
+│     GFlowNet.logsumexp :: Tuple{AbstractVector}
+│     GFlowNet.bin_data :: Tuple{Any, Any}
+│     GFlowNet.ContinuousAction
+│     GFlowNet.validate_backward_policy_consistency :: Tuple{GFlowNetModel, Vector{Trajectory}}
+│     GFlowNet.validate_flow_conservation :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet.flow_matching_objective :: Union{Tuple{S}, Tuple{GFlowNetModel, Vector{S}}} where S<:AbstractState
+│     GFlowNet.compute_trajectory_priority :: Tuple{Float64}
+│     GFlowNet.create_default_sampling_config :: Tuple{}
+│     GFlowNet.forward_transition_probability :: Tuple{GFlowNetModel, Any, Any}
+│     GFlowNet.compute_single_trajectory_loss_multi_start :: Tuple{MultiStartGFlowNetModel, Trajectory, Int64, Any}
+│     GFlowNet.terminal_flow :: Tuple{AbstractState}
+│     GFlowNet.add! :: Union{Tuple{ReplayBuffer, Trajectory}, Tuple{ReplayBuffer, Trajectory, Float64}}
+│     GFlowNet.compute_log_forward_probability :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.detailed_balance_loss_batch :: Tuple{GFlowNetModel, Any}
+│     GFlowNet.sub_trajectory_balance_loss :: Tuple{GFlowNetModel, Trajectory, Any}
+│     GFlowNet.validate_numerical_array :: Tuple{Any, String}
+│     GFlowNet.compute_next_state :: Tuple{AbstractAction, AbstractState}
+│     GFlowNet.summarize_performance :: Union{Tuple{Any}, Tuple{Any, Any}}
+│     GFlowNet.trajectory_balance_loss :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.parameter_regularization_loss :: Tuple{GFlowNetModel}
+│     GFlowNet.GaussianPolicy
+│     GFlowNet.sample_trajectory_batch :: Tuple{GFlowNetModel, Int64}
+│     GFlowNet.SelectExperimentAction
+│     GFlowNet.compute_balance_loss :: Tuple{BalanceCondition, GFlowNetModel, Any}
+│     GFlowNet.direct_flow_loss :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.compute_tlm_backward_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Any}
+│     GFlowNet.compute_policy_entropy_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Any}
+│     GFlowNet.ExperimentState
+│     GFlowNet.policy_entropy_loss :: Tuple{GFlowNetModel, Vector{Trajectory}}
+│     GFlowNet.GFlowNetUtils.softmax :: Tuple{AbstractVector}
+│     GFlowNet.get_last_metric :: Tuple{GFlowNetLogger, String}
+│     GFlowNet.REACHABILITY_CACHE
+│     GFlowNet.compute_training_objective :: Tuple{Any, GFlowNetModel, Vararg{Any}}
+│     GFlowNet.scale_z_gradient :: Tuple{Any, Float64}
+│     GFlowNet.GFlowNet
+│     GFlowNet.MoveDown
+│     GFlowNet.compute_gradient_norm :: Tuple{Any}
+│     GFlowNet.find_parent_states :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet.AbstractState
+│     GFlowNet.create_reaction_gflownet :: Tuple{}
+│     GFlowNet.analyze_grid_world_results :: Union{Tuple{Vector}, Tuple{Vector, Int64}}
+│     GFlowNet.compute_flow_logits :: Tuple{FlowEstimator, Vector{Float32}, Any, Any}
+│     GFlowNet.count_joint_frequencies :: Tuple{Any, Any}
+│     GFlowNet.add_plot! :: Union{Tuple{ReportData, String, String}, Tuple{ReportData, String, String, String}}
+│     GFlowNet.create_dag_actions :: Tuple{Int64}
+│     GFlowNet.create_initial_experiment_state :: Tuple{Int64}
+│     GFlowNet.GridAction
+│     GFlowNet.TrainingState
+│     GFlowNet.GridState
+│     GFlowNet.create_training_dashboard :: Tuple{GFlowNetModel, TrainingHistory, Vector{Trajectory}}
+│     GFlowNet.create_fast_config :: Tuple{}
+│     GFlowNet.update_priorities! :: Tuple{ReplayBuffer, Vector{Int64}, Vector{Float64}}
+│     GFlowNet.analyze_trajectories_visual :: Tuple{Vector{Trajectory}}
+│     GFlowNet.MoleculeData
+│     GFlowNet.plot_state_visitation :: Tuple{Vector{Trajectory}}
+│     GFlowNet.ReplayBuffer
+│     GFlowNet.get_metric :: Tuple{GFlowNetLogger, String}
+│     Base.isempty :: Tuple{Trajectory}
+│     Base.isempty :: Tuple{ReplayBuffer}
+│     GFlowNet.ExperimentAction
+│     GFlowNet.FlowComputationMethod
+│     GFlowNet.TrajectoryBalanceVariant
+│     GFlowNet._apply_gradient_step! :: Tuple{GFlowNetModel, Any, TrainingConfig}
+│     GFlowNet.create_gflownet :: Tuple{AbstractState, Vector{<:AbstractAction}}
+│     Base.length :: Tuple{Trajectory}
+│     Base.length :: Tuple{ReplayBuffer}
+│     GFlowNet.GFlowNetLogger :: Union{Tuple{}, Tuple{Any}}
+│     GFlowNet.GFlowNetLogger
+│     GFlowNet.analyze_state_space :: Tuple{GridState, Vector{GridAction}}
+│     GFlowNet.analyze_state_space :: Tuple{AbstractState, Vector{<:AbstractAction}}
+│     GFlowNet._standard_trajectory_balance_loss :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.create_initial_molecule_state :: Tuple{}
+│     GFlowNet.TrainingMetrics
+│     GFlowNet.MultiStartGFlowNetModel
+│     GFlowNet.create_cyclic_network :: Union{Tuple{A}, Tuple{S}, Tuple{S, Vector{S}, S, Vector{A}}, Tuple{S, Vector{S}, S, Vector{A}, Int64}} where {S<:AbstractState, A<:AbstractAction}
+│     GFlowNet.reward
+│     GFlowNet.reward :: Tuple{MoleculeState}
+│     GFlowNet.reward :: Tuple{DAGState, Matrix{Float64}}
+│     GFlowNet.reward :: Tuple{ExperimentState, Matrix{Float64}, Vector{Float64}}
+│     GFlowNet.reward :: Tuple{GridState}
+│     GFlowNet.reward :: Tuple{DAGState}
+│     GFlowNet.validate_training_config :: Tuple{TrainingConfig, GFlowNetModel}
+│     GFlowNet.get_terminal_states_for_backward_sampling :: Tuple{Int64, Dict}
+│     GFlowNet.compute_trajectory_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Any, TrainingConfig}
+│     GFlowNet.monitor_backward_policy_learning :: Tuple{GFlowNetModel, Vector{<:AbstractState}}
+│     GFlowNet.train_step! :: Tuple{GFlowNetModel, Vector{Trajectory}, TrainingConfig}
+│     GFlowNet._objective_component_requirements :: Tuple{TrainingObjective}
+│     GFlowNet.get_root_state :: Tuple{Any}
+│     GFlowNet.cyclic_trajectory_balance_loss :: Tuple{Any, Any}
+│     GFlowNet.sample_uniform :: Tuple{ReplayBuffer, Int64}
+│     GFlowNet.AddBondAction
+│     GFlowNet.sample_action_multi_start :: Tuple{MultiStartGFlowNetModel, AbstractState, Vector{<:AbstractAction}}
+│     GFlowNet.create_greedy_sampling_config :: Tuple{}
+│     GFlowNet.compute_recursive_flow_memoized :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet.partition_function :: Tuple{GFlowNetModel}
+│     GFlowNet.create_exploration_sampling_config :: Tuple{}
+│     GFlowNet.validate_balance_conditions :: Tuple{GFlowNetModel}
+│     GFlowNet.backward_parent_states :: Tuple{Any, Any}
+│     GFlowNet.generate_metrics_html :: Tuple{Dict{String, Any}}
+│     GFlowNet.apply_action :: Tuple{SelectExperimentAction, ExperimentState}
+│     GFlowNet.apply_action :: Tuple{TerminateExperimentAction, ExperimentState}
+│     GFlowNet.apply_action :: Tuple{AddAtomAction, MoleculeState}
+│     GFlowNet.apply_action
+│     GFlowNet.apply_action :: Tuple{TerminateDAGAction, DAGState}
+│     GFlowNet.apply_action :: Tuple{TerminateMoleculeAction, MoleculeState}
+│     GFlowNet.apply_action :: Tuple{GridAction, GridState}
+│     GFlowNet.apply_action :: Tuple{RemoveEdgeAction, DAGState}
+│     GFlowNet.apply_action :: Tuple{AddBondAction, MoleculeState}
+│     GFlowNet.apply_action :: Tuple{AddEdgeAction, DAGState}
+│     GFlowNet.estimate_training_time :: Tuple{TrainingConfig, GFlowNetModel}
+│     GFlowNet.sample_cyclic_trajectory :: Union{Tuple{Any}, Tuple{Any, Any}}
+│     GFlowNet.time_execution :: Tuple{Function}
+│     GFlowNet.optimizer_learning_rate :: Tuple{GFlowNetModel}
+│     GFlowNet.reset! :: Tuple{GFlowNetLogger}
+│     GFlowNet.TrajectoryBatch
+│     GFlowNet.DAGAction
+│     GFlowNet.find_parent_for_action :: Tuple{DAGState, RemoveEdgeAction}
+│     GFlowNet.find_parent_for_action :: Tuple{GridState, MoveDown}
+│     GFlowNet.find_parent_for_action :: Tuple{GridState, MoveLeft}
+│     GFlowNet.find_parent_for_action :: Tuple{GridState, MoveUp}
+│     GFlowNet.find_parent_for_action :: Tuple{GridState, Terminate}
+│     GFlowNet.find_parent_for_action :: Tuple{DAGState, AddEdgeAction}
+│     GFlowNet.find_parent_for_action :: Tuple{AbstractState, AbstractAction}
+│     GFlowNet.find_parent_for_action :: Tuple{DAGState, TerminateDAGAction}
+│     GFlowNet.find_parent_for_action :: Tuple{ExperimentState, SelectExperimentAction}
+│     GFlowNet.find_parent_for_action :: Tuple{GridState, MoveRight}
+│     GFlowNet.validate_z_learning :: Tuple{GFlowNetModel, TrainingConfig}
+│     GFlowNet.create_experiment_actions :: Tuple{Int64}
+│     GFlowNet.precompile_objectives :: Tuple{}
+│     GFlowNet.sample_backward_trajectories_from_terminals :: Tuple{GFlowNetModel, Vector, Int64}
+│     GFlowNet.get_applicable_actions_for_state :: Tuple{Any, Any}
+│     GFlowNet.ForwardPolicy
+│     GFlowNet.mutual_information :: Union{Tuple{GFlowNetModel, Any, Any}, Tuple{GFlowNetModel, Any, Any, Int64}}
+│     GFlowNet.flow :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet.add_table! :: Tuple{ReportData, String, Vector{String}, Vector{Vector{String}}}
+│     GFlowNet.DomainInterface
+│     GFlowNet.flow_matching_loss_batch :: Tuple{GFlowNetModel, Any}
+│     GFlowNet.train_step_multi_start! :: Tuple{MultiStartGFlowNetModel, Vector{Tuple{Trajectory, Int64}}, TrainingConfig}
+│     GFlowNet.sub_trajectory_balance_loss_batch :: Tuple{GFlowNetModel, Vector{Trajectory}, Any}
+│     GFlowNet.validate_state_features :: Tuple{Any, String}
+│     GFlowNet.benchmark_sampling :: Union{Tuple{Any}, Tuple{Any, Any}}
+│     GFlowNet.check_balance_condition_compatibility :: Tuple{GFlowNetModel, BalanceCondition}
+│     GFlowNet.generate_html_template :: Tuple{}
+│     GFlowNet.sample_trajectory :: Tuple{MultiStartGFlowNetModel}
+│     GFlowNet.sample_trajectory :: Tuple{GFlowNetModel}
+│     GFlowNet.compute_mogfn_entropy_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, AbstractVector, Any}
+│     GFlowNet.state_to_features :: Tuple{ExperimentState, Matrix{Float64}}
+│     GFlowNet.state_to_features
+│     GFlowNet.state_to_features :: Tuple{MoleculeState}
+│     GFlowNet.state_to_features :: Tuple{GridState}
+│     GFlowNet.state_to_features :: Tuple{DAGState}
+│     GFlowNet.reaction_state_dim :: Tuple{}
+│     GFlowNet.is_applicable :: Tuple{SelectExperimentAction, ExperimentState}
+│     GFlowNet.is_applicable :: Tuple{TerminateExperimentAction, ExperimentState}
+│     GFlowNet.is_applicable :: Tuple{AddAtomAction, MoleculeState}
+│     GFlowNet.is_applicable
+│     GFlowNet.is_applicable :: Tuple{TerminateDAGAction, DAGState}
+│     GFlowNet.is_applicable :: Tuple{TerminateMoleculeAction, MoleculeState}
+│     GFlowNet.is_applicable :: Tuple{GridAction, GridState}
+│     GFlowNet.is_applicable :: Tuple{RemoveEdgeAction, DAGState}
+│     GFlowNet.is_applicable :: Tuple{AddBondAction, MoleculeState}
+│     GFlowNet.is_applicable :: Tuple{AddEdgeAction, DAGState}
+│     GFlowNet.create_robust_config :: Tuple{}
+│     GFlowNet.create_grid_world_gflownet :: Tuple{}
+│     GFlowNet.ReportData
+│     GFlowNet._compute_sub_trajectory_loss_legacy :: Tuple{GFlowNetModel, Vector{<:AbstractState}, Trajectory, Int64}
+│     GFlowNet.TerminateMoleculeAction
+│     GFlowNet.ContinuousState
+│     GFlowNet.continuous_action_log_prob :: Tuple{GaussianPolicy, ContinuousState, Any, Any, Any}
+│     GFlowNet.validate_z_gradients :: Tuple{GFlowNetModel, Vector{Trajectory}}
+│     GFlowNet.ModelCheckpoint
+│     GFlowNet.AddEdgeAction
+│     GFlowNet.OptimizationMethod
+│     GFlowNet.MoveLeft
+│     GFlowNet.molecule_limits :: Tuple{}
+│     GFlowNet.compute_forward_logits :: Tuple{ForwardPolicy, Vector{Float32}, Any, Any}
+│     GFlowNet.train_step_weighted! :: Tuple{GFlowNetModel, Vector{Trajectory}, Vector{Float64}, TrainingConfig}
+│     GFlowNet.compute_backward_policy_entropy_loss :: Tuple{GFlowNetModel, Vector{Trajectory}, Any}
+│     GFlowNet.train_gflownet :: Tuple{GFlowNetModel, TrainingConfig}
+│     GFlowNet.train_gflownet :: Tuple{MultiStartGFlowNetModel, TrainingConfig}
+│     GFlowNet.clear! :: Tuple{ReplayBuffer}
+│     GFlowNet.sample_backward_trajectory :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet.get_initial_state_distribution :: Tuple{MultiStartGFlowNetModel}
+│     GFlowNet.is_valid_transition :: Tuple{AbstractAction, AbstractState}
+│     GFlowNet.logsumexp_stb :: Tuple{AbstractVector}
+│     GFlowNet.create_multi_start_gflownet :: Tuple{Vector{<:AbstractState}, Vector{<:AbstractAction}}
+│     GFlowNet.compute_backward_probability :: Tuple{BackwardPolicy, Vararg{Any, 5}}
+│     GFlowNet.direct_flow_loss_batch :: Tuple{GFlowNetModel, Vector{Trajectory}}
+│     GFlowNet.is_cyclic_util :: Tuple{Matrix{Bool}, Int64, AbstractVector{Bool}, AbstractVector{Bool}}
+│     GFlowNet.BackwardPolicy
+│     GFlowNet.create_grid_world :: Union{Tuple{}, Tuple{Int64}}
+│     GFlowNet.SamplingConfig
+│     GFlowNet.create_grid_visualization :: Tuple{Vector{<:Trajectory}, Dict{Tuple{Int64, Int64}, Float64}, Int64}
+│     GFlowNet.create_training_progress_plot :: Tuple{Dict}
+│     GFlowNet.sample_forward_action :: Tuple{ForwardPolicy, Vararg{Any, 4}}
+│     GFlowNet.set_learning_rate! :: Tuple{GFlowNetModel, Real}
+│     GFlowNet.Terminate
+│     GFlowNet._mogfn_sample_gamma :: Tuple{Float64}
+│     GFlowNet.MoveRight
+│     GFlowNet.edge_flow :: Tuple{GFlowNetModel, AbstractState, AbstractState}
+│     GFlowNet.compute_flow_estimate :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet._migrate_params :: Tuple{ComponentArrays.ComponentArray, Symbol, Int64, Int64}
+│     GFlowNet.sample_mogfn_action :: Tuple{GFlowNetModel, AbstractState, Vector{<:AbstractAction}, AbstractVector}
+│     GFlowNet.create_forward_policy :: Tuple{Int64, Int64, Int64, Any}
+│     GFlowNet.filter_valid_trajectories :: Tuple{Vector{Trajectory}}
+│     GFlowNet.Trajectory
+│     GFlowNet.sample_continuous_action :: Union{Tuple{GaussianPolicy, ContinuousState, Any, Any}, Tuple{GaussianPolicy, ContinuousState, Any, Any, Any}}
+│     GFlowNet.flow_analysis :: Tuple{GFlowNetModel, AbstractState}
+│     GFlowNet.BalanceCondition
+│     GFlowNet.add_metrics! :: Tuple{ReportData, Dict{String, Any}}
+│     GFlowNet._arithmetic_mean_trajectory_balance_loss :: Tuple{GFlowNetModel, Trajectory}
+│     GFlowNet.plot_multiple_trajectories :: Tuple{Vector{Trajectory}}
+│     GFlowNet.create_mogfn_gflownet :: Tuple{AbstractState, Vector{<:AbstractAction}}
+│     GFlowNet.compute_single_trajectory_loss :: Tuple{GFlowNetModel, Trajectory, Any}
+│     GFlowNet.compute_gradients :: Tuple{Any, GFlowNetModel}
+│     GFlowNet._compute_sub_trajectory_loss_differentiable :: Tuple{GFlowNetModel, Vector{<:AbstractState}, Trajectory, Int64, Any}
+│     GFlowNet.compute_mogfn_single_trajectory_loss :: Tuple{GFlowNetModel, Trajectory, Vector{Float64}, AbstractVector, Any}
+│     GFlowNet.validate_backward_policy_normalization :: Tuple{GFlowNetModel, AbstractState, Vector{<:AbstractAction}}
+│     GFlowNet.get_objective_requirements :: Tuple{TrainingObjective}
+│     GFlowNet.SamplingStrategy
+│     GFlowNet.AddAtomAction
+│     GFlowNet._scale_gradients! :: Tuple{Any, Float64}
+│     GFlowNet.safe_model_call :: NTuple{4, Any}
+│     GFlowNet.validate_neural_network_output :: Tuple{Any, String}
+│     GFlowNet.backward_transition_probability :: Tuple{GFlowNetModel, Any, Any}
+│     GFlowNet.get_applicable_actions :: Tuple{AbstractState, Vector{<:AbstractAction}}
+│     GFlowNet.ObjectiveConfig
+│     GFlowNet.save_html_report :: Tuple{ReportData, String}
+│     GFlowNet.MoleculeState
+│     GFlowNet.clear_flow_cache! :: Tuple{}
+│     GFlowNet.save_metrics :: Tuple{GFlowNetLogger, String}
+│ 
+│ These are docstrings in the checked modules (configured with the modules keyword)
+│ that are not included in canonical @docs or @autodocs blocks.
+└ @ Documenter ~/.julia/packages/Documenter/eCrmY/src/utilities/utilities.jl:49
+[ Info: Populate: populating indices.
+[ Info: RenderDocument: rendering document.
+[ Info: HTMLWriter: rendering HTML pages.
+┌ Warning: overwriting '../docbuild/assets/themeswap.js'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/warner.js'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/documenter-light.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/documenter-dark.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/catppuccin-latte.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/catppuccin-frappe.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/catppuccin-macchiato.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+┌ Warning: overwriting '../docbuild/assets/themes/catppuccin-mocha.css'.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/eCrmY/src/html/HTMLWriter.jl:1015
+[ Info: Automatic `version="1.0.0"` for inventory from ../Project.toml
+exit=0 END 17:34:53

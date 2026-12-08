@@ -1,0 +1,44 @@
+################ b7f9abf6  refactor: delete the duplicate backward_probability; assert its absence instead of its brokenness
+     src/core/policies.jl             | 53 ++++++++--------------------------------
+     test/core/test_core_functions.jl | 36 ++++++++++++---------------
+     2 files changed, 26 insertions(+), 63 deletions(-)
+---- message ----
+refactor: delete the duplicate backward_probability; assert its absence instead of its brokenness
+
+This was the only real `@test_broken` in the suite, and the reason it survived is the
+pattern itself: `@test_broken` on a DEAD function passes forever whether the function
+exists or not, so it could never report that the cleanup had happened.
+
+`backward_probability(policy, target, source, parameters, states, dag)` was a second
+implementation of P_B alongside `compute_backward_probability`, with two contract
+violations at once: it fed only the TARGET state's features into a network that takes the
+joint (target, parent) vector, and expected one logit per parent from a net that emits a
+scalar. Reproduced on a real model:
+
+    DimensionMismatch: A has dimensions (16,6) but B has dimensions (3,1)
+
+Zero callers in src/, examples/ or test/, and not exported -- only
+`compute_backward_probability` is. The previous testset's own comment said the cutover
+"touches src/core/policies.jl, outside this change's ownership", so it marked the call
+`@test_broken` and left it. Deleted now, and the test asserts
+`!isdefined(GFlowNet, :backward_probability)` plus that the surviving implementation still
+answers, so the delete is verified as removing a duplicate rather than a capability.
+
+RDKIT GATE AUDITED -- NOT VACUOUS
+
+The remaining 27 broken entries are all `@test_skip` behind `GFLOWNET_TEST_RDKIT`. Opening
+the gate on every molecular file: test_reward_function 24 s, test_fragment_joining 16 s,
+test_diversity 51/51, test_docking 43/43, test_reaction_constraints 98/98, test_mogfn
+167/167, test_integration 17/17. Zero failures, all exit 0.
+
+Worth recording how that audit nearly returned the wrong answer. The first two attempts
+timed out at 1200 s each with no output, and the visible stack was
+`_atexit -> close(::Base.AsyncCondition) -> wait` -- the same signature as the two
+visualization demos that genuinely hang on PythonCall teardown. The actual cause was a
+stale `.CondaPkg/lock` left by an earlier killed run; the Info line saying so was buried
+above the stack. With the lock removed the same files finish in under 25 s. A matching
+stack trace was not a matching defect.
+
+Suite: 1876 passed, 0 failed, 0 errored, 27 broken (all RDKit-gated, all verified passing
+with the gate open).
+

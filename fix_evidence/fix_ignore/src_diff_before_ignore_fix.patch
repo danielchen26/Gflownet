@@ -1,0 +1,734 @@
+diff --git a/src/applications/active_learning.jl b/src/applications/active_learning.jl
+index a25ca50d..18d99469 100644
+--- a/src/applications/active_learning.jl
++++ b/src/applications/active_learning.jl
+@@ -28,6 +28,32 @@ struct ExperimentState <: AbstractState
+     is_terminal::Bool
+ end
+ 
++"""
++    Base.:(==)(a::ExperimentState, b::ExperimentState)
++    Base.hash(state::ExperimentState, h::UInt)
++
++Structural equality and hashing for experiment states.
++
++REQUIRED, and the absence was not cosmetic. Julia's default `==` on a struct is `===`,
++which compares fields by identity, and `experiments` is a `Vector` -- so two states
++holding equal but distinct selections compared UNEQUAL. Every consumer that asks "is
++this the same state" therefore answered no. In particular `is_valid_backward_transition`
++(policies.jl) decides parenthood by `apply_action(action, parent) == child`, so even
++with `find_parent_for_action` defined below every parent it returned was rejected.
++Measured before these methods existed:
++`backward_parent_states(ExperimentState([2], 3, false), create_experiment_actions(5))`
++returned `Any[]`, and training entry warned that the domain "cannot enumerate parents".
++
++`max_experiments` is part of the identity because it changes which actions apply.
++"""
++Base.:(==)(a::ExperimentState, b::ExperimentState) =
++    a.is_terminal == b.is_terminal &&
++    a.max_experiments == b.max_experiments &&
++    a.experiments == b.experiments
++
++Base.hash(state::ExperimentState, h::UInt) =
++    hash(state.is_terminal, hash(state.max_experiments, hash(state.experiments, h)))
++
+ """
+     ExperimentAction <: AbstractAction
+ 
+@@ -121,6 +147,35 @@ never calls. See `grid_world.jl:141`.
+ """
+ GFlowNet.is_terminal_state(state::ExperimentState)::Bool = state.is_terminal
+ 
++"""
++    find_parent_for_action(target_state::ExperimentState, action)
++
++The state that `action` turns into `target_state`, or `nothing` when the action cannot
++produce it.
++
++A selection is ordered, so every state has exactly one parent: the same selection without
++its last experiment, under a `SelectExperimentAction`, and the same selection before
++Terminate. The state graph is a tree. Without these methods, and without the structural
++`==` above that `is_valid_backward_transition` relies on, the library cannot enumerate
++parents for this type: it assumes a backward probability of 1 because the domain "cannot
++enumerate parents", and warns at training entry that the sampled law is biased by the
++number of action sequences leading to a state. In a tree that number is 1 everywhere, so
++the probability was already right, and the warning was a false alarm.
++"""
++function GFlowNet.find_parent_for_action(target_state::ExperimentState, action::SelectExperimentAction)
++    # Selecting an experiment never terminates a selection.
++    target_state.is_terminal && return nothing
++    if !isempty(target_state.experiments) && target_state.experiments[end] == action.experiment_idx
++        return ExperimentState(target_state.experiments[1:end-1], target_state.max_experiments, false)
++    end
++    return nothing
++end
++
++function GFlowNet.find_parent_for_action(target_state::ExperimentState, action::TerminateExperimentAction)
++    target_state.is_terminal || return nothing
++    return ExperimentState(copy(target_state.experiments), target_state.max_experiments, false)
++end
++
+ """
+     state_to_features(state::ExperimentState, experiment_features::Matrix{Float64})
+ 
+diff --git a/src/applications/causal_discovery.jl b/src/applications/causal_discovery.jl
+index dd2384bd..ec688955 100644
+--- a/src/applications/causal_discovery.jl
++++ b/src/applications/causal_discovery.jl
+@@ -321,24 +321,25 @@ end
+ """
+     reward(state::DAGState, data::Matrix{Float64})
+ 
+-Compute reward for a DAG state based on how well it explains the data.
+-This uses Bayesian Information Criterion (BIC) as a scoring function.
++Reward for a terminal DAG state: `exp(BIC / n_samples)`, with `BIC` the Gaussian BIC of
++the graph on `data`. Each node is regressed on its parents with an intercept and
++contributes its fitted log-likelihood; a parentless node contributes its marginal.
++
++The exponent is divided by `n_samples` to keep the value in floating-point range, which
++makes this a flattened version of `exp(BIC)`, the BIC approximation to the posterior over
++DAGs: two graphs that differ by `d` nats of BIC differ by a factor `exp(d / n_samples)` in
++reward. Returns 0.0 for a state that is not terminal.
+ """
+ function reward(state::DAGState, data::Matrix{Float64})
+     if !state.is_terminal
+         return 0.0
+     end
+ 
+-    # Compute the Bayesian Information Criterion (BIC) score
+-    # This is a simplified version - in practice, you would want to use
+-    # proper Bayesian network scoring methods
+-
+     n_samples, n_vars = size(data)
+ 
+-    # Compute log-likelihood (simplified)
+-    # Assume Gaussian variables with DAG structure
++    # Gaussian log-likelihood of the data under the graph, after standardizing each
++    # variable, so that a parentless node has marginal variance 1.
+ 
+-    # First, standardize the data
+     data_std = (data .- mean(data, dims=1)) ./ std(data, dims=1)
+ 
+     # Compute residual variances based on the DAG structure
+@@ -351,8 +352,8 @@ function reward(state::DAGState, data::Matrix{Float64})
+         parents = findall(state.adjacency_matrix[:, i])
+ 
+         if isempty(parents)
+-            # No parents, use marginal variance (already standardized to 1)
+-            continue
++            # No parents: the residual is the standardized variable itself, with variance 1
++            residuals = data_std[:, i]
+         else
+             # Fit a linear regression from parents to child
+             X = data_std[:, parents]
+@@ -368,11 +369,14 @@ function reward(state::DAGState, data::Matrix{Float64})
+             # Compute residual variance
+             residuals = y - X * beta
+             residual_vars[i] = var(residuals)
+-
+-            # Update log-likelihood
+-            log_likelihood -= 0.5 * n_samples * log(2π * residual_vars[i])
+-            log_likelihood -= 0.5 * sum(residuals .^ 2) / residual_vars[i]
+         end
++
++        # Update log-likelihood. Every node contributes, parentless ones included: the
++        # term is n / 2 (log 2π + 1) for a parentless node, so skipping it inflated a
++        # graph by that much per parentless node and favoured sparse graphs regardless of
++        # the data.
++        log_likelihood -= 0.5 * n_samples * log(2π * residual_vars[i])
++        log_likelihood -= 0.5 * sum(residuals .^ 2) / residual_vars[i]
+     end
+ 
+     # Compute BIC
+diff --git a/src/applications/molecular_design.jl b/src/applications/molecular_design.jl
+index d67614c4..8a731e36 100644
+--- a/src/applications/molecular_design.jl
++++ b/src/applications/molecular_design.jl
+@@ -320,7 +320,7 @@ parameters, the optimiser and the per-layer states.
+ - `hidden_dim::Int=64`: hidden layer size
+ - `learning_rate::Float64=0.01`: optimiser learning rate
+ - `include_flow_estimator::Bool=false`: needed by DIRECT_FLOW / FLOW_MATCHING
+-- `partition_function_method::PartitionFunctionMethod=SIMPLE_ESTIMATION`
++- `partition_function_method::PartitionFunctionMethod=LEARNABLE_ESTIMATION`: the same default as `create_gflownet` and `TrainingConfig`
+ - `rng::AbstractRNG`: random number generator
+ 
+ There is no `include_backward`: a backward policy is only usable together with
+@@ -346,7 +346,7 @@ function create_molecular_design_model(;
+     hidden_dim::Int = 64,
+     learning_rate::Float64 = 0.01,
+     include_flow_estimator::Bool = false,
+-    partition_function_method::PartitionFunctionMethod = SIMPLE_ESTIMATION,
++    partition_function_method::PartitionFunctionMethod = LEARNABLE_ESTIMATION,
+     rng::AbstractRNG = Random.default_rng()
+ )
+     # Validate inputs
+diff --git a/src/core/balance.jl b/src/core/balance.jl
+index 5e83a5c2..490aad3a 100644
+--- a/src/core/balance.jl
++++ b/src/core/balance.jl
+@@ -72,12 +72,18 @@ end
+ Compute sub-trajectory balance loss for a trajectory by considering all sub-trajectories.
+ 
+ # Mathematical Foundation
+-Sub-Trajectory Balance enforces flow conservation on partial trajectories:
++Sub-Trajectory Balance enforces flow conservation on partial trajectories. For a
++sub-trajectory from state s_i to state s_j:
+ 
+-For a sub-trajectory from state s_i to s_j:
+-∏_{k=i}^{j-1} P_F(s_{k+1}|s_k) * F(s_i) = F(s_j)
++F(s_i) ∏_{k=i}^{j-1} P_F(s_{k+1}|s_k) = F(s_j) ∏_{k=i}^{j-1} P_B(s_k|s_{k+1})
+ 
+-This provides more frequent learning signals compared to full trajectory balance.
++The loss is the mean, over the squared log residuals, of the sub-trajectories of at most
++`sub_length` steps and of the full trajectory. The full trajectory is always included: it
++is the only pair that ties `F(s_0) = Z` to the reward. Every pair carries the same
++weight. With no backward policy `P_B` is uniform over a state's parents.
++
++Compared with full trajectory balance this gives one residual per pair of states instead
++of one per trajectory.
+ 
+ # Arguments
+ - `model::GFlowNetModel`: Complete GFlowNet model with flow_estimator (REQUIRED)
+@@ -92,10 +98,15 @@ This provides more frequent learning signals compared to full trajectory balance
+ - Model must have flow_estimator: !isnothing(model.flow_estimator)
+ 
+ # Mathematical Properties
+-- Provides local credit assignment
+-- More stable gradients than full trajectory balance
+-- Reduces variance in long trajectories
++- Provides local credit assignment: every sub-trajectory carries a residual
+ - Domain-agnostic: works with any state/action types implementing the GFlowNet interface
++
++# What is not established
++That this loss is more stable than full trajectory balance, or that it lowers variance.
++The repository's own measurement says otherwise on its benchmark: trained on the 3x3 grid,
++SUB_TRAJECTORY_BALANCE samples from R(x) / Z on one seed in three, while
++TRAJECTORY_BALANCE does so on every seed the same test tries
++(test/theory/test_samples_proportional_to_reward.jl, which records the failing seeds).
+ """
+ function sub_trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajectory, params;
+                                    sub_length::Int=5)::Float64
+@@ -473,16 +484,19 @@ end
+ Compute trajectory balance loss for a single trajectory.
+ 
+ # Mathematical Foundation
+-Trajectory Balance enforces that the product of forward probabilities
+-times the initial flow equals the terminal reward:
++Trajectory Balance enforces that the forward probability of a complete trajectory, times
++the partition function, equals its reward times its backward probability:
+ 
+-∏_{i=0}^{T-1} P_F(s_{i+1}|s_i) * Z(s_0) = R(s_T)
++Z(s_0) ∏_{i=0}^{T-1} P_F(s_{i+1}|s_i) = R(s_T) ∏_{i=0}^{T-1} P_B(s_i|s_{i+1})
+ 
+-Taking logarithms for numerical stability:
+-log(Z(s_0)) + Σ_{i=0}^{T-1} log(P_F(s_{i+1}|s_i)) = log(R(s_T))
++Taking logarithms for numerical stability, the loss is the squared residual:
+ 
+-The loss is the squared difference:
+-L_TB(τ) = (log(Z(s_0)) + Σ log(P_F) - log(R(s_T)))²
++L_TB(τ) = (log Z(s_0) + Σ log P_F - log R(s_T) - Σ log P_B)²
++
++With no backward policy on the model, P_B is uniform over the parents of each state, so
++its term is -log(number of parents). The term is zero only where every state on the
++trajectory has a single parent: the formula without it, which this docstring used to
++show, holds on a tree and nowhere else.
+ 
+ # Arguments
+ - `model::GFlowNetModel`: Complete GFlowNet model
+@@ -535,7 +549,11 @@ Standard trajectory balance formulation.
+ # Mathematical Foundation
+ General form: L_TB(τ) = (log(Z(s_0)) + Σ log(P_F(s_{i+1}|s_i)) - log(R(s_T)) - Σ log(P_B(s_i|s_{i+1})))²
+ 
+-When backward policy is deterministic or not available, P_B terms = 1 (log P_B = 0)
++With a backward policy, each P_B comes from `backward_transition_probability`. Without
++one, P_B is uniform over the parents of the state: the term is -log(number of parents),
++and 0 only for a state with one parent, or none where the domain does not enumerate
++parents. This docstring used to say the terms are 1 "when backward policy is ... not
++available", which is not what the code does and is a distribution only on a tree.
+ """
+ function _standard_trajectory_balance_loss(model::GFlowNetModel, trajectory::Trajectory)::Float64
+     initial_state = trajectory.states[1]
+@@ -1264,6 +1282,27 @@ function direct_flow_loss_batch(model::GFlowNetModel, trajectories::Vector{Traje
+     return valid_trajectories > 0 ? total_loss / valid_trajectories : 0.0
+ end
+ 
++# DIRECT_FLOW_OBJECTIVE is not trainable and `train_gflownet` refuses it. Asking Zygote
++# for the gradient of these two functions by hand used to be worse than useless: on Julia
++# 1.12.4 the compiler hit a segmentation fault while building the pullback (measured:
++# `Zygote.withgradient(ps -> direct_flow_loss(m, t), m.parameters)` exited with signal 11
++# and no error message). The loss reads the forward probabilities and the flow from the
++# model, never from a parameter vector an optimiser varies, so there is no gradient to
++# take. The adjoints raise with that reason; the forward calls are unchanged.
++Zygote.@adjoint function direct_flow_loss(model::GFlowNetModel, trajectory::Trajectory)
++    throw(ArgumentError(
++        "direct_flow_loss cannot be differentiated: DIRECT_FLOW_OBJECTIVE is not " *
++        "trainable. Use TRAJECTORY_BALANCE."
++    ))
++end
++
++Zygote.@adjoint function direct_flow_loss_batch(model::GFlowNetModel, trajectories::Vector{Trajectory})
++    throw(ArgumentError(
++        "direct_flow_loss_batch cannot be differentiated: DIRECT_FLOW_OBJECTIVE is not " *
++        "trainable. Use TRAJECTORY_BALANCE."
++    ))
++end
++
+ # =============================================================================
+ # Display Methods
+ # =============================================================================
+diff --git a/src/core/flows.jl b/src/core/flows.jl
+index 71650d7c..2749801c 100644
+--- a/src/core/flows.jl
++++ b/src/core/flows.jl
+@@ -127,7 +127,7 @@ Compute flow using recursive flow conservation equation.
+ 
+ # Mathematical Foundation
+ For non-terminal states, flow is computed recursively as:
+-F(s) = Σ_{s' ∈ children(s)} P_F(s'|s) * F(s')
++F(s) = Σ_{s' ∈ children(s)} P_B(s|s') * F(s')
+ 
+ For terminal states:
+ F(s) = R(s)
+@@ -505,8 +505,10 @@ Compute the partition function Z = F(s₀) for the GFlowNet.
+ The partition function is the total flow from the initial state:
+ Z = F(s₀)
+ 
+-This represents the sum of rewards over all possible trajectories,
+-weighted by their forward probabilities.
++With the backward probability uniform over parents, which is what holds when the model
++has no backward policy, this is the sum of the rewards of the terminal states, Σ_x R(x):
++19.0 on the 3x3 grid with its default rewards. It is not a forward-probability weighted
++sum over trajectories, which would be an average reward; see `compute_recursive_flow`.
+ 
+ # Arguments
+ - `model::GFlowNetModel`: Complete GFlowNet model
+@@ -536,7 +538,11 @@ Validate flow conservation equation for a specific state.
+ 
+ # Mathematical Foundation
+ Checks that the flow conservation equation holds:
+-F(s) = Σ_{s'} P_F(s'|s) * F(s')
++F(s) = Σ_{s' ∈ children(s)} P_B(s|s') * F(s')
++
++With no backward policy, P_B(s|s') is uniform over the parents of s'. The forward-weighted
++form F(s) = Σ P_F(s'|s) F(s'), which this docstring used to show, is a convex combination
++of the children's flows and is not the law the unnormalised flow satisfies.
+ 
+ # Arguments
+ - `model::GFlowNetModel`: Model to validate
+diff --git a/src/core/interface.jl b/src/core/interface.jl
+index b9e3eaf3..7b75a201 100644
+--- a/src/core/interface.jl
++++ b/src/core/interface.jl
+@@ -31,10 +31,12 @@ Create a GFlowNet model using proper Lux+ComponentArray+Zygote patterns.
+ - `hidden_dim=64`: Hidden layer size for neural networks
+ - `learning_rate=0.01`: Learning rate for optimizer
+ - `include_backward=false`: Whether to include backward policy for DETAILED_BALANCE
+-- `include_flow_estimator=false`: Whether to include flow estimator for DIRECT_FLOW/FLOW_MATCHING
+-- `partition_function_method=SIMPLE_ESTIMATION`: How to handle partition function Z:
+-  - `SIMPLE_ESTIMATION`: Z = 1 (default, fixed)
+-  - `LEARNABLE_ESTIMATION`: Learn Z as trainable parameter (recommended for complex environments)
++- `include_flow_estimator=false`: Whether to include flow estimator for FLOW_MATCHING
++- `partition_function_method=LEARNABLE_ESTIMATION`: How to handle partition function Z:
++  - `LEARNABLE_ESTIMATION`: Learn Z as trainable parameter (default, the same default as
++    `TrainingConfig`; with Z fixed at 1 the trajectory-balance residual cannot reach zero
++    unless the rewards sum to 1)
++  - `SIMPLE_ESTIMATION`: Z = 1, fixed; for rewards that do sum to 1
+ - `rng=Random.default_rng()`: Random number generator
+ 
+ # Returns
+@@ -42,19 +44,19 @@ Create a GFlowNet model using proper Lux+ComponentArray+Zygote patterns.
+ 
+ # Example
+ ```julia
+-# With fixed Z (default)
++# Learnable Z (default)
+ model = create_gflownet(
+     initial_state, all_actions;
+     state_dim = 10,
+     hidden_dim = 64
+ )
+ 
+-# With learnable Z (recommended)
++# Z fixed at 1
+ model = create_gflownet(
+     initial_state, all_actions;
+     state_dim = 10,
+     hidden_dim = 64,
+-    partition_function_method = LEARNABLE_ESTIMATION
++    partition_function_method = SIMPLE_ESTIMATION
+ )
+ ```
+ 
+@@ -68,7 +70,7 @@ function create_gflownet(
+     learning_rate::Float64 = 0.01,
+     include_backward::Bool = false,
+     include_flow_estimator::Bool = false,
+-    partition_function_method::PartitionFunctionMethod = SIMPLE_ESTIMATION,
++    partition_function_method::PartitionFunctionMethod = LEARNABLE_ESTIMATION,
+     rng = Random.default_rng()
+ )
+     n_actions = length(all_actions)
+diff --git a/src/training/configuration.jl b/src/training/configuration.jl
+index 51890607..66c02f14 100644
+--- a/src/training/configuration.jl
++++ b/src/training/configuration.jl
+@@ -171,32 +171,29 @@ min_θ 𝔼[L(θ, τ)] where L is the chosen objective and τ are trajectories.
+       DB loss is 0.515720044091 against a pure DB loss of 0.522863312664, a
+       difference of exactly 0.01 * entropy_loss; at `entropy_weight = 0.0` the two
+       agree to 0.000e+00.
+-- `parameter_regularization::Float64`: L2 regularization on the network parameters,
+-  (λ/2) Σ_i θ_i², added to whichever objective is selected (default 0.0)
+-    - Covers the forward policy, backward policy and flow estimator blocks. log_Z is
+-      deliberately EXCLUDED: an L2 penalty on log_Z pulls Z towards 1, which is the
+-      `SIMPLE_ESTIMATION` failure mode this library already had to remove as a
+-      default.
+-    - Was a dead knob until wired into `train_step!`: declared, validated, printed
+-      and set by two presets, while the training loop assembled the loss as exactly
+-      `compute_trajectory_loss(model, trajectories, ps, config)`. The only caller of
+-      `parameter_regularization_loss` reads `regularization_weight`, a field of the
+-      unrelated `ObjectiveConfig`. That helper also reads `model.parameters` rather
+-      than the differentiated `ps`, so routing this knob through it would have added
+-      a gradient-free constant -- a dead knob in a costume. The live term is
+-      differentiated w.r.t. `ps`.
+-    - Default is 0.0, NOT the former 1e-4. Since the term had no effect before, 0.0
+-      is the only default that leaves every existing caller's fixed point where it
+-      was; a nonzero default would have silently added a second bias on Z alongside
+-      `entropy_weight`, and unlike `entropy_weight` nothing in this repo cites a
+-      value. `create_default_config(FLOW_MATCHING)` (1e-3) and
+-      `create_robust_config()` (1e-4) ask for it explicitly and now get it.
++- `parameter_regularization::Float64`: READ BY NO TRAINING CODE. No L2 term is added to
++  any loss, at any value.
++    - An earlier revision of this docstring described a term (λ/2) Σ_i θ_i² on the
++      network blocks, live in `train_step!` and differentiated with respect to the
++      parameters. No such term exists: `train_step!` computes its loss as exactly
++      `compute_trajectory_loss(model, trajectories, ps, config)`, which is the objective
++      plus `entropy_weight` times the entropy term and nothing else. The only code that
++      adds an L2 term is `combined_objective`, which reads `regularization_weight` from
++      the unrelated `ObjectiveConfig`, and no training code calls it.
++    - MEASURED on one `train_step!` with the same model and the same trajectories: the
++      weight at 5.0 against the default gives an identical loss (5.566864 both) and
++      identical updated parameters, while the two control fields that are read,
++      `entropy_weight` and `gradient_clip_norm`, change them.
++    - Default 0.0. It was 1e-4 while the field was inert. `validate_training_config`
++      warns when it is set to any other value.
+ - `gradient_clip_norm::Float64`: Maximum gradient norm for stability
+ 
+ # Exploration Parameters (Critical for Mode Discovery!)
+ - `temperature::Float64`: Temperature T in softmax: P ∝ exp(logits/T)
+ - `epsilon::Float64`: ε-uniform exploration rate (default 0.05, standard GFlowNet practice)
+ - `epsilon_decay::Bool`: Whether to linearly anneal epsilon to 0 over training
++- `exploration_noise::Float64`: READ BY NO TRAINING CODE. The exploration knobs that act
++  are `epsilon`, `epsilon_decay` and `temperature`.
+ 
+ # ε-Uniform Exploration (Standard Practice)
+ During trajectory sampling:
+@@ -206,16 +203,25 @@ This is essential for mode discovery in GFlowNet (Malkin et al. 2022, Shen et al
+ Without it, TB training gets stuck in local minima and fails to discover all reward modes.
+ 
+ # Training Control
+-- `validation_frequency::Int`: Steps between validation evaluations
+-- `checkpoint_frequency::Int`: Steps between model checkpoints
+-- `early_stopping_patience::Int`: Steps to wait without improvement
+-- `verbose::Bool`: Enable progress logging
++- `validation_frequency::Int`: Steps between progress prints of the verbose loop
++  (`train_gflownet(model, config; verbose = true)`). Despite the name, nothing is
++  validated: no validation loss is computed.
++- `checkpoint_frequency::Int`, `early_stopping_patience::Int`,
++  `early_stopping_threshold::Float64`: READ BY NO TRAINING CODE. `train_gflownet` writes
++  no checkpoints and never stops early; `save_checkpoint` is a separate call the caller
++  makes. `validate_training_config` warns when one of them is set away from its default.
++- `verbose::Bool`: READ BY NO TRAINING CODE. Whether the loop prints is decided by the
++  `verbose` keyword of `train_gflownet`, which is `false` unless passed.
++- `optimization_method::OptimizationMethod`: Read by `show` only. Training steps the
++  optimiser the model was built with, which is Adam from every `create_*_gflownet`, at
++  `learning_rate`. `create_optimizer` builds the optimiser this field names, and no
++  training code calls it. `validate_training_config` warns when it is not `ADAM`.
+ """
+ struct TrainingConfig
+     # Core training parameters
+     objective::TrainingObjective
+     partition_function_method::PartitionFunctionMethod
+-    optimization_method::OptimizationMethod
++    optimization_method::OptimizationMethod   # read by show only
+ 
+     # Training schedule
+     n_iterations::Int
+@@ -224,21 +230,21 @@ struct TrainingConfig
+ 
+     # Regularization
+     entropy_weight::Float64
+-    parameter_regularization::Float64
++    parameter_regularization::Float64   # read by no training code
+     gradient_clip_norm::Float64
+ 
+     # Temperature and exploration
+     temperature::Float64
+-    exploration_noise::Float64
++    exploration_noise::Float64   # read by no training code
+     epsilon::Float64          # ε-uniform exploration rate (standard: 0.05)
+     epsilon_decay::Bool       # Whether to anneal epsilon to 0 over training
+ 
+     # Monitoring and control
+-    validation_frequency::Int
+-    checkpoint_frequency::Int
++    validation_frequency::Int   # gates the progress print; nothing is validated
++    checkpoint_frequency::Int   # the three below are read by no training code
+     early_stopping_patience::Int
+     early_stopping_threshold::Float64
+-    verbose::Bool
++    verbose::Bool   # read by no training code; the verbose keyword of train_gflownet decides
+ 
+     # Advanced configuration
+     sub_trajectory_length::Int
+@@ -300,7 +306,9 @@ struct TrainingConfig
+         batch_size::Int=32,
+         learning_rate::Float64=1e-3,
+         entropy_weight::Float64=0.01,  # AISTATS 2024: GFlowNets as Entropy-Regularized RL recommends 0.01
+-        parameter_regularization::Float64=1e-4,
++        # Read by no training code (see the docstring), so the only honest default is the
++        # value at which the field claims nothing: 0.0. It was 1e-4.
++        parameter_regularization::Float64=0.0,
+         gradient_clip_norm::Float64=1.0,
+         temperature::Float64=1.0,
+         exploration_noise::Float64=0.0,
+@@ -580,6 +588,21 @@ function validate_training_config(config::TrainingConfig, model::GFlowNetModel)
+             "throw into a NaN entry and reports the run as complete."))
+     end
+ 
++    # MOGFN-PC also needs the DOMAIN to score a terminal state under a preference vector:
++    # its loss calls reward(terminal_state, w::Vector{Float64}) with the batch's w. Only the
++    # molecular domain defines that method. Measured on a model built by
++    # create_mogfn_gflownet over the grid states: the check above passed and every iteration
++    # raised MethodError, 0 of 5 finite losses, the completion banner printed.
++    if config.objective == MULTI_OBJECTIVE_TB &&
++       !hasmethod(GFlowNet.reward, Tuple{typeof(model.initial_state), Vector{Float64}})
++        throw(ArgumentError(
++            "MULTI_OBJECTIVE_TB needs reward(state, w::Vector{Float64}) for the model's " *
++            "states, because its loss scores each terminal state under the batch's " *
++            "preference vector w. $(typeof(model.initial_state)) defines no such method. " *
++            "Refused here rather than inside the training loop, which converts the resulting " *
++            "throw into a NaN entry and reports the run as complete."))
++    end
++
+     # A domain whose parents are not enumerable cannot supply a valid P_B, and the objectives
+     # that need one are then training against a biased terminal law. Say so ONCE, here, where
+     # it is visible -- not per-edge inside the loss, where the training loop catches
+@@ -687,8 +710,47 @@ function validate_training_config(config::TrainingConfig, model::GFlowNetModel)
+         @warn "High entropy weight $(config.entropy_weight) may prevent convergence"
+     end
+ 
+-    if config.parameter_regularization > 1e-1
+-        @warn "High regularization $(config.parameter_regularization) may prevent learning"
++    # SIX FIELDS ARE READ BY NO TRAINING CODE. Each used to be documented as if it acted,
++    # and the warning that stood here said a high `parameter_regularization` "may prevent
++    # learning", which is false: the value cannot prevent anything, because nothing reads
++    # it. The docstring now says what happens; a caller who sets one of these is told here.
++    #
++    # A warning, not an error, by the split above: an inert field does not degenerate the
++    # objective. `validation_frequency` is read (it gates the progress print) and
++    # `verbose` is left alone, because it defaults to true, the `verbose` keyword of
++    # train_gflownet is what decides, and this function cannot see that keyword.
++    #
++    # MEASURED, one `train_step!` per field on the same model and the same trajectories:
++    # identical loss and identical updated parameters for all six below, against the two
++    # control fields that are read, `entropy_weight` and `gradient_clip_norm`, which
++    # change them.
++    let defaults = TrainingConfig()
++        if config.optimization_method != defaults.optimization_method
++            @warn "optimization_method = $(config.optimization_method) is NOT USED. " *
++                  "Training steps the optimiser the model was built with, which is Adam " *
++                  "from every create_* factory, at config.learning_rate. create_optimizer " *
++                  "can build the optimiser named here, and no training code calls it."
++        end
++        if config.parameter_regularization != defaults.parameter_regularization
++            @warn "parameter_regularization = $(config.parameter_regularization) is NOT " *
++                  "USED: no L2 term is added to any loss, at any value."
++        end
++        if config.exploration_noise != defaults.exploration_noise
++            @warn "exploration_noise = $(config.exploration_noise) is NOT USED. The " *
++                  "exploration knobs that act are epsilon, epsilon_decay and temperature."
++        end
++        inert = String[]
++        config.checkpoint_frequency != defaults.checkpoint_frequency &&
++            push!(inert, "checkpoint_frequency")
++        config.early_stopping_patience != defaults.early_stopping_patience &&
++            push!(inert, "early_stopping_patience")
++        config.early_stopping_threshold != defaults.early_stopping_threshold &&
++            push!(inert, "early_stopping_threshold")
++        if !isempty(inert)
++            @warn "$(join(inert, ", ")) $(length(inert) == 1 ? "is" : "are") NOT USED: " *
++                  "train_gflownet writes no checkpoints and never stops early. " *
++                  "save_checkpoint is a separate call."
++        end
+     end
+ 
+     return nothing
+@@ -901,23 +963,20 @@ Create default training configuration for a specific objective.
+ Provides reasonable default hyperparameters based on empirical GFlowNet research:
+ - Learning rates in range [1e-4, 1e-2]
+ - Batch sizes that balance computation and gradient noise
+-- Regularization that prevents overfitting without hampering learning
+ """
+ function create_default_config(objective::TrainingObjective=TRAJECTORY_BALANCE)::TrainingConfig
+     base_config = Dict{Symbol,Any}(
+         :objective => objective,
+         :n_iterations => 1000,
+         :batch_size => 32,
+-        :learning_rate => 1e-3,
+-        :verbose => true
++        :learning_rate => 1e-3
+     )
+ 
+-    # Objective-specific adjustments
++    # Objective-specific adjustments. No preset sets parameter_regularization,
++    # checkpoint_frequency or early_stopping_patience: training reads none of them.
+     if objective == DETAILED_BALANCE
+         base_config[:learning_rate] = 5e-4  # More conservative for DB
+         base_config[:entropy_weight] = 0.01  # Help exploration
+-    elseif objective == FLOW_MATCHING
+-        base_config[:parameter_regularization] = 1e-3  # Stronger regularization
+     elseif objective == SUB_TRAJECTORY_BALANCE
+         base_config[:sub_trajectory_length] = 5
+     elseif objective == COMBINED_OBJECTIVES
+@@ -937,9 +996,7 @@ function create_fast_config()::TrainingConfig
+         n_iterations=100,
+         batch_size=16,
+         learning_rate=1e-2,
+-        validation_frequency=20,
+-        checkpoint_frequency=50,
+-        verbose=true
++        validation_frequency=20
+     )
+ end
+ 
+@@ -954,11 +1011,8 @@ function create_robust_config()::TrainingConfig
+         batch_size=64,
+         learning_rate=5e-4,
+         entropy_weight=0.001,
+-        parameter_regularization=1e-4,
+         gradient_clip_norm=0.5,
+-        early_stopping_patience=300,
+-        validation_frequency=50,
+-        verbose=true
++        validation_frequency=50
+     )
+ end
+ 
+@@ -999,9 +1053,10 @@ function Base.show(io::IO, config::TrainingConfig)
+ end
+ 
+ function Base.show(io::IO, ::MIME"text/plain", config::TrainingConfig)
++    # Prints the fields training reads. optimization_method, parameter_regularization and
++    # early_stopping_patience are left out on purpose: training reads none of them.
+     println(io, "GFlowNet Training Configuration:")
+     println(io, "  Objective: $(config.objective)")
+-    println(io, "  Optimization: $(config.optimization_method)")
+     println(io, "  Iterations: $(config.n_iterations)")
+     println(io, "  Batch size: $(config.batch_size)")
+     println(io, "  Learning rate: $(config.learning_rate)")
+@@ -1010,11 +1065,7 @@ function Base.show(io::IO, ::MIME"text/plain", config::TrainingConfig)
+     if config.entropy_weight > 0
+         println(io, "  Entropy weight: $(config.entropy_weight)")
+     end
+-    if config.parameter_regularization > 0
+-        println(io, "  L2 regularization: $(config.parameter_regularization)")
+-    end
+     println(io, "  Gradient clipping: $(config.gradient_clip_norm)")
+-    println(io, "  Early stopping patience: $(config.early_stopping_patience)")
+ end
+ 
+ function Base.show(io::IO, state::TrainingState)
+diff --git a/src/training/objectives.jl b/src/training/objectives.jl
+index fffc652b..b4f10405 100644
+--- a/src/training/objectives.jl
++++ b/src/training/objectives.jl
+@@ -433,7 +433,9 @@ Unified interface for computing any training objective.
+ - TRAJECTORY_BALANCE: trajectories::Vector{Trajectory}
+ - DETAILED_BALANCE: state_pairs::Vector{Tuple{State,State}}
+ - FLOW_MATCHING: states::Vector{State}
+-- COMBINED_OBJECTIVE: trajectories, state_pairs, states
++- COMBINED_OBJECTIVES: trajectories, state_pairs, states
++
++The other `TrainingObjective` values have no loss here; `train_gflownet` handles them.
+ """
+ function compute_training_objective(objective, model::GFlowNetModel, data...;
+     config::ObjectiveConfig=ObjectiveConfig())::Float64
+@@ -460,7 +462,7 @@ function compute_training_objective(objective, model::GFlowNetModel, data...;
+             throw(ArgumentError("Flow matching requires Vector{State} as first argument"))
+         end
+ 
+-    elseif objective == GFlowNet.COMBINED_OBJECTIVES_TRAINING
++    elseif objective == GFlowNet.COMBINED_OBJECTIVES
+         if length(data) >= 3
+             trajectories = data[1]
+             state_pairs = data[2]
+@@ -471,7 +473,13 @@ function compute_training_objective(objective, model::GFlowNetModel, data...;
+         end
+ 
+     else
+-        throw(ArgumentError("Unknown training objective: $objective"))
++        # This branch used to compare with `GFlowNet.COMBINED_OBJECTIVES_TRAINING`, a name
++        # that exists nowhere, so every objective without a branch above raised UndefVarError
++        # instead of the ArgumentError written here.
++        throw(ArgumentError(
++            "compute_training_objective has no loss for $objective. It computes " *
++            "TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING and COMBINED_OBJECTIVES; " *
++            "the other objectives are reached through train_gflownet."))
+     end
+ end
+ 
+diff --git a/src/training/training.jl b/src/training/training.jl
+index e8adb213..62a097a1 100644
+--- a/src/training/training.jl
++++ b/src/training/training.jl
+@@ -22,7 +22,7 @@ using ..GFlowNet: flow, flow_estimate, clear_flow_cache!
+ # =============================================================================
+ 
+ """
+-    train_gflownet(model::GFlowNetModel, config::TrainingConfig; kwargs...)
++    train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose = false)
+ 
+ Train GFlowNet using proper Lux+Zygote patterns with optional learnable partition function.
+ 
+@@ -36,15 +36,18 @@ Train GFlowNet using proper Lux+Zygote patterns with optional learnable partitio
+   - `learning_rate`: Learning rate for optimizer
+ 
+ # Keyword Arguments
+-- `verbose::Bool=false`: Whether to print training progress
+-- `validation_data=nothing`: Optional validation data
+-- `callback=nothing`: Optional callback function(model, history, iteration)
++- `verbose::Bool=false`: Whether to print the configuration, progress every
++  `config.validation_frequency` iterations, and a summary. This keyword is the only thing
++  that decides; the `verbose` field of `TrainingConfig` is not read.
+ 
+ # Returns
+-`TrainingHistory` containing:
+-- `losses`: Training loss per iteration
+-- `partition_function_estimates`: Z values over time (if using LEARNABLE_ESTIMATION)
+-- Other metrics based on configuration
++`TrainingHistory` with three vectors of length `n_iterations`, one entry per iteration:
++- `losses`: the training loss, or `NaN` for an iteration that raised
++- `gradient_norms`: the gradient norm of the same iteration
++- `iteration_times`: its wall-clock time in seconds
++
++An iteration that raises is recorded as `NaN` and the loop continues, so read the loss
++vector before trusting a run: `all(isfinite, history.losses)`.
+ 
+ # Example
+ ```julia
+@@ -59,11 +62,10 @@ config = TrainingConfig(
+ 
+ history = train_gflownet(model, config; verbose=true)
+ 
+-# Access learned Z
+-if model.partition_function_method == LEARNABLE_ESTIMATION
+-    learned_Z = exp(model.parameters.log_Z)
+-    println("Learned partition function: \$learned_Z")
+-end
++# Access learned Z. The parameter exists only under LEARNABLE_ESTIMATION: a model
++# built with SIMPLE_ESTIMATION has no log_Z.
++learned_Z = exp(model.parameters.log_Z)
++println("Learned partition function: \$learned_Z")
+ ```
+ """
+ function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::Bool = false)

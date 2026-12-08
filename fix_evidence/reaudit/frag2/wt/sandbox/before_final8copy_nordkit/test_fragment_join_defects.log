@@ -1,0 +1,54 @@
+ERROR: Some tests did not pass: 0 passed, 0 failed, 1 errored, 0 broken.
+outer: Error During Test at none:1
+  Got exception outside of a @test
+  LoadError: InitError: CondaPkg is using the Null backend but Python is not installed
+  Stacktrace:
+    [1] error(s::String)
+      @ Base ./error.jl:44
+    [2] init_context()
+      @ PythonCall.C ~/.julia/packages/PythonCall/trYos/src/C/context.jl:134
+    [3] __init__()
+      @ PythonCall.C ~/.julia/packages/PythonCall/trYos/src/C/C.jl:31
+    [4] run_module_init(mod::Module, i::Int64)
+      @ Base ./loading.jl:1443
+    [5] register_restored_modules(sv::Core.SimpleVector, pkg::Base.PkgId, path::String)
+      @ Base ./loading.jl:1431
+    [6] _include_from_serialized(pkg::Base.PkgId, path::String, ocachepath::String, depmods::Vector{Any}; register::Bool)
+      @ Base ./loading.jl:1319
+    [7] _include_from_serialized
+      @ ./loading.jl:1274 [inlined]
+    [8] _require_search_from_serialized(pkg::Base.PkgId, sourcepath::String, build_id::UInt128, stalecheck::Bool; reasons::Dict{String, Int64}, DEPOT_PATH::Vector{String})
+      @ Base ./loading.jl:2115
+    [9] _require_search_from_serialized
+      @ ./loading.jl:2009 [inlined]
+   [10] __require_prelocked(pkg::Base.PkgId, env::String)
+      @ Base ./loading.jl:2627
+   [11] _require_prelocked(uuidkey::Base.PkgId, env::String)
+      @ Base ./loading.jl:2493
+   [12] macro expansion
+      @ ./loading.jl:2421 [inlined]
+   [13] macro expansion
+      @ ./lock.jl:376 [inlined]
+   [14] __require(into::Module, mod::Symbol)
+      @ Base ./loading.jl:2386
+   [15] require(into::Module, mod::Symbol)
+      @ Base ./loading.jl:2362
+   [16] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [17] top-level scope
+      @ none:1
+   [18] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [19] macro expansion
+      @ none:1 [inlined]
+   [20] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [21] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [22] _start()
+      @ Base ./client.jl:550
+  during initialization of module C
+  in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_ci_final8/copy/test/applications/molecular/test_fragment_join_defects.jl:33
+Test Summary: | Error  Total  Time
+outer         |     1      1  0.8s
+RNG of the outermost testset: Random.Xoshiro(0x0b59f9cdc24cbd6d, 0xfb38dc111fc77930, 0xb781c35b10a942a2, 0x6d41a9ee91dc6471, 0x8f59044e71f8353e)

@@ -1,0 +1,55 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_lattice
+=== seed 11 ===
+train: wall = 106.5 s, losses finite = true, final = -0.0095, biased-P_B warning = false
+enumerate: 1061 states, 1084 edges, 530 terminals (0.5 s)
+DP: wall = 0.9 s, raw terminal mass = 1.00000004 (should be 1; drift is Float32 softmax), law over 530 terminals
+  trajectory counts to terminals: max = 2, min = 1, terminals with n > 1 = 168/530
+  n(x)-law (P_B==1 fixed point): TV(nlaw, reward law) = 0.1644
+sample: 100000 trajectories in 9.2 s, distinct terminals hit = 530
+RESULT seed 11: TV(exact DP law, reward law) = 0.014, TV(sampled, reward law) = 0.0343, TV(sampled, DP law) = 0.0303
+=== seed 22 ===
+train: wall = 77.8 s, losses finite = true, final = -0.0079, biased-P_B warning = false
+enumerate: 1061 states, 1084 edges, 530 terminals (0.0 s)
+DP: wall = 0.0 s, raw terminal mass = 1.00000001 (should be 1; drift is Float32 softmax), law over 530 terminals
+  trajectory counts to terminals: max = 2, min = 1, terminals with n > 1 = 168/530
+  n(x)-law (P_B==1 fixed point): TV(nlaw, reward law) = 0.1644
+sample: 100000 trajectories in 9.2 s, distinct terminals hit = 530
+RESULT seed 22: TV(exact DP law, reward law) = 0.0181, TV(sampled, reward law) = 0.0348, TV(sampled, DP law) = 0.0289
+=== seed 33 ===
+train: wall = 53.7 s, losses finite = true, final = -0.0105, biased-P_B warning = false
+enumerate: 1061 states, 1084 edges, 530 terminals (0.0 s)
+DP: wall = 0.0 s, raw terminal mass = 1.00000006 (should be 1; drift is Float32 softmax), law over 530 terminals
+  trajectory counts to terminals: max = 2, min = 1, terminals with n > 1 = 168/530
+  n(x)-law (P_B==1 fixed point): TV(nlaw, reward law) = 0.1644
+sample: 100000 trajectories in 7.2 s, distinct terminals hit = 530
+RESULT seed 33: TV(exact DP law, reward law) = 0.0117, TV(sampled, reward law) = 0.0329, TV(sampled, DP law) = 0.0306
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+   7787.6 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 9 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+TV_SMALL_DONE

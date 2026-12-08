@@ -1,0 +1,4 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix13_scratch/grid_world`
+scratch = /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix13_scratch/grid_world ; manifest present before resolve: false
+RESOLVE FAILED: expected package `GFlowNet [2d7ca041]` to be registered
+EXIT 1

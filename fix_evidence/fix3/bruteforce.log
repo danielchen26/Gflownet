@@ -1,0 +1,13 @@
+best experiment: #15 (value 1.000000); runner-up #5 (0.994870)
+terminal selections: 259898500
+Z = 2.09499e+08
+   P(length = 1) = 0.00000
+   P(length = 2) = 0.00001
+   P(length = 3) = 0.00041
+   P(length = 4) = 0.02048
+   P(length = 5) = 0.97910
+P(contains the best experiment) = 0.12351
+E[R] = 0.82951
+under a policy uniform over applicable actions: E[R] = 0.80608, P(contains best) = 0.09956, P(length = 5) = 0.97827
+brute force took 1.0 s
+DONE

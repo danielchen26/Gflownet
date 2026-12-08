@@ -1,0 +1,5 @@
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+Test Summary:               | Pass  Total     Time
+test_objective_gradients.jl |   80     80  1m04.5s
+exit=0

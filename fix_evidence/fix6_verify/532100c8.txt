@@ -1,0 +1,62 @@
+################ 532100c8  fix: reject self-loop transitions in sampling; pin the fragment DAG tree invariant
+     src/core/interface.jl                              |  42 ++++-
+     .../molecular/test_fragment_dag_is_tree.jl         | 172 +++++++++++++++++++++
+     test/runtests.jl                                   |   6 +
+     3 files changed, 216 insertions(+), 4 deletions(-)
+---- message ----
+fix: reject self-loop transitions in sampling; pin the fragment DAG tree invariant
+
+RETRACTION FIRST. I claimed the molecular domain still carried the n(x) path-count
+bias, reasoning that find_parent_for_action returns nothing for MolState so P_B
+falls back to a constant 1, and that fragment DAGs are not trees. The second half
+was wrong, and measurement says so: enumerating 8 fragments (including the
+symmetric 1,2-, 1,3-, 1,4-disubstituted linkers, the ones most likely to admit
+commuting build orders) to depth 4 gives 65 reachable states, 0 reached by more
+than one path, and 0 SMILES aliased across distinct states.
+
+The DAG is a TREE, because apply_action always joins at attachment_points[1] -- a
+fixed slot, never a choice. So n(x) = 1, every state has exactly one parent, and the
+constant P_B = 1 is the EXACT unique-parent value, not an approximation. There was no
+bias to fix.
+
+REAL BUG FOUND INSTEAD, while building the test that checked the claim.
+
+apply_action returns the state UNCHANGED when a fragment join fails -- both
+molecular_generation.jl:545 (invalid SMILES) and :552 (exception) `return state`. So
+a failed action becomes a silent SELF-LOOP. Measured on the real fragment library
+with RDKit working, not a degraded environment: 57 of 1838 applied actions, 3.1%,
+returned the input state while is_applicable had approved them.
+
+Recording a self-loop corrupts exactly the structure Trajectory Balance relies on:
+  - the graph stops being acyclic;
+  - the trajectory gains a step that moved nowhere, so sum log P_F counts a
+    transition that does not exist;
+  - is_valid_backward_transition(s, s) becomes true, so the state becomes ITS OWN
+    PARENT. That inflates the parent set P_B normalises over, feeding a wrong n(x)
+    into the TB optimum -- the same defect measured on the grid as Z = 78 vs 19.
+So the bias I predicted was reachable after all, just by a different route.
+
+sample_trajectory now resamples when a chosen action leaves the state unchanged,
+excluding that action, and stops if nothing left advances. Terminating actions are
+exempt, since they legitimately produce a state that can compare equal on the fields
+`==` inspects. Resampling only on a detected self-loop keeps the common path free:
+filtering upfront would need one compute_next_state per action per step, which in the
+molecular domain is 51 RDKit joins.
+
+Verified: 200 molecular trajectories, 925 transitions, 0 self-loops (was 3.1%).
+
+INVARIANT NOW ENFORCED. test/applications/molecular/test_fragment_dag_is_tree.jl
+runs FIRST in the molecular group and asserts the tree property directly. The
+correctness of molecular TB depends on it, and it was completely untested: making the
+join site a choice -- an obvious feature request, since real fragment GFlowNets do
+pick the attachment point -- turns the DAG into a lattice and silently reintroduces
+the n(x) bias. Training would still run and losses would still fall. On failure the
+test names a colliding state, two paths reaching it, and the two concrete fixes.
+
+The test skips loudly without RDKit rather than passing vacuously: with every join
+failing, the enumeration explores nothing and the invariant would be trivially true.
+Gate off: warns, 0 failures. Gate on (GFLOWNET_TEST_RDKIT=true): 4/4 and 2/2.
+
+Grid-world math unchanged: sum over parents of P_B is still exactly 1 (max deviation
+0.000e+00) and the oracle suite is 44/44.
+

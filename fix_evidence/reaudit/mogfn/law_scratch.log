@@ -1,0 +1,155 @@
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.030654411764705895
+└   z = 15.400306283582285
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.03713235294117645
+└   z = 17.166091935761848
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02692647058823528
+└   z = 16.43154427827619
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.0214705882352941
+└   z = 16.271135498534957
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.03836029411764707
+└   z = 16.26918430700919
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.03743382352941177
+└   z = 17.740124260586335
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.017580882352941196
+└   z = 17.40893226791822
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.01650735294117645
+└   z = 17.208877206867495
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.030102941176470607
+└   z = 16.54845941381485
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.046242647058823506
+└   z = 17.713434590279984
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02977205882352939
+└   z = 17.225407584041026
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.019397058823529392
+└   z = 16.66470450607888
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.029102941176470595
+└   z = 15.447055662285312
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02591911764705881
+└   z = 15.51100435329134
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.0466764705882353
+└   z = 15.774236830939143
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02479411764705885
+└   z = 15.625127980681532
+ERROR: Some tests did not pass: 40 passed, 4 failed, 0 errored, 0 broken.
+MULTI_OBJECTIVE_TB samples R(x; w) / Z(w): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:106
+  Expression: sum((GFlowNet.reward(GridState(x, y, true), w) for x = 1:3 for y = 1:3)) ≈ 17.0
+   Evaluated: 18.0 ≈ 17.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:103
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:106 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+MULTI_OBJECTIVE_TB samples R(x; w) / Z(w): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:106
+  Expression: sum((GFlowNet.reward(GridState(x, y, true), w) for x = 1:3 for y = 1:3)) ≈ 17.0
+   Evaluated: 18.0 ≈ 17.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:103
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:106 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+MULTI_OBJECTIVE_TB samples R(x; w) / Z(w): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:106
+  Expression: sum((GFlowNet.reward(GridState(x, y, true), w) for x = 1:3 for y = 1:3)) ≈ 17.0
+   Evaluated: 18.0 ≈ 17.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:103
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:106 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+MULTI_OBJECTIVE_TB samples R(x; w) / Z(w): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:106
+  Expression: sum((GFlowNet.reward(GridState(x, y, true), w) for x = 1:3 for y = 1:3)) ≈ 17.0
+   Evaluated: 18.0 ≈ 17.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:103
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn/test/theory/test_mogfn_law.jl:106 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                               | Pass  Fail  Total     Time
+outer                                       |   40     4     44  6m15.6s
+  MULTI_OBJECTIVE_TB samples R(x; w) / Z(w) |   40     4     44  6m10.8s
+    include_backward = false                |   27           27  4m05.9s
+    include_backward = true                 |    9            9  2m03.0s
+RNG of the outermost testset: Xoshiro(0x45ca63c3fa8e4e7f, 0x905876a184fe8963, 0xf1d313e68c13ca3e, 0x45e389dcee511c2e, 0x992bf033ca24a320)

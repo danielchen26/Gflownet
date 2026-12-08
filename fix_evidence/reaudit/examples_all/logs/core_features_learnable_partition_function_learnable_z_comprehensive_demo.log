@@ -1,0 +1,140 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features`
+Precompiling packages...
+   4459.2 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 401 already precompiled.
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:718
+┌ Warning: Assignment to `config` in soft scope is ambiguous because a global variable by the same name exists: `config` will be treated as a new local. Disambiguate by using `local config` to suppress this warning or `global config` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/learnable_partition_function/learnable_z_comprehensive_demo.jl:340
+┌ Warning: Assignment to `config` in soft scope is ambiguous because a global variable by the same name exists: `config` will be treated as a new local. Disambiguate by using `local config` to suppress this warning or `global config` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/learnable_partition_function/learnable_z_comprehensive_demo.jl:471
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/BTt3T/src/impl/matmul.jl:190
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features
+============================================================
+LEARNABLE_ESTIMATION: Comprehensive Demonstration
+============================================================
+
+This demo includes:
+1. Basic comparison: SIMPLE vs LEARNABLE estimation
+2. Perfect learning: Exact Z recovery in ideal conditions
+3. Convergence monitoring with early stopping
+4. Mathematical validation and theoretical insights
+5. Comprehensive visualizations and HTML report
+
+📌 Why LEARNABLE_ESTIMATION?
+While GFlowNet.jl currently uses single initial states, LEARNABLE_ESTIMATION
+prepares for future multi-start models where each s₀ needs its own Z(s₀).
+Even for single-start, learning Z improves exploration and theoretical correctness.
+
+
+📊 PART 1: Basic Comparison (4×4 Grid)
+========================================
+
+Creating models...
+
+Training models with Z tracking...
+  Training SIMPLE model...
+   ✓ [Part 1 SIMPLE] all 50 iterations produced a finite loss
+  ✓ SIMPLE training complete
+  Training LEARNABLE model with Z tracking...
+    Iteration 10/50, Z = 26.97
+    Iteration 20/50, Z = 40.95
+    Iteration 30/50, Z = 42.27
+    Iteration 40/50, Z = 44.15
+    Iteration 50/50, Z = 46.24
+  ✓ LEARNABLE training complete
+
+Evaluating trained models...
+
+📈 Performance Comparison:
+  SIMPLE_ESTIMATION:
+    Mean reward: 9.34
+    Max reward reached: 38%
+    MC estimate of Z: 9.34
+  LEARNABLE_ESTIMATION:
+    Mean reward: 10.35
+    Max reward reached: 39%
+    Learned Z: 46.24
+    MC estimate of Z: 10.35
+
+
+🎯 PART 2: Perfect Z Learning (2×2 Grid)
+========================================
+
+Testing perfect learning with optimal hyperparameters...
+
+  Testing reward scale: 1.0
+    Training (target Z = 3.0)...
+  ✓ Reward=1.0: Converged at iteration 31
+    Final Z: 2.973
+    Error: 0.901%
+
+  Testing reward scale: 10.0
+    Training (target Z = 12.0)...
+  ✓ Reward=10.0: Converged at iteration 91
+    Final Z: 11.881
+    Error: 0.988%
+   ✓ [Part 2 learned Z at R=1.0] 2.973 vs target 3.0 — relative error 0.9% <= 5.0%
+   ✓ [Part 2 learned Z at R=10.0] 11.8814 vs target 12.0 — relative error 0.99% <= 5.0%
+
+✅ Perfect Learning Summary:
+  Reward 1.0: Z=2.97 (true=3.0), Error=0.901% [CONVERGED]
+  Reward 10.0: Z=11.88 (true=12.0), Error=0.988% [CONVERGED]
+
+
+🔬 PART 3: Advanced Analysis
+========================================
+
+Testing initialization strategies...
+
+  Testing initialization: Zero (Z=1)
+    Training from Z = 1.0...
+  Zero (Z=1): Converged=true at iter=37, Final error=0.03%
+
+  Testing initialization: Near true (Z=12.0)
+    Training from Z = 12.0...
+  Near true (Z=12.0): Converged=true at iter=16, Final error=0.05%
+
+Validating trajectory balance equation...
+  Mean trajectory balance error: 0.0
+  ✓ Trajectory balance perfectly satisfied!
+
+
+🎨 PART 4: Generating Visualizations
+========================================
+
+Creating plots...
+  Combining plots...
+  Saving visualization...
+✓ Saved comprehensive visualization to results/comprehensive_results.png
+
+
+📄 PART 5: Generating HTML Report
+========================================
+✓ Saved detailed HTML report
+
+
+============================================================
+✅ COMPREHENSIVE DEMONSTRATION COMPLETE!
+============================================================
+
+Demo completed in 65.4 seconds
+
+Generated files in results/:
+  - comprehensive_results.png: All visualizations (6 plots)
+  - comprehensive_report.html: Detailed analysis with tables
+
+Key achievements demonstrated:
+  ✓ 11.0% performance improvement
+  ✓ <1% error in perfect learning scenarios (demo mode)
+  ✓ Robust convergence from various initializations
+  ✓ Mathematical validation of trajectory balance
+  ✓ Complete monitoring and early stopping capabilities
+
+This demonstration proves LEARNABLE_ESTIMATION is both
+theoretically sound and practically superior!
+
+Note: This is a fast demo version. For <0.1% error, increase iterations in the config.

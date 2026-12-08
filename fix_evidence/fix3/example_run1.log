@@ -1,0 +1,107 @@
+START 15:55:18
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/active_learning`
+Precompiling packages...
+   5876.9 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 7 seconds. 405 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  WARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+│  WARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+│  ┌ Info: GFlowNet Web Visualization System
+│  │ ================================
+│  │ Visualization is handled by a modern web stack with REAL GFlowNet training:
+│  │ - React + TypeScript for the UI
+│  │ - Three.js (React Three Fiber) for 3D visualizations
+│  │ - Real-time polling for training updates
+│  │ - Oxygen.jl API with actual GFlowNet training integration
+│  │ 
+│  │ To start the visualization dashboard:
+│  │ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+│  │ 
+│  │ Or manually:
+│  │ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+│  │ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+│  └ 3. Open http://localhost:5173
+│  WARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+│  WARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+│  WARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+│  WARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+└  
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = ExperimentState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+Active learning with a GFlowNet
+============================================================
+Pool of 50 experiments; a batch selects at most 5.
+Best experiment: #15 (value 1.0); runner-up: #5 (0.9949)
+Exact law, in closed form:
+   batches: 259898500 ;  Z = 2.095e+08
+   P(batch contains the best experiment) = 0.12351
+   mean reward of a batch              = 0.82951
+   P(batch has 4 experiments)          = 0.02048
+   P(batch has 5 experiments)          = 0.9791
+A terminal state drawn uniformly from all 259898500 would contain the best experiment in 0.09956 of draws and have mean reward 0.80608.
+
+Training: TRAJECTORY_BALANCE, 2000 iterations, batch 32, learning rate 0.003, hidden width 128
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 2000
+     - Batch size: 32
+     - Learning rate: 0.003
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 500:
+     - Loss: 0.0316
+     - Avg Loss (5): 0.0716
+     - Gradient norm: 0.9437
+     - Time: 0.393s
+     - Trajectories: 32
+   Iteration 1000:
+     - Loss: -0.0046
+     - Avg Loss (5): -0.0102
+     - Gradient norm: 0.5281
+     - Time: 0.919s
+     - Trajectories: 32
+   Iteration 1500:
+     - Loss: 0.0057
+     - Avg Loss (5): 0.1262
+     - Gradient norm: 0.6867
+     - Time: 0.433s
+     - Trajectories: 32
+   Iteration 2000:
+     - Loss: -0.0235
+     - Avg Loss (5): -0.024
+     - Gradient norm: 0.3012
+     - Time: 0.688s
+     - Trajectories: 32
+   ✅ Training completed:
+     - Final loss: -0.0235
+     - Total time: 1330.3s
+     - Successful iterations: 2000/2000
+
+Checking the trained sampler against the exact law
+------------------------------------------------------------
+   ✓ [active learning model] all 2000 iterations produced a finite loss
+   ✓ [partition function Z = sum of batch rewards] 2.040140490061e8 vs target 2.094988215565e8 — relative error 2.62% <= 5.0%
+   ✓ [batches containing the best experiment] share 0.1207 within ±0.01 of the exact probability 0.1235 (binomial standard error 0.0033 at n = 10000)
+   ✓ [mean reward of a drawn batch] mean 0.8273 within ±0.01 of the exact value 0.8295
+
+Results from 10000 drawn batches
+------------------------------------------------------------
+Statistic                                 Sampled       Exact   Uniform draw
+Z (sum of batch rewards)                 2.0401e+08    2.095e+08             ---
+P(batch contains the best experiment)        0.1207      0.12351       0.0996
+P(best value is the runner-up's)             0.1140      0.11289       0.0915
+Mean reward of a batch                      0.8273      0.82951       0.8061
+P(batch has 5 experiments)                  0.9997      0.97910       0.9783
+(Standard errors of the sampled share and mean at n = 10000: 0.0033 and 0.0013.)
+First three drawn batches: [16, 2, 29, 32, 38]  [9, 13, 39, 31, 38]  [37, 38, 4, 31, 24]
+
+Wrote active_learning_training.csv, active_learning_summary.csv, active_learning_loss.png and active_learning_max_value.png to /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/active_learning/results
+All convergence assertions passed.
+exit=0
+END 16:17:49

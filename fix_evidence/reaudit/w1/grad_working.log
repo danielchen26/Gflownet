@@ -1,0 +1,6 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+include_backward=false sub_length=3 loss=21.1832   |g.flow| = 12.048907   |g.log_Z| = 0.712469   |g.forward| = 27.789833
+include_backward=false sub_length=5 loss=24.9921   |g.flow| = 13.61087   |g.log_Z| = 0.856616   |g.forward| = 33.413109
+include_backward=true sub_length=3 loss=22.3572   |g.flow| = 12.174543   |g.log_Z| = 0.635484   |g.forward| = 29.951451
+include_backward=true sub_length=5 loss=26.3748   |g.flow| = 13.734199   |g.log_Z| = 0.746151   |g.forward| = 36.055787
+DONE

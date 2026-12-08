@@ -1,0 +1,87 @@
+## model kind default
+  default.tb                         = 8.346975057563746  (warnings: 0)
+  default.tb_cut                     = 8.346975057563746  (warnings: 1)
+  default.tb_single                  = 8.346975057563746  (warnings: 1)
+  default.tb_all_bad                 = 0.0  (warnings: 3)
+  default.tb_empty                   = 0.0  (warnings: 0)
+  default.tb_loss_sum                = 100.16370069076495  (warnings: 0)
+  default.tb_loss_one                = 18.676020903765945  (warnings: 0)
+  default.db                         -> error
+  default.db_bad                     -> error
+  default.db_all_bad                 -> error
+  default.db_empty                   -> error
+  default.db_batch                   = 0.0  (warnings: 59)
+  default.db_loss_one                -> error
+  default.fm                         -> error
+  default.fm_terminals               -> error
+  default.fm_empty                   -> error
+  default.fm_loss_one                -> error
+  default.entropy                    = -0.7499282339523579  (warnings: 0)
+  default.entropy_cut                = -0.7569631909737822  (warnings: 0)
+  default.regularisation             = 22.263263702392578  (warnings: 0)
+  default.combined                   = 6.362317487323513  (warnings: 0)
+  default.combined_mixed             = 6.361965739472442  (warnings: 1)
+  default.unified_tb                 = 8.346975057563746  (warnings: 0)
+  default.unified_db                 -> error
+  default.unified_fm                 -> error
+  default.unified_combined           = 6.362317487323513  (warnings: 0)
+  default.validate_z                 = 5.283409564268004  (warnings: 0)
+## model kind full
+  full.tb                            = 8.699821569526248  (warnings: 0)
+  full.tb_cut                        = 8.699821569526248  (warnings: 1)
+  full.tb_single                     = 8.699821569526248  (warnings: 1)
+  full.tb_all_bad                    = 0.0  (warnings: 3)
+  full.tb_empty                      = 0.0  (warnings: 0)
+  full.tb_loss_sum                   = 104.39785883431499  (warnings: 0)
+  full.tb_loss_one                   = 16.232087734924793  (warnings: 0)
+  full.db                            = 0.29000045487155546  (warnings: 0)
+  full.db_bad                        = 0.29000045487155546  (warnings: 1)
+  full.db_all_bad                    = 0.0  (warnings: 1)
+  full.db_empty                      = 0.0  (warnings: 0)
+  full.db_batch                      = 0.29000045487155546  (warnings: 1)
+  full.db_loss_one                   = 0.0  (warnings: 0)
+  full.fm                            = 52.77328593995915  (warnings: 0)
+  full.fm_terminals                  = 52.77328593995915  (warnings: 0)
+  full.fm_empty                      = 0.0  (warnings: 0)
+  full.fm_loss_one                   = 91.70453842572644  (warnings: 0)
+  full.entropy                       = -0.6974684232563684  (warnings: 0)
+  full.entropy_cut                   = -0.6866443255176283  (warnings: 0)
+  full.regularisation                = 67.68187141418457  (warnings: 0)
+  full.combined                      = 21.72488182947206  (warnings: 0)
+  full.combined_mixed                = 21.725423034358997  (warnings: 2)
+  full.unified_tb                    = 8.699821569526248  (warnings: 0)
+  full.unified_db                    = 0.29000045487155546  (warnings: 0)
+  full.unified_fm                    = 52.77328593995915  (warnings: 0)
+  full.unified_combined              = 21.72488182947206  (warnings: 0)
+  full.validate_z                    = 5.256615854228567  (warnings: 0)
+## model kind simple
+  simple.tb                          = 8.346975057563746  (warnings: 0)
+  simple.tb_cut                      = 8.346975057563746  (warnings: 1)
+  simple.tb_single                   = 8.346975057563746  (warnings: 1)
+  simple.tb_all_bad                  = 0.0  (warnings: 3)
+  simple.tb_empty                    = 0.0  (warnings: 0)
+  simple.tb_loss_sum                 = 100.16370069076495  (warnings: 0)
+  simple.tb_loss_one                 = 18.676020903765945  (warnings: 0)
+  simple.db                          -> error
+  simple.db_bad                      -> error
+  simple.db_all_bad                  -> error
+  simple.db_empty                    -> error
+  simple.db_batch                    = 0.0  (warnings: 59)
+  simple.db_loss_one                 -> error
+  simple.fm                          -> error
+  simple.fm_terminals                -> error
+  simple.fm_empty                    -> error
+  simple.fm_loss_one                 -> error
+  simple.entropy                     = -0.7499282339523579  (warnings: 0)
+  simple.entropy_cut                 = -0.7569631909737822  (warnings: 0)
+  simple.regularisation              = 22.263263702392578  (warnings: 0)
+  simple.combined                    = 6.362317487323513  (warnings: 0)
+  simple.combined_mixed              = 6.361965739472442  (warnings: 1)
+  simple.unified_tb                  = 8.346975057563746  (warnings: 0)
+  simple.unified_db                  -> error
+  simple.unified_fm                  -> error
+  simple.unified_combined            = 6.362317487323513  (warnings: 0)
+  simple.validate_z                  = NaN  (warnings: 1)
+
+## 162 values written to /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix_gradients/forward_before.jls; warning records: 141
+exit=0

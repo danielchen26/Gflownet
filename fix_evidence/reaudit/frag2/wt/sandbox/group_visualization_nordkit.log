@@ -1,0 +1,53 @@
+  file visualization/test_real_training_viz.jl
+
+=== Testing Domain Adapter Interface ===
+  ✓ Testing state_to_viz_data...
+    State conversion: PASS
+  ✓ Testing trajectory_to_viz_data...
+    Trajectory conversion: PASS
+  ✓ Testing get_domain_config...
+    Domain config: PASS
+  ✓ Testing get_renderer_name...
+    Renderer name: PASS
+
+=== Testing Training Session Lifecycle ===
+  ✓ Creating session...
+    Session creation: PASS
+  ✓ Running training steps...
+    Training steps: PASS (3 iterations)
+
+=== Testing Objective Parsing ===
+  ✓ All objectives parsed correctly
+  ✓ Error handling works
+
+=== Testing Universal Metrics Computation ===
+  ✓ Computing metrics from 10 trajectories...
+    All metric fields present: PASS
+    Metric values valid: PASS
+
+=== Testing Grid World Domain Metrics ===
+  ✓ Computing domain-specific metrics...
+    Mode coverage tracking: PASS
+    Position distribution: PASS
+
+=== Testing Flow Field Computation ===
+  ✓ Computing flow field for 4×4 grid...
+    Flow field structure: PASS
+    All grid points covered: PASS
+
+=== Testing Distribution Computation ===
+  ✓ Computing distribution from 20 trajectories...
+    Distribution structure: PASS
+    Probability normalization: PASS
+
+=== Testing Error Handling ===
+  ✓ Empty trajectory handling: PASS
+  ✓ Invalid objective handling: PASS
+  file visualization/test_mogfn_session.jl
+  file visualization/test_domain_availability.jl
+[ Info: Registered domain: __test_ready => AvailabilityTestReady
+[ Info: Registered domain: __test_blocked => AvailabilityTestBlocked
+[ Info: Unregistered domain: __test_blocked
+[ Info: Unregistered domain: __test_ready
+Test Summary: | Pass  Total   Time
+group         |  256    256  38.7s

@@ -1,0 +1,7 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_lattice
+brute force: reachable states = 1061, edges = 1084, multi-parent states = 24
+completeness: 1084 of 1084 edges have find_parent_for_action(apply(a,s), a) == s
+exactness: children with >= 1 reachable parent = 1060; hook entries extra = 0, reachable parents missing = 0, mismatched children = 0, children with empty hook set = 0
+Test Summary:                           | Pass  Total  Time
+molecular_design find_parent_for_action |   29     29  6.7s
+test_molecular_design_parents.jl wall time: 7.4 s

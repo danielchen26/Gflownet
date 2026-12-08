@@ -1,0 +1,16 @@
+START 2026-12-07 16:32:24 tag=reaudit_ci_final9 rdkit=0
+--- src/test files changed in the working tree since launch: 0
+copied: 446 files; manifests left: 0
+--- instantiate
+START 2026-12-07 16:32:24  tree: 86a80ea2787e32ed56a657cf0d9f2d10 project.toml
+  1 dependency successfully precompiled in 5 seconds. 402 already precompiled.
+exit=0 END 2026-12-07 16:32:34
+--- test
+START 2026-12-07 16:32:34
+exit=0 END 2026-12-07 17:48:14
+--- Test Summary
+1552:Test Summary:          | Pass  Broken  Total      Time
+1553-GFlowNet.jl Test Suite | 3918      38   3956  75m29.9s
+1554-
+--- failure lines: 0
+END 2026-12-07 17:48:14

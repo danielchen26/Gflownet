@@ -1,0 +1,83 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+julia 1.12.4, started 2026-12-07 13:32:30
+
+reached from CountState(0, false): 50 states, 40 non-terminal, 10 terminal
+non-terminal counts: 0-39
+terminal counts:     40, 41, 42, 43, 44, 45, 46, 47, 48, 49
+sum of rewards: 7.146
+
+exact law R / Z over the reached terminals:
+  count 40: 5.1%
+  count 41: 6.2%
+  count 42: 7.4%
+  count 43: 8.6%
+  count 44: 9.8%
+  count 45: 10.9%
+  count 46: 11.9%
+  count 47: 12.8%
+  count 48: 13.4%
+  count 49: 13.9%
+
+================ none ================
+  CountState(40, true): parents   4 by the domain's definitions, reachable 4, B = 1.2553e9, law B R / sum 13.6%  (R / Z:  5.1%)
+  CountState(41, true): parents   3 by the domain's definitions, reachable 3, B = 8.9108e8, law B R / sum 11.7%  (R / Z:  6.2%)
+  CountState(42, true): parents   2 by the domain's definitions, reachable 2, B = 2.683e8, law B R / sum  4.2%  (R / Z:  7.4%)
+  CountState(43, true): parents   2 by the domain's definitions, reachable 2, B = 4.5875e8, law B R / sum  8.3%  (R / Z:  8.6%)
+  CountState(44, true): parents   2 by the domain's definitions, reachable 2, B = 7.844e8, law B R / sum 16.1%  (R / Z:  9.8%)
+  CountState(45, true): parents   1 by the domain's definitions, reachable 1, B = 8.5894e7, law B R / sum  2.0%  (R / Z: 10.9%)
+  CountState(46, true): parents   1 by the domain's definitions, reachable 1, B = 1.4687e8, law B R / sum  3.7%  (R / Z: 11.9%)
+  CountState(47, true): parents   1 by the domain's definitions, reachable 1, B = 2.5112e8, law B R / sum  6.8%  (R / Z: 12.8%)
+  CountState(48, true): parents   1 by the domain's definitions, reachable 1, B = 4.2937e8, law B R / sum 12.2%  (R / Z: 13.4%)
+  CountState(49, true): parents   1 by the domain's definitions, reachable 1, B = 7.3416e8, law B R / sum 21.4%  (R / Z: 13.9%)
+TV(prediction, R / Z) = 0.2793; prediction log Z = 3.388914723408e9
+check_root_initial_state: (not_applicable = true, reason = "the domain enumerates no parents (first non-self-loop child has an empty parent set), so P_B is 1 on every edge and there is nothing to leak")
+    none P_B uniform seed 7, 600 iterations, 101.5 s: finite 600/600, last loss 0.3214, mean of last 50 0.3884, learned log Z 21.7688 (the prediction says 3.388914723408e9; log of sum R is 1.9666), TV(law, R / Z) = 0.2825, TV(law, fixed-P_B prediction) = 0.1507
+    none P_B uniform seed 11, 600 iterations, 80.2 s: finite 600/600, last loss 0.3522, mean of last 50 0.4374, learned log Z 21.8157 (the prediction says 3.388914723408e9; log of sum R is 1.9666), TV(law, R / Z) = 0.3553, TV(law, fixed-P_B prediction) = 0.2029
+    none P_B uniform seed 13, 600 iterations, 80.4 s: finite 600/600, last loss 0.248, mean of last 50 0.3466, learned log Z 21.7939 (the prediction says 3.388914723408e9; log of sum R is 1.9666), TV(law, R / Z) = 0.1781, TV(law, fixed-P_B prediction) = 0.1721
+    none P_B uniform seed 7, 3000 iterations, 414.8 s: finite 3000/3000, last loss 0.1613, mean of last 50 0.0896, learned log Z 21.8762 (the prediction says 3.388914723408e9; log of sum R is 1.9666), TV(law, R / Z) = 0.2855, TV(law, fixed-P_B prediction) = 0.0642
+
+================ band ================
+  CountState(40, true): parents   4 by the domain's definitions, reachable 4, B = 1.0, law B R / sum 13.4%  (R / Z:  5.1%)
+  CountState(41, true): parents   4 by the domain's definitions, reachable 3, B = 0.75, law B R / sum 12.2%  (R / Z:  6.2%)
+  CountState(42, true): parents   4 by the domain's definitions, reachable 2, B = 0.5, law B R / sum  9.6%  (R / Z:  7.4%)
+  CountState(43, true): parents   4 by the domain's definitions, reachable 2, B = 0.5, law B R / sum 11.2%  (R / Z:  8.6%)
+  CountState(44, true): parents   4 by the domain's definitions, reachable 2, B = 0.5, law B R / sum 12.7%  (R / Z:  9.8%)
+  CountState(45, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  7.1%  (R / Z: 10.9%)
+  CountState(46, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  7.8%  (R / Z: 11.9%)
+  CountState(47, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  8.3%  (R / Z: 12.8%)
+  CountState(48, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  8.8%  (R / Z: 13.4%)
+  CountState(49, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  9.0%  (R / Z: 13.9%)
+TV(prediction, R / Z) = 0.2196; prediction log Z = 2.7442
+check_root_initial_state: (state = CountState(41, true), parent = CountState(40, false), states_visited = 50, action_calls_used = 160, reason = "parent is not reachable from the initial state, so the training objective normalises P_B over a set no trajectory from this initial state can visit")
+    band P_B uniform seed 7, 600 iterations, 36.2 s: finite 600/600, last loss 0.1367, mean of last 50 0.1386, learned log Z 0.9296 (the prediction says 2.7442; log of sum R is 1.9666), TV(law, R / Z) = 0.2557, TV(law, fixed-P_B prediction) = 0.0698
+    band P_B uniform seed 11, 600 iterations, 37.1 s: finite 600/600, last loss 0.2248, mean of last 50 0.125, learned log Z 0.9345 (the prediction says 2.7442; log of sum R is 1.9666), TV(law, R / Z) = 0.3147, TV(law, fixed-P_B prediction) = 0.1251
+    band P_B uniform seed 13, 600 iterations, 36.6 s: finite 600/600, last loss 0.0966, mean of last 50 0.1264, learned log Z 0.9512 (the prediction says 2.7442; log of sum R is 1.9666), TV(law, R / Z) = 0.2503, TV(law, fixed-P_B prediction) = 0.0698
+    band P_B learned seed 7, 600 iterations, 309.0 s: finite 600/600, last loss 0.0625, mean of last 50 0.0616, learned log Z -0.2401 (the prediction says 2.7442; log of sum R is 1.9666), TV(law, R / Z) = 0.6021, TV(law, fixed-P_B prediction) = 0.4572
+    band P_B learned seed 11, 600 iterations, 288.6 s: finite 600/600, last loss 0.0434, mean of last 50 0.077, learned log Z -0.1902 (the prediction says 2.7442; log of sum R is 1.9666), TV(law, R / Z) = 0.5843, TV(law, fixed-P_B prediction) = 0.4373
+    band P_B learned seed 13, 600 iterations, 292.6 s: finite 600/600, last loss 0.0365, mean of last 50 0.0752, learned log Z -0.2578 (the prediction says 2.7442; log of sum R is 1.9666), TV(law, R / Z) = 0.6118, TV(law, fixed-P_B prediction) = 0.4699
+    band P_B uniform seed 7, 3000 iterations, 168.6 s: finite 3000/3000, last loss 0.0684, mean of last 50 0.0492, learned log Z 0.9811 (the prediction says 2.7442; log of sum R is 1.9666), TV(law, R / Z) = 0.2306, TV(law, fixed-P_B prediction) = 0.0369
+
+================ fixed ================
+  CountState(40, true): parents   4 by the domain's definitions, reachable 4, B = 1.0, law B R / sum  5.1%  (R / Z:  5.1%)
+  CountState(41, true): parents   3 by the domain's definitions, reachable 3, B = 1.0, law B R / sum  6.2%  (R / Z:  6.2%)
+  CountState(42, true): parents   2 by the domain's definitions, reachable 2, B = 1.0, law B R / sum  7.4%  (R / Z:  7.4%)
+  CountState(43, true): parents   2 by the domain's definitions, reachable 2, B = 1.0, law B R / sum  8.6%  (R / Z:  8.6%)
+  CountState(44, true): parents   2 by the domain's definitions, reachable 2, B = 1.0, law B R / sum  9.8%  (R / Z:  9.8%)
+  CountState(45, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 10.9%  (R / Z: 10.9%)
+  CountState(46, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 11.9%  (R / Z: 11.9%)
+  CountState(47, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 12.8%  (R / Z: 12.8%)
+  CountState(48, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 13.4%  (R / Z: 13.4%)
+  CountState(49, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 13.9%  (R / Z: 13.9%)
+TV(prediction, R / Z) = 0.0; prediction log Z = 7.146
+check_root_initial_state: nothing
+   fixed P_B uniform seed 7, 600 iterations, 34.3 s: finite 600/600, last loss 0.349, mean of last 50 0.3654, learned log Z 1.7571 (the prediction says 7.146; log of sum R is 1.9666), TV(law, R / Z) = 0.0935, TV(law, fixed-P_B prediction) = 0.0935
+   fixed P_B uniform seed 11, 600 iterations, 33.9 s: finite 600/600, last loss 0.4004, mean of last 50 0.3584, learned log Z 1.7902 (the prediction says 7.146; log of sum R is 1.9666), TV(law, R / Z) = 0.0934, TV(law, fixed-P_B prediction) = 0.0934
+   fixed P_B uniform seed 13, 600 iterations, 34.1 s: finite 600/600, last loss 0.2779, mean of last 50 0.3308, learned log Z 1.7838 (the prediction says 7.146; log of sum R is 1.9666), TV(law, R / Z) = 0.0993, TV(law, fixed-P_B prediction) = 0.0993
+   fixed P_B learned seed 7, 600 iterations, 283.5 s: finite 600/600, last loss 0.3212, mean of last 50 0.326, learned log Z 1.8473 (the prediction says 7.146; log of sum R is 1.9666), TV(law, R / Z) = 0.0858, TV(law, fixed-P_B prediction) = 0.0858
+   fixed P_B learned seed 11, 600 iterations, 242.8 s: finite 600/600, last loss 0.2527, mean of last 50 0.3658, learned log Z 1.8006 (the prediction says 7.146; log of sum R is 1.9666), TV(law, R / Z) = 0.0968, TV(law, fixed-P_B prediction) = 0.0968
+   fixed P_B learned seed 13, 600 iterations, 257.7 s: finite 600/600, last loss 0.3101, mean of last 50 0.3257, learned log Z 1.8133 (the prediction says 7.146; log of sum R is 1.9666), TV(law, R / Z) = 0.1027, TV(law, fixed-P_B prediction) = 0.1027
+   fixed P_B uniform seed 7, 3000 iterations, 167.4 s: finite 3000/3000, last loss 0.1223, mean of last 50 0.115, learned log Z 1.9173 (the prediction says 7.146; log of sum R is 1.9666), TV(law, R / Z) = 0.0609, TV(law, fixed-P_B prediction) = 0.0609
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+
+done 14:20:52

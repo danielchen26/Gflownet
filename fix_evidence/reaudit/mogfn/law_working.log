@@ -1,0 +1,98 @@
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.030654411764705895
+└   z = 15.400306283582285
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.03713235294117645
+└   z = 17.166091935761848
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02692647058823528
+└   z = 16.43154427827619
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.0214705882352941
+└   z = 16.271135498534957
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.03836029411764707
+└   z = 16.26918430700919
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.03743382352941177
+└   z = 17.740124260586335
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.017580882352941196
+└   z = 17.40893226791822
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.01650735294117645
+└   z = 17.208877206867495
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.030102941176470607
+└   z = 16.54845941381485
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.046242647058823506
+└   z = 17.713434590279984
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02977205882352939
+└   z = 17.225407584041026
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.019397058823529392
+└   z = 16.66470450607888
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.029102941176470595
+└   z = 15.447055662285312
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02591911764705881
+└   z = 15.51100435329134
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.0466764705882353
+└   z = 15.774236830939143
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02479411764705885
+└   z = 15.625127980681532
+Test Summary: | Pass  Total     Time
+outer         |   48     48  5m36.5s

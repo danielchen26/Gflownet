@@ -1,0 +1,11 @@
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: PMO benchmark types SKIPPED -- pmo_benchmark.jl loads OracleBridge
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_pmo.jl:33
+┌ Warning: PMO runner suite SKIPPED -- sampling molecules needs RDKit
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_pmo.jl:194
+Test Summary: | Pass  Broken  Total  Time
+outer         |   17       2     19  3.8s

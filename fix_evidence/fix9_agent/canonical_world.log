@@ -1,0 +1,29 @@
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+canonical-world DAG: 92 nodes (41 terminal), 115 edges
+canonical world: order [41,1,2] == order [41,2,1] ?  true   stored smiles: "c1ccc(-c2ccccc2-c2ccccn2)cc1"
+
+=== hand-checked examples (canonical world) ===
+[1] place(starter 41) -> "*c1ccccc1*"
+    all_parents: [""]
+[2] terminate -> "c1ccccc1"
+    true parents      : ["*c1ccc(*)cc1", "*c1cccc(*)c1", "*c1ccccc1*"]
+    all_parents       : ["*c1ccc(*)cc1", "*c1cccc(*)c1", "*c1ccccc1*"]
+    without reachability filter: ["*c1ccc(*)cc1", "*c1cccc(*)c1", "*c1ccccc1", "*c1ccccc1*", "c1ccccc1"]
+[3] child [41,1,2] == [41,2,1] node "c1ccc(-c2ccccc2-c2ccccn2)cc1"
+    true parents      : ["*c1ccccc1-c1ccccc1", "*c1ccccc1-c1ccccn1"]
+    all_parents       : ["*c1ccccc1-c1ccccc1", "*c1ccccc1-c1ccccn1"]
+
+=== exhaustive verification (canonical world) ===
+vector hook + reachability filter: exact 91 / 91 non-root nodes (bad 0)
+single-value hook (first candidate): exact 80 / 91 (bad 11)
+true multi-parent nodes: 19
+children with >1 distinct parent under ONE action (needs the vector hook): 4
+
+=== canonical-world bias bookkeeping (the law after the fix) ===
+terminals 41, trajectories 65, Z_true 28.4957, Z_PB1 45.4131, ratio 1.5937
+
+=== canonical_world.jl finished ===

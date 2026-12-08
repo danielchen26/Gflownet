@@ -1,0 +1,27 @@
+start 13:26:05 cap 600s
+snapshotted 151 tracked files present
+core_features_sub_trajectory_balance_domain_agnostic_stb_demo: exit=0 in 110 s; from examples/core_features/sub_trajectory_balance; ERROR lines 0; NaN/Inf lines 0
+core_features_sub_trajectory_balance_sub_trajectory_balance_demo: exit=0 in 85 s; from examples/core_features/sub_trajectory_balance; ERROR lines 0; NaN/Inf lines 0
+core_features_objective_comparison_simple_comparison: exit=0 in 45 s; from examples/core_features/objective_comparison; ERROR lines 0; NaN/Inf lines 0
+core_features_objective_comparison_objective_comparison: exit=0 in 65 s; from examples/core_features/objective_comparison; ERROR lines 0; NaN/Inf lines 0
+core_features_flow_matching_flow_matching_demo: exit=0 in 70 s; from examples/core_features/flow_matching; ERROR lines 0; NaN/Inf lines 0
+core_features_multi_start_multi_start_demo: exit=0 in 110 s; from examples/core_features/multi_start; ERROR lines 0; NaN/Inf lines 0
+core_features_tlm_quick_test: exit=0 in 35 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+core_features_direct_flow_direct_flow_demo: exit=0 in 55 s; from examples/core_features/direct_flow; ERROR lines 0; NaN/Inf lines 0
+core_features_learnable_partition_function_learnable_z_comprehensive_demo: exit=0 in 75 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+comprehensive_training_example: exit=0 in 90 s; from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet; ERROR lines 0; NaN/Inf lines 0
+cycle_problem_demo: exit=0 in 46 s; from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet; ERROR lines 0; NaN/Inf lines 0
+molecule_design_molecule_example: exit=0 in 35 s; from examples/molecule_design; ERROR lines 0; NaN/Inf lines 0
+grid_world_grid_world: exit=0 in 240 s; from examples/grid_world; ERROR lines 0; NaN/Inf lines 0
+grid_world_report_generation: exit=0 in 5 s; from examples/grid_world; ERROR lines 0; NaN/Inf lines 0
+active_learning_active_learning: exit=TIMEOUT(600s) in 602 s; from examples/active_learning; ERROR lines 0; NaN/Inf lines 0
+causal_discovery_causal_discovery: exit=0 in 446 s; from examples/causal_discovery; ERROR lines 0; NaN/Inf lines 0
+core_features_visualization_show_visualization: exit=1 in 95 s; from examples/core_features/visualization; ERROR lines 2; NaN/Inf lines 0
+core_features_visualization_demo_real_training: exit=0 in 40 s; from examples/core_features/visualization; ERROR lines 0; NaN/Inf lines 0
+core_features_visualization_demo_extended_training: exit=0 in 55 s; from examples/core_features/visualization; ERROR lines 0; NaN/Inf lines 0
+core_features_visualization_demo_successful_training: exit=0 in 46 s; from examples/core_features/visualization; ERROR lines 0; NaN/Inf lines 0
+core_features_mode_collapse_verification: exit=0 in 50 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+core_features_tlm_mode_collapse_test: exit=0 in 90 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+core_features_extreme_mode_collapse_test: exit=0 in 65 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+core_features_reward_shaping_test: exit=0 in 60 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0
+core_features_reward_shaping_comprehensive_test: exit=0 in 70 s; from examples/core_features; ERROR lines 0; NaN/Inf lines 0

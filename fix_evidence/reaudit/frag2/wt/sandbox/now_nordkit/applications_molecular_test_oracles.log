@@ -1,0 +1,8 @@
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Oracle assertions that need RDKit SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_oracles.jl:167
+Test Summary: | Pass  Broken  Total  Time
+outer         |   33       4     37  4.2s

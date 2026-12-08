@@ -1,0 +1,77 @@
+################ 50c6a458  fix: the molecular tree invariant was false, and refusing inside the loss broke training
+     src/applications/molecular_generation.jl           | 36 ++++++--
+     src/training/configuration.jl                      | 37 +++++++++
+     .../molecular/test_fragment_dag_is_tree.jl         | 97 ++++++++++++++++------
+     3 files changed, 137 insertions(+), 33 deletions(-)
+---- message ----
+fix: the molecular tree invariant was false, and refusing inside the loss broke training
+
+TWO DEFECTS, AND THE SECOND ONE IS A DESIGN MISTAKE I HAD TO UNDO
+
+1. THE TREE INVARIANT WAS FALSE AND ITS TEST WAS BLIND TO IT
+
+test_fragment_dag_is_tree.jl asserted that the fragment DAG is a tree, which is what makes
+`find_parent_for_action` returning nothing -- i.e. P_B = 1 -- legitimate for molecular states.
+The test passed while the claim was false, for two independent reasons:
+
+  - It omitted `TerminateMolAction`, so the walk never reached a terminal state. Terminal
+    states are exactly where the multiplicity concentrates, because
+    `apply_action(::TerminateMolAction, s)` runs `finalize_smiles`, which deletes every
+    remaining dummy atom and collapses states that were textually distinct.
+  - It compared RAW joined SMILES. A join retains SMARTS-style colon bonds for the
+    LAST-ADDED fragment, so [43,1,2] and [43,2,1] are string-distinct while canonicalising to
+    the same molecule. finalize_smiles erases that artifact -- at the terminal states where
+    the reward lives.
+
+MEASURED with Terminate included and states compared by CANONICAL smiles, on the same
+[1, 2, 5, 41, 42, 43, 44, 45] fragment subset the test already used:
+
+    41 terminal states, 19 of them reachable by more than one action sequence
+    max n(x) = 4, mean 1.59, 46.3% multi-path
+    c1ccc(-c2ccccn2)cc1 by 4 paths, biphenyl and benzene by 3 each
+    Z with P_B = 1  45.4131      true sum_x R(x)  28.4957      ratio 1.5937
+
+So the molecular sampler does not sample proportionally to R(x); it samples proportionally to
+n(x)R(x), biased toward molecules reachable by more join orders. The testset is renamed from
+"is a tree" to what it now measures.
+
+2. REFUSING FROM `find_parent_for_action` BROKE TRAINING SILENTLY
+
+The first repair threw a MolecularBackwardUnavailable from `find_parent_for_action`. Correct in
+substance -- a MolState genuinely cannot supply P_B, since the join history is not stored, only
+the canonical SMILES and the open attachment points -- and INVISIBLE in effect.
+
+`find_parent_for_action` is a structural query, reached from `backward_parent_states`, reached
+from inside the loss, reached from inside a training loop that catches every exception and
+records NaN. MEASURED: molecular TB went from training to 0 of 5 finite losses. The refusal
+became precisely the silent failure it was meant to prevent, with the completion banner
+printed.
+
+Reverted to returning `nothing`, and the consequence is stated ONCE at training entry by
+`validate_training_config`, where a user reads it: a warning naming the bias, its size, and the
+fix. After: molecular TB 5/5 finite, grid TB 5/5 with no warning, since grid enumerates
+parents.
+
+The warning fires on the general condition -- `backward_parent_states` empty on a non-initial
+state -- so it covers molecular_design and active_learning too, which have no parent
+enumeration at all. `find_parent_for_action` has a default returning nothing and only
+grid_world and causal_discovery now override it.
+
+THE TEST ASSERTS THE SURFACING, NOT JUST THE ABSENCE
+
+Its content, not merely its existence: a warning that fires without naming the cause or the fix
+is not a surfacing. And it asserts that training still WORKS, which is the assertion that would
+have caught the refusal-in-the-loss version.
+
+The RDKit-dependent half is gated, for a measured reason: without RDKit every `apply_action`
+fails with UndefVarError(:RDKitBridge) and warns, so the captured log fills with those warnings
+instead of the P_B one and no trajectory can be built -- the run then reports 0 of 3 finite
+losses for a reason unrelated to what is being tested. Verified both gate states: closed skips
+loudly, open passes.
+
+STILL OUTSTANDING, recorded rather than hidden: the fix for the bias itself is to store the
+join sequence on MolState so a parent is recoverable, which is a state-representation change
+rather than a patch.
+
+Suite: 2002 passed, 0 failed, 0 errored.
+

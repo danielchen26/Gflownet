@@ -1,0 +1,215 @@
+## finite differences
+default trajectory_balance_objective          sum|g| = 53.4919      d/d log_Z = -5.283409271925786   worst |AD-FD| / max|g| = 6.038084545967103e-6  (coordinate 49, |g| there 0.08071269094944)
+default tb, batch with a cut trajectory       sum|g| = 53.4919      d/d log_Z = -5.283409271925786   worst |AD-FD| / max|g| = 6.038084545967103e-6  (coordinate 49, |g| there 0.08071269094944)
+full trajectory_balance_objective             sum|g| = 104.83015    d/d log_Z = -5.256615512677997   worst |AD-FD| / max|g| = 7.440035867785649e-6  (coordinate 105, |g| there 2.5841782093048096)
+full tb, batch with a cut trajectory          sum|g| = 104.83015    d/d log_Z = -5.256615512677997   worst |AD-FD| / max|g| = 7.440035867785649e-6  (coordinate 105, |g| there 2.5841782093048096)
+full detailed_balance_objective               sum|g| = 3.3277035    d/d log_Z = 0.0                  worst |AD-FD| / max|g| = 0.004152471105911383  (coordinate 140, |g| there 0.0031719822)
+full db, batch with an unconnected pair       sum|g| = 3.3277035    d/d log_Z = 0.0                  worst |AD-FD| / max|g| = 0.004152471105911383  (coordinate 140, |g| there 0.0031719822)
+full flow_matching_objective                  sum|g| = 236.26347    d/d log_Z = 0.0                  worst |AD-FD| / max|g| = 0.2082549975077034  (coordinate 140, |g| there 0.0)
+full policy_entropy_loss                      sum|g| = 2.46916      d/d log_Z = 0.0                  worst |AD-FD| / max|g| = 7.686621564263384e-6  (coordinate 36, |g| there 0.00034320992)
+full combined_objective                       sum|g| = 95.978636    d/d log_Z = -2.6283077563389985  worst |AD-FD| / max|g| = 0.11292258554263501  (coordinate 140, |g| there 0.029723336390452458)
+full unified DETAILED_BALANCE                 sum|g| = 3.3277035    d/d log_Z = 0.0                  worst |AD-FD| / max|g| = 0.004152471105911383  (coordinate 140, |g| there 0.0031719822)
+simple trajectory_balance_objective           sum|g| = 48.208492    d/d log_Z = (none)               worst |AD-FD| / max|g| = 1.5907804064800502e-5  (coordinate 119, |g| there 0.52735406)
+simple tb, batch with a cut trajectory        sum|g| = 48.208492    d/d log_Z = (none)               worst |AD-FD| / max|g| = 1.5907804064800502e-5  (coordinate 119, |g| there 0.52735406)
+done
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute detailed balance for pair (GridState(1, 1, false), GridState(4, 4, true)): ArgumentError("Target state GridState(4, 4, true) not reachable from source state GridState(1, 1, false)")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:800
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+┌ Warning: Failed to compute trajectory balance for trajectory: ArgumentError("Trajectory must end in terminal state for trajectory balance")
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/objectives.jl:123
+exit=0

@@ -1,0 +1,24 @@
+################ 38f6a958  fix: write example plots next to the example, not into the repo root
+     examples/core_features/flow_matching/flow_matching_demo.jl              | 2 +-
+     examples/core_features/multi_start/multi_start_demo.jl                  | 2 +-
+     .../core_features/sub_trajectory_balance/sub_trajectory_balance_demo.jl | 2 +-
+     3 files changed, 3 insertions(+), 3 deletions(-)
+---- message ----
+fix: write example plots next to the example, not into the repo root
+
+Three demos called savefig with a bare filename, so the PNGs landed in whatever
+directory the script was launched from -- which for the documented invocation
+`julia --project=. examples/...` is the REPO ROOT. Running them left
+flow_matching_results.png, multi_start_results.png and
+sub_trajectory_balance_comparison.png as untracked junk at the top level.
+
+Now joinpath(@__DIR__, ...), matching what the other examples already do and putting
+each plot beside its own script, where 43 sibling PNGs are already tracked.
+
+Deliberately did NOT add an `examples/**/*.png` ignore rule. I tried that first and
+then checked: there are 43 tracked PNGs under examples/, so the rule would have
+silently masked future changes to every one of them. Whether those 43 regenerable
+binaries should be tracked at all is a separate call for the owner -- the same
+question already settled for examples/*/results/ -- and not something to decide by
+side effect of a gitignore line.
+

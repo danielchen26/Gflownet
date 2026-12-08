@@ -1,0 +1,26 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+=== seed 11 ===
+train: wall = 100.2 s, losses finite = true, final = -0.0103, biased-P_B warning = true
+enumerate: 1061 states, 1084 edges, 530 terminals (0.5 s)
+DP: wall = 0.8 s, raw terminal mass = 1.0000001 (should be 1; drift is Float32 softmax), law over 530 terminals
+  trajectory counts to terminals: max = 2, min = 1, terminals with n > 1 = 168/530
+  n(x)-law (P_B==1 fixed point): TV(nlaw, reward law) = 0.1644
+sample: 100000 trajectories in 8.0 s, distinct terminals hit = 530
+RESULT seed 11: TV(exact DP law, reward law) = 0.1644, TV(sampled, reward law) = 0.1633, TV(sampled, DP law) = 0.0291
+=== seed 22 ===
+train: wall = 70.3 s, losses finite = true, final = -0.0108, biased-P_B warning = true
+enumerate: 1061 states, 1084 edges, 530 terminals (0.0 s)
+DP: wall = 0.0 s, raw terminal mass = 1.00000012 (should be 1; drift is Float32 softmax), law over 530 terminals
+  trajectory counts to terminals: max = 2, min = 1, terminals with n > 1 = 168/530
+  n(x)-law (P_B==1 fixed point): TV(nlaw, reward law) = 0.1644
+sample: 100000 trajectories in 11.8 s, distinct terminals hit = 530
+RESULT seed 22: TV(exact DP law, reward law) = 0.167, TV(sampled, reward law) = 0.1681, TV(sampled, DP law) = 0.0283
+=== seed 33 ===
+train: wall = 59.1 s, losses finite = true, final = -0.0071, biased-P_B warning = true
+enumerate: 1061 states, 1084 edges, 530 terminals (0.0 s)
+DP: wall = 0.0 s, raw terminal mass = 1.0000001 (should be 1; drift is Float32 softmax), law over 530 terminals
+  trajectory counts to terminals: max = 2, min = 1, terminals with n > 1 = 168/530
+  n(x)-law (P_B==1 fixed point): TV(nlaw, reward law) = 0.1644
+sample: 100000 trajectories in 7.3 s, distinct terminals hit = 530
+RESULT seed 33: TV(exact DP law, reward law) = 0.1622, TV(sampled, reward law) = 0.1612, TV(sampled, DP law) = 0.0283
+TV_SMALL_DONE

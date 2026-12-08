@@ -1,0 +1,13 @@
+START 2026-12-06 23:04:17 S4 self-loop action: sampler against loss, repository code
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+dead=no   entropy_weight=0.01  seed=5  iteration 150:  P(dead | (1,2)) = n/a  mass the loss-law loses on the dead action = 0.0  TV(loss-law, R/Z) = 0.0044  TV(sampler-law, R/Z) = 0.0044
+dead=no   entropy_weight=0.01  seed=5  iteration 600:  P(dead | (1,2)) = n/a  mass the loss-law loses on the dead action = -0.0  TV(loss-law, R/Z) = 0.0004  TV(sampler-law, R/Z) = 0.0004
+      cross-check at the end: TV(Monte Carlo 20000, exact sampler-law) = 0.0047
+dead=yes  entropy_weight=0.01  seed=5  iteration 150:  P(dead | (1,2)) = 0.0052  mass the loss-law loses on the dead action = 0.0026  TV(loss-law, R/Z) = 0.0056  TV(sampler-law, R/Z) = 0.0056
+dead=yes  entropy_weight=0.01  seed=5  iteration 600:  P(dead | (1,2)) = 0.0103  mass the loss-law loses on the dead action = 0.0052  TV(loss-law, R/Z) = 0.0006  TV(sampler-law, R/Z) = 0.0006
+      cross-check at the end: TV(Monte Carlo 20000, exact sampler-law) = 0.0062
+dead=yes  entropy_weight=0.0  seed=5  iteration 150:  P(dead | (1,2)) = 0.0049  mass the loss-law loses on the dead action = 0.0024  TV(loss-law, R/Z) = 0.0055  TV(sampler-law, R/Z) = 0.0055
+dead=yes  entropy_weight=0.0  seed=5  iteration 600:  P(dead | (1,2)) = 0.005  mass the loss-law loses on the dead action = 0.0025  TV(loss-law, R/Z) = 0.0  TV(sampler-law, R/Z) = 0.0
+      cross-check at the end: TV(Monte Carlo 20000, exact sampler-law) = 0.0062
+DONE
+exit=0 END 2026-12-06 23:05:50

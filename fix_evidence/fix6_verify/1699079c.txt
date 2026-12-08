@@ -1,0 +1,51 @@
+################ 1699079c  fix: anchor F(s_0) = Z in SubTB -- a collapsed sampler was a global optimum
+     src/core/balance.jl | 22 ++++++++++++++++++++++
+     1 file changed, 22 insertions(+)
+---- message ----
+fix: anchor F(s_0) = Z in SubTB -- a collapsed sampler was a global optimum
+
+SUB_TRAJECTORY_BALANCE did not sample from the target distribution at all. Trained
+to convergence on the 3x3 grid where the answer is known exactly (Z = 19), the
+total-variation distance between the empirical distribution and R(x)/Z was 0.9474,
+against a 4000-sample noise floor of 0.016. It put probability 1.000 on a SINGLE
+terminal state -- and 0.9474 = 1 - 1/19, so it settled on a reward-1.0 corner, not
+even the reward-10 one.
+
+This survived every check I had. Its component gradients were all live (forward
+4.857, backward 2.938, flow 342.5), it responded to a 100x reward change (delta
+3.09), and its loss fell during training. Gradient coverage and reward sensitivity
+cannot detect a wrong fixed point; only comparing against an exactly enumerable
+target can.
+
+ROOT CAUSE. The published objective (Madan et al. 2023) anchors the flow function at
+BOTH ends, F(s_0) = Z and F(x) = R(x). Only the terminal anchor was implemented --
+`log_Z` appeared exactly once in balance.jl, inside a comment.
+
+Without the root anchor, a collapsed sampler is a global optimum with loss exactly 0.
+Take a deterministic policy that always reaches one terminal x, with P_B = 1, and a
+flow network constant at R(x). Every non-terminal sub-trajectory then has residual
+log F(s_i) - log F(s_j) = 0, and the single terminal-anchored pair needs
+log F = log R(x), which holds. Nothing in the objective penalises ignoring every
+other terminal state. That is exactly the state training reached.
+
+Confirmed structural, not an optimisation-scale problem: TV was 0.9474 to four
+decimal places at learning rates 0.005 and 0.0005, gradient clip norms 1.0 and 0.1,
+and sub-trajectory lengths 5 and 2. Identical results under a 10x smaller step and a
+10x tighter clip rule out divergence as the cause.
+
+AFTER anchoring log F(s_0) = log_Z:
+
+  iters  sub_length   TV       top-state share   (target share 0.526)
+    600      5        0.0265        0.547
+   2000      5        0.0192        0.531
+   2000      3        0.0105        0.523
+
+TV 0.0105 is BELOW the 0.016 sampling-noise floor, so the sampled distribution is
+statistically indistinguishable from R(x)/Z. The top-state share lands on 0.523
+against an exact target of 0.526.
+
+The anchor also gives SubTB a log_Z gradient, which the component-gradient table
+previously reported as dead -- correctly, since the symbol was absent from the loss.
+
+Oracle suite 44/44 after the change.
+

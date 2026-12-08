@@ -1,0 +1,14 @@
+[test_exploration_improvements before] injected lines: 3
+[test_exploration_improvements after] injected lines: 3
+[test_flow_matching_comprehensive before] injected lines: 3
+[test_flow_matching_comprehensive after] injected lines: 3
+[test_flow_matching before] injected lines: 3
+[test_flow_matching after] injected lines: 3
+[test_multi_start before] injected lines: 3
+[test_multi_start after] injected lines: 3
+run_one:7: error in flags near position 4 in '${((t1 - t0))}s summary: $summary"'
+run_one:7: error in flags near position 4 in '${((t1 - t0))}s summary: $summary"'
+run_one:7: error in flags near position 4 in '${((t1 - t0))}s summary: $summary"'
+run_one:7: error in flags near position 4 in '${((t1 - t0))}s summary: $summary"'
+done 15:01:01
+done 15:01:01

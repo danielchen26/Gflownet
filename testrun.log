@@ -1,0 +1,436 @@
+START Sat Dec  5 22:45:22 EST 2026
+
+[73831] signal 15: Terminated: 15
+in expression starting at /Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/test/core/test_utilities.jl:5
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+kevent at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 2983359 (Pool: 2981244; Big: 2115); GC: 9
+  Activating project at `~/Documents/GitHub/Gflownet-theory-sprint`
+Precompiling packages...
+    422.0 ms  ✓ ConcreteStructs
+    405.1 ms  ✓ IteratorInterfaceExtensions
+    403.9 ms  ✓ StatsAPI
+    390.2 ms  ✓ RealDot
+    407.1 ms  ✓ Glob
+    392.3 ms  ✓ DataValueInterfaces
+    408.2 ms  ✓ LaTeXStrings
+    429.3 ms  ✓ Contour
+    490.8 ms  ✓ Measures
+    533.8 ms  ✓ ADTypes
+    306.2 ms  ✓ TableTraits
+    345.6 ms  ✓ SimpleBufferStream
+    823.2 ms  ✓ OffsetArrays
+    421.2 ms  ✓ InvertedIndices
+    453.6 ms  ✓ Extents
+    462.8 ms  ✓ URIs
+    472.5 ms  ✓ DocStringExtensions
+    343.7 ms  ✓ ExprTools
+    478.6 ms  ✓ AbstractTrees
+    389.7 ms  ✓ SciMLPublic
+    464.6 ms  ✓ Statistics
+    374.5 ms  ✓ PtrArrays
+    387.1 ms  ✓ DataAPI
+    446.5 ms  ✓ IterTools
+   1291.2 ms  ✓ Grisu
+    542.5 ms  ✓ InlineStrings
+   1619.4 ms  ✓ UnsafeAtomics
+    750.0 ms  ✓ Combinatorics
+    951.3 ms  ✓ Format
+    409.1 ms  ✓ ArgCheck
+    494.2 ms  ✓ AbstractFFTs
+    480.3 ms  ✓ WorkerUtilities
+    519.6 ms  ✓ VersionParsing
+   1424.9 ms  ✓ Tokenize
+    460.4 ms  ✓ ManualMemory
+   1072.2 ms  ✓ NaNMath
+    311.9 ms  ✓ Reexport
+    380.7 ms  ✓ UnsafePointers
+    833.7 ms  ✓ RandomNumbers
+    349.5 ms  ✓ HashArrayMappedTries
+    495.2 ms  ✓ Requires
+    320.5 ms  ✓ IfElse
+    369.1 ms  ✓ Inflate
+    487.2 ms  ✓ TranscodingStreams
+    402.4 ms  ✓ CommonWorldInvalidations
+   1570.8 ms  ✓ Crayons
+    415.0 ms  ✓ FastClosures
+   1629.0 ms  ✓ IrrationalConstants
+    431.6 ms  ✓ StaticArraysCore
+    447.7 ms  ✓ BitFlags
+    438.2 ms  ✓ ScopedValues
+    449.6 ms  ✓ StableRNGs
+    353.6 ms  ✓ SIMDTypes
+   1259.4 ms  ✓ MIMEs
+   1383.7 ms  ✓ OrderedCollections
+    504.4 ms  ✓ EnzymeCore
+    439.2 ms  ✓ DelimitedFiles
+   1181.2 ms  ✓ ConstructionBase
+    980.7 ms  ✓ FillArrays
+    647.5 ms  ✓ ConcurrentUtilities
+   1177.7 ms  ✓ CEnum
+    600.8 ms  ✓ CpuId
+    352.3 ms  ✓ Scratch
+    567.1 ms  ✓ SparseInverseSubset
+    591.5 ms  ✓ WoodburyMatrices
+   1153.2 ms  ✓ Unzip
+    395.9 ms  ✓ LoggingExtras
+   1306.8 ms  ✓ OpenSSL
+    335.5 ms  ✓ Pidfile
+    429.4 ms  ✓ Preferences
+    645.4 ms  ✓ PDMats
+    431.1 ms  ✓ ExceptionUnwrapping
+    451.4 ms  ✓ SoftGlobalScope
+    280.0 ms  ✓ DBInterface
+   1285.0 ms  ✓ StructTypes
+    423.3 ms  ✓ Statistics → SparseArraysExt
+    350.3 ms  ✓ AliasTables
+   2188.2 ms  ✓ MacroTools
+   1231.7 ms  ✓ SentinelArrays
+    874.5 ms  ✓ UnicodeFun
+   1110.3 ms  ✓ Compat
+    521.7 ms  ✓ PooledArrays
+    310.6 ms  ✓ Showoff
+    344.2 ms  ✓ Atomix
+   1992.8 ms  ✓ AppleAccelerate
+    320.6 ms  ✓ TensorCore
+    284.6 ms  ✓ Ratios
+    318.3 ms  ✓ Adapt
+    858.9 ms  ✓ Missings
+    356.8 ms  ✓ CodecZlib
+    307.4 ms  ✓ DiffResults
+    741.4 ms  ✓ Random123
+    867.8 ms  ✓ AbstractFFTs → AbstractFFTsTestExt
+    448.7 ms  ✓ LogExpFunctions
+    286.5 ms  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+    301.2 ms  ✓ ADTypes → ADTypesEnzymeCoreExt
+    387.2 ms  ✓ ADTypes → ADTypesConstructionBaseExt
+   1195.8 ms  ✓ ThreadingUtilities
+    383.0 ms  ✓ FillArrays → FillArraysStatisticsExt
+   1659.1 ms  ✓ FixedPointNumbers
+    394.0 ms  ✓ RelocatableFolders
+    465.4 ms  ✓ JLLWrappers
+    592.6 ms  ✓ FillArrays → FillArraysSparseArraysExt
+    328.6 ms  ✓ PrecompileTools
+    590.6 ms  ✓ AxisAlgorithms
+   1042.6 ms  ✓ BFloat16s
+    441.3 ms  ✓ FillArrays → FillArraysPDMatsExt
+    400.3 ms  ✓ CommonSubexpressions
+   1296.5 ms  ✓ Tables
+    319.0 ms  ✓ Compat → CompatLinearAlgebraExt
+    368.2 ms  ✓ GPUArraysCore
+    505.6 ms  ✓ SimpleTraits
+    474.7 ms  ✓ Adapt → AdaptSparseArraysExt
+    354.5 ms  ✓ OffsetArrays → OffsetArraysAdaptExt
+    333.1 ms  ✓ EnzymeCore → AdaptExt
+    312.3 ms  ✓ Ratios → RatiosFixedPointNumbersExt
+    487.0 ms  ✓ libsodium_jll
+    755.0 ms  ✓ Setfield
+    496.8 ms  ✓ LibTracyClient_jll
+   1369.3 ms  ✓ DispatchDoctor
+   1028.6 ms  ✓ ArrayInterface
+    533.2 ms  ✓ Xorg_libICE_jll
+    622.4 ms  ✓ Libffi_jll
+   1923.3 ms  ✓ IRTools
+    647.3 ms  ✓ OpenSpecFun_jll
+    622.0 ms  ✓ LLVMOpenMP_jll
+    697.7 ms  ✓ Tracy
+   3624.9 ms  ✓ CSTParser
+   1008.8 ms  ✓ micromamba_jll
+    340.2 ms  ✓ mtdev_jll
+    398.7 ms  ✓ fzf_jll
+   1763.1 ms  ✓ ColorTypes
+    404.9 ms  ✓ Ogg_jll
+    513.1 ms  ✓ JpegTurbo_jll
+    473.4 ms  ✓ x265_jll
+    913.4 ms  ✓ LLVMDowngrader_jll
+    361.2 ms  ✓ EpollShim_jll
+    403.2 ms  ✓ FriBidi_jll
+    440.8 ms  ✓ x264_jll
+    356.5 ms  ✓ Xorg_libXau_jll
+    407.6 ms  ✓ Graphite2_jll
+    446.9 ms  ✓ Libiconv_jll
+   2663.3 ms  ✓ Latexify
+    421.0 ms  ✓ libpng_jll
+    465.9 ms  ✓ LAME_jll
+    521.8 ms  ✓ EarCut_jll
+    355.4 ms  ✓ Xorg_libXdmcp_jll
+    411.6 ms  ✓ libaom_jll
+   3286.9 ms  ✓ ObjectiveC
+    433.6 ms  ✓ Zstd_jll
+    442.0 ms  ✓ Expat_jll
+    408.8 ms  ✓ LZO_jll
+    507.6 ms  ✓ MbedTLS_jll
+    390.5 ms  ✓ Opus_jll
+    372.3 ms  ✓ Xorg_xtrans_jll
+    312.3 ms  ✓ dlfcn_win32_jll
+    335.1 ms  ✓ eudev_jll
+    356.2 ms  ✓ Libmount_jll
+    378.8 ms  ✓ Bzip2_jll
+    398.1 ms  ✓ Rmath_jll
+    384.0 ms  ✓ libfdk_aac_jll
+    379.9 ms  ✓ LERC_jll
+    906.1 ms  ✓ LLVMExtra_jll
+    435.6 ms  ✓ XZ_jll
+    365.7 ms  ✓ libevdev_jll
+    730.7 ms  ✓ pixi_jll
+    859.3 ms  ✓ RecipesBase
+    981.5 ms  ✓ StringManipulation
+    764.6 ms  ✓ FilePathsBase
+    349.1 ms  ✓ Libuuid_jll
+    406.5 ms  ✓ ZeroMQ_jll
+    283.7 ms  ✓ DispatchDoctor → DispatchDoctorEnzymeCoreExt
+   1226.0 ms  ✓ StructArrays
+   1441.4 ms  ✓ DataStructures
+   1056.4 ms  ✓ Functors
+    305.6 ms  ✓ ArrayInterface → ArrayInterfaceGPUArraysCoreExt
+    263.8 ms  ✓ ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+   1485.8 ms  ✓ ChainRulesCore
+    416.1 ms  ✓ ArrayInterface → ArrayInterfaceSparseArraysExt
+    288.9 ms  ✓ TestItemDetection
+    320.4 ms  ✓ Xorg_libSM_jll
+    419.9 ms  ✓ Pixman_jll
+    397.2 ms  ✓ JLFzf
+    921.7 ms  ✓ LuxCore
+    742.8 ms  ✓ MicroMamba
+    461.2 ms  ✓ libvorbis_jll
+    509.7 ms  ✓ GettextRuntime_jll
+    505.3 ms  ✓ Latexify → SparseArraysExt
+   2572.5 ms  ✓ Static
+    419.1 ms  ✓ Xorg_libxcb_jll
+    390.6 ms  ✓ Dbus_jll
+    367.0 ms  ✓ Wayland_jll
+   1413.2 ms  ✓ SpecialFunctions
+    419.6 ms  ✓ SQLite_jll
+    339.5 ms  ✓ CodecBzip2
+    442.4 ms  ✓ FreeType2_jll
+    754.0 ms  ✓ MbedTLS
+   1523.0 ms  ✓ ColorVectorSpace
+    594.6 ms  ✓ Rmath
+    420.2 ms  ✓ libinput_jll
+    585.7 ms  ✓ Libtiff_jll
+    393.7 ms  ✓ FilePathsBase → FilePathsBaseMmapExt
+    317.9 ms  ✓ StructArrays → StructArraysAdaptExt
+    434.5 ms  ✓ StructArrays → StructArraysLinearAlgebraExt
+    536.3 ms  ✓ StructArrays → StructArraysSparseArraysExt
+    544.0 ms  ✓ SortingAlgorithms
+   4408.8 ms  ✓ CommonMark
+   2776.2 ms  ✓ Colors
+   1446.0 ms  ✓ FilePathsBase → FilePathsBaseTestExt
+   5010.4 ms  ✓ StaticArrays
+    653.0 ms  ✓ MLDataDevices
+  11249.4 ms  ✓ Unitful
+    419.0 ms  ✓ ZygoteRules
+    339.6 ms  ✓ ADTypes → ADTypesChainRulesCoreExt
+    305.1 ms  ✓ AbstractFFTs → AbstractFFTsChainRulesCoreExt
+    334.2 ms  ✓ ArrayInterface → ArrayInterfaceChainRulesCoreExt
+    432.6 ms  ✓ DispatchDoctor → DispatchDoctorChainRulesCoreExt
+    391.9 ms  ✓ LuxCore → LuxCoreEnzymeCoreExt
+   1124.4 ms  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+    445.2 ms  ✓ LuxCore → LuxCoreChainRulesCoreExt
+    310.5 ms  ✓ LuxCore → LuxCoreSetfieldExt
+    338.8 ms  ✓ LuxCore → LuxCoreFunctorsExt
+   1704.2 ms  ✓ QuadGK
+   2393.3 ms  ✓ ZMQ
+    327.1 ms  ✓ BitTwiddlingConvenienceFunctions
+    418.4 ms  ✓ CPUSummary
+   1080.6 ms  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+    387.8 ms  ✓ Xorg_xcb_util_jll
+    374.6 ms  ✓ Xorg_libX11_jll
+   1763.2 ms  ✓ Optimisers
+    775.1 ms  ✓ Glib_jll
+    426.2 ms  ✓ DiffRules
+   6561.0 ms  ✓ Parsers
+    390.0 ms  ✓ ColorVectorSpace → SpecialFunctionsExt
+    741.5 ms  ✓ HypergeometricFunctions
+    604.5 ms  ✓ Fontconfig_jll
+   1003.1 ms  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+    484.1 ms  ✓ StaticArrays → StaticArraysStatisticsExt
+    392.5 ms  ✓ ConstructionBase → ConstructionBaseStaticArraysExt
+    426.0 ms  ✓ Adapt → AdaptStaticArraysExt
+  13005.0 ms  ✓ SymbolServer
+    971.9 ms  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+    309.5 ms  ✓ MLDataDevices → MLDataDevicesFillArraysExt
+   1323.7 ms  ✓ ArnoldiMethod
+    458.1 ms  ✓ MLDataDevices → MLDataDevicesSparseArraysExt
+   2134.6 ms  ✓ WeightInitializers
+    435.9 ms  ✓ MLDataDevices → MLDataDevicesChainRulesCoreExt
+    333.8 ms  ✓ LuxCore → LuxCoreMLDataDevicesExt
+   5474.2 ms  ✓ LLVM
+    411.2 ms  ✓ Unitful → PrintfExt
+    996.9 ms  ✓ StructArrays → StructArraysStaticArraysExt
+    372.0 ms  ✓ Unitful → ConstructionBaseUnitfulExt
+   2254.0 ms  ✓ StatsBase
+    374.8 ms  ✓ PolyesterWeave
+    356.1 ms  ✓ Xorg_xcb_util_keysyms_jll
+    356.4 ms  ✓ Xorg_xcb_util_renderutil_jll
+    355.5 ms  ✓ Xorg_xcb_util_image_jll
+    340.1 ms  ✓ Xorg_xcb_util_wm_jll
+    357.6 ms  ✓ Xorg_libXrender_jll
+    376.8 ms  ✓ Xorg_libXext_jll
+    355.2 ms  ✓ Xorg_libXfixes_jll
+    326.0 ms  ✓ Optimisers → OptimisersEnzymeCoreExt
+    322.6 ms  ✓ Optimisers → OptimisersAdaptExt
+    365.7 ms  ✓ Xorg_libxkbfile_jll
+    296.9 ms  ✓ InlineStrings → ParsersExt
+   2974.5 ms  ✓ ColorSchemes
+    886.4 ms  ✓ JSON
+   1678.6 ms  ✓ StatsFuns
+   2090.6 ms  ✓ GeometryTypes
+   2160.1 ms  ✓ StaticLint
+    542.1 ms  ✓ WeightInitializers → WeightInitializersChainRulesCoreExt
+   2532.9 ms  ✓ KernelAbstractions
+   8923.3 ms  ✓ PrettyTables
+   3228.2 ms  ✓ ForwardDiff
+   2204.3 ms  ✓ Interpolations
+    730.0 ms  ✓ LLVM → BFloat16sExt
+    417.5 ms  ✓ Xorg_xcb_util_cursor_jll
+    814.0 ms  ✓ GPUToolbox
+    462.0 ms  ✓ Xorg_libXinerama_jll
+   4693.4 ms  ✓ ChainRules
+    447.5 ms  ✓ Xorg_libXrandr_jll
+    525.7 ms  ✓ Libglvnd_jll
+   1120.9 ms  ✓ UnitfulLatexify
+    390.7 ms  ✓ Xorg_libXcursor_jll
+    397.1 ms  ✓ Xorg_libXi_jll
+   4411.5 ms  ✓ JSON3
+    417.6 ms  ✓ Xorg_xkbcomp_jll
+   1467.5 ms  ✓ UnsafeAtomics → UnsafeAtomicsLLVM
+    777.6 ms  ✓ Cairo_jll
+    425.0 ms  ✓ JSONRPC
+    890.2 ms  ✓ WeakRefStrings
+    794.8 ms  ✓ Conda
+    736.7 ms  ✓ KernelAbstractions → LinearAlgebraExt
+   1332.4 ms  ✓ BenchmarkTools
+   1404.2 ms  ✓ StatsFuns → StatsFunsChainRulesCoreExt
+   1155.0 ms  ✓ KernelAbstractions → SparseArraysExt
+    804.5 ms  ✓ KernelAbstractions → EnzymeExt
+   8138.4 ms  ✓ GeometryBasics
+    512.1 ms  ✓ Unitful → ForwardDiffExt
+    670.4 ms  ✓ StructArrays → StructArraysGPUArraysCoreExt
+   9654.3 ms  ✓ HTTP
+   4925.0 ms  ✓ Graphs
+    879.7 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+  10225.6 ms  ✓ StaticArrayInterface
+    840.1 ms  ✓ Interpolations → InterpolationsUnitfulExt
+    679.4 ms  ✓ Interpolations → InterpolationsForwardDiffExt
+    531.9 ms  ✓ ArrayInterface → ArrayInterfaceChainRulesExt
+    563.7 ms  ✓ MLDataDevices → MLDataDevicesChainRulesExt
+    375.6 ms  ✓ Xorg_xkeyboard_config_jll
+    615.6 ms  ✓ HarfBuzz_jll
+   1401.2 ms  ✓ SQLite
+   1603.5 ms  ✓ CondaPkg
+   1442.1 ms  ✓ NetworkLayout
+    318.9 ms  ✓ StaticArrayInterface → StaticArrayInterfaceOffsetArraysExt
+    455.8 ms  ✓ StaticArrayInterface → StaticArrayInterfaceStaticArraysExt
+    345.9 ms  ✓ CloseOpenIntervals
+    426.7 ms  ✓ LayoutPointers
+    322.3 ms  ✓ xkbcommon_jll
+    788.0 ms  ✓ ComponentArrays
+   5097.0 ms  ✓ Distributions
+   2655.8 ms  ✓ IJulia
+    506.4 ms  ✓ libass_jll
+  12399.4 ms  ✓ JuliaFormatter
+    551.3 ms  ✓ Pango_jll
+    474.8 ms  ✓ Vulkan_Loader_jll
+    466.0 ms  ✓ ComponentArrays → ComponentArraysOptimisersExt
+    824.2 ms  ✓ StrideArraysCore
+   6219.6 ms  ✓ PlotUtils
+    411.6 ms  ✓ MLDataDevices → MLDataDevicesComponentArraysExt
+   1035.6 ms  ✓ NetworkLayout → NetworkLayoutGraphsExt
+   3698.8 ms  ✓ GPUArrays
+   1098.6 ms  ✓ ComponentArrays → ComponentArraysKernelAbstractionsExt
+   3454.2 ms  ✓ Oxygen
+    355.7 ms  ✓ libdecor_jll
+    854.2 ms  ✓ Distributions → DistributionsTestExt
+   4096.2 ms  ✓ NNlib
+    494.2 ms  ✓ Polyester
+    863.7 ms  ✓ FFMPEG_jll
+    842.4 ms  ✓ Qt6Base_jll
+   1399.1 ms  ✓ Distributions → DistributionsChainRulesCoreExt
+   1034.6 ms  ✓ MLDataDevices → MLDataDevicesGPUArraysExt
+    423.1 ms  ✓ GLFW_jll
+   1110.6 ms  ✓ WeightInitializers → WeightInitializersGPUArraysExt
+   1626.1 ms  ✓ PlotThemes
+    625.6 ms  ✓ NNlib → NNlibSpecialFunctionsExt
+   1267.2 ms  ✓ ComponentArrays → ComponentArraysGPUArraysExt
+    687.7 ms  ✓ NNlib → NNlibEnzymeCoreExt
+    514.4 ms  ✓ FFMPEG
+   2080.3 ms  ✓ RecipesPipeline
+    635.6 ms  ✓ NNlib → NNlibForwardDiffExt
+   2065.4 ms  ✓ GraphRecipes
+    514.1 ms  ✓ Qt6ShaderTools_jll
+    738.4 ms  ✓ GR_jll
+   1317.3 ms  ✓ Qt6Declarative_jll
+    344.4 ms  ✓ Qt6Wayland_jll
+   2649.0 ms  ✓ LuxLib
+   8945.1 ms  ✓ CSV
+    768.7 ms  ✓ LuxLib → LuxLibAppleAccelerateExt
+   3181.7 ms  ✓ GR
+  10121.5 ms  ✓ PythonCall
+  17688.0 ms  ✓ GPUCompiler
+   5557.3 ms  ✓ Lux
+    757.2 ms  ✓ Lux → LuxComponentArraysExt
+  14245.9 ms  ✓ Zygote
+    893.3 ms  ✓ MLDataDevices → MLDataDevicesZygoteExt
+    940.6 ms  ✓ ComponentArrays → ComponentArraysZygoteExt
+    984.6 ms  ✓ Zygote → ZygoteColorsExt
+  21078.4 ms  ✓ DataFrames
+   1557.0 ms  ✓ Lux → LuxZygoteExt
+    673.5 ms  ✓ Latexify → DataFramesExt
+  11093.3 ms  ✓ Metal
+   1174.5 ms  ✓ Atomix → AtomixMetalExt
+   1228.4 ms  ✓ Metal → SpecialFunctionsExt
+   1225.8 ms  ✓ MLDataDevices → MLDataDevicesMetalExt
+   1240.7 ms  ✓ WeightInitializers → WeightInitializersMetalExt
+LanguageServer Waiting for background task / IO / timer.
+[pid 76177] waiting for IO to finish:
+ Handle type        uv_handle_t->data
+ timer              0xa44898200->0x112734c10
+ pipe[8]            0xa45007a00->0x13a294130
+This means that a package has started a background task or event source that has not finished running. For precompilation to complete successfully, the event source needs to be closed explicitly. See the developer documentation on fixing precompilation hangs for more help.
+  21166.3 ms  ✓ Plots
+   1597.8 ms  ✓ Plots → UnitfulExt
+   1598.9 ms  ✓ Plots → GeometryBasicsExt
+   1882.5 ms  ✓ Plots → IJuliaExt
+
+[pid 76177] waiting for IO to finish:
+ Handle type        uv_handle_t->data
+ timer              0xa44898200->0x112734c10
+This means that a package has started a background task or event source that has not finished running. For precompilation to complete successfully, the event source needs to be closed explicitly. See the developer documentation on fixing precompilation hangs for more help.
+  41643.3 ms  ✓ LanguageServer
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:3000
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0K┌ Info: CondaPkg: Waiting for lock to be freed. You may delete this file if no other process is resolving.
+[0K└   lock_file = "/Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint/.CondaPkg/lock"
+✓ Activated local environment: /Users/tianchichen/Documents/GitHub/Gflownet-theory-sprint
+🧪 Running GFlowNet.jl Test Suite
+Started at: 2026-12-05T22:45:23.555
+============================================================
+
+------------------------------------------------------------
+📦 Testing: Core Utilities
+------------------------------------------------------------
+  📄 core/test_utilities.jl

@@ -1,0 +1,104 @@
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+=== SECTION D: hand-checked examples ===
+
+[1] child = place(starter 41), action = 41
+    raw child smiles          : *C1:C:C:C:C:C:1*
+    prototype parent          : "" (n_fragments=0)
+    backward_parent_states    : [""]
+    expected parent           : the empty root ("")
+
+[2] child built as [41,1,2] (raw): C1:C:C:C(c2ccccc2-c2ccccc2):N:C:1
+    distinct parent states from enumeration order: 
+      via join 1 first: *c1ccccc1C1:C:C:C:C:C:1
+      via join 2 first: *c1ccccc1C1:C:C:C:C:N:1
+    backward_parent_states(child): 
+      *c1ccccc1-c1ccccc1
+
+[3] terminal = finalize(place(starter 41)) = "c1ccccc1"
+    backward_parent_states(terminal): 
+      c1ccccc1  [n=1, term=false]
+    true parents (from measure_bias.jl enumeration): *C1:C:C:C:C:C:1*, *C1:C:C:C:C(*):C:1, *C1:C:C:C(*):C:C:1
+
+[4] child = [41,1,1] raw: C1:C:C:C(c2ccccc2-c2ccccc2):C:C:1
+    backward_parent_states: 
+      *c1ccccc1-c1ccccc1
+
+=== SECTION E: exhaustive verification against enumerated DAG ===
+nodes checked: 106 (of 106 non-root)
+  prototype parent set == ground truth          : 6
+  prototype misses parents (subset)             : 10
+  prototype has phantom parents (superset)      : 0
+  both missing and phantom                      : 90
+  true multi-parent nodes                        : 19
+
+missing-parent examples:
+  child "*c1ccccc1C1:C:C:C:C:C:1" missing "*C1:C:C:C:C:C:1*"
+  child "*c1ccccc1C1:C:C:C:C:N:1" missing "*C1:C:C:C:C:C:1*"
+  child "*c1ccccc1C1:C:C:S:C:1" missing "*C1:C:C:C:C:C:1*"
+  child "c1ccccc1" missing "*C1:C:C:C:C:C:1*", "*C1:C:C:C:C(*):C:1", "*C1:C:C:C(*):C:C:1"
+  child "*c1cccc(C2:C:C:C:C:C:2)c1" missing "*C1:C:C:C:C(*):C:1"
+  child "*c1cccc(C2:C:C:S:C:2)c1" missing "*C1:C:C:C:C(*):C:1"
+  child "*c1ccc(C2:C:C:S:C:2)cc1" missing "*C1:C:C:C(*):C:C:1"
+  child "*c1cccc(C2:C:C:S:C:2)n1" missing "*C1:C:C:C:C(*):N:1"
+
+phantom-parent examples:
+  child "*c1ccccc1C1:C:C:S:C:1" phantom "*c1ccccc1*"
+  child "c1ccccc1" phantom "c1ccccc1"
+  child "*c1cccc(C2:C:C:S:C:2)c1" phantom "*c1cccc(*)c1"
+  child "*c1ccc(C2:C:C:S:C:2)cc1" phantom "*c1ccc(*)cc1"
+  child "*c1cccc(C2:C:C:S:C:2)n1" phantom "*c1cccc(*)n1"
+  child "c1ccncc1" phantom "c1ccncc1"
+  child "C" phantom "C"
+  child "C1:C:C:C(c2ccccc2-c2ccccc2):C:C:1" phantom "*c1ccccc1-c1ccccc1"
+
+children with >1 distinct raw parent under one single action, i.e. beyond a
+single-value find_parent_for_action interface: 19
+
+--- SECTION E2: per-edge inversion quality ---
+join in-edges: 55; prototype parent byte-identical: 6; same molecule+attachments (canonical): 55
+terminate in-edges: 65; prototype parent byte-identical: 0
+non-terminal nodes whose JOIN-parent set matches ground truth under canonical comparison: 55 of 65
+mismatching nodes:
+  child "*c1ccccc1C1:C:C:C:C:C:1"
+    true join parents (canonical): *c1ccccc1*
+    prototype join parents:        
+  child "*c1ccccc1C1:C:C:C:C:N:1"
+    true join parents (canonical): *c1ccccc1*
+    prototype join parents:        
+  child "*c1cccc(C2:C:C:C:C:C:2)c1"
+    true join parents (canonical): *c1cccc(*)c1
+    prototype join parents:        
+  child "*c1cccc(C2:C:C:C:C:N:2)c1"
+    true join parents (canonical): *c1cccc(*)c1
+    prototype join parents:        
+  child "*c1ccc(C2:C:C:C:C:C:2)cc1"
+    true join parents (canonical): *c1ccc(*)cc1
+    prototype join parents:        
+  child "*c1ccc(C2:C:C:C:C:N:2)cc1"
+    true join parents (canonical): *c1ccc(*)cc1
+    prototype join parents:        
+  child "*c1cccc(C2:C:C:C:C:C:2)n1"
+    true join parents (canonical): *c1cccc(*)n1
+    prototype join parents:        
+  child "*c1cccc(C2:C:C:C:C:N:2)n1"
+    true join parents (canonical): *c1cccc(*)n1
+    prototype join parents:        
+  child "*CC1:C:C:C:C:C:1"
+    true join parents (canonical): *C*
+    prototype join parents:        
+  child "*CC1:C:C:C:C:N:1"
+    true join parents (canonical): *C*
+    prototype join parents:        
+
+=== SECTION F: training-entry warning AFTER prototype ===
+captured warning text after prototype: <EMPTY -- warning is gone>
+contains 'cannot enumerate parents': false
+
+=== SECTION G: validate_backward_policy_normalization on terminal benzene ===
+status = normalized   total_prob = 1.0   n parents = 1
+
+=== prototype_parents.jl finished ===

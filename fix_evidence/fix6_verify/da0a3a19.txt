@@ -1,0 +1,45 @@
+################ da0a3a19  perf: cross the PythonCall boundary O(1) times in compute_projection
+     src/utils/visualization/python/rdkit_bridge.jl | 49 ++++++++++++++++++++------
+     1 file changed, 38 insertions(+), 11 deletions(-)
+---- message ----
+perf: cross the PythonCall boundary O(1) times in compute_projection
+
+The chemical-space projection built its input as
+np.array(pylist(Float64.(vcat(fingerprints...)))), which converts EVERY scalar of
+the n x 1024 fingerprint matrix into a separate Python float: 204,800 boundary
+crossings at n=200 and 3,440,640 at the 3360 molecules a short molecular run
+already produces. It also splatted n arrays into vcat and allocated the matrix
+three times over, since the caller narrows to Float32 and this widened back to
+Float64. The output loop then made 4n more crossings, two __getitem__ and two
+pyconvert per point.
+
+A dense Julia Matrix handed to numpy travels through the buffer protocol as a
+single memcpy. Isolated measurement of the marshalling alone, each path warmed,
+minimum of repeated runs:
+
+      n     old (pylist)    new (buffer)   speedup   numerically equal
+    200        29.8 ms         0.04 ms        684x   np.array_equal true
+   1000       160.8 ms         1.06 ms        152x   np.array_equal true
+   3360       825.3 ms         4.93 ms        167x   np.array_equal true
+
+LAYOUT. Julia is column-major and numpy expects row-major, so the matrix is built
+transposed as (1024, n) and transposed on the Python side. Building (n, 1024)
+directly and passing it would silently transpose the data and project garbage.
+Verified empirically before trusting it: np.asarray(Py(mat)) reports (d, n),
+.T reports (n, d), each row is exactly one fingerprint, and the result is
+element-wise identical to the old expression.
+
+Also added random_state=42 to UMAP and t-SNE. They were constructed without it, so
+two identical requests returned DIFFERENT coordinates and the scatter visibly
+jittered on every one of the frontend's 10-second refetches. This also makes the
+result cacheable, which the next commit needs.
+
+HONEST ATTRIBUTION. This is not what made the endpoint take 17.95 s in the
+original measurement. Measured with the training loop stopped, the old code served
+a warm request in 0.83-1.05 s (umap) and 0.02-0.03 s (pca); the first call cost
+7.87 s (pca) / 14.14 s (umap), which is Julia JIT, and the rest was head-of-line
+blocking by the training loop on the shared Oxygen thread. What this commit removes
+is a real 820 ms per request at n=3360 that grows linearly with every molecule
+generated, since the molecule list is append-only. The remaining warm cost is the
+UMAP fit itself.
+

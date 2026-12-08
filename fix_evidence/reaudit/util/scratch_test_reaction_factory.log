@@ -1,0 +1,6 @@
+┌ Info: reaction factory on the padded grid
+│   learned_Z = 19.002672008173953
+│   tv_target = 0.06684210526315788
+└   tv_biased = 0.2536538461538462
+Test Summary:            | Pass  Total   Time
+create_reaction_gflownet |   22     22  50.4s

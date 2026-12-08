@@ -1,0 +1,151 @@
+## A. losses on a fixed batch
+  trying tb_loss_sum
+  trying tb_objective
+  trying db_loss_sum
+  trying db_objective
+  trying fm_loss_sum
+  trying fm_batch
+  trying fm_objective
+  trying stb_loss_sum
+  trying stb_batch
+  trying combined
+  trying entropy_loss
+  trying path_loss_trajectory_balance
+  trying path_loss_detailed_balance
+  trying path_loss_flow_matching
+  trying path_loss_sub_trajectory_balance
+  trying path_loss_trajectory_likelihood_maximization
+## B. transition probabilities
+  trying forward_prob_sum
+  trying backward_prob_sum
+  trying backward_probability_sum
+## C. flows
+  trying partition_function
+  trying flow_sum
+  trying edge_flow_sum
+  trying flow_analysis_sum
+  trying flow_estimate_sum
+  trying conservation_sum
+## D. gradients, through the loss function the training loop differentiates
+  trying grad_tb_abs
+  trying grad_tb_sum
+  trying grad_db_abs
+  trying grad_db_sum
+  trying grad_fm_abs
+  trying grad_fm_sum
+  trying grad_stb_abs
+  trying grad_stb_sum
+  trying grad_tlm_abs
+  trying grad_tlm_sum
+  trying grad_stb_batch_abs
+  trying grad_stb_batch_sum
+  trying grad_entropy_abs
+  trying grad_entropy_sum
+## E. short trainings
+  trying train_trajectory_balance
+  trying train_detailed_balance
+  trying train_flow_matching
+  trying train_sub_trajectory_balance
+  trying train_trajectory_likelihood_maximization
+  trying params_trajectory_balance
+  trying params_detailed_balance
+  trying params_flow_matching
+  trying params_sub_trajectory_balance
+  trying params_trajectory_likelihood_maximization
+  trying train_replay
+  trying params_replay
+## F. a preference-conditioned domain
+  trying mogfn_train
+  trying mogfn_counts
+## G. several initial states
+  trying multistart_train
+  trying multistart_probs
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+   3883.8 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 4 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+
+## 55 values written to /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix_ignore/fingerprint_final.jls
+  backward_prob_sum                 39.553027868270874
+  backward_probability_sum          39.553027868270874
+  combined                          25.850331132351705
+  conservation_sum                  116.71222414196544
+  db_loss_sum                       99.75864328348509
+  db_objective                      2.3752057924639307
+  edge_flow_sum                     696.73115872733
+  entropy_loss                      -0.8731786470328059
+  flow_analysis_sum                 193.83046726357136
+  flow_estimate_sum                 9.236475856372076
+  flow_sum                          193.83046726357136
+  fm_batch                          111.0036691943752
+  fm_loss_sum                       999.0330227493769
+  fm_objective                      111.0036691943752
+  forward_prob_sum                  19.01845294237137
+  grad_db_abs                       38.59934134405421
+  grad_db_sum                       -2.22911041443831
+  grad_entropy_abs                  4.589299385170307
+  grad_entropy_sum                  -0.06725069856838672
+  grad_fm_abs                       31.606062220940657
+  grad_fm_sum                       -2.7780493864338496
+  grad_stb_abs                      302.20613781321396
+  grad_stb_batch_abs                302.20613781321396
+  grad_stb_batch_sum                37.78194979250463
+  grad_stb_sum                      37.78194979250463
+  grad_tb_abs                       73.56486035979793
+  grad_tb_sum                       -2.1421426977720417
+  grad_tlm_abs                      73.43784217500576
+  grad_tlm_sum                      -2.142339073645698
+  mogfn_counts                      575.0
+  mogfn_train                       83.61965622206182
+  multistart_probs                  1.0
+  multistart_train                  87.01899280778345
+  params_detailed_balance           440.64008876879234
+  params_flow_matching              441.06951656301317
+  params_replay                     152.93144383301842
+  params_sub_trajectory_balance     441.3093451206805
+  params_trajectory_balance         441.82061842788244
+  params_trajectory_likelihood_maximization441.67742323028506
+  partition_function                56.99999905224335
+  path_loss_detailed_balance        0.989986559734208
+  path_loss_flow_matching           1.0681008524276996
+  path_loss_sub_trajectory_balance  87.65411108889009
+  path_loss_trajectory_balance      5.865339356507063
+  path_loss_trajectory_likelihood_maximization5.9458282539524125
+  stb_batch                         87.65411108889009
+  stb_loss_sum                      1402.4657774222414
+  tb_loss_sum                       93.98513778359946
+  tb_objective                      5.874071111474966
+  train_detailed_balance            8.414589439156371
+  train_flow_matching               8.803953871788929
+  train_replay                      123.92058726633987
+  train_sub_trajectory_balance      64.50883869801494
+  train_trajectory_balance          130.34944362312797
+  train_trajectory_likelihood_maximization148.0747637577131
+exit=0

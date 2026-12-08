@@ -1,0 +1,15 @@
+┌ Warning: Assignment to `p` in soft scope is ambiguous because a global variable by the same name exists: `p` will be treated as a new local. Disambiguate by using `local p` to suppress this warning or `global p` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_noise_floor.jl:37
+┌ Warning: Assignment to `m` in soft scope is ambiguous because a global variable by the same name exists: `m` will be treated as a new local. Disambiguate by using `local m` to suppress this warning or `global m` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_noise_floor.jl:39
+┌ Warning: Assignment to `q95` in soft scope is ambiguous because a global variable by the same name exists: `q95` will be treated as a new local. Disambiguate by using `local q95` to suppress this warning or `global q95` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_noise_floor.jl:39
+┌ Warning: Assignment to `q999` in soft scope is ambiguous because a global variable by the same name exists: `q999` will be treated as a new local. Disambiguate by using `local q999` to suppress this warning or `global q999` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_noise_floor.jl:39
+┌ Warning: Assignment to `mx` in soft scope is ambiguous because a global variable by the same name exists: `mx` will be treated as a new local. Disambiguate by using `local mx` to suppress this warning or `global mx` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_noise_floor.jl:39
+single peak, N = 3000:   mean 0.0171  95th 0.0263  99.9th 0.0399  max of 2000 0.0419
+two peaks, w = [1.0, 0.0], N = 8000:   mean 0.0105  95th 0.0159  99.9th 0.0208  max of 2000 0.0227
+two peaks, w = [0.0, 1.0], N = 8000:   mean 0.0104  95th 0.0155  99.9th 0.0224  max of 2000 0.0235
+two peaks, w = [0.5, 0.5], N = 8000:   mean 0.0113  95th 0.0172  99.9th 0.0228  max of 2000 0.0242
+two peaks, w = [0.8, 0.2], N = 8000:   mean 0.011  95th 0.0164  99.9th 0.0206  max of 2000 0.0222

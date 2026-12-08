@@ -1,0 +1,5 @@
+┌ Warning: Assignment to `nonterminal` in soft scope is ambiguous because a global variable by the same name exists: `nonterminal` will be treated as a new local. Disambiguate by using `local nonterminal` to suppress this warning or `global nonterminal` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/fix2_probe2.jl:104
+RESULT	FAIL	seed=7 N=5 iters=1000 b=16 lr=0.003 moves=2 obj=TB bw=false flow=false eps=0.05 epsdecay=true replay=true T=1.0 zmult=1.0	finite=1000/1000	last10=0.0122	wall=60.4s	logZ=5.3842	Zhat=217.9	TV=0.0569	optimal=0.2190	p*=0.2165	sigma=0.0092	nonterm=0.0000
+LAW	(5, 5)=0.219/0.216  (1, 5)=0.196/0.173  (5, 1)=0.144/0.173  (3, 3)=0.124/0.13  (4, 2)=0.082/0.087  (2, 4)=0.094/0.087  (4, 5)=0.01/0.009  (2, 5)=0.008/0.009
+DONE

@@ -1,0 +1,11 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+lattice_size 2: 17 actions, 61 states (30 terminal), 270 edges, of which 210 repeat the child of another action of the same state (840 pairs); count classes 14; sum R = 148.0
+  target mass per atom count: 1=0.0272=0.0813=0.2434=0.649
+  flow(model, s0) of an untrained model = 148.0   (sum_x R(x) = 148.0)
+  TB, uniform P_B       : TV(exact law, R/Z) = 0.0006   mass per atom count 1=0.0272=0.0813=0.2444=0.648   finite losses 1500/1500, mean of the last 100 0.0, 395.1 s
+  TB, learned P_B       : TV(exact law, R/Z) = 0.0006   mass per atom count 1=0.0272=0.0813=0.2444=0.648   finite losses 1500/1500, mean of the last 100 0.0, 232.2 s
+  DB, flow network      : TV(exact law, R/Z) = 0.0042   mass per atom count 1=0.0272=0.0813=0.2434=0.649   finite losses 1500/1500, mean of the last 100 0.0001, 631.1 s
+  DB, recursive flow    : TV(exact law, R/Z) = 0.0   mass per atom count 1=0.0272=0.0813=0.2434=0.649   finite losses 1500/1500, mean of the last 100 0.0, 195.1 s
+  FM, flow network      : TV(exact law, R/Z) = 0.0001   mass per atom count 1=0.0272=0.0813=0.2434=0.649   finite losses 1500/1500, mean of the last 100 0.0, 134.6 s
+  FM, recursive flow    : TV(exact law, R/Z) = 0.0   mass per atom count 1=0.0272=0.0813=0.2434=0.649   finite losses 1500/1500, mean of the last 100 0.0, 163.4 s
+DONE

@@ -1,0 +1,4 @@
+variant ARITHMETIC_MEAN_TB
+backward policy = false: value 18.676020903765945  sum|g| = 341.6473504005436  worst |AD-FD| / max|g| = 1.9006414909284753e-5
+backward policy = true: value 15.810918349540145  sum|g| = 210.43002707797595  worst |AD-FD| / max|g| = 1.1835060481765632e-5
+exit=0

@@ -1,0 +1,86 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features
+======================================================================
+PATH-COUNT INVARIANCE TEST - 70 paths against 1, equal rewards
+======================================================================
+
+Configuration:
+  Grid: 5×5 (start at (1,1), only MoveRight/MoveUp)
+  Peak 1: (5,5) R=10, paths=binomial(8,4)=70
+  Peak 2: (1,5) R=10, paths=binomial(4,0)=1
+  Path ratio: 70:1 (structural; does not enter the target law)
+  Enumerated target: each peak 10/59 = 16.95% -> 67.8 of 400 samples
+  Expected sampling ratio: 1:1 (equal rewards, path count cancels)
+
+----------------------------------------------------------------------
+TEST 1: Training WITHOUT exploration (ε=0, entropy=0)
+----------------------------------------------------------------------
+Training 400 iterations... done!
+   ✓ [TB no exploration] all 400 iterations produced a finite loss
+   ✓ [TB no exploration] loss fell 5.6768 → 0.0171 (ratio 0.003 <= 0.5)
+Sampling 400 trajectories... done!
+
+Results WITHOUT exploration:
+  Peak (5,5) samples: 79 / 400 (19.8%)
+  Peak (1,5) samples: 68 / 400 (17.0%)
+  Other terminals:    253 / 400
+  Modes discovered: 2 / 2
+
+   ✓ [TB no exploration both peaks] every mode drew >= 30/400 samples (counts = [79, 68])
+   ✓ [TB no exploration peak ratio] 1.1618 vs target 1.0 — relative error 16.18% <= 300.0%
+----------------------------------------------------------------------
+TEST 2: Training WITH HIGH exploration (ε=0.2, entropy=0.05)
+----------------------------------------------------------------------
+Training 400 iterations with exploration... done!
+   ✓ [TB high exploration] all 400 iterations produced a finite loss
+   ✓ [TB high exploration] loss fell 7.0535 → -0.0265 (ratio -0.0038 <= 0.5)
+Sampling 400 trajectories (pure policy)... done!
+
+Results WITH exploration:
+  Peak (5,5) samples: 70 / 400 (17.5%)
+  Peak (1,5) samples: 81 / 400 (20.2%)
+  Other terminals:    249 / 400
+  Modes discovered: 2 / 2
+   ✓ [TB high exploration both peaks] every mode drew >= 30/400 samples (counts = [70, 81])
+   ✓ [TB high exploration peak ratio] 1.1571 vs target 1.0 — relative error 15.71% <= 300.0%
+  Actual ratio: 0.86:1
+  Expected ratio: 1:1 (equal rewards; the 70:1 path count cancels)
+
+----------------------------------------------------------------------
+TEST 3: Training with EXTREME exploration (ε=0.4, entropy=0.1)
+----------------------------------------------------------------------
+Training 400 iterations with extreme exploration... done!
+   ✓ [TB extreme exploration] all 400 iterations produced a finite loss
+   ✓ [TB extreme exploration] loss fell 6.911 → -0.0576 (ratio -0.0083 <= 0.5)
+Sampling 400 trajectories (pure policy)... done!
+
+Results with EXTREME exploration:
+  Peak (5,5) samples: 71 / 400 (17.8%)
+  Peak (1,5) samples: 66 / 400 (16.5%)
+  Other terminals:    263 / 400
+  Modes discovered: 2 / 2
+   ✓ [TB extreme exploration both peaks] every mode drew >= 30/400 samples (counts = [71, 66])
+   ✓ [TB extreme exploration peak ratio] 1.0758 vs target 1.0 — relative error 7.58% <= 300.0%
+  Actual ratio: 1.08:1
+
+======================================================================
+PATH-COUNT INVARIANCE TEST - SUMMARY
+======================================================================
+
+Configuration: 5×5 grid, peaks at (5,5) and (1,5), 70:1 path ratio
+Enumerated target law: each peak 10/59 = 16.95%, i.e. 67.8 of 400
+
+| Test                    | Peak(5,5) | Peak(1,5) | Modes |
+|-------------------------|-----------|-----------|-------|
+| No exploration (ε=0)    |   79      |   68      | 2/2   |
+| High (ε=0.2, H=0.05)    |   70      |   81      | 2/2   |
+| Extreme (ε=0.4, H=0.1)  |   71      |   66      | 2/2   |
+
+PATH-COUNT INVARIANCE HOLDS in all three arms: both peaks were
+   sampled, and the 70:1 path asymmetry did not tilt the sampler
+   toward (5,5). Exploration is not what rescues the 1-path peak —
+   R(x)/Z has no path-count factor in it, so there is nothing for
+   exploration to rescue. What ε and entropy change here is how
+   fast the loss reaches that fixed point, not where it lands.
+
+======================================================================

@@ -1,0 +1,4 @@
+values: 55 and 55
+only in the first: String[]
+only in the second: String[]
+values that differ bit for bit: 0

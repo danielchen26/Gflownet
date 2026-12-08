@@ -1,0 +1,13 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+n_actions = 12
+reachable states = 1061
+reachable edges (s, applicable a, child) = 1084
+states with >= 2 reachable parents = 24 (max parents of one state = 2)
+COMPLETENESS: edges checked = 1084, hook returns the edge's source = 0, wrong-or-nothing = 1084 (of which returned nothing = 1084)
+EXACTNESS: children with >= 1 reachable parent = 1060
+  backward_parent_states returned 0 parent entries in total; children with empty hook set = 1060
+  hook parents NOT reachable (extra) = 0
+  reachable parents MISSING from hook set = 1084
+  children with any mismatch = 1060
+BF_RESULT: FAIL (see counts above)
+BF_DONE

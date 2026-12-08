@@ -1,0 +1,45 @@
+== TEETH PROBE ==
+positive-control-no-throw: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix11_agent/teeth_probe.jl:28
+  Expression: GFlowNet.validate_reward(1.0)
+    Expected: ArgumentError
+  No exception thrown
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix11_agent/teeth_probe.jl:28
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix11_agent/teeth_probe.jl:28 [inlined]
+Test Summary:             | Fail  Total  Time
+positive-control-no-throw |    1      1  1.2s
+RNG of the outermost testset: Xoshiro(0x15fb31d39e2577f7, 0x4efa4d3c98c49d6c, 0xa4207b206b4ff0e1, 0x5b8c470eabc27d97, 0xb8627292335473c1)
+(a) @test_throws on a VALID reward (no throw) was FLAGGED by Test: true  -> TEETH OK (a removed validation would fail the testset)
+Test Summary:           | Pass  Total  Time
+positive-control-throws |    1      1  0.0s
+(a) @test_throws on reward=0.0 (documented throw): passes (as expected)
+(b) z_exact (sum rewards of reachable terminals) = 19.0
+(b) partition_function(model)                    = 19.0
+(b) assertion 'z ≈ z_exact' holds?               = true
+(b) P_F-weighted (old-bug) value at s0           = 3.4869369395454797
+(b) old bug would FAIL 'z ≈ z_exact'?            = YES (teeth)
+(b) at mid state: impl flow = 8.0  P_F-weighted = 4.302621570170315  → validate-conservation-style agreement only for the P_B version
+(c) interior state (2,2,false) parents = 2
+(c) trajectory_balance_loss                    = 0.5277671149564762
+(c) recomputed with uniform P_B (asserted)     = 0.5277671149564762
+(c) recomputed with P_B == 1 (old bug)         = 2.0153294596382305
+(c) implementation matches asserted formula?   = YES
+(c) P_B==1 regression would FAIL the assertion = YES (teeth)
+(d) GRID_CONFIG before creation = (grid_size = 2, reward_positions = Dict((5, 5) => 8.0, (3, 3) => 10.0))
+(d) GRID_CONFIG after creation  = (grid_size = 2, reward_positions = Dict((5, 5) => 8.0, (3, 3) => 10.0))
+(d) traj 1 states = GridState[GridState(1, 1, false), GridState(2, 1, false), GridState(2, 2, false), GridState(2, 2, true)]
+(d) traj 1 actions = GridAction[MoveRight(), MoveUp(), Terminate()]
+(d) traj 2 states = GridState[GridState(1, 1, false), GridState(1, 2, false), GridState(2, 2, false), GridState(2, 2, true)]
+(d) traj 2 actions = GridAction[MoveUp(), MoveRight(), Terminate()]
+(d) traj 3 states = GridState[GridState(1, 1, false), GridState(2, 1, false), GridState(2, 1, true)]
+(d) traj 3 actions = GridAction[MoveRight(), Terminate()]
+(d) traj 4 states = GridState[GridState(1, 1, false), GridState(2, 1, false), GridState(2, 1, true)]
+(d) traj 4 actions = GridAction[MoveRight(), Terminate()]
+(d) traj 5 states = GridState[GridState(1, 1, false), GridState(1, 2, false), GridState(2, 2, false), GridState(2, 2, true)]
+(d) traj 5 actions = GridAction[MoveUp(), MoveRight(), Terminate()]
+== TEETH PROBE DONE ==

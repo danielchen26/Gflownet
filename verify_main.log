@@ -1,0 +1,26 @@
+START Sat Dec  5 23:38:26 EST 2026
+SETUP	main_tip	mode=controlled	Z_true=19.0	Z_biased=78.0	terminate_at_start=false
+TARGET	(1, 2)=0.0526  (1, 3)=0.0526  (2, 1)=0.0526  (2, 2)=0.0526  (2, 3)=0.1053  (3, 1)=0.0526  (3, 2)=0.1053  (3, 3)=0.5263
+BIASED	(1, 2)=0.0128  (1, 3)=0.0128  (2, 1)=0.0128  (2, 2)=0.0256  (2, 3)=0.0769  (3, 1)=0.0128  (3, 2)=0.0769  (3, 3)=0.7692
+RESULT	main_tip	controlled	TB	seed=20260827	TV_vs_target=0.0197	TV_vs_biased=0.2322	logZ=2.9443	finite_losses=600/600	last_loss=-0.0066	pf_method=LEARNABLE_ESTIMATION
+LAW	TB	seed=20260827	(1, 2)=0.058  (1, 3)=0.051  (2, 1)=0.0522  (2, 2)=0.042  (2, 3)=0.0982  (3, 1)=0.0552  (3, 2)=0.1062  (3, 3)=0.537
+RESULT	main_tip	controlled	TB	seed=7	TV_vs_target=0.0247	TV_vs_biased=0.267	logZ=2.9373	finite_losses=600/600	last_loss=0.0013	pf_method=LEARNABLE_ESTIMATION
+LAW	TB	seed=7	(1, 2)=0.0595  (1, 3)=0.052  (2, 1)=0.056  (2, 2)=0.0588  (2, 3)=0.1112  (3, 1)=0.0545  (3, 2)=0.1058  (3, 3)=0.5022
+RESULT	main_tip	controlled	DB	seed=20260827	TV_vs_target=0.0178	TV_vs_biased=0.2365	logZ=0.0	finite_losses=600/600	last_loss=-0.0067	pf_method=LEARNABLE_ESTIMATION
+LAW	DB	seed=20260827	(1, 2)=0.058  (1, 3)=0.0492  (2, 1)=0.0532  (2, 2)=0.046  (2, 3)=0.0975  (3, 1)=0.056  (3, 2)=0.1072  (3, 3)=0.5327
+RESULT	main_tip	controlled	FM	seed=20260827	TV_vs_target=0.0175	TV_vs_biased=0.2325	logZ=0.0	finite_losses=600/600	last_loss=-0.0065	pf_method=LEARNABLE_ESTIMATION
+LAW	FM	seed=20260827	(1, 2)=0.056  (1, 3)=0.049  (2, 1)=0.053  (2, 2)=0.0485  (2, 3)=0.0955  (3, 1)=0.054  (3, 2)=0.1072  (3, 3)=0.5367
+RESULT	main_tip	controlled	SubTB	seed=20260827	TV_vs_target=0.0165	TV_vs_biased=0.2302	logZ=2.9444	finite_losses=600/600	last_loss=0.0	pf_method=LEARNABLE_ESTIMATION
+LAW	SubTB	seed=20260827	(1, 2)=0.0548  (1, 3)=0.0503  (2, 1)=0.0528  (2, 2)=0.0468  (2, 3)=0.0975  (3, 1)=0.0542  (3, 2)=0.1048  (3, 3)=0.539
+DONE	main_tip	controlled
+EXIT_CODE(controlled)=
+SETUP	main_tip	mode=default	Z_true=19.0	Z_biased=78.0	terminate_at_start=false
+TARGET	(1, 2)=0.0526  (1, 3)=0.0526  (2, 1)=0.0526  (2, 2)=0.0526  (2, 3)=0.1053  (3, 1)=0.0526  (3, 2)=0.1053  (3, 3)=0.5263
+BIASED	(1, 2)=0.0128  (1, 3)=0.0128  (2, 1)=0.0128  (2, 2)=0.0256  (2, 3)=0.0769  (3, 1)=0.0128  (3, 2)=0.0769  (3, 3)=0.7692
+RESULT	main_tip	default	TB	seed=20260827	TV_vs_target=0.0163	TV_vs_biased=0.237	logZ=2.9443	finite_losses=600/600	last_loss=-0.0065	pf_method=LEARNABLE_ESTIMATION
+LAW	TB	seed=20260827	(1, 2)=0.0558  (1, 3)=0.0522  (2, 1)=0.0535  (2, 2)=0.0448  (2, 3)=0.0972  (3, 1)=0.055  (3, 2)=0.1092  (3, 3)=0.5322
+RESULT	main_tip	default	TB	seed=7	TV_vs_target=0.0173	TV_vs_biased=0.2342	logZ=2.9441	finite_losses=600/600	last_loss=-0.0064	pf_method=LEARNABLE_ESTIMATION
+LAW	TB	seed=7	(1, 2)=0.0568  (1, 3)=0.052  (2, 1)=0.0505  (2, 2)=0.051  (2, 3)=0.1098  (3, 1)=0.0515  (3, 2)=0.0935  (3, 3)=0.535
+DONE	main_tip	default
+EXIT_CODE(default)=
+END Sat Dec  5 23:48:52 EST 2026

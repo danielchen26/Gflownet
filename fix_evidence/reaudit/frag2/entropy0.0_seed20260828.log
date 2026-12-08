@@ -1,0 +1,29 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_frag
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_frag
+instance: fragment ids [1, 2, 5, 41, 42, 43, 44, 45]
+exact table: nodes=107 edges=130 apply_action calls=130
+raw DAG: 107 nodes, 130 applicable (state, action) pairs, of which 0 leave the state unchanged; 41 terminal molecules
+stage of 300 iterations at lr 0.005, entropy weight 0.01 done: finite losses 300/300; Z = 28.4891
+  exact laws: TV(L_loss, R/Z) = 0.0032  TV(L_sampler, R/Z) = 0.0032  TV(L_loss, L_sampler) = 0.0
+stage of 300 iterations at lr 0.001, entropy weight 0.0 done: finite losses 300/300; Z = 28.4669
+  exact laws: TV(L_loss, R/Z) = 0.0307  TV(L_sampler, R/Z) = 0.0307  TV(L_loss, L_sampler) = 0.0
+stage of 300 iterations at lr 0.005, entropy weight 0.0 done: finite losses 300/300; Z = 28.5039
+  exact laws: TV(L_loss, R/Z) = 0.0014  TV(L_sampler, R/Z) = 0.0014  TV(L_loss, L_sampler) = 0.0
+training took 146.1 s
+after training:
+  exact laws: TV(L_loss, R/Z) = 0.0014  TV(L_sampler, R/Z) = 0.0014  TV(L_loss, L_sampler) = 0.0
+terminals: 41 canonical molecules; terminal states whose stored SMILES is not canonical: 0
+no-op probability mass per non-terminal state: max 0.0  mean 0.0  states with any: 0 of 66
+sum of laws: loss 1.0  sampler 1.0
+TV(L_sample, R/Z) = 0.1177   (400 trajectories)
+TV(L_sample, L_sampler) = 0.1182
+TV(L_sample, L_loss) = 0.1182
+largest |L_loss - target| (abs, molecule, L_loss, L_sampler, target):
+   0.0002  c1ccncc1  loss 0.0208  sampler 0.0208  target 0.0206
+   0.0002  Cc1ccccc1  loss 0.0214  sampler 0.0214  target 0.0216
+   0.0001  Cc1ccccn1  loss 0.0217  sampler 0.0217  target 0.0215
+   0.0001  c1ccc(-c2ccc(-c3ccsc3)cc2)nc1  loss 0.0249  sampler 0.0249  target 0.025
+   0.0001  c1ccc(-c2ccc(-c3ccccn3)cc2)nc1  loss 0.0262  sampler 0.0262  target 0.0263
+   0.0001  c1ccc(Cc2ccsc2)cc1  loss 0.0263  sampler 0.0263  target 0.0262
+DONE
+exit=0

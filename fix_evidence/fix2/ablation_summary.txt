@@ -1,0 +1,48 @@
+Three arms, all: Trajectory Balance, 2000 iterations, batch 32, 3000 evaluation draws, learnable Z,
+seed as listed. p* = 0.2165, Z = 231.0. 'asserts' = Z within 5% and best-cell share within 0.05.
+Probe script: fixscripts/fix2_probe2.jl (fix_evidence/fix2/.. of this file's directory is not needed; logs are under ablation/ and ablation2/).
+
+arm                     n share min..max   max|share-p*| Z min..max     max Z err TV min..max    TV>0.05  asserts
+no replay, lr 0.003    12 0.1963..0.2380  0.0215        208.6..230.8  9.70%   0.019..0.060     1     11/12
+replay,    lr 0.003    12 0.2077..0.2337  0.0172        230.3..231.0  0.30%   0.020..0.042     0     12/12
+replay,    lr 0.01     12 0.2003..0.2423  0.0258        230.2..231.2  0.35%   0.023..0.081     2     12/12
+
+no replay, lr 0.003
+   seed=  1 optimal=0.2183 Zhat=230.8 TV=0.0233 finite=2000/2000   [ablation/noreplay_lr0.003__seed=1.log]
+   seed=  2 optimal=0.2227 Zhat=230.8 TV=0.0281 finite=2000/2000   [ablation/noreplay_lr0.003__seed=2.log]
+   seed=  3 optimal=0.2240 Zhat=230.4 TV=0.0219 finite=2000/2000   [ablation/noreplay_lr0.003__seed=3.log]
+   seed=  4 optimal=0.1963 Zhat=208.6 TV=0.0598 finite=2000/2000   [ablation/noreplay_lr0.003__seed=4.log]
+   seed=  5 optimal=0.2153 Zhat=230.3 TV=0.0248 finite=2000/2000   [ablation/noreplay_lr0.003__seed=5.log]
+   seed=  6 optimal=0.2183 Zhat=230.8 TV=0.0194 finite=2000/2000   [ablation/noreplay_lr0.003__seed=6.log]
+   seed=  7 optimal=0.2073 Zhat=230.7 TV=0.0260 finite=2000/2000   [ablation/noreplay_lr0.003__seed=7.log]
+   seed=  8 optimal=0.2167 Zhat=230.6 TV=0.0367 finite=2000/2000   [ablation/noreplay_lr0.003__seed=8.log]
+   seed=  9 optimal=0.2213 Zhat=230.7 TV=0.0269 finite=2000/2000   [ablation/noreplay_lr0.003__seed=9.log]
+   seed= 10 optimal=0.2380 Zhat=230.5 TV=0.0448 finite=2000/2000   [ablation/noreplay_lr0.003__seed=10.log]
+   seed= 11 optimal=0.2057 Zhat=230.3 TV=0.0372 finite=2000/2000   [ablation/noreplay_lr0.003__seed=11.log]
+   seed= 12 optimal=0.2187 Zhat=230.3 TV=0.0245 finite=2000/2000   [ablation/noreplay_lr0.003__seed=12.log]
+replay,    lr 0.003
+   seed=  1 optimal=0.2117 Zhat=230.5 TV=0.0235 finite=2000/2000   [ablation2/replay_lr0.003__seed=1.log]
+   seed=  2 optimal=0.2157 Zhat=230.8 TV=0.0196 finite=2000/2000   [ablation2/replay_lr0.003__seed=2.log]
+   seed=  3 optimal=0.2253 Zhat=231.0 TV=0.0339 finite=2000/2000   [ablation2/replay_lr0.003__seed=3.log]
+   seed=  4 optimal=0.2233 Zhat=230.9 TV=0.0251 finite=2000/2000   [ablation2/replay_lr0.003__seed=4.log]
+   seed=  5 optimal=0.2257 Zhat=230.9 TV=0.0419 finite=2000/2000   [ablation2/replay_lr0.003__seed=5.log]
+   seed=  6 optimal=0.2337 Zhat=230.6 TV=0.0381 finite=2000/2000   [ablation2/replay_lr0.003__seed=6.log]
+   seed=  7 optimal=0.2153 Zhat=230.9 TV=0.0251 finite=2000/2000   [ablation2/replay_lr0.003__seed=7.log]
+   seed=  8 optimal=0.2283 Zhat=230.8 TV=0.0361 finite=2000/2000   [ablation2/replay_lr0.003__seed=8.log]
+   seed=  9 optimal=0.2290 Zhat=230.7 TV=0.0395 finite=2000/2000   [ablation2/replay_lr0.003__seed=9.log]
+   seed= 10 optimal=0.2260 Zhat=230.9 TV=0.0354 finite=2000/2000   [ablation2/replay_lr0.003__seed=10.log]
+   seed= 11 optimal=0.2077 Zhat=230.8 TV=0.0267 finite=2000/2000   [ablation2/replay_lr0.003__seed=11.log]
+   seed= 12 optimal=0.2193 Zhat=230.3 TV=0.0354 finite=2000/2000   [ablation2/replay_lr0.003__seed=12.log]
+replay,    lr 0.01 
+   seed=  1 optimal=0.2073 Zhat=230.8 TV=0.0271 finite=2000/2000   [ablation2/replay_lr0.01__seed=1.log]
+   seed=  2 optimal=0.2050 Zhat=231.1 TV=0.0393 finite=2000/2000   [ablation2/replay_lr0.01__seed=2.log]
+   seed=  3 optimal=0.2083 Zhat=230.8 TV=0.0338 finite=2000/2000   [ablation2/replay_lr0.01__seed=3.log]
+   seed=  4 optimal=0.2200 Zhat=230.8 TV=0.0226 finite=2000/2000   [ablation/replay_lr0.01__seed=4.log]
+   seed=  5 optimal=0.2370 Zhat=230.8 TV=0.0356 finite=2000/2000   [ablation/replay_lr0.01__seed=5.log]
+   seed=  6 optimal=0.2230 Zhat=231.1 TV=0.0238 finite=2000/2000   [ablation2/replay_lr0.01__seed=6.log]
+   seed=  7 optimal=0.2037 Zhat=231.2 TV=0.0316 finite=2000/2000   [ablation/replay_lr0.01__seed=7.log]
+   seed=  8 optimal=0.2407 Zhat=230.9 TV=0.0812 finite=2000/2000   [ablation/replay_lr0.01__seed=8.log]
+   seed=  9 optimal=0.2003 Zhat=230.3 TV=0.0407 finite=2000/2000   [ablation/replay_lr0.01__seed=9.log]
+   seed= 10 optimal=0.2423 Zhat=231.2 TV=0.0348 finite=2000/2000   [ablation/replay_lr0.01__seed=10.log]
+   seed= 11 optimal=0.2253 Zhat=230.2 TV=0.0455 finite=2000/2000   [ablation2/replay_lr0.01__seed=11.log]
+   seed= 42 optimal=0.2380 Zhat=230.5 TV=0.0517 finite=2000/2000   [ablation2/replay_lr0.01__seed=42.log]

@@ -1,0 +1,17 @@
+#### grid domain: the exception one iteration raises
+train_step! with preference-sampled trajectories         -> MethodError: no method matching reward(::GridState, ::Vector{Float64})
+The function `reward` exists, but no method is defined for this combination of argument types.
+
+Closest candidates are:
+  reward(::GridState)
+   @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/applications/grid_world.jl:1
+#### molecular domain
+create_mogfn_molecular_gflownet                          -> UndefVarError: `create_mogfn_molecular_gflownet` not defined in `GFlowNet`
+Suggestion: check for spelling errors or missing imports.
+train 3 iterations                                       -> MethodError: no method matching train_gflownet(::Nothing, ::TrainingConfig)
+The function `train_gflownet` exists, but no method is defined for this combination of argument types.
+
+Closest candidates are:
+  train_gflownet(!Matched::GFlowNetModel, ::TrainingConfig; verbose)
+   @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68
+validate_training_config on the grid MOGFN model         -> passes

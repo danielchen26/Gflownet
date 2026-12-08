@@ -1,0 +1,18 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+  Trajectory Balance                    : finite losses 30/30, first 6.1671, last 4.5234   (176.4 s)
+  Trajectory Balance, backward policy   : finite losses 30/30, first 6.2283, last 4.6211   (63.0 s)
+  Detailed Balance, default flags       : threw ArgumentError: DETAILED_BALANCE cannot be trained on this model. Missing: a backward policy (include_backward = true). DB enforces P_F(s'|s) F(s) = P_B(s|s') F(s'), so it needs P_B. A flow estimator is optional: with one   (0.1 s)
+  Detailed Balance, recursive flow      : finite losses 30/30, first 0.6461, last 0.1178   (70.8 s)
+  Detailed Balance, flow network        : finite losses 30/30, first 1.8876, last 0.5257   (76.9 s)
+  Flow Matching, default flags          : threw ArgumentError: FLOW_MATCHING cannot be trained on this model. Missing: a flow estimator (include_flow_estimator = true). FM enforces sum over parents of F(p) P_F(s|p) = F(s) with F(x) = R(x), so F must exist and be train   (0.1 s)
+  Flow Matching, recursive flow         : threw ArgumentError: FLOW_MATCHING cannot be trained on this model. Missing: a flow estimator (include_flow_estimator = true). FM enforces sum over parents of F(p) P_F(s|p) = F(s) with F(x) = R(x), so F must exist and be train   (0.0 s)
+  Flow Matching, flow network           : finite losses 30/30, first 2.4511, last 0.8301   (42.9 s)
+  Flow Matching, flow network + backward: finite losses 30/30, first 2.4511, last 0.8301   (20.9 s)
+  Sub-trajectory balance                : finite losses 30/30, first 5.0385, last 3.4139   (107.1 s)
+  Trajectory likelihood maximization    : finite losses 30/30, first 6.397, last 4.5653   (49.1 s)
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+Precompiling packages...
+  26415.4 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 32 seconds. 422 already precompiled.
+END

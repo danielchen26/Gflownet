@@ -1,0 +1,141 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+julia 1.12.4, started 2026-12-07 13:40:55
+
+reached from CountState(0, false): 50 states, 40 non-terminal, 10 terminal
+non-terminal counts: 0-39
+terminal counts:     40, 41, 42, 43, 44, 45, 46, 47, 48, 49
+sum of rewards: 7.146
+
+exact law R / Z over the reached terminals:
+  count 40: 5.1%
+  count 41: 6.2%
+  count 42: 7.4%
+  count 43: 8.6%
+  count 44: 9.8%
+  count 45: 10.9%
+  count 46: 11.9%
+  count 47: 12.8%
+  count 48: 13.4%
+  count 49: 13.9%
+
+================ band ================
+  CountState(40, true): parents   4 by the domain's definitions, reachable 4, B = 1.0, law B R / sum 13.4%  (R / Z:  5.1%)
+  CountState(41, true): parents   4 by the domain's definitions, reachable 3, B = 0.75, law B R / sum 12.2%  (R / Z:  6.2%)
+  CountState(42, true): parents   4 by the domain's definitions, reachable 2, B = 0.5, law B R / sum  9.6%  (R / Z:  7.4%)
+  CountState(43, true): parents   4 by the domain's definitions, reachable 2, B = 0.5, law B R / sum 11.2%  (R / Z:  8.6%)
+  CountState(44, true): parents   4 by the domain's definitions, reachable 2, B = 0.5, law B R / sum 12.7%  (R / Z:  9.8%)
+  CountState(45, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  7.1%  (R / Z: 10.9%)
+  CountState(46, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  7.8%  (R / Z: 11.9%)
+  CountState(47, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  8.3%  (R / Z: 12.8%)
+  CountState(48, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  8.8%  (R / Z: 13.4%)
+  CountState(49, true): parents   4 by the domain's definitions, reachable 1, B = 0.25, law B R / sum  9.0%  (R / Z: 13.9%)
+TV(prediction, R / Z) = 0.2196; prediction Z = 2.74425, its log 1.0095
+check_root_initial_state: (state = CountState(41, true), parent = CountState(40, false), states_visited = 50, action_calls_used = 160, reason = "parent is not reachable from the initial state, so the training objective normalises P_B over a set no trajectory from this initial state can visit")
+    band P_B uniform seed 7, 600 iterations, 55.1 s: finite 600/600, last loss 0.1367, mean of last 50 0.1386, learned log Z 0.9296 (prediction: log Z 1.0095; log of sum R is 1.9666), TV(law, R / Z) = 0.2557, TV(law, fixed-P_B prediction) = 0.0698
+    band P_B uniform seed 11, 600 iterations, 33.5 s: finite 600/600, last loss 0.2248, mean of last 50 0.125, learned log Z 0.9345 (prediction: log Z 1.0095; log of sum R is 1.9666), TV(law, R / Z) = 0.3147, TV(law, fixed-P_B prediction) = 0.1251
+    band P_B uniform seed 13, 600 iterations, 34.9 s: finite 600/600, last loss 0.0966, mean of last 50 0.1264, learned log Z 0.9512 (prediction: log Z 1.0095; log of sum R is 1.9666), TV(law, R / Z) = 0.2503, TV(law, fixed-P_B prediction) = 0.0698
+    band P_B learned seed 7, 600 iterations, 314.2 s: finite 600/600, last loss 0.0625, mean of last 50 0.0616, learned log Z -0.2401 (prediction: log Z 1.0095; log of sum R is 1.9666), TV(law, R / Z) = 0.6021, TV(law, fixed-P_B prediction) = 0.4572
+    band P_B learned seed 11, 600 iterations, 284.1 s: finite 600/600, last loss 0.0434, mean of last 50 0.077, learned log Z -0.1902 (prediction: log Z 1.0095; log of sum R is 1.9666), TV(law, R / Z) = 0.5843, TV(law, fixed-P_B prediction) = 0.4373
+    band P_B learned seed 13, 600 iterations, 301.6 s: finite 600/600, last loss 0.0365, mean of last 50 0.0752, learned log Z -0.2578 (prediction: log Z 1.0095; log of sum R is 1.9666), TV(law, R / Z) = 0.6118, TV(law, fixed-P_B prediction) = 0.4699
+
+================ fixed ================
+  CountState(40, true): parents   4 by the domain's definitions, reachable 4, B = 1.0, law B R / sum  5.1%  (R / Z:  5.1%)
+  CountState(41, true): parents   3 by the domain's definitions, reachable 3, B = 1.0, law B R / sum  6.2%  (R / Z:  6.2%)
+  CountState(42, true): parents   2 by the domain's definitions, reachable 2, B = 1.0, law B R / sum  7.4%  (R / Z:  7.4%)
+  CountState(43, true): parents   2 by the domain's definitions, reachable 2, B = 1.0, law B R / sum  8.6%  (R / Z:  8.6%)
+  CountState(44, true): parents   2 by the domain's definitions, reachable 2, B = 1.0, law B R / sum  9.8%  (R / Z:  9.8%)
+  CountState(45, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 10.9%  (R / Z: 10.9%)
+  CountState(46, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 11.9%  (R / Z: 11.9%)
+  CountState(47, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 12.8%  (R / Z: 12.8%)
+  CountState(48, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 13.4%  (R / Z: 13.4%)
+  CountState(49, true): parents   1 by the domain's definitions, reachable 1, B = 1.0, law B R / sum 13.9%  (R / Z: 13.9%)
+TV(prediction, R / Z) = 0.0; prediction Z = 7.14605, its log 1.9666
+check_root_initial_state: nothing
+   fixed P_B uniform seed 7, 600 iterations, 35.0 s: finite 600/600, last loss 0.349, mean of last 50 0.3654, learned log Z 1.7571 (prediction: log Z 1.9666; log of sum R is 1.9666), TV(law, R / Z) = 0.0935, TV(law, fixed-P_B prediction) = 0.0935
+   fixed P_B uniform seed 11, 600 iterations, 34.4 s: finite 600/600, last loss 0.4004, mean of last 50 0.3584, learned log Z 1.7902 (prediction: log Z 1.9666; log of sum R is 1.9666), TV(law, R / Z) = 0.0934, TV(law, fixed-P_B prediction) = 0.0934
+   fixed P_B uniform seed 13, 600 iterations, 34.2 s: finite 600/600, last loss 0.2779, mean of last 50 0.3308, learned log Z 1.7838 (prediction: log Z 1.9666; log of sum R is 1.9666), TV(law, R / Z) = 0.0993, TV(law, fixed-P_B prediction) = 0.0993
+   fixed P_B learned seed 7, 600 iterations, 276.0 s: finite 600/600, last loss 0.3212, mean of last 50 0.326, learned log Z 1.8473 (prediction: log Z 1.9666; log of sum R is 1.9666), TV(law, R / Z) = 0.0858, TV(law, fixed-P_B prediction) = 0.0858
+   fixed P_B learned seed 11, 600 iterations, 251.9 s: finite 600/600, last loss 0.2527, mean of last 50 0.3658, learned log Z 1.8006 (prediction: log Z 1.9666; log of sum R is 1.9666), TV(law, R / Z) = 0.0968, TV(law, fixed-P_B prediction) = 0.0968
+
+[87046] signal 15: Terminated: 15
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_counting_leak.jl:203
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+unknown function (ip: 0x15dd70477) at (unknown file)
+Dense at /Users/tianchichen/.julia/packages/Lux/FMMvw/src/layers/basic.jl:362 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+unknown function (ip: 0x1656b01c3) at (unknown file)
+applychain at /Users/tianchichen/.julia/packages/Lux/FMMvw/src/layers/containers.jl (unknown line) [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+unknown function (ip: 0x16562a95f) at (unknown file)
+#compute_backward_probability##10 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/policies.jl:547 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#∇map##0 at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:188
+unknown function (ip: 0x15f53014f) at (unknown file)
+iterate at ./generator.jl:48 [inlined]
+collect_to! at ./array.jl:848
+collect_to_with_first! at ./array.jl:826
+unknown function (ip: 0x165850757) at (unknown file)
+_collect at ./array.jl:820
+collect_similar at ./array.jl:732 [inlined]
+map at ./abstractarray.jl:3372 [inlined]
+∇map at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:188
+unknown function (ip: 0x15f4e02e7) at (unknown file)
+adjoint at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:214 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/ZygoteRules/CkVIK/src/adjoint.jl:67
+compute_backward_probability at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/policies.jl:523 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+unknown function (ip: 0x15f43b35b) at (unknown file)
+compute_single_trajectory_loss at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/losses.jl:546 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#377 at ./none (unknown line) [inlined]
+#∇map##0 at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:188 [inlined]
+iterate at ./generator.jl:48 [inlined]
+collect_to! at ./array.jl:848
+collect_to_with_first! at ./array.jl:826
+unknown function (ip: 0x1658c8207) at (unknown file)
+_collect at ./array.jl:820
+collect_similar at ./array.jl:732 [inlined]
+map at ./abstractarray.jl:3372 [inlined]
+∇map at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:188
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:231
+unknown function (ip: 0x15f40013f) at (unknown file)
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:91
+compute_trajectory_loss at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/losses.jl:32 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#539 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:420 [inlined]
+_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+unknown function (ip: 0x15f3c4893) at (unknown file)
+pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:90
+pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:88 [inlined]
+withgradient at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:205
+unknown function (ip: 0x15f3309cf) at (unknown file)
+#train_step!#536 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:424
+train_step! at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:413 [inlined]
+train! at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_counting_leak.jl:170
+unknown function (ip: 0x1192ec253) at (unknown file)
+macro expansion at ./timing.jl:461 [inlined]
+top-level scope at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_counting_leak.jl:227
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1024
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1047 [inlined]
+ijl_toplevel_eval_in at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+eval at ./boot.jl:489
+include_string at ./loading.jl:2870
+_include at ./loading.jl:2930
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_70416.1 at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia.h:2391 [inlined]
+true_main at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 10320677321 (Pool: 10320669682; Big: 7639); GC: 19892
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+Stopped 2026-12-07 14:10 after the fixed/uniform runs: the main run (counting_leak.log) repeats every remaining run with the same seeds, so the duplicate process was ended to free a core.

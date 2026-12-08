@@ -1,0 +1,9 @@
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = ExperimentState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:610
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float64}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+RESULT	seed=42 iters=200 b=32 lr=0.003 h=128 replay=0 f32=0	finite=200/200	wall=111s	Zhat=1.76493e+08 Z=2.09499e+08 zerr=15.7544%	len=0.000/0.000/0.001/0.000/0.999 exact=0.000/0.000/0.000/0.020/0.979	tv_len=0.0205	p_best=0.1185 exact=0.1235 uniform=0.0996 sigma=0.0074	tv_max=0.0573 uniform_tv=NaN	meanR=0.8216 exact=0.8295 uniform=0.8061	empty=0	n=2000
+MAXDIST	top8 empirical=0.064 0.057 0.055 0.086 0.076 0.086 0.106 0.118	exact=0.049 0.059 0.066 0.076 0.084 0.096 0.113 0.124
+DONE

@@ -1,0 +1,8 @@
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Fragment join defect tests NOT CHECKED -- no RDKit
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_fragment_join_defects.jl:102
+Test Summary: | Broken  Total  Time
+outer         |      1      1  3.4s

@@ -1,0 +1,6 @@
+[ Info: Registered domain: __test_ready => AvailabilityTestReady
+[ Info: Registered domain: __test_blocked => AvailabilityTestBlocked
+[ Info: Unregistered domain: __test_blocked
+[ Info: Unregistered domain: __test_ready
+Test Summary: | Pass  Total  Time
+outer         |    8      8  4.5s

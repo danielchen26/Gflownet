@@ -1,0 +1,8 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Info: reaction factory on the padded grid
+│   learned_Z = 19.002672008173953
+│   tv_target = 0.06684210526315788
+└   tv_biased = 0.2536538461538462
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+Test Summary: | Pass  Total   Time
+outer         |   22     22  26.6s

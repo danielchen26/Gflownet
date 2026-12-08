@@ -1,0 +1,16 @@
+setup: fragment placement for 7 fragments = 28 RDKit calls (excluded from per-node metrics)
+== /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/rcut/gt_B.json  max_fragments=4 kmax=2 ==
+algo      nodes id_true id_found    id_R    id_P | c_true c_found     c_R     c_P | cold_med cold_p90 warm_med   calls
+NT-ident    446     574      682  0.7213  0.6070 |    534     682  0.9438  0.7390 |     2.44     3.88     1.79      55
+NT-canon    446     574        0  0.0000     nan |    534     700  0.9438  0.7200 |     2.50     4.06     1.84      62
+T-ident     390     502       82  0.1633  1.0000 |    446      82  0.1839  1.0000 |    10.71    28.45     7.74     121
+T-canon     390       0        0     nan     nan |    446     438  0.9821  1.0000 |    16.77    49.82    12.76     281
+diagnostics per row: found-but-oracle-unreachable (ident / canon-set):
+  NT-ident: ident=268 canon_set=178
+  NT-canon: ident=0 canon_set=196
+  T-ident: ident=0 canon_set=0
+  T-canon: ident=0 canon_set=0
+TERMINAL over-count: forward-check-passing candidates=13990  oracle-ident-reachable=370  NOT reachable=13620
+no-oracle ident verdicts: 13990 agree=13702 disagree=288 unknown=0
+  disagree examples: [{'smiles': '*CCCNc1ccccc1*', 'atts': [0, 11], 'rec': False, 'oracle': True}, {'smiles': '*CCCOc1ccccc1*', 'atts': [0, 11], 'rec': False, 'oracle': True}, {'smiles': '*CCCc1ccccc1*', 'atts': [0, 10], 'rec': False, 'oracle': True}]
+reach exactness probes: ident n=447 agree=105 disagree=342 unknown=0 (2.1s) | canon n=419 agree=411 disagree=8 unknown=0 (3.6s)

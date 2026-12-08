@@ -1,0 +1,83 @@
+PAGES IN THE NAVIGATION: names the package does not define
+  index.md                                   96 lines | calls  0: 
+  guide/getting_started.md                   93 lines | calls  3: Counter Finish Increment
+                                                     | types  1: ArgumentError
+  guide/core_concepts.md                    142 lines | calls  0: 
+  guide/examples.md                         337 lines | calls 12: calculate_logp calculate_qed create_my_domain_gflownet get_data_features get_facility get_history_features has_ingredients mean normalize_features plot_inventory_levels plot_service_levels visualize_trajectories
+                                                     | types  5: ActiveLearningState ProduceAction SupplyChainAction SupplyChainNetwork SupplyChainState
+  guide/learnable_partition_function.md      75 lines | calls  0: 
+  manual/overview.md                         94 lines | calls  0: 
+  manual/training_system.md                 246 lines | calls  2: mean plot
+  manual/objectives.md                       95 lines | calls  0: 
+  manual/backward_policy.md                 170 lines | calls  3: Dense features parents
+                                                     | types  1: ArgumentError
+  manual/developer_guide.md                 439 lines | calls 22: Action Chain Dense SkipConnection apply_action_to_data calculate_domain_specific_reward can_terminate check_action_validity compute_diversity compute_efficiency compute_features compute_quality create_all_actions create_custom_forward_policy create_initial_data create_my_domain_gflownet ...
+                                                     | types 10: ActionType1 ActionType2 AgentState FEATURE_CACHE MultiAgentState PatientRegion SkipConnection SupplyChainNetwork TerminateAction TransportRoute
+  manual/migration.md                       374 lines | calls 15: Chain Dense DirectedAcyclicGraph _gflownet add_state! apply_optimizer! compute_loss_and_grad create_mlp create_my_domain_gflownet estimate_partition_function explore_dag! get_actions_to_states get_next_states_compat gradient loss
+                                                     | types  1: DirectedAcyclicGraph
+  guide/mathematical_background.md           52 lines | calls  0: 
+  theory/partition_function.md              343 lines | calls  3: CausalState SupplyChainState flow_network
+                                                     | types  2: CausalState SupplyChainState
+  theory/flow_consistency.md                157 lines | calls  0: 
+  guide/training_objectives.md              208 lines | calls  0: 
+  applications/grid_world.md                137 lines | calls  0: 
+                                                     | types  7: GRID_SIZE MoveDownAction MoveLeftAction MoveRightAction MoveUpAction REWARD_POSITIONS TerminateAction
+  applications/molecular_design.md          156 lines | calls  0: 
+  applications/causal_discovery.md          158 lines | calls  1: dfs_has_cycle
+  applications/active_learning.md           111 lines | calls  0: 
+                                                     | types  1: TerminateExperimentSelectionAction
+  api/core_types.md                          39 lines | calls  0: 
+  api/training.md                           112 lines | calls  0: 
+                                                     | types  1: ArgumentError
+  api/policies.md                            86 lines | calls  0: 
+  api/partition_function.md                  29 lines | calls  0: 
+  api/flow_networks.md                       23 lines | calls  0: 
+  api/flow_computation.md                    10 lines | calls  0: 
+  api/utils.md                               41 lines | calls  0: 
+total on these pages: 90
+
+HIDDEN PAGES (built, not in the navigation) with undefined names, distinct count:
+  docs/src/api/directed_acyclic_graph.md                                        20
+  docs/src/extensions/non_acyclic.md                                             1
+  docs/src/guide/LEARNABLE_ESTIMATION_SUMMARY.md                                 0
+  docs/src/guide/visualization/CHANGELOG.md                                      5
+  docs/src/guide/visualization/README.md                                         7
+  docs/src/guide/visualization/REAL_TRAINING_IMPLEMENTATION.md                  26
+  docs/src/internals/architecture/architecture.md                                0
+  docs/src/internals/architecture/design_decisions.md                            4
+  docs/src/internals/architecture/web_visualization_architecture.md              9
+  docs/src/internals/development_guides/comprehensive_gflownet_rules.md         44
+  docs/src/internals/development_guides/known_limitations.md                     0
+  docs/src/internals/development_guides/roadmap.md                               3
+  docs/src/internals/implementation_notes/detailed_balance_implementation.md     0
+  docs/src/internals/implementation_notes/epsilon_exploration.md                 3
+  docs/src/internals/implementation_notes/flow_functions_multistart.md          15
+  docs/src/internals/implementation_notes/flow_matching_implementation.md        0
+  docs/src/internals/implementation_notes/multi_start_gflownets.md               3
+  docs/src/internals/implementation_notes/reward_shaping_results.md              2
+  docs/src/reference/architecture.md                                             1
+  docs/src/reference/core_concepts.md                                            7
+  docs/src/reference/module_structure.md                                         5
+  docs/src/reference/project_structure.md                                        4
+  docs/src/reference/quick_reference.md                                          2
+
+Markdown files under examples/ and the root with undefined names, distinct count:
+  CONTRIBUTING.md                                                                3    Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet` compute_state_dim pyimport
+  README.md                                                                      1  pyimport
+  examples/README.md                                                             3  LoadError apply_optimizer! compute_loss_and_grad
+  examples/active_learning/DOCUMENTATION.md                                      2  EXPERIMENT_VALUES MAX_EXPERIMENTS
+  examples/causal_discovery/DOCUMENTATION.md                                     3  BIC_EMPTY all_dags bic
+  examples/causal_discovery/README.md                                            0  
+  examples/core_features/flow_matching/README.md                                 1  children
+  examples/core_features/learnable_partition_function/IMPLEMENTATION_SUMMARY.md   0  
+  examples/core_features/learnable_partition_function/README.md                  0  
+  examples/core_features/multi_start/README.md                                   0  
+  examples/core_features/objective_comparison/README.md                          1  state_features
+  examples/core_features/visualization/DEMO_RESULTS.md                           1  start_real_training_server
+  examples/core_features/visualization/README.md                                 5  SubTB TailwindCSS TensorBoard TypeScript WebSocket
+  examples/feature_acquisition/DOCUMENTATION.md                                  4  FeatureAcquisitionState MeasureFeatureAction TerminateAction get_valid_actions
+  examples/feature_acquisition/README.md                                         1  get_valid_actions
+  examples/feature_acquisition/archive/ARCHIVE_README.md                         3  ADAPTIVE_SUB_TB FeatureExperimentReward RewardFunction
+  examples/feature_acquisition/archive/development_files/VERSION_DIFFERENCES.md   2  FeatureAcquisitionState PartialFeatureState
+  examples/feature_acquisition/archive/development_files/fix_summary.md          3  grid layout plot
+  examples/grid_world/README.md                                                  0  

@@ -1,0 +1,57 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util
+ground truth: Z_true = 19.0000   tv(target, path-count law) = 0.2429
+
+--- RFACT_ITERS = 50 ---
+losses finite: true   last loss: 0.013424
+learned_Z = 18.6385   ratio to 19: 0.9810   rel err: -0.0190
+n_samples = 200: tv_target = 0.0645   tv_biased = 0.2692   tv_biased / tv_target = 4.18
+n_samples = 400: tv_target = 0.0591   tv_biased = 0.2942   tv_biased / tv_target = 4.98
+
+--- RFACT_ITERS = 100 ---
+losses finite: true   last loss: 0.001278
+learned_Z = 18.9974   ratio to 19: 0.9999   rel err: -0.0001
+n_samples = 200: tv_target = 0.0632   tv_biased = 0.2512   tv_biased / tv_target = 3.98
+n_samples = 400: tv_target = 0.0763   tv_biased = 0.3192   tv_biased / tv_target = 4.18
+
+--- RFACT_ITERS = 150 ---
+losses finite: true   last loss: 0.000033
+learned_Z = 19.0027   ratio to 19: 1.0001   rel err: 0.0001
+n_samples = 200: tv_target = 0.0932   tv_biased = 0.2340   tv_biased / tv_target = 2.51
+n_samples = 400: tv_target = 0.0347   tv_biased = 0.2467   tv_biased / tv_target = 7.10
+
+--- RFACT_ITERS = 200 ---
+losses finite: true   last loss: 0.000003
+learned_Z = 18.9999   ratio to 19: 1.0000   rel err: -0.0000
+n_samples = 200: tv_target = 0.0518   tv_biased = 0.2592   tv_biased / tv_target = 5.00
+n_samples = 400: tv_target = 0.0434   tv_biased = 0.2217   tv_biased / tv_target = 5.11
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+   8090.3 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 10 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+
+RFACT PROBE DONE

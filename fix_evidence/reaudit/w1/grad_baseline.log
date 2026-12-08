@@ -1,0 +1,8 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+include_backward=false sub_length=3 loss=175.1274   gradient ERROR: Mutating arrays is not supported -- called push!(Vector{Any}, ...)
+This error occurs when 
+include_backward=false sub_length=5 loss=203.1938   gradient ERROR: Mutating arrays is not supported -- called push!(Vector{Any}, ...)
+This error occurs when 
+include_backward=true sub_length=3 loss=176.9447   |g.flow| = 0.0   |g.log_Z| = 6.829644   |g.forward| = 48.810462
+include_backward=true sub_length=5 loss=205.1339   |g.flow| = 0.0   |g.log_Z| = 7.903848   |g.forward| = 52.634775
+DONE

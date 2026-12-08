@@ -1,0 +1,50 @@
+################ 8d69484e  fix: keep state features off the Zygote tape; repoint the direct-flow demo
+     .../core_features/direct_flow/direct_flow_demo.jl  | 71 +++++++++++++++-------
+     src/core/policies.jl                               | 29 ++++++---
+     2 files changed, 68 insertions(+), 32 deletions(-)
+---- message ----
+fix: keep state features off the Zygote tape; repoint the direct-flow demo
+
+LIBRARY BUG. state_to_features was called on the differentiation tape at six
+sites in policies.jl. Features are a deterministic function of the state with no
+dependence on the parameters, so they are constant inputs and belong off the tape
+-- which is what compute_single_trajectory_loss already did, with the comment
+"features are constant inputs, not trainable". These six sites did not.
+
+The consequence: any domain whose state_to_features builds its vector by mutation
+died with
+
+    Mutating arrays is not supported -- called setindex!(Vector{Float32}, ...)
+
+and mutation is the idiomatic way to write it:
+
+    features = zeros(Float32, n)
+    features[i] = ...
+
+This was latent because the old flow objectives never differentiated through these
+paths -- DB wrapped flow() in Zygote.@ignore. Attaching the DB flow gradient
+started differentiating through flow_estimate, which exposed it. So this is
+fallout from that fix, on any user-defined domain, and it would have hit anyone
+following the documented interface.
+
+Found by examples/core_features/direct_flow/direct_flow_demo.jl, whose TreeState
+does exactly that. Note the loss itself was finite (DB = 1.769); only the gradient
+threw, so train_step! caught it and returned (Inf, 0.0), every recorded loss was
+non-finite, and the symptom surfaced far away as an empty loss vector.
+
+Fixed at all six sites: forward_probability, sample_action, forward_action_probabilities,
+flow_estimate, and both feature calls in compute_backward_probability.
+Oracle suite 44/44 after the change.
+
+DEMO. direct_flow_demo.jl trained DIRECT_FLOW_OBJECTIVE, which is disabled because
+its loss was constant in the parameters. The script was itself the evidence: it
+died on `df_losses[end]` with BoundsError on an empty vector, and it fails
+identically at commit 31fae84a, so it never worked.
+
+Repointed at DETAILED_BALANCE, which is what the demo actually set out to show --
+a learned flow network instead of recursive flow computation -- and which is
+verified to receive a real flow gradient. Also replaced `filter(!isnan, ...)`
+followed by `[end]` with a `final_loss` helper that keeps only FINITE losses and
+raises a named error if there are none, so "training did not work" is reported as
+that instead of as a BoundsError. Now exits 0 with TB 15.747 and DB -0.0064.
+

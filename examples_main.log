@@ -1,0 +1,1526 @@
+START Sat Dec  5 23:42:15 EST 2026
+=== grid_world (flagship) ===
+GKS: Character height is invalid in routine SET_TEXT_HEIGHT
+GKS: Character height is invalid in routine SET_TEXT_HEIGHT
+GKS: glyph missing from current font: 128201
+GKS: glyph missing from current font: 128202
+GKS: glyph missing from current font: 128200
+GKS: glyph missing from current font: 128640
+GKS: glyph missing from current font: 127937
+GKS: glyph missing from current font: 11088
+GKS: glyph missing from current font: 128201
+GKS: glyph missing from current font: 128201
+GKS: glyph missing from current font: 128202
+GKS: glyph missing from current font: 128202
+GKS: glyph missing from current font: 128200
+GKS: glyph missing from current font: 128200
+GKS: glyph missing from current font: 128640
+GKS: glyph missing from current font: 128640
+GKS: glyph missing from current font: 127937
+GKS: glyph missing from current font: 127937
+GKS: glyph missing from current font: 11088
+GKS: glyph missing from current font: 11088
+┌ Warning: Model carries a learnable log_Z, so Z WILL be updated regardless of config.partition_function_method = SIMPLE_ESTIMATION. The model decides; the config field is not read when stepping log_Z.
+│   fix = "set partition_function_method = LEARNABLE_ESTIMATION on the TrainingConfig too, so the config describes what actually happens"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/src/training/configuration.jl:666
+📊 Plots.jl loaded - high-quality visualizations enabled
+💾 DataFrames/CSV loaded - data export enabled
+🎯 Grid World GFlowNet Example - Core Package Demo
+============================================================
+🕐 Started at: 23:42:19
+
+1️⃣ Creating Grid World with Core Package Functions
+==================================================
+   📦 Using create_grid_world_gflownet() from GFlowNet.jl...
+   ✅ Grid world model created successfully!
+   📊 Model details:
+      - Grid size: 5×5
+      - Reachable states: 49
+      - Parameters: 4742
+      - Actions: 5
+   📈 State Space Analysis:
+      - Total states: 49
+      - Terminal states: 24
+      - Complete exploration: true
+
+2️⃣ Training the GFlowNet Model
+==================================================
+   ⚙️  Training configuration:
+      - Objective: TRAJECTORY_BALANCE
+      - Iterations: 50
+      - Batch size: 16
+      - Learning rate: 0.01
+   🚀 Starting training...
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 50
+     - Batch size: 16
+     - Learning rate: 0.01
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 10:
+     - Loss: 2.2632
+     - Avg Loss (5): 3.7756
+     - Gradient norm: 11.3625
+     - Time: 0.28s
+     - Trajectories: 16
+   Iteration 20:
+     - Loss: 4.7463
+     - Avg Loss (5): 5.3756
+     - Gradient norm: 24.7412
+     - Time: 2.448s
+     - Trajectories: 16
+   Iteration 30:
+     - Loss: 2.3766
+     - Avg Loss (5): 2.1009
+     - Gradient norm: 15.6305
+     - Time: 1.017s
+     - Trajectories: 16
+   Iteration 40:
+     - Loss: 0.3209
+     - Avg Loss (5): 2.5587
+     - Gradient norm: 3.7352
+     - Time: 1.601s
+     - Trajectories: 16
+   Iteration 50:
+     - Loss: 10.1377
+     - Avg Loss (5): 4.6132
+     - Gradient norm: 108.5663
+     - Time: 3.604s
+     - Trajectories: 16
+   ✅ Training completed:
+     - Final loss: 10.1377
+     - Total time: 94.1s
+     - Successful iterations: 50/50
+   ✓ [grid world main model] all 50 iterations produced a finite loss
+   ✅ Training completed!
+      - Successful iterations: 50/50
+      - Final loss: 10.1377
+      - Total time: 94.1s
+      - Avg gradient norm: 28.5977
+
+3️⃣ Evaluating Model Performance
+==================================================
+   🎯 Sampling 100 trajectories with acyclic control...
+   🔧 Using acyclic_rate = 0.8 (80% cycle prevention)
+Grid World Results Analysis:
+  Valid trajectories: 100/100
+  Mean reward: 10.27
+  Max reward: 50.0
+  Unique end positions: 24
+  Top positions:
+    (1, 2): 11 trajectories (11.0%) [reward: 1.0]
+    (5, 1): 11 trajectories (11.0%) [reward: 40.0]
+    (2, 1): 9 trajectories (9.0%) [reward: 1.0]
+    (1, 3): 7 trajectories (7.0%) [reward: 1.0]
+    (3, 1): 6 trajectories (6.0%) [reward: 1.0]
+   ✓ [grid world sampler] mean reward 4.16 (untrained) → 10.27 (trained) = 2.469x >= 1.15x
+
+4️⃣ Comparing Different Grid World Configurations
+==================================================
+
+   🔧 Testing: Small & Fast
+      📝 Quick exploration on small grid
+      ✅ Success: 17 states, mean reward: 3.75
+
+   🔧 Testing: Large & Detailed
+      📝 Comprehensive exploration with more capacity
+      ✅ Success: 31 states, mean reward: 2.55
+
+   🔧 Testing: Bidirectional
+      📝 All 4 directions + terminate (with cycles)
+      ✅ Success: 17 states, mean reward: 4.45
+
+5️⃣ Performance Summary
+==================================================
+   📊 Main Model Results:
+      - Valid trajectories: 100/100
+      - Mean reward: 10.27
+      - Max reward: 50.0
+      - High reward (≥30): 21
+      - Very high reward (≥40): 20
+      - Optimal reward (≥50): 3
+
+   🔄 Configuration Comparison:
+      - Large & Detailed: 17 states, max reward 15.0
+      - Small & Fast: 17 states, max reward 15.0
+      - Bidirectional: 17 states, max reward 15.0
+
+6️⃣ Generating Results
+==================================================
+📊 Generating comprehensive results with professional visualizations...
+   📁 Results directory: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/examples/grid_world/results
+🧮 Analyzing GFlowNet performance...
+📈 Creating high-resolution visualizations...
+   ✅ Grid trajectory plot: grid_trajectories_2026-12-05_23-44-42.png
+   ⚠️  Reward plot failed: UndefVarError(:fit, 0x00000000000098f4, Main)
+   ✅ Training progress plot: training_progress_2026-12-05_23-44-42.png
+   ✅ Position heatmap: position_heatmap_2026-12-05_23-44-42.png
+💾 Exporting raw data to CSV files...
+   📊 Starting CSV data export...
+   ✅ Trajectory data: trajectories_2026-12-05_23-44-42.csv (100 trajectories)
+   ✅ Reward data: rewards_2026-12-05_23-44-42.csv (100 rewards)
+   ✅ Training data: training_2026-12-05_23-44-42.csv (50 iterations)
+   ✅ Position data: positions_2026-12-05_23-44-42.csv (24 unique positions)
+   📊 CSV export completed: 4 files generated
+   ✅ Successfully exported 4 CSV files
+📄 Generating professional HTML report...
+   ✅ HTML report: comprehensive_report_2026-12-05_23-44-42.html
+📝 Creating text summary...
+   ✅ Text summary: summary_2026-12-05_23-44-42.txt
+
+📋 Analysis Summary:
+   🎯 Performance: Good (24.0% success rate)
+   📊 Rewards: Mean 10.3, Max 50.0
+   🔍 Exploration: 24 unique positions discovered
+   🧮 GFlowNet Behavior: May need adjustment
+   📈 Optimal Rate: 3.0% (⚠️ Check)
+   🛤️  Path Analysis: 14.4 avg steps, 24 endpoints
+
+✅ Comprehensive results generated successfully:
+   📄 HTML Report: comprehensive_report_2026-12-05_23-44-42.html
+   📝 Text Summary: summary_2026-12-05_23-44-42.txt
+   📊 Visualizations: 3 high-resolution plots
+      - grid_trajectories_2026-12-05_23-44-42.png
+      - training_progress_2026-12-05_23-44-42.png
+      - position_heatmap_2026-12-05_23-44-42.png
+   💾 CSV Data: 4 data export files
+      - trajectories_2026-12-05_23-44-42.csv
+      - rewards_2026-12-05_23-44-42.csv
+      - training_2026-12-05_23-44-42.csv
+      - positions_2026-12-05_23-44-42.csv
+   📁 All files saved in: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/examples/grid_world/results
+   📄 Comprehensive report: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/examples/grid_world/results/comprehensive_report_2026-12-05_23-44-42.html
+   📝 Text summary: results/grid_world_summary_2026-12-05_23-44-51.txt
+
+7️⃣ Usage Examples
+==================================================
+   📚 Key Takeaways - Optimized GFlowNet.jl Usage:
+
+   1️⃣ Optimal Model Creation:
+      model = create_grid_world_gflownet(grid_size=5, allow_all_moves=true)
+
+   2️⃣ Strategic Rewards:
+      model = create_grid_world_gflownet(
+          reward_positions=Dict((5,5)=>50.0, (1,5)=>40.0, (5,1)=>40.0),
+          allow_all_moves=true
+      )
+
+   3️⃣ Training:
+      config = TrainingConfig(n_iterations=50, batch_size=16)
+      history = train_gflownet(model, config; verbose=true)
+
+   4️⃣ Acyclic Sampling (Optimal):
+      config = create_default_sampling_config(acyclic_rate=0.8)
+      trajectories = [sample_trajectory(model; config=config) for _ in 1:100]
+
+   5️⃣ Analysis:
+      analyze_grid_world_results(trajectories, grid_size)
+
+   ✨ All 5 actions enabled for optimal exploration!
+   ✨ Acyclic control prevents wasted cycles!
+   ✨ High-reward policies through smart navigation!
+   ✨ Best of both worlds: exploration + efficiency!
+
+
+🎯 Grid World Example Completed Successfully!
+📊 Demonstrates proper usage of GFlowNet.jl core functions
+🔧 High-level interface: create_grid_world_gflownet()
+🚀 Generic training: train_gflownet()
+📈 Built-in analysis: analyze_grid_world_results()
+✨ Production-ready GFlowNet development!
+============================================================
+EXIT grid_world=0
+=== causal_discovery ===
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/examples/causal_discovery`
+    Updating registry at `~/.julia/registries/General.toml`
+   Installed JpegTurbo_jll ───────────── v3.2.1+0
+   Installed x265_jll ────────────────── v4.2.0+0
+   Installed libfdk_aac_jll ──────────── v3.0.0+0
+   Installed Libmount_jll ────────────── v2.42.4+0
+   Installed LERC_jll ────────────────── v4.3.0+0
+   Installed HypergeometricFunctions ─── v0.3.31
+   Installed OffsetArrays ────────────── v1.18.0
+   Installed Preferences ─────────────── v1.6.1
+   Installed Accessors ───────────────── v0.1.46
+   Installed LoggingExtras ───────────── v1.3.0
+   Installed StatsFuns ───────────────── v2.3.1
+   Installed InlineStrings ───────────── v1.4.6
+   Installed NNlib ───────────────────── v0.9.62
+   Installed PlotUtils ───────────────── v1.5.1
+   Installed StaticArrays ────────────── v1.9.26
+   Installed Xorg_xkbcomp_jll ────────── v1.5.0+0
+   Installed NetworkLayout ───────────── v0.4.11
+   Installed Roots ───────────────────── v3.0.16
+   Installed ConcurrentUtilities ─────── v2.8.0
+   Installed LuxLib ──────────────────── v1.15.0
+   Installed BFloat16s ───────────────── v0.6.5
+   Installed CEnum ───────────────────── v1.0.0
+   Installed Cairo_jll ───────────────── v1.18.8+1
+   Installed GPUArrays ───────────────── v11.5.16
+   Installed DataFrames ──────────────── v1.8.3
+   Installed Fontconfig_jll ──────────── v2.18.4+0
+   Installed ZygoteRules ─────────────── v0.2.8
+   Installed OpenSSL ─────────────────── v1.12.0
+   Installed HTTP ────────────────────── v1.11.1
+   Installed libva_jll ───────────────── v2.24.1+0
+   Installed CondaPkg ────────────────── v0.2.38
+   Installed Missings ────────────────── v1.2.1
+   Installed FFMPEG ──────────────────── v0.4.6
+   Installed IrrationalConstants ─────── v0.2.7
+   Installed Statistics ──────────────── v1.11.5
+   Installed LLVM ────────────────────── v10.8.3
+   Installed IRTools ─────────────────── v0.4.25
+   Installed Showoff ─────────────────── v1.1.1
+   Installed Functors ────────────────── v0.5.5
+   Installed ComponentArrays ─────────── v0.15.51
+   Installed CpuId ───────────────────── v0.3.3
+   Installed Bzip2_jll ───────────────── v1.0.10
+   Installed SentinelArrays ──────────── v1.4.11
+   Installed SpecialFunctions ────────── v2.9.2
+   Installed JSON ────────────────────── v1.13.4
+   Installed HarfBuzz_jll ────────────── v100.15002.0+0
+   Installed XZ_jll ──────────────────── v5.8.5+0
+   Installed LuxCore ─────────────────── v1.5.0
+   Installed StaticArraysCore ────────── v1.4.5
+   Installed FriBidi_jll ─────────────── v1.0.19+0
+   Installed NaNMath ─────────────────── v1.1.5
+   Installed x264_jll ────────────────── v10165.0.0+0
+   Installed FreeType2_jll ───────────── v2.15.0+0
+   Installed DBInterface ─────────────── v2.8.0
+   Installed MbedTLS ─────────────────── v1.2.0
+   Installed ChainRules ──────────────── v1.74.15
+   Installed PythonCall ──────────────── v0.9.37
+   Installed Colors ──────────────────── v0.13.3
+   Installed CommonWorldInvalidations ── v1.2.2
+   Installed DispatchDoctor ──────────── v0.4.29
+   Installed libpng_jll ──────────────── v1.6.59+1
+   Installed StructTypes ─────────────── v1.11.1
+   Installed StatsBase ───────────────── v0.34.14
+   Installed libaom_jll ──────────────── v3.15.3+0
+   Installed DiffRules ───────────────── v1.17.0
+   Installed GraphRecipes ────────────── v0.5.16
+   Installed ExceptionUnwrapping ─────── v0.1.12
+   Installed JSON3 ───────────────────── v1.14.4
+   Installed Plots ───────────────────── v1.41.10
+   Installed Zstd_jll ────────────────── v1.6.0+1
+   Installed Expat_jll ───────────────── v2.11.0+0
+   Installed WeightInitializers ──────── v1.3.8
+   Installed Setfield ────────────────── v1.2.0
+   Installed Parsers ─────────────────── v2.8.11
+   Installed ConstructionBase ────────── v1.6.1
+   Installed PrettyTables ────────────── v3.5.1
+   Installed Xorg_libXrender_jll ─────── v0.9.13+0
+   Installed EnzymeCore ──────────────── v0.8.28
+   Installed LLVMExtra_jll ───────────── v0.0.61+0
+   Installed ReactantCore ────────────── v0.1.28
+   Installed ChainRulesCore ──────────── v1.26.10
+   Installed libinput_jll ────────────── v1.30.4+0
+   Installed Ghostscript_jll ─────────── v10.8.0+0
+   Installed ArrayInterface ──────────── v7.31.0
+   Installed MacroTools ──────────────── v0.5.17
+   Installed KernelAbstractions ──────── v0.9.48
+   Installed Xorg_libXi_jll ──────────── v1.8.5+0
+   Installed Oxygen ──────────────────── v1.10.2
+   Installed UnsafeAtomics ───────────── v0.4.0
+   Installed Interpolations ──────────── v0.16.3
+   Installed SparseInverseSubset ─────── v0.1.3
+   Installed Libuuid_jll ─────────────── v2.42.4+0
+   Installed GPUArraysCore ───────────── v0.2.1
+   Installed pixi_jll ────────────────── v0.84.2+0
+   Installed InverseFunctions ────────── v0.1.18
+   Installed Atomix ──────────────────── v1.7.0
+   Installed Adapt ───────────────────── v4.8.1
+   Installed Lux ─────────────────────── v1.22.1
+   Installed FFMPEG_jll ──────────────── v9.1.0+0
+   Installed Xorg_xkeyboard_config_jll ─ v2.48.0+0
+   Installed GeometryBasics ──────────── v0.5.13
+   Installed Latexify ────────────────── v0.16.18
+   Installed SQLite ──────────────────── v1.11.0
+   Installed dlfcn_win32_jll ─────────── v1.4.3
+   Installed SQLite_jll ──────────────── v3.54.1+0
+   Installed BitFlags ────────────────── v0.1.12
+   Installed LLVMOpenMP_jll ──────────── v23.1.1+0
+   Installed URIs ────────────────────── v1.7.3
+   Installed PrecompileTools ─────────── v1.4.0
+   Installed Libiconv_jll ────────────── v1.18.1
+   Installed LazyJLLWrappers ─────────── v1.2.7
+   Installed Glib_jll ────────────────── v2.90.2+0
+   Installed StructArrays ────────────── v0.7.4
+   Installed ForwardDiff ─────────────── v1.0.0
+   Installed FillArrays ──────────────── v1.19.0
+   Installed Xorg_libX11_jll ─────────── v1.8.14+1
+   Installed ExpressionExplorer ──────── v1.1.6
+   Installed RecipesBase ─────────────── v1.4.0
+   Installed StringManipulation ──────── v0.6.1
+   Installed StructUtils ─────────────── v2.12.1
+   Installed Distributions ───────────── v0.25.136
+  Installing 24 artifacts
+   Installed artifact Bzip2                 298.8 KiB
+   Installed artifact LERC                  225.3 KiB
+   Installed artifact Cairo                 657.4 KiB
+   Installed artifact x265                  1.3 MiB
+   Installed artifact libfdk_aac            1.7 MiB
+   Installed artifact FreeType2             600.4 KiB
+   Installed artifact Expat                 155.4 KiB
+   Installed artifact Libiconv              1.6 MiB
+   Installed artifact JpegTurbo             1.8 MiB
+   Installed artifact Xorg_xkeyboard_config 1.1 MiB
+   Installed artifact FriBidi               67.3 KiB
+   Installed artifact LLVMExtra             138.5 KiB
+   Installed artifact libpng                318.0 KiB
+   Installed artifact LLVMOpenMP            331.8 KiB
+   Installed artifact XZ                    757.1 KiB
+   Installed artifact Fontconfig            236.4 KiB
+   Installed artifact Zstd                  488.5 KiB
+   Installed artifact x264                  1.6 MiB
+   Installed artifact HarfBuzz              2.0 MiB
+   Installed artifact libaom                6.1 MiB
+   Installed artifact SQLite                2.0 MiB
+   Installed artifact FFMPEG                12.4 MiB
+   Installed artifact Glib                  7.6 MiB
+   Installed artifact Ghostscript           35.9 MiB
+    Updating `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/examples/causal_discovery/Project.toml`
+  [31c24e10] + Distributions v0.25.136
+  [2d7ca041] + GFlowNet v1.0.0 `../..`
+⌃ [b2108857] + Lux v1.22.1
+  [872c559c] + NNlib v0.9.62
+⌃ [3bd65402] + Optimisers v0.4.7
+  [91a5bcdd] + Plots v1.41.10
+  [10745b16] + Statistics v1.11.5
+  [2913bbd2] + StatsBase v0.34.14
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.12.0
+  [9a3f8284] ~ Random ⇒ v1.11.0
+    Updating `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/examples/causal_discovery/Manifest.toml`
+  [47edcb42] + ADTypes v1.24.0
+  [621f4979] + AbstractFFTs v1.5.0
+  [1520ce14] + AbstractTrees v0.4.5
+  [7d9f7c33] + Accessors v0.1.46
+  [79e6a3ab] + Adapt v4.8.1
+  [66dad0bd] + AliasTables v1.1.3
+  [dce04be8] + ArgCheck v2.5.0
+  [ec485272] + ArnoldiMethod v0.4.0
+  [4fba245c] + ArrayInterface v7.31.0
+  [a9b6321e] + Atomix v1.7.0
+  [13072b0f] + AxisAlgorithms v1.1.0
+  [ab4f0b2a] + BFloat16s v0.6.5
+  [d1d4a3ce] + BitFlags v0.1.12
+  [fa961155] + CEnum v1.0.0
+  [2a0fbf3d] + CPUSummary v0.2.7
+⌃ [336ed68f] + CSV v0.10.17
+  [082447d4] + ChainRules v1.74.15
+  [d360d2e6] + ChainRulesCore v1.26.10
+  [944b1d66] + CodecZlib v0.7.9
+⌃ [35d6a980] + ColorSchemes v3.31.0
+⌅ [3da002f7] + ColorTypes v0.11.5
+⌃ [c3611d14] + ColorVectorSpace v0.10.0
+⌃ [5ae59095] + Colors v0.13.3
+  [861a8166] + Combinatorics v1.1.0
+  [38540f10] + CommonSolve v0.2.14
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [f70d9fcc] + CommonWorldInvalidations v1.2.2
+  [34da2185] + Compat v4.18.1
+  [b0b7db55] + ComponentArrays v0.15.51
+  [a33af91c] + CompositionsBase v0.1.2
+  [2569d6c7] + ConcreteStructs v0.2.8
+  [f0e56b4a] + ConcurrentUtilities v2.8.0
+  [992eb4ea] + CondaPkg v0.2.38
+  [187b0558] + ConstructionBase v1.6.1
+  [d38c429a] + Contour v0.6.3
+  [adafc99b] + CpuId v0.3.3
+  [a8cc5b0e] + Crayons v4.2.0
+  [a10d1c49] + DBInterface v2.8.0
+  [9a962f9c] + DataAPI v1.16.0
+  [a93c6f00] + DataFrames v1.8.3
+⌃ [864edb3b] + DataStructures v0.18.22
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [8bb1440f] + DelimitedFiles v1.9.1
+  [163ba53b] + DiffResults v1.1.0
+⌃ [b552c78f] + DiffRules v1.17.0
+  [8d63f2c5] + DispatchDoctor v0.4.29
+  [31c24e10] + Distributions v0.25.136
+⌅ [ffbed154] + DocStringExtensions v0.9.5
+  [f151be2c] + EnzymeCore v0.8.28
+  [460bff9d] + ExceptionUnwrapping v0.1.12
+  [21656369] + ExpressionExplorer v1.1.6
+  [c87230d0] + FFMPEG v0.4.6
+  [9aa1b823] + FastClosures v0.3.2
+  [48062228] + FilePathsBase v0.9.24
+  [1a297f60] + FillArrays v1.19.0
+⌅ [53c48c17] + FixedPointNumbers v0.8.6
+  [1fa38f19] + Format v1.3.7
+⌅ [f6369f11] + ForwardDiff v1.0.0
+  [d9f16b24] + Functors v0.5.5
+  [2d7ca041] + GFlowNet v1.0.0 `../..`
+⌅ [0c68f7d7] + GPUArrays v11.5.16
+⌅ [46192b85] + GPUArraysCore v0.2.1
+  [28b8d3ca] + GR v0.73.27
+⌃ [a0844989] + Gamma v1.1.0
+  [5c1252a2] + GeometryBasics v0.5.13
+  [4d00f742] + GeometryTypes v0.8.5
+  [bd48cda9] + GraphRecipes v0.5.16
+⌃ [86223c79] + Graphs v1.13.1
+⌅ [cd3eb016] + HTTP v1.11.1
+  [076d061b] + HashArrayMappedTries v0.2.0
+  [34004b35] + HypergeometricFunctions v0.3.31
+  [7869d1d1] + IRTools v0.4.25
+  [615f187c] + IfElse v0.1.1
+  [d25df0c9] + Inflate v0.1.5
+⌅ [842dd82b] + InlineStrings v1.4.6
+  [a98d9a8b] + Interpolations v0.16.3
+  [3587e190] + InverseFunctions v0.1.18
+  [41ab1584] + InvertedIndices v1.3.1
+  [92d709cd] + IrrationalConstants v0.2.7
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [1019f520] + JLFzf v0.1.11
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.13.4
+  [0f8b85d8] + JSON3 v1.14.4
+⌅ [63c18a36] + KernelAbstractions v0.9.48
+  [929cbde3] + LLVM v10.8.3
+  [8ac3fa9e] + LRUCache v1.6.2
+  [b964fa9f] + LaTeXStrings v1.4.1
+  [23fbe1c1] + Latexify v0.16.18
+  [21706172] + LazyJLLWrappers v1.2.7
+⌅ [2ab3a3ac] + LogExpFunctions v0.3.29
+  [e6f89c97] + LoggingExtras v1.3.0
+⌃ [b2108857] + Lux v1.22.1
+⌃ [bb33d45b] + LuxCore v1.5.0
+⌃ [82251201] + LuxLib v1.15.0
+  [6c6e2e6c] + MIMEs v1.1.0
+⌃ [7e8f7934] + MLDataDevices v1.13.0
+  [1914dd2f] + MacroTools v0.5.17
+  [739be429] + MbedTLS v1.2.0
+  [442fdcdd] + Measures v0.3.3
+  [0b3b1443] + MicroMamba v0.1.15
+  [e1d29d7a] + Missings v1.2.1
+  [872c559c] + NNlib v0.9.62
+  [77ba4419] + NaNMath v1.1.5
+  [46757867] + NetworkLayout v0.4.11
+  [6fe1bfb0] + OffsetArrays v1.18.0
+  [4d8831e6] + OpenSSL v1.12.0
+⌃ [3bd65402] + Optimisers v0.4.7
+⌅ [bac558e1] + OrderedCollections v1.8.2
+⌃ [df9a0d86] + Oxygen v1.10.2
+  [90014a1f] + PDMats v0.11.41
+⌅ [69de0a69] + Parsers v2.8.11
+  [ccf2f8ad] + PlotThemes v3.3.0
+  [995b91a9] + PlotUtils v1.5.1
+  [91a5bcdd] + Plots v1.41.10
+  [2dfb63ee] + PooledArrays v1.4.3
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [08abe8d2] + PrettyTables v3.5.1
+  [43287f4e] + PtrArrays v1.4.0
+  [6099a3de] + PythonCall v0.9.37
+  [1fd47b50] + QuadGK v2.11.3
+  [c84ed2f1] + Ratios v0.4.5
+  [a3311ec8] + ReactantCore v0.1.28
+  [c1ae055f] + RealDot v0.1.0
+  [3cdcf5f2] + RecipesBase v1.4.0
+  [01d81517] + RecipesPipeline v0.6.12
+  [189a3867] + Reexport v1.2.2
+  [05181044] + RelocatableFolders v1.0.1
+  [ae029012] + Requires v1.3.1
+  [79098fc4] + Rmath v0.9.0
+  [f2b01f46] + Roots v3.0.16
+  [0aa819cd] + SQLite v1.11.0
+  [431bcebd] + SciMLPublic v1.3.0
+  [7e506255] + ScopedValues v1.6.2
+  [6c6a2e73] + Scratch v1.3.0
+  [91c51154] + SentinelArrays v1.4.11
+  [efcf1570] + Setfield v1.2.0
+  [992d4aef] + Showoff v1.1.1
+  [777ac1f9] + SimpleBufferStream v1.2.0
+  [699a6c99] + SimpleTraits v0.9.6
+  [a2af1166] + SortingAlgorithms v1.2.3
+  [dc90abb0] + SparseInverseSubset v0.1.3
+  [276daf66] + SpecialFunctions v2.9.2
+  [aedffcd0] + Static v1.4.6
+  [0d7ed370] + StaticArrayInterface v1.10.0
+  [90137ffa] + StaticArrays v1.9.26
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [10745b16] + Statistics v1.11.5
+  [82ae8749] + StatsAPI v1.8.0
+  [2913bbd2] + StatsBase v0.34.14
+  [4c63d2b9] + StatsFuns v2.3.1
+  [892a3eda] + StringManipulation v0.6.1
+  [09ab397b] + StructArrays v0.7.4
+  [856f2bd8] + StructTypes v1.11.1
+  [ec057cc2] + StructUtils v2.12.1
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.14.0
+  [62fd8b95] + TensorCore v0.1.1
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [5c2747f8] + URIs v1.7.3
+  [1cfade01] + UnicodeFun v0.4.1
+  [013be700] + UnsafeAtomics v0.4.0
+  [e17b2a0c] + UnsafePointers v1.0.0
+  [41fe7b60] + Unzip v0.2.0
+⌅ [ea10d353] + WeakRefStrings v1.4.3
+  [d49dbf32] + WeightInitializers v1.3.8
+  [efce3f68] + WoodburyMatrices v1.1.0
+  [76eceee3] + WorkerUtilities v1.6.1
+⌃ [e88e6eb3] + Zygote v0.6.77
+  [700de1a5] + ZygoteRules v0.2.8
+  [6e34b625] + Bzip2_jll v1.0.10
+  [83423d85] + Cairo_jll v1.18.8+1
+  [ee1fde0b] + Dbus_jll v1.16.2+0
+⌅ [5ae413db] + EarCut_jll v2.2.4+0
+  [2702e6a9] + EpollShim_jll v0.0.20230411+1
+  [2e619515] + Expat_jll v2.11.0+0
+  [b22a6f82] + FFMPEG_jll v9.1.0+0
+  [a3f928ae] + Fontconfig_jll v2.18.4+0
+  [d7e528f0] + FreeType2_jll v2.15.0+0
+  [559328eb] + FriBidi_jll v1.0.19+0
+  [0656b61e] + GLFW_jll v3.5.1+0
+  [d2c73de3] + GR_jll v0.73.27+0
+⌅ [b0724c58] + GettextRuntime_jll v0.22.4+0
+  [61579ee1] + Ghostscript_jll v10.8.0+0
+  [7746bdde] + Glib_jll v2.90.2+0
+  [3b182d85] + Graphite2_jll v1.3.16+0
+  [2e76f6c2] + HarfBuzz_jll v100.15002.0+0
+  [aacddb02] + JpegTurbo_jll v3.2.1+0
+  [c1c5ebd0] + LAME_jll v3.100.3+0
+  [88015f11] + LERC_jll v4.3.0+0
+  [dad2f222] + LLVMExtra_jll v0.0.61+0
+  [1d63c593] + LLVMOpenMP_jll v23.1.1+0
+⌅ [e9f186c6] + Libffi_jll v3.4.7+0
+  [7e76a0d4] + Libglvnd_jll v1.7.1+1
+  [94ce4f54] + Libiconv_jll v1.18.1
+  [4b2f31a3] + Libmount_jll v2.42.4+0
+  [89763e89] + Libtiff_jll v4.7.3+0
+  [38a345b3] + Libuuid_jll v2.42.4+0
+  [c8ffd9c3] + MbedTLS_jll v2.28.1010+0
+  [e7412a2a] + Ogg_jll v1.3.6+0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [91d4177d] + Opus_jll v1.6.1+0
+  [36c8627f] + Pango_jll v1.58.2+0
+  [30392449] + Pixman_jll v0.46.4+0
+  [c0090381] + Qt6Base_jll v6.10.2+2
+  [629bc702] + Qt6Declarative_jll v6.10.2+2
+  [ce943373] + Qt6ShaderTools_jll v6.10.2+1
+  [6de9746b] + Qt6Svg_jll v6.10.2+0
+  [e99dba38] + Qt6Wayland_jll v6.10.2+1
+  [f50d1b31] + Rmath_jll v0.5.2+0
+  [76ed43ae] + SQLite_jll v3.54.1+0
+  [a44049a8] + Vulkan_Loader_jll v1.3.243+0
+  [a2964d1f] + Wayland_jll v1.24.0+0
+  [ffd25f8a] + XZ_jll v5.8.5+0
+  [f67eecfb] + Xorg_libICE_jll v1.1.2+0
+  [c834827a] + Xorg_libSM_jll v1.2.6+0
+  [4f6342f7] + Xorg_libX11_jll v1.8.14+1
+  [0c0b7dd1] + Xorg_libXau_jll v1.0.13+0
+  [935fb764] + Xorg_libXcursor_jll v1.2.4+0
+  [a3789734] + Xorg_libXdmcp_jll v1.1.6+0
+  [1082639a] + Xorg_libXext_jll v1.3.8+0
+  [d091e8ba] + Xorg_libXfixes_jll v6.0.2+0
+  [a51aa0fd] + Xorg_libXi_jll v1.8.5+0
+  [d1454406] + Xorg_libXinerama_jll v1.1.7+0
+  [ec84b674] + Xorg_libXrandr_jll v1.5.6+0
+  [ea2f1a96] + Xorg_libXrender_jll v0.9.13+0
+  [a65dc6b1] + Xorg_libpciaccess_jll v0.19.0+0
+  [c7cfdc94] + Xorg_libxcb_jll v1.17.1+0
+  [cc61e674] + Xorg_libxkbfile_jll v1.2.0+0
+  [e920d4aa] + Xorg_xcb_util_cursor_jll v0.1.6+0
+  [12413925] + Xorg_xcb_util_image_jll v0.4.1+0
+  [2def613f] + Xorg_xcb_util_jll v0.4.1+0
+  [975044d2] + Xorg_xcb_util_keysyms_jll v0.4.1+0
+  [0d47668e] + Xorg_xcb_util_renderutil_jll v0.3.10+0
+  [c22f9ab0] + Xorg_xcb_util_wm_jll v0.4.2+0
+  [35661453] + Xorg_xkbcomp_jll v1.5.0+0
+  [33bec58e] + Xorg_xkeyboard_config_jll v2.48.0+0
+  [c5fb5394] + Xorg_xtrans_jll v1.6.0+0
+  [3161d3a3] + Zstd_jll v1.6.0+1
+  [c4b69c83] + dlfcn_win32_jll v1.4.3
+  [35ca27e7] + eudev_jll v3.2.14+0
+⌅ [214eeab7] + fzf_jll v0.61.1+0
+  [a4ae2306] + libaom_jll v3.15.3+0
+  [0ac62f75] + libass_jll v0.17.5+0
+  [1183f4f0] + libdecor_jll v0.2.2+0
+  [8e53e030] + libdrm_jll v2.4.134+0
+  [2db6ffa8] + libevdev_jll v1.13.4+0
+  [f638f0a6] + libfdk_aac_jll v3.0.0+0
+  [36db933b] + libinput_jll v1.30.4+0
+  [b53b4c65] + libpng_jll v1.6.59+1
+  [9a156e7d] + libva_jll v2.24.1+0
+  [f27f6e37] + libvorbis_jll v1.3.8+0
+  [f8abcde7] + micromamba_jll v2.3.1+0
+  [009596ad] + mtdev_jll v1.1.7+0
+  [4d7b5844] + pixi_jll v0.84.2+0
+  [1270edf5] + x264_jll v10165.0.0+0
+  [dfaa095f] + x265_jll v4.2.0+0
+  [d8fb68d0] + xkbcommon_jll v1.13.0+0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [4af54fe1] + LazyArtifacts v1.11.0
+  [b27032c2] + LibCURL v0.6.4
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.12.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [a63ad114] + Mmap v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.12.1
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] ~ Random ⇒ v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [1a1011a3] + SharedArrays v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.12.0
+  [f489334b] + StyledStrings v1.11.0
+  [4607b0f0] + SuiteSparse
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.3.0+1
+  [deac9b47] + LibCURL_jll v8.15.0+0
+  [e37daf67] + LibGit2_jll v1.9.0+0
+  [29816b5a] + LibSSH2_jll v1.11.3+1
+  [14a3606d] + MozillaCACerts_jll v2025.11.4
+  [4536629a] + OpenBLAS_jll v0.3.29+0
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [458c3c95] + OpenSSL_jll v3.5.4+0
+  [efcefdf7] + PCRE2_jll v10.44.0+1
+  [bea87d4a] + SuiteSparse_jll v7.8.3+2
+  [83775a58] + Zlib_jll v1.3.1+2
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+  [8e850ede] + nghttp2_jll v1.64.0+1
+  [3f19e933] + p7zip_jll v17.7.0+0
+        Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`
+Precompiling packages...
+    494.2 ms  ✓ LaTeXStrings
+    492.8 ms  ✓ StatsAPI
+    547.5 ms  ✓ CEnum
+    550.5 ms  ✓ Measures
+    559.8 ms  ✓ InverseFunctions
+    703.4 ms  ✓ Statistics
+    793.1 ms  ✓ Gamma
+    384.9 ms  ✓ CompositionsBase
+    968.9 ms  ✓ ExpressionExplorer
+    389.3 ms  ✓ PtrArrays
+   1156.7 ms  ✓ OffsetArrays
+    709.3 ms  ✓ URIs
+    539.7 ms  ✓ DBInterface
+   1405.2 ms  ✓ Combinatorics
+    952.7 ms  ✓ InlineStrings
+    671.2 ms  ✓ CodecZlib
+   1671.8 ms  ✓ FillArrays
+    569.0 ms  ✓ LRUCache
+    444.7 ms  ✓ BitFlags
+    561.8 ms  ✓ Adapt
+    763.1 ms  ✓ EnzymeCore
+   1937.0 ms  ✓ OrderedCollections
+    407.2 ms  ✓ StaticArraysCore
+    328.3 ms  ✓ ScopedValues
+    735.4 ms  ✓ ConcurrentUtilities
+   1522.8 ms  ✓ NaNMath
+    506.2 ms  ✓ SparseInverseSubset
+    593.2 ms  ✓ WoodburyMatrices
+   1534.2 ms  ✓ ConstructionBase
+    951.0 ms  ✓ PDMats
+   2403.4 ms  ✓ IrrationalConstants
+    342.3 ms  ✓ Showoff
+    521.1 ms  ✓ LoggingExtras
+   1398.2 ms  ✓ Missings
+   2640.5 ms  ✓ ChainRulesCore
+    397.9 ms  ✓ InverseFunctions → InverseFunctionsDatesExt
+    657.0 ms  ✓ Preferences
+   1232.4 ms  ✓ SentinelArrays
+   3430.4 ms  ✓ MacroTools
+    603.2 ms  ✓ ExceptionUnwrapping
+   2223.0 ms  ✓ Crayons
+    648.7 ms  ✓ InverseFunctions → InverseFunctionsTestExt
+   1723.2 ms  ✓ BFloat16s
+    325.6 ms  ✓ CompositionsBase → CompositionsBaseInverseFunctionsExt
+    612.0 ms  ✓ Statistics → SparseArraysExt
+    483.4 ms  ✓ FillArrays → FillArraysStatisticsExt
+    411.2 ms  ✓ LRUCache → SerializationExt
+    573.7 ms  ✓ JLLWrappers
+    528.5 ms  ✓ Adapt → AdaptSparseArraysExt
+    708.7 ms  ✓ FillArrays → FillArraysSparseArraysExt
+   1418.7 ms  ✓ Compat
+   1871.1 ms  ✓ StructTypes
+    470.0 ms  ✓ GPUArraysCore
+    361.9 ms  ✓ OffsetArrays → OffsetArraysAdaptExt
+    334.8 ms  ✓ EnzymeCore → AdaptExt
+    405.7 ms  ✓ DiffResults
+    336.0 ms  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+    411.6 ms  ✓ AbstractFFTs → AbstractFFTsChainRulesCoreExt
+   1335.3 ms  ✓ HypergeometricFunctions
+    585.4 ms  ✓ AxisAlgorithms
+    524.0 ms  ✓ LogExpFunctions
+   2391.0 ms  ✓ StructUtils
+    627.7 ms  ✓ FillArrays → FillArraysPDMatsExt
+    474.1 ms  ✓ EnzymeCore → EnzymeCoreChainRulesCoreExt
+    415.9 ms  ✓ PrecompileTools
+   1411.8 ms  ✓ ArrayInterface
+    436.0 ms  ✓ LazyJLLWrappers
+    452.6 ms  ✓ AliasTables
+    476.8 ms  ✓ CommonSubexpressions
+   1755.6 ms  ✓ OpenSSL
+    505.4 ms  ✓ ReactantCore
+    766.5 ms  ✓ SimpleTraits
+    590.6 ms  ✓ Libmount_jll
+    649.1 ms  ✓ EpollShim_jll
+    889.0 ms  ✓ ZygoteRules
+   2860.4 ms  ✓ FixedPointNumbers
+    775.3 ms  ✓ Graphite2_jll
+   1662.6 ms  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+    772.6 ms  ✓ LLVMOpenMP_jll
+    583.6 ms  ✓ Xorg_libpciaccess_jll
+    490.1 ms  ✓ Xorg_libICE_jll
+    692.7 ms  ✓ Rmath_jll
+    537.4 ms  ✓ Xorg_libXau_jll
+   2517.7 ms  ✓ Tables
+   1184.0 ms  ✓ Ghostscript_jll
+    664.8 ms  ✓ libpng_jll
+    675.9 ms  ✓ libfdk_aac_jll
+    611.7 ms  ✓ fzf_jll
+    726.5 ms  ✓ LAME_jll
+    716.0 ms  ✓ LERC_jll
+    589.4 ms  ✓ EarCut_jll
+    698.3 ms  ✓ JpegTurbo_jll
+    454.6 ms  ✓ mtdev_jll
+    505.2 ms  ✓ Xorg_libXdmcp_jll
+    752.0 ms  ✓ XZ_jll
+    729.9 ms  ✓ Ogg_jll
+    659.3 ms  ✓ x265_jll
+    715.7 ms  ✓ x264_jll
+   2554.0 ms  ✓ DispatchDoctor
+    724.9 ms  ✓ libaom_jll
+    793.6 ms  ✓ LLVMExtra_jll
+    748.6 ms  ✓ MbedTLS_jll
+    767.4 ms  ✓ Zstd_jll
+    694.1 ms  ✓ Expat_jll
+    563.4 ms  ✓ Xorg_xtrans_jll
+    661.3 ms  ✓ Opus_jll
+    554.3 ms  ✓ libevdev_jll
+    391.5 ms  ✓ Compat → CompatLinearAlgebraExt
+    524.1 ms  ✓ eudev_jll
+    455.8 ms  ✓ Libuuid_jll
+    654.0 ms  ✓ Libffi_jll
+    699.6 ms  ✓ OpenSpecFun_jll
+    338.6 ms  ✓ LogExpFunctions → LogExpFunctionsInverseFunctionsExt
+    411.2 ms  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+   1358.5 ms  ✓ micromamba_jll
+   1373.7 ms  ✓ pixi_jll
+    555.8 ms  ✓ CommonSolve
+   1183.9 ms  ✓ Setfield
+    527.8 ms  ✓ CommonWorldInvalidations
+    536.4 ms  ✓ SciMLPublic
+   1251.2 ms  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+   1060.1 ms  ✓ ADTypes
+    369.2 ms  ✓ ArrayInterface → ArrayInterfaceGPUArraysCoreExt
+   1376.7 ms  ✓ RecipesBase
+    374.3 ms  ✓ ArrayInterface → ArrayInterfaceFillArraysExt
+    607.4 ms  ✓ ArrayInterface → ArrayInterfaceSparseArraysExt
+    358.0 ms  ✓ ArrayInterface → ArrayInterfaceChainRulesCoreExt
+    382.0 ms  ✓ ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+    954.3 ms  ✓ CpuId
+   2178.6 ms  ✓ ConcreteStructs
+    350.9 ms  ✓ Ratios → RatiosFixedPointNumbersExt
+    645.8 ms  ✓ Pixman_jll
+    446.7 ms  ✓ Xorg_libSM_jll
+    482.5 ms  ✓ libdrm_jll
+   1336.4 ms  ✓ dlfcn_win32_jll
+   3181.4 ms  ✓ Accessors
+    379.5 ms  ✓ StructUtils → StructUtilsTablesExt
+    706.0 ms  ✓ Rmath
+   1810.0 ms  ✓ Bzip2_jll
+   1906.3 ms  ✓ Libiconv_jll
+    579.8 ms  ✓ JLFzf
+    546.2 ms  ✓ Xorg_libxcb_jll
+    620.8 ms  ✓ libvorbis_jll
+    547.2 ms  ✓ DispatchDoctor → DispatchDoctorEnzymeCoreExt
+   2418.1 ms  ✓ ColorTypes
+    716.0 ms  ✓ DispatchDoctor → DispatchDoctorChainRulesCoreExt
+   1645.8 ms  ✓ StructArrays
+   3962.9 ms  ✓ StringManipulation
+    791.8 ms  ✓ FriBidi_jll
+    534.2 ms  ✓ Dbus_jll
+    683.9 ms  ✓ Libtiff_jll
+    467.5 ms  ✓ libinput_jll
+    455.3 ms  ✓ Wayland_jll
+    338.9 ms  ✓ ADTypes → ADTypesChainRulesCoreExt
+   1577.8 ms  ✓ MbedTLS
+    319.6 ms  ✓ ADTypes → ADTypesEnzymeCoreExt
+    331.6 ms  ✓ ADTypes → ADTypesConstructionBaseExt
+   1205.1 ms  ✓ MicroMamba
+    405.0 ms  ✓ Accessors → LinearAlgebraExt
+    563.1 ms  ✓ SQLite_jll
+    563.6 ms  ✓ Accessors → TestExt
+    307.8 ms  ✓ StructUtils → StructUtilsDBInterfaceExt
+   2282.6 ms  ✓ DataStructures
+   3658.9 ms  ✓ Latexify
+    575.7 ms  ✓ FreeType2_jll
+    481.0 ms  ✓ Xorg_xcb_util_jll
+    419.0 ms  ✓ Xorg_libX11_jll
+   2568.7 ms  ✓ SpecialFunctions
+    742.4 ms  ✓ GettextRuntime_jll
+    351.5 ms  ✓ StructArrays → AdaptExt
+    345.4 ms  ✓ StructArrays → LinearAlgebraExt
+   2619.3 ms  ✓ LuxCore
+    482.1 ms  ✓ StructArrays → GPUArraysCoreExt
+    569.5 ms  ✓ Accessors → StructArraysExt
+    802.3 ms  ✓ StructArrays → SparseArraysExt
+   7296.3 ms  ✓ Parsers
+    608.7 ms  ✓ SortingAlgorithms
+   8881.9 ms  ✓ StaticArrays
+    840.9 ms  ✓ Latexify → SparseArraysExt
+   2758.5 ms  ✓ ColorVectorSpace
+   1222.3 ms  ✓ Fontconfig_jll
+    623.5 ms  ✓ Xorg_xcb_util_image_jll
+    607.7 ms  ✓ Xorg_xcb_util_keysyms_jll
+    579.8 ms  ✓ Xorg_xcb_util_renderutil_jll
+    562.3 ms  ✓ Xorg_libXrender_jll
+    620.5 ms  ✓ Xorg_xcb_util_wm_jll
+    561.4 ms  ✓ Xorg_libXext_jll
+    502.8 ms  ✓ Xorg_libXfixes_jll
+   2726.0 ms  ✓ QuadGK
+    543.3 ms  ✓ Xorg_libxkbfile_jll
+   5976.5 ms  ✓ Static
+    841.5 ms  ✓ DiffRules
+   6920.9 ms  ✓ Functors
+   4574.1 ms  ✓ Colors
+    487.1 ms  ✓ LuxCore → EnzymeCoreExt
+    410.5 ms  ✓ LuxCore → SetfieldExt
+   1081.0 ms  ✓ Glib_jll
+   1812.5 ms  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+   4641.0 ms  ✓ Roots
+    456.7 ms  ✓ InlineStrings → ParsersExt
+   2470.1 ms  ✓ WeightInitializers
+   2366.0 ms  ✓ StatsFuns
+    560.0 ms  ✓ StaticArrays → StaticArraysStatisticsExt
+    630.5 ms  ✓ FillArrays → FillArraysStaticArraysExt
+    496.2 ms  ✓ Adapt → AdaptStaticArraysExt
+   1605.2 ms  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+    595.1 ms  ✓ ConstructionBase → ConstructionBaseStaticArraysExt
+    766.9 ms  ✓ Accessors → StaticArraysExt
+   2514.8 ms  ✓ ArnoldiMethod
+  17683.6 ms  ✓ IRTools
+    523.6 ms  ✓ ColorVectorSpace → SpecialFunctionsExt
+    481.2 ms  ✓ Xorg_libXinerama_jll
+    660.5 ms  ✓ Xorg_xcb_util_cursor_jll
+   1368.9 ms  ✓ StructArrays → StaticArraysExt
+    505.5 ms  ✓ Xorg_libXrandr_jll
+   3714.3 ms  ✓ StatsBase
+    496.1 ms  ✓ Libglvnd_jll
+    486.7 ms  ✓ Xorg_libXcursor_jll
+   4822.0 ms  ✓ ForwardDiff
+    541.6 ms  ✓ Xorg_libXi_jll
+    420.6 ms  ✓ Xorg_xkbcomp_jll
+    468.9 ms  ✓ libva_jll
+    508.3 ms  ✓ CPUSummary
+    507.1 ms  ✓ LuxCore → ChainRulesCoreExt
+    475.7 ms  ✓ LuxCore → FunctorsExt
+    693.2 ms  ✓ MLDataDevices
+    560.6 ms  ✓ Roots → RootsChainRulesCoreExt
+    982.4 ms  ✓ Cairo_jll
+    814.6 ms  ✓ WeakRefStrings
+    597.5 ms  ✓ WeightInitializers → ChainRulesCoreExt
+   6773.3 ms  ✓ ChainRules
+    567.7 ms  ✓ StatsFuns → InverseFunctionsExt
+   2106.7 ms  ✓ Optimisers
+   1385.8 ms  ✓ StatsFuns → ChainRulesCoreExt
+   7680.6 ms  ✓ JSON3
+    820.6 ms  ✓ PDMats → StatsBaseExt
+    630.2 ms  ✓ ArrayInterface → ArrayInterfaceForwardDiffExt
+    838.6 ms  ✓ Roots → RootsForwardDiffExt
+    673.1 ms  ✓ Xorg_xkeyboard_config_jll
+   1411.4 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+    560.6 ms  ✓ MLDataDevices → MLDataDevicesChainRulesCoreExt
+    571.8 ms  ✓ MLDataDevices → MLDataDevicesFillArraysExt
+   3254.1 ms  ✓ GeometryTypes
+    623.5 ms  ✓ LuxCore → MLDataDevicesExt
+   9467.6 ms  ✓ JSON
+    851.9 ms  ✓ MLDataDevices → MLDataDevicesSparseArraysExt
+   4862.2 ms  ✓ ColorSchemes
+   3356.1 ms  ✓ Interpolations
+    591.2 ms  ✓ Optimisers → OptimisersEnzymeCoreExt
+    976.8 ms  ✓ HarfBuzz_jll
+    602.8 ms  ✓ Optimisers → OptimisersAdaptExt
+   1012.2 ms  ✓ ArrayInterface → ArrayInterfaceChainRulesExt
+    590.2 ms  ✓ xkbcommon_jll
+   1295.9 ms  ✓ MLDataDevices → MLDataDevicesChainRulesExt
+    771.5 ms  ✓ JSON → JSONSerializationExt
+   9096.5 ms  ✓ GeometryBasics
+  16151.4 ms  ✓ HTTP
+   2543.1 ms  ✓ SQLite
+    801.1 ms  ✓ libass_jll
+    841.4 ms  ✓ Pango_jll
+   1161.4 ms  ✓ Interpolations → InterpolationsForwardDiffExt
+  24144.8 ms  ✓ LLVM
+    462.6 ms  ✓ Vulkan_Loader_jll
+    425.2 ms  ✓ libdecor_jll
+    496.5 ms  ✓ LLVM → BFloat16sExt
+   6534.7 ms  ✓ Graphs
+   1200.3 ms  ✓ FFMPEG_jll
+    513.3 ms  ✓ GLFW_jll
+   1499.1 ms  ✓ NetworkLayout
+   1226.7 ms  ✓ Qt6Base_jll
+    660.1 ms  ✓ FFMPEG
+    874.0 ms  ✓ Qt6ShaderTools_jll
+    907.9 ms  ✓ Qt6Svg_jll
+   2537.4 ms  ✓ UnsafeAtomics
+   1544.8 ms  ✓ NetworkLayout → NetworkLayoutGraphsExt
+   1385.2 ms  ✓ GR_jll
+   4604.3 ms  ✓ CondaPkg
+    625.0 ms  ✓ Atomix
+  11273.7 ms  ✓ StaticArrayInterface
+    375.9 ms  ✓ StaticArrayInterface → StaticArrayInterfaceOffsetArraysExt
+    520.4 ms  ✓ StaticArrayInterface → StaticArrayInterfaceStaticArraysExt
+  20553.4 ms  ✓ PrettyTables
+   6147.7 ms  ✓ Distributions
+   4433.7 ms  ✓ Oxygen
+   1077.6 ms  ✓ ComponentArrays
+   2029.6 ms  ✓ Qt6Declarative_jll
+    621.0 ms  ✓ ComponentArrays → ComponentArraysOptimisersExt
+    650.4 ms  ✓ MLDataDevices → MLDataDevicesComponentArraysExt
+    551.3 ms  ✓ Qt6Wayland_jll
+   1152.9 ms  ✓ Distributions → DistributionsTestExt
+   6695.8 ms  ✓ PlotUtils
+   1816.4 ms  ✓ Distributions → DistributionsChainRulesCoreExt
+   2919.2 ms  ✓ KernelAbstractions
+    734.5 ms  ✓ KernelAbstractions → LinearAlgebraExt
+    852.8 ms  ✓ KernelAbstractions → EnzymeExt
+    858.5 ms  ✓ StructArrays → KernelAbstractionsExt
+    916.7 ms  ✓ KernelAbstractions → SparseArraysExt
+   1790.8 ms  ✓ PlotThemes
+   2003.1 ms  ✓ GraphRecipes
+   1699.8 ms  ✓ ComponentArrays → ComponentArraysKernelAbstractionsExt
+   2472.7 ms  ✓ RecipesPipeline
+  11521.9 ms  ✓ CSV
+   3854.4 ms  ✓ GR
+   3273.4 ms  ✓ GPUArrays
+   1035.3 ms  ✓ MLDataDevices → MLDataDevicesGPUArraysExt
+   1036.7 ms  ✓ WeightInitializers → GPUArraysExt
+   1267.9 ms  ✓ ComponentArrays → ComponentArraysGPUArraysExt
+  10946.6 ms  ✓ PythonCall
+   8516.5 ms  ✓ NNlib
+    752.1 ms  ✓ NNlib → NNlibSpecialFunctionsExt
+    793.9 ms  ✓ NNlib → NNlibForwardDiffExt
+   1337.1 ms  ✓ NNlib → NNlibEnzymeCoreExt
+   2639.0 ms  ✓ LuxLib
+    935.1 ms  ✓ LuxLib → ForwardDiffExt
+  12548.2 ms  ✓ Zygote
+   1339.2 ms  ✓ MLDataDevices → MLDataDevicesZygoteExt
+   1351.2 ms  ✓ Zygote → ZygoteColorsExt
+   1417.8 ms  ✓ ComponentArrays → ComponentArraysZygoteExt
+  21481.9 ms  ✓ DataFrames
+    697.8 ms  ✓ StructUtils → StructUtilsDataFramesExt
+    711.1 ms  ✓ Latexify → DataFramesExt
+   8345.7 ms  ✓ Lux
+    944.9 ms  ✓ Lux → LuxComponentArraysExt
+   1526.3 ms  ✓ Lux → LuxZygoteExt
+  25064.1 ms  ✓ Plots
+   1621.3 ms  ✓ Plots → GeometryBasicsExt
+   4129.6 ms  ✓ GFlowNet
+  327 dependencies successfully precompiled in 71 seconds. 76 already precompiled.
+  2 dependencies had output during precompilation:
+┌ CondaPkg
+│  Downloading artifact: pixi
+└  
+┌ GFlowNet
+│  WARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+│  WARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+│  ┌ Info: GFlowNet Web Visualization System
+│  │ ================================
+│  │ Visualization is handled by a modern web stack with REAL GFlowNet training:
+│  │ - React + TypeScript for the UI
+│  │ - Three.js (React Three Fiber) for 3D visualizations
+│  │ - Real-time polling for training updates
+│  │ - Oxygen.jl API with actual GFlowNet training integration
+│  │ 
+│  │ To start the visualization dashboard:
+│  │ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+│  │ 
+│  │ Or manually:
+│  │ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+│  │ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+│  └ 3. Open http://localhost:5173
+│  WARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+│  WARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+│  WARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+│  WARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+└  
+Setting up Causal Discovery GFlowNet example...
+Generated synthetic causal data with:
+- True adjacency matrix:
+[0 0 0 0 0; 0 0 0 0 0; 1 0 0 0 0; 1 1 0 0 0; 0 1 1 0 0]
+Training GFlowNet with modern training interface...
+Training configuration for causal discovery:
+  Objective: TRAJECTORY_BALANCE
+  Partition function method: LEARNABLE_ESTIMATION (optimal for complex spaces)
+  Batch size: 4
+  Iterations: 10
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 10
+     - Batch size: 4
+     - Learning rate: 0.001
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 5:
+     - Loss: 48.4542
+     - Avg Loss (5): 60.3941
+     - Gradient norm: 161.7666
+     - Time: 0.225s
+     - Trajectories: 4
+   Iteration 10:
+     - Loss: 46.1953
+     - Avg Loss (5): 45.7132
+     - Gradient norm: 132.9766
+     - Time: 0.02s
+     - Trajectories: 4
+   ✅ Training completed:
+     - Final loss: 46.1953
+     - Total time: 16.4s
+     - Successful iterations: 10/10
+Training completed!
+  Final loss: 46.195266
+  Mean gradient norm: 152.321944
+  Total training iterations: 10
+Visualizing results...
+Best discovered DAG has reward 1.0:
+Bool[0 0 0 0 0; 0 0 0 0 0; 0 0 0 0 0; 0 0 0 0 0; 0 0 0 0 0]
+Causal Graph Adjacency Matrix:
+Bool[0 0 0 0 0; 0 0 0 0 0; 0 0 0 0 0; 0 0 0 0 0; 0 0 0 0 0]
+Causal Graph Adjacency Matrix:
+Bool[0 0 0 0 0; 0 0 0 0 0; 1 0 0 0 0; 1 1 0 0 0; 0 1 1 0 0]
+Structural Hamming Distance statistics:
+- Mean SHD: 6.75
+- Min SHD: 3
+Example completed. Results saved to causal_discovery_*.png
+EXIT causal_discovery=0
+=== active_learning ===
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/examples/active_learning`
+    Updating registry at `~/.julia/registries/General.toml`
+   Installed MultivariateStats ─ v0.10.5
+    Updating `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/examples/active_learning/Project.toml`
+⌃ [336ed68f] + CSV v0.10.17
+  [a93c6f00] + DataFrames v1.8.3
+  [2d7ca041] + GFlowNet v1.0.0 `../..`
+⌃ [b2108857] + Lux v1.22.1
+  [6f286f6a] + MultivariateStats v0.10.5
+  [872c559c] + NNlib v0.9.62
+⌃ [3bd65402] + Optimisers v0.4.7
+  [91a5bcdd] + Plots v1.41.10
+  [10745b16] + Statistics v1.11.5
+  [2913bbd2] + StatsBase v0.34.14
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.12.0
+  [9a3f8284] ~ Random ⇒ v1.11.0
+    Updating `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/examples/active_learning/Manifest.toml`
+  [47edcb42] + ADTypes v1.24.0
+  [621f4979] + AbstractFFTs v1.5.0
+  [1520ce14] + AbstractTrees v0.4.5
+  [7d9f7c33] + Accessors v0.1.46
+  [79e6a3ab] + Adapt v4.8.1
+  [66dad0bd] + AliasTables v1.1.3
+  [dce04be8] + ArgCheck v2.5.0
+  [ec485272] + ArnoldiMethod v0.4.0
+  [7d9fca2a] + Arpack v0.5.4
+  [4fba245c] + ArrayInterface v7.31.0
+  [a9b6321e] + Atomix v1.7.0
+  [13072b0f] + AxisAlgorithms v1.1.0
+  [ab4f0b2a] + BFloat16s v0.6.5
+  [d1d4a3ce] + BitFlags v0.1.12
+  [fa961155] + CEnum v1.0.0
+  [2a0fbf3d] + CPUSummary v0.2.7
+⌃ [336ed68f] + CSV v0.10.17
+  [082447d4] + ChainRules v1.74.15
+  [d360d2e6] + ChainRulesCore v1.26.10
+  [944b1d66] + CodecZlib v0.7.9
+⌃ [35d6a980] + ColorSchemes v3.31.0
+⌅ [3da002f7] + ColorTypes v0.11.5
+⌃ [c3611d14] + ColorVectorSpace v0.10.0
+⌃ [5ae59095] + Colors v0.13.3
+  [861a8166] + Combinatorics v1.1.0
+  [38540f10] + CommonSolve v0.2.14
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [f70d9fcc] + CommonWorldInvalidations v1.2.2
+  [34da2185] + Compat v4.18.1
+  [b0b7db55] + ComponentArrays v0.15.51
+  [a33af91c] + CompositionsBase v0.1.2
+  [2569d6c7] + ConcreteStructs v0.2.8
+  [f0e56b4a] + ConcurrentUtilities v2.8.0
+  [992eb4ea] + CondaPkg v0.2.38
+  [187b0558] + ConstructionBase v1.6.1
+  [d38c429a] + Contour v0.6.3
+  [adafc99b] + CpuId v0.3.3
+  [a8cc5b0e] + Crayons v4.2.0
+  [a10d1c49] + DBInterface v2.8.0
+  [9a962f9c] + DataAPI v1.16.0
+  [a93c6f00] + DataFrames v1.8.3
+⌃ [864edb3b] + DataStructures v0.18.22
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [8bb1440f] + DelimitedFiles v1.9.1
+  [163ba53b] + DiffResults v1.1.0
+⌃ [b552c78f] + DiffRules v1.17.0
+  [8d63f2c5] + DispatchDoctor v0.4.29
+  [31c24e10] + Distributions v0.25.136
+⌅ [ffbed154] + DocStringExtensions v0.9.5
+  [f151be2c] + EnzymeCore v0.8.28
+  [460bff9d] + ExceptionUnwrapping v0.1.12
+  [21656369] + ExpressionExplorer v1.1.6
+  [c87230d0] + FFMPEG v0.4.6
+  [9aa1b823] + FastClosures v0.3.2
+  [48062228] + FilePathsBase v0.9.24
+  [1a297f60] + FillArrays v1.19.0
+⌅ [53c48c17] + FixedPointNumbers v0.8.6
+  [1fa38f19] + Format v1.3.7
+⌅ [f6369f11] + ForwardDiff v1.0.0
+  [d9f16b24] + Functors v0.5.5
+  [2d7ca041] + GFlowNet v1.0.0 `../..`
+⌅ [0c68f7d7] + GPUArrays v11.5.16
+⌅ [46192b85] + GPUArraysCore v0.2.1
+  [28b8d3ca] + GR v0.73.27
+⌃ [a0844989] + Gamma v1.1.0
+  [5c1252a2] + GeometryBasics v0.5.13
+  [4d00f742] + GeometryTypes v0.8.5
+  [bd48cda9] + GraphRecipes v0.5.16
+⌃ [86223c79] + Graphs v1.13.1
+⌅ [cd3eb016] + HTTP v1.11.1
+  [076d061b] + HashArrayMappedTries v0.2.0
+  [34004b35] + HypergeometricFunctions v0.3.31
+  [7869d1d1] + IRTools v0.4.25
+  [615f187c] + IfElse v0.1.1
+  [d25df0c9] + Inflate v0.1.5
+⌅ [842dd82b] + InlineStrings v1.4.6
+  [a98d9a8b] + Interpolations v0.16.3
+  [3587e190] + InverseFunctions v0.1.18
+  [41ab1584] + InvertedIndices v1.3.1
+  [92d709cd] + IrrationalConstants v0.2.7
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [1019f520] + JLFzf v0.1.11
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.13.4
+  [0f8b85d8] + JSON3 v1.14.4
+⌅ [63c18a36] + KernelAbstractions v0.9.48
+  [929cbde3] + LLVM v10.8.3
+  [8ac3fa9e] + LRUCache v1.6.2
+  [b964fa9f] + LaTeXStrings v1.4.1
+  [23fbe1c1] + Latexify v0.16.18
+  [21706172] + LazyJLLWrappers v1.2.7
+⌅ [2ab3a3ac] + LogExpFunctions v0.3.29
+  [e6f89c97] + LoggingExtras v1.3.0
+⌃ [b2108857] + Lux v1.22.1
+⌃ [bb33d45b] + LuxCore v1.5.0
+⌃ [82251201] + LuxLib v1.15.0
+  [6c6e2e6c] + MIMEs v1.1.0
+⌃ [7e8f7934] + MLDataDevices v1.13.0
+  [1914dd2f] + MacroTools v0.5.17
+  [739be429] + MbedTLS v1.2.0
+  [442fdcdd] + Measures v0.3.3
+  [0b3b1443] + MicroMamba v0.1.15
+  [e1d29d7a] + Missings v1.2.1
+  [6f286f6a] + MultivariateStats v0.10.5
+  [872c559c] + NNlib v0.9.62
+  [77ba4419] + NaNMath v1.1.5
+  [46757867] + NetworkLayout v0.4.11
+  [6fe1bfb0] + OffsetArrays v1.18.0
+  [4d8831e6] + OpenSSL v1.12.0
+⌃ [3bd65402] + Optimisers v0.4.7
+⌅ [bac558e1] + OrderedCollections v1.8.2
+⌃ [df9a0d86] + Oxygen v1.10.2
+  [90014a1f] + PDMats v0.11.41
+⌅ [69de0a69] + Parsers v2.8.11
+  [ccf2f8ad] + PlotThemes v3.3.0
+  [995b91a9] + PlotUtils v1.5.1
+  [91a5bcdd] + Plots v1.41.10
+  [2dfb63ee] + PooledArrays v1.4.3
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [08abe8d2] + PrettyTables v3.5.1
+  [43287f4e] + PtrArrays v1.4.0
+  [6099a3de] + PythonCall v0.9.37
+  [1fd47b50] + QuadGK v2.11.3
+  [c84ed2f1] + Ratios v0.4.5
+  [a3311ec8] + ReactantCore v0.1.28
+  [c1ae055f] + RealDot v0.1.0
+  [3cdcf5f2] + RecipesBase v1.4.0
+  [01d81517] + RecipesPipeline v0.6.12
+  [189a3867] + Reexport v1.2.2
+  [05181044] + RelocatableFolders v1.0.1
+  [ae029012] + Requires v1.3.1
+  [79098fc4] + Rmath v0.9.0
+  [f2b01f46] + Roots v3.0.16
+  [0aa819cd] + SQLite v1.11.0
+  [431bcebd] + SciMLPublic v1.3.0
+  [7e506255] + ScopedValues v1.6.2
+  [6c6a2e73] + Scratch v1.3.0
+  [91c51154] + SentinelArrays v1.4.11
+  [efcf1570] + Setfield v1.2.0
+  [992d4aef] + Showoff v1.1.1
+  [777ac1f9] + SimpleBufferStream v1.2.0
+  [699a6c99] + SimpleTraits v0.9.6
+  [a2af1166] + SortingAlgorithms v1.2.3
+  [dc90abb0] + SparseInverseSubset v0.1.3
+  [276daf66] + SpecialFunctions v2.9.2
+  [aedffcd0] + Static v1.4.6
+  [0d7ed370] + StaticArrayInterface v1.10.0
+  [90137ffa] + StaticArrays v1.9.26
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [10745b16] + Statistics v1.11.5
+  [82ae8749] + StatsAPI v1.8.0
+  [2913bbd2] + StatsBase v0.34.14
+  [4c63d2b9] + StatsFuns v2.3.1
+  [892a3eda] + StringManipulation v0.6.1
+  [09ab397b] + StructArrays v0.7.4
+  [856f2bd8] + StructTypes v1.11.1
+  [ec057cc2] + StructUtils v2.12.1
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.14.0
+  [62fd8b95] + TensorCore v0.1.1
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [5c2747f8] + URIs v1.7.3
+  [1cfade01] + UnicodeFun v0.4.1
+  [013be700] + UnsafeAtomics v0.4.0
+  [e17b2a0c] + UnsafePointers v1.0.0
+  [41fe7b60] + Unzip v0.2.0
+⌅ [ea10d353] + WeakRefStrings v1.4.3
+  [d49dbf32] + WeightInitializers v1.3.8
+  [efce3f68] + WoodburyMatrices v1.1.0
+  [76eceee3] + WorkerUtilities v1.6.1
+⌃ [e88e6eb3] + Zygote v0.6.77
+  [700de1a5] + ZygoteRules v0.2.8
+⌅ [68821587] + Arpack_jll v3.5.2+0
+  [6e34b625] + Bzip2_jll v1.0.10
+  [83423d85] + Cairo_jll v1.18.8+1
+  [ee1fde0b] + Dbus_jll v1.16.2+0
+⌅ [5ae413db] + EarCut_jll v2.2.4+0
+  [2702e6a9] + EpollShim_jll v0.0.20230411+1
+  [2e619515] + Expat_jll v2.11.0+0
+  [b22a6f82] + FFMPEG_jll v9.1.0+0
+  [a3f928ae] + Fontconfig_jll v2.18.4+0
+  [d7e528f0] + FreeType2_jll v2.15.0+0
+  [559328eb] + FriBidi_jll v1.0.19+0
+  [0656b61e] + GLFW_jll v3.5.1+0
+  [d2c73de3] + GR_jll v0.73.27+0
+⌅ [b0724c58] + GettextRuntime_jll v0.22.4+0
+  [61579ee1] + Ghostscript_jll v10.8.0+0
+  [7746bdde] + Glib_jll v2.90.2+0
+  [3b182d85] + Graphite2_jll v1.3.16+0
+  [2e76f6c2] + HarfBuzz_jll v100.15002.0+0
+  [aacddb02] + JpegTurbo_jll v3.2.1+0
+  [c1c5ebd0] + LAME_jll v3.100.3+0
+  [88015f11] + LERC_jll v4.3.0+0
+  [dad2f222] + LLVMExtra_jll v0.0.61+0
+  [1d63c593] + LLVMOpenMP_jll v23.1.1+0
+⌅ [e9f186c6] + Libffi_jll v3.4.7+0
+  [7e76a0d4] + Libglvnd_jll v1.7.1+1
+  [94ce4f54] + Libiconv_jll v1.18.1
+  [4b2f31a3] + Libmount_jll v2.42.4+0
+  [89763e89] + Libtiff_jll v4.7.3+0
+  [38a345b3] + Libuuid_jll v2.42.4+0
+  [c8ffd9c3] + MbedTLS_jll v2.28.1010+0
+  [e7412a2a] + Ogg_jll v1.3.6+0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [91d4177d] + Opus_jll v1.6.1+0
+  [36c8627f] + Pango_jll v1.58.2+0
+  [30392449] + Pixman_jll v0.46.4+0
+  [c0090381] + Qt6Base_jll v6.10.2+2
+  [629bc702] + Qt6Declarative_jll v6.10.2+2
+  [ce943373] + Qt6ShaderTools_jll v6.10.2+1
+  [6de9746b] + Qt6Svg_jll v6.10.2+0
+  [e99dba38] + Qt6Wayland_jll v6.10.2+1
+  [f50d1b31] + Rmath_jll v0.5.2+0
+  [76ed43ae] + SQLite_jll v3.54.1+0
+  [a44049a8] + Vulkan_Loader_jll v1.3.243+0
+  [a2964d1f] + Wayland_jll v1.24.0+0
+  [ffd25f8a] + XZ_jll v5.8.5+0
+  [f67eecfb] + Xorg_libICE_jll v1.1.2+0
+  [c834827a] + Xorg_libSM_jll v1.2.6+0
+  [4f6342f7] + Xorg_libX11_jll v1.8.14+1
+  [0c0b7dd1] + Xorg_libXau_jll v1.0.13+0
+  [935fb764] + Xorg_libXcursor_jll v1.2.4+0
+  [a3789734] + Xorg_libXdmcp_jll v1.1.6+0
+  [1082639a] + Xorg_libXext_jll v1.3.8+0
+  [d091e8ba] + Xorg_libXfixes_jll v6.0.2+0
+  [a51aa0fd] + Xorg_libXi_jll v1.8.5+0
+  [d1454406] + Xorg_libXinerama_jll v1.1.7+0
+  [ec84b674] + Xorg_libXrandr_jll v1.5.6+0
+  [ea2f1a96] + Xorg_libXrender_jll v0.9.13+0
+  [a65dc6b1] + Xorg_libpciaccess_jll v0.19.0+0
+  [c7cfdc94] + Xorg_libxcb_jll v1.17.1+0
+  [cc61e674] + Xorg_libxkbfile_jll v1.2.0+0
+  [e920d4aa] + Xorg_xcb_util_cursor_jll v0.1.6+0
+  [12413925] + Xorg_xcb_util_image_jll v0.4.1+0
+  [2def613f] + Xorg_xcb_util_jll v0.4.1+0
+  [975044d2] + Xorg_xcb_util_keysyms_jll v0.4.1+0
+  [0d47668e] + Xorg_xcb_util_renderutil_jll v0.3.10+0
+  [c22f9ab0] + Xorg_xcb_util_wm_jll v0.4.2+0
+  [35661453] + Xorg_xkbcomp_jll v1.5.0+0
+  [33bec58e] + Xorg_xkeyboard_config_jll v2.48.0+0
+  [c5fb5394] + Xorg_xtrans_jll v1.6.0+0
+  [3161d3a3] + Zstd_jll v1.6.0+1
+  [c4b69c83] + dlfcn_win32_jll v1.4.3
+  [35ca27e7] + eudev_jll v3.2.14+0
+⌅ [214eeab7] + fzf_jll v0.61.1+0
+  [a4ae2306] + libaom_jll v3.15.3+0
+  [0ac62f75] + libass_jll v0.17.5+0
+  [1183f4f0] + libdecor_jll v0.2.2+0
+  [8e53e030] + libdrm_jll v2.4.134+0
+  [2db6ffa8] + libevdev_jll v1.13.4+0
+  [f638f0a6] + libfdk_aac_jll v3.0.0+0
+  [36db933b] + libinput_jll v1.30.4+0
+  [b53b4c65] + libpng_jll v1.6.59+1
+  [9a156e7d] + libva_jll v2.24.1+0
+  [f27f6e37] + libvorbis_jll v1.3.8+0
+  [f8abcde7] + micromamba_jll v2.3.1+0
+  [009596ad] + mtdev_jll v1.1.7+0
+  [4d7b5844] + pixi_jll v0.84.2+0
+  [1270edf5] + x264_jll v10165.0.0+0
+  [dfaa095f] + x265_jll v4.2.0+0
+  [d8fb68d0] + xkbcommon_jll v1.13.0+0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [4af54fe1] + LazyArtifacts v1.11.0
+  [b27032c2] + LibCURL v0.6.4
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.12.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [a63ad114] + Mmap v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.12.1
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] ~ Random ⇒ v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [1a1011a3] + SharedArrays v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.12.0
+  [f489334b] + StyledStrings v1.11.0
+  [4607b0f0] + SuiteSparse
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.3.0+1
+  [deac9b47] + LibCURL_jll v8.15.0+0
+  [e37daf67] + LibGit2_jll v1.9.0+0
+  [29816b5a] + LibSSH2_jll v1.11.3+1
+  [14a3606d] + MozillaCACerts_jll v2025.11.4
+  [4536629a] + OpenBLAS_jll v0.3.29+0
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [458c3c95] + OpenSSL_jll v3.5.4+0
+  [efcefdf7] + PCRE2_jll v10.44.0+1
+  [bea87d4a] + SuiteSparse_jll v7.8.3+2
+  [83775a58] + Zlib_jll v1.3.1+2
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+  [8e850ede] + nghttp2_jll v1.64.0+1
+  [3f19e933] + p7zip_jll v17.7.0+0
+        Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`
+Precompiling packages...
+    330.5 ms  ✓ Arpack_jll
+    345.8 ms  ✓ Arpack
+    965.3 ms  ✓ MultivariateStats
+  3 dependencies successfully precompiled in 2 seconds. 403 already precompiled.
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = ExperimentState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/src/training/configuration.jl:610
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/main-tree/src/training/configuration.jl:636
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float64}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/BTt3T/src/impl/matmul.jl:190
+Setting up Active Learning GFlowNet example...
+Generating synthetic data for 50 experiments with 10 features...
+Top 5 experiments by value:
+  Experiment 15: 1.0
+  Experiment 5: 0.9948697087999221
+  Experiment 14: 0.9178484904382286
+  Experiment 16: 0.8851518528311434
+  Experiment 36: 0.8729040180464299
+Representative terminal selections:
+  High-value selection 1: experiments [15, 16, 42], reward: 1.0
+  High-value selection 2: experiments [5, 6, 17], reward: 0.9948697087999221
+  High-value selection 3: experiments [14, 32, 41], reward: 0.9178484904382286
+  High-value selection 4: experiments [16, 27, 14, 39, 8], reward: 0.9178484904382286
+  High-value selection 5: experiments [36, 34, 39], reward: 0.8729040180464299
+  Random selection 6: experiments [43, 9, 12, 50, 16], reward: 0.8851518528311434
+  Random selection 7: experiments [21], reward: 0.21407684636756755
+  Random selection 8: experiments [31, 18, 17], reward: 0.6312831924645474
+  Random selection 9: experiments [50, 5], reward: 0.9948697087999221
+  Random selection 10: experiments [2], reward: 0.3943096078071728
+Terminal sink state uses experiment 15, reward: 1.0
+Training GFlowNet for 20 iterations...
+Training with modern training interface...
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 20
+     - Batch size: 8
+     - Learning rate: 0.001
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 20:
+     - Loss: 314.1301
+     - Avg Loss (5): 325.2512
+     - Gradient norm: 161.3148
+     - Time: 0.084s
+     - Trajectories: 8
+   ✅ Training completed:
+     - Final loss: 314.1301
+     - Total time: 17.9s
+     - Successful iterations: 20/20
+Calculating final performance metrics...
+Training completed successfully!
+Final mean reward: 0.8021764273698159
+Final max reward: 0.9948697087999221
+
+Sampling experiment selections after training...
+
+Sampled experiment selections:
+Sample 1: Selected experiments [12, 21, 50, 23, 45], Reward: 0.7100856190561824
+Sample 2: Selected experiments [20, 18, 25, 8, 48], Reward: 0.8208960225964789
+Sample 3: Selected experiments [38, 15, 21, 3, 49], Reward: 1.0
+Sample 4: Selected experiments [40, 27, 41, 43, 38], Reward: 0.7176928077881942
+Sample 5: Selected experiments [36, 7, 45, 33], Reward: 0.8729040180464299
+Sample 6: Selected experiments [9, 48, 17, 8, 30], Reward: 0.8208960225964789
+Sample 7: Selected experiments [35, 37, 26, 39, 49], Reward: 0.6588659903462758
+Sample 8: Selected experiments [28, 6, 19, 18, 33], Reward: 0.8369126054708063
+Sample 9: Selected experiments [12, 4, 43, 11, 16], Reward: 0.8851518528311434
+Sample 10: Selected experiments [14, 18, 28, 12, 15], Reward: 1.0
+
+Best experiment selection has reward 1.0:
+Selected experiments: [38, 15, 21, 3, 49]
+
+Results visualization saved to active_learning_results.png
+EXIT active_learning=0
+END Sat Dec  5 23:47:14 EST 2026

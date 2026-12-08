@@ -1,0 +1,26 @@
+################ f65068c8  fix: add the missing sum log P_B term to the SubTB loss
+     src/core/balance.jl | 21 ++++++++++++++++++---
+     1 file changed, 18 insertions(+), 3 deletions(-)
+---- message ----
+fix: add the missing sum log P_B term to the SubTB loss
+
+The implemented loss was (log F(s_i) + sum log P_F - log F(s_j))^2. The
+published SubTB (Madan et al. 2023) subtracts sum log P_B over the same
+transitions. Because P_B appeared nowhere in the expression, the backward
+parameters had a gradient norm of exactly 0 under this objective: the backward
+policy could not be trained at all.
+
+Backward gradient norm 0 -> 2.938.
+
+The full component-gradient table is now free of unintended dead components:
+
+  objective                 forward   backward      flow     log_Z
+  TRAJECTORY_BALANCE          9.923      4.639         -     4.307
+  DETAILED_BALANCE             1.19     0.2454     1.412         -
+  FLOW_MATCHING               1.688          -     1.079         -
+  SUB_TRAJECTORY_BALANCE      4.857      2.938     342.5         -
+
+Every remaining zero is correct by construction, not a defect: TB does not use
+a flow network, DB/FM/SubTB have no partition-function parameter, and flow
+matching has no backward policy in its formulation.
+

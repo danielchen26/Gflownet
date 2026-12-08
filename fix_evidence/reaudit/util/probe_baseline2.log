@@ -1,0 +1,41 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+
+======================================================================
+TASK 4: create_reaction_gflownet placeholder on baseline
+======================================================================
+placeholder initial_state: GridState(1, 1, false)  actions: AbstractAction[Terminate()]
+sample_trajectory states: 1
+losses after 3 training iterations: [Inf, Inf, Inf]
+validate_training_config refuses TB on it? 
+  validator ACCEPTED (res=nothing)
+
+======================================================================
+TASK 3b: MOGFN checkpoint migration on baseline
+======================================================================
+MOGFN 10 iters finite: true
+saved forward.weight size: (16, 10)  backward: (16, 12)
+baseline load_checkpoint(mogfn, state_dim=3): THREW: DimensionMismatch: array could not be broadcast to match destination
+
+======================================================================
+TASK 2b: is flow_consistency < 0.2 reachable at all? (DB trains the flow net)
+======================================================================
+UNTRAINED TB+flow model (seed 202): F_theta(s0) = 0.713239
+TRAINED TB+flow (300 iters, seed 202): F_theta(s0) = 0.713239  (moved: false)  F_rec = 19.0000  consistency = 0.962461
+TRAINED DB+flow (300 iters, seed 202): all finite = true  F_theta(s0) = 18.932564  F_rec = 19.0000  consistency = 0.003549
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/configuration.jl:659
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/configuration.jl:659
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_aw3VwU/ckpt_mogfn_baseline.bin"
+│   version = 1
+└   state_dim = 2
+┌ Info: Migrating checkpoint
+│   from_dim = 2
+└   to_dim = 3
+
+PROBE2 DONE

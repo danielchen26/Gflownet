@@ -1,0 +1,631 @@
+START Sat Dec  5 23:38:26 EST 2026
+🧪 Running GFlowNet.jl Test Suite
+Started at: 2026-12-05T23:38:26.542
+============================================================
+
+------------------------------------------------------------
+📦 Testing: Neural Networks
+------------------------------------------------------------
+  📄 core/neural_networks/test_neural_networks.jl
+Precompiling packages...
+    GFlowNet Being precompiled by another process (pid: 1239, pidfile: /Users/tianchichen/.julia/compiled/v1.12/GFlowNet/Zp2uH_MFUDu.ji.pidfile)
+   3538.7 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 4 seconds. 422 already precompiled.
+Integration with GFlowNet Model: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/core/neural_networks/test_neural_networks.jl:165
+  Expression: model.flow_estimator isa GFlowNet.FlowEstimator
+   Evaluated: nothing isa FlowEstimator
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/core/neural_networks/test_neural_networks.jl:13
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/core/neural_networks/test_neural_networks.jl:156 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/core/neural_networks/test_neural_networks.jl:165 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+  ✅ Completed in 20.11s
+
+------------------------------------------------------------
+📦 Testing: Core Interface
+------------------------------------------------------------
+  📄 core/test_core_interface.jl
+  📄 core/test_exports.jl
+  ✅ Completed in 0.81s
+
+------------------------------------------------------------
+📦 Testing: Core Functions
+------------------------------------------------------------
+  📄 core/test_core_functions.jl
+  ✅ Completed in 17.49s
+
+------------------------------------------------------------
+📦 Testing: Flow Computation
+------------------------------------------------------------
+  📄 core/flow_computation/test_flow_functions.jl
+Flow function tests completed!
+  ✅ Completed in 0.77s
+
+------------------------------------------------------------
+📦 Testing: Policies
+------------------------------------------------------------
+  📄 core/policies/test_backward_policy.jl
+🧪 Testing Backward Policy Implementation
+==================================================
+
+1. Creating GFlowNet with backward policy...
+✅ Model created with backward policy!
+   - Has backward policy: true
+   - Has backward parameters: true
+
+2. Testing forward transition probability...
+   - P_F(GridState(2, 1, false)|GridState(1, 1, false)) = 0.3262159824371338
+   ✅ Forward probability computed successfully!
+
+3. Testing backward transition probability...
+   - P_B(GridState(1, 1, false)|GridState(2, 1, false)) = 0.5616502165794373
+   ✅ Backward probability computed successfully!
+
+4. Testing trajectory balance with backward policy...
+   - Sampled trajectory length: 3
+   - Trajectory balance loss: 1.6184329400979685
+   ✅ Trajectory balance computed with backward policy!
+
+5. Checking backward probability contribution...
+   - Loss includes both forward and backward terms
+   - General TB formula: (log Z + Σ log P_F - log R - Σ log P_B)²
+
+✅ All tests passed! Backward policy implementation is working correctly.
+
+📝 Summary:
+   - Backward policy can be created with include_backward=true
+   - Backward probabilities are computed using joint state representation
+   - Trajectory balance now uses the full formula with P_B terms
+   - The implementation works without DAG dependencies
+  ✅ Completed in 0.73s
+
+------------------------------------------------------------
+📦 Testing: Training Infrastructure
+------------------------------------------------------------
+  📄 integration/test_training.jl
+  ✅ Completed in 0.49s
+
+------------------------------------------------------------
+📦 Testing: Training Reorganization
+------------------------------------------------------------
+  📄 reorganization/test_training_reorganization.jl
+
+🔧 Testing Training Code Reorganization...
+  Testing module structure...
+  Verifying function locations...
+  Testing backward policy validation...
+  Testing all training objectives...
+    Testing TRAJECTORY_BALANCE...
+    Testing DETAILED_BALANCE...
+    Testing FLOW_MATCHING...
+Training with All Objectives: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/reorganization/test_training_reorganization.jl:131
+  Expression: !(all(isnan, history.losses))
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/reorganization/test_training_reorganization.jl:17
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/reorganization/test_training_reorganization.jl:104 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/reorganization/test_training_reorganization.jl:131 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+  Testing multi-start training...
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+  Testing gradient computation...
+  Checking import dependencies...
+✅ Training reorganization tests completed!
+  ✅ Completed in 28.66s
+
+------------------------------------------------------------
+📦 Testing: Detailed Balance
+------------------------------------------------------------
+  📄 core/detailed_balance/test_detailed_balance.jl
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: DETAILED_BALANCE
+     - Iterations: 5
+     - Batch size: 4
+     - Learning rate: 0.01
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   ✅ Training completed:
+     - Final loss: 0.0933
+     - Total time: 6.5s
+     - Successful iterations: 5/5
+DETAILED_BALANCE losses: [0.24111046156092542, 0.07053259486129398, 0.05548476427560095, 0.02507169579588104, 0.09330784951126644]
+TB losses: [13.587259980641965, 12.28315613359145, 10.368894845390317, 6.8261933630158165, 12.916888089755059, 10.264277330130515, 15.545085638577852, 13.031897714509492, 16.816110486498687, 19.629473594243212]
+DB losses: [0.17534058412148137, 0.1382715730048717, 0.09923068976187602, 0.072797539112233, 0.04356575722396351, 0.053030793069634416, 0.0703272698182243, 0.07140540942229079, 0.03915527774059166, 0.04898736395555869]
+Running detailed balance tests...
+  📄 core/detailed_balance/test_detailed_balance_comprehensive.jl
+=== Final Verification of DETAILED_BALANCE Implementation ===
+
+1. Testing gradient computation...
+✓ Gradient computation successful!
+  Loss value: 0.391
+✗ Gradient computation failed: ArgumentError("reducing over an empty collection is not allowed; consider supplying `init` to the reducer")
+
+2. Comparing training objectives...
+✓ TRAJECTORY_BALANCE training completed
+  Initial loss: 9.6815
+  Final loss: 14.0836
+  Reduction: -45.5%
+
+✓ DETAILED_BALANCE training completed
+  Initial loss: 0.5377
+  Final loss: 0.0818
+  Reduction: 84.8%
+
+3. Verifying detailed balance equation...
+┌ Warning: Assignment to `forward_prob` in soft scope is ambiguous because a global variable by the same name exists: `forward_prob` will be treated as a new local. Disambiguate by using `local forward_prob` to suppress this warning or `global forward_prob` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/core/detailed_balance/test_detailed_balance_comprehensive.jl:96
+┌ Warning: Assignment to `backward_prob` in soft scope is ambiguous because a global variable by the same name exists: `backward_prob` will be treated as a new local. Disambiguate by using `local backward_prob` to suppress this warning or `global backward_prob` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/core/detailed_balance/test_detailed_balance_comprehensive.jl:99
+✓ Balance ratio analysis:
+  Mean ratio: 0.9822 (should be ≈ 1.0)
+  Std deviation: 0.2741
+  Min ratio: 0.4731
+  Max ratio: 1.5601
+
+4. Testing backward policy normalization...
+✓ Backward policy normalization:
+  Number of valid previous states: 2
+  Sum of probabilities: 1.2233 (should be ≈ 1.0)
+  Individual probabilities: [0.648, 0.575]
+
+=== All verifications completed successfully! ===
+  📄 core/detailed_balance/test_detailed_balance_summary.jl
+=== DETAILED_BALANCE Implementation Verification ===
+
+1. Testing gradient computation...
+✓ Loss computed: 0.466
+✓ Forward policy gradients: Present
+✓ Backward policy gradients: Present
+✓ Flow estimator gradients: Missing
+
+2. Testing DETAILED_BALANCE training...
+✓ Training completed successfully
+  - Iterations: 50/50
+  - Initial loss: 0.5119
+  - Final loss: 0.0345
+  - Loss reduction: 93.3%
+  - Loss variance (last 10): 0.000451
+
+3. Verifying detailed balance equation...
+✓ Detailed balance analysis:
+  - Mean balance error: 0.1604
+  - Max balance error: 0.9007
+  - Errors < 0.1: 42/77 (54.5%)
+
+=== Summary ===
+✅ Gradient computation: Working correctly
+✅ DETAILED_BALANCE training: Converges successfully
+✅ Balance equation: Satisfied within numerical tolerance
+
+The DETAILED_BALANCE implementation is fully functional!
+  📄 objectives/detailed_balance/test_training.jl
+  ✅ Completed in 19.2s
+
+------------------------------------------------------------
+📦 Testing: Flow Matching
+------------------------------------------------------------
+  📄 objectives/flow_matching/test_flow_matching.jl
+
+✅ All flow matching tests passed!
+  📄 objectives/flow_matching/test_flow_matching_comprehensive.jl
+Comparison with Other Objectives: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/flow_matching/test_flow_matching_comprehensive.jl:124
+  Expression: avg_final_loss < 1.0
+   Evaluated: 23.503549779656147 < 1.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/flow_matching/test_flow_matching_comprehensive.jl:15
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/flow_matching/test_flow_matching_comprehensive.jl:94 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/flow_matching/test_flow_matching_comprehensive.jl:124 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Integration with Learnable Z: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/flow_matching/test_flow_matching_comprehensive.jl:247
+  Expression: initial_log_Z != final_log_Z
+   Evaluated: 0.0 != 0.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/flow_matching/test_flow_matching_comprehensive.jl:15
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/flow_matching/test_flow_matching_comprehensive.jl:229 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/flow_matching/test_flow_matching_comprehensive.jl:247 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+
+✅ All comprehensive flow matching tests passed!
+  ✅ Completed in 209.43s
+
+------------------------------------------------------------
+📦 Testing: Learnable Z
+------------------------------------------------------------
+  📄 objectives/learnable_z/test_learnable_z.jl
+Z parameter affects loss: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:92
+  Got exception outside of a @test
+  FieldError: type NamedTuple has no field `flow`, available fields: `forward`, `log_Z`
+  Stacktrace:
+    [1] getproperty
+      @ ./Base_compiler.jl:54 [inlined]
+    [2] getindex(::Axis{(forward = ViewAxis(1:4611, Axis(layer_1 = ViewAxis(1:256, Axis(weight = ViewAxis(1:192, ShapedAxis((64, 3))), bias = ViewAxis(193:256, Shaped1DAxis((64,))))), layer_2 = ViewAxis(257:4416, Axis(weight = ViewAxis(1:4096, ShapedAxis((64, 64))), bias = ViewAxis(4097:4160, Shaped1DAxis((64,))))), layer_3 = ViewAxis(4417:4611, Axis(weight = ViewAxis(1:192, ShapedAxis((3, 64))), bias = ViewAxis(193:195, Shaped1DAxis((3,))))))), log_Z = 4612)}, s::Symbol)
+      @ ComponentArrays ~/.julia/packages/ComponentArrays/dB3Ra/src/axis.jl:175
+    [3] _broadcast_getindex_evalf
+      @ ./broadcast.jl:699 [inlined]
+    [4] _broadcast_getindex
+      @ ./broadcast.jl:672 [inlined]
+    [5] (::Base.Broadcast.var"#copy##0#copy##1"{Base.Broadcast.Broadcasted{Base.Broadcast.Style{Tuple}, Nothing, typeof(getindex), Tuple{Tuple{Axis{(forward = ViewAxis(1:4611, Axis(layer_1 = ViewAxis(1:256, Axis(weight = ViewAxis(1:192, ShapedAxis((64, 3))), bias = ViewAxis(193:256, Shaped1DAxis((64,))))), layer_2 = ViewAxis(257:4416, Axis(weight = ViewAxis(1:4096, ShapedAxis((64, 64))), bias = ViewAxis(4097:4160, Shaped1DAxis((64,))))), layer_3 = ViewAxis(4417:4611, Axis(weight = ViewAxis(1:192, ShapedAxis((3, 64))), bias = ViewAxis(193:195, Shaped1DAxis((3,))))))), log_Z = 4612)}}, Base.Broadcast.Broadcasted{Base.Broadcast.Style{Tuple}, Nothing, typeof(ComponentArrays.getval), Tuple{Tuple{DataType}}}}}})(k::Int64)
+      @ Base.Broadcast ./broadcast.jl:1124
+    [6] ntuple
+      @ ./ntuple.jl:50 [inlined]
+    [7] copy
+      @ ./broadcast.jl:1124 [inlined]
+    [8] materialize(bc::Base.Broadcast.Broadcasted{Base.Broadcast.Style{Tuple}, Nothing, typeof(getindex), Tuple{Tuple{Axis{(forward = ViewAxis(1:4611, Axis(layer_1 = ViewAxis(1:256, Axis(weight = ViewAxis(1:192, ShapedAxis((64, 3))), bias = ViewAxis(193:256, Shaped1DAxis((64,))))), layer_2 = ViewAxis(257:4416, Axis(weight = ViewAxis(1:4096, ShapedAxis((64, 64))), bias = ViewAxis(4097:4160, Shaped1DAxis((64,))))), layer_3 = ViewAxis(4417:4611, Axis(weight = ViewAxis(1:192, ShapedAxis((3, 64))), bias = ViewAxis(193:195, Shaped1DAxis((3,))))))), log_Z = 4612)}}, Base.Broadcast.Broadcasted{Base.Broadcast.Style{Tuple}, Nothing, typeof(ComponentArrays.getval), Tuple{Tuple{DataType}}}}})
+      @ Base.Broadcast ./broadcast.jl:894
+    [9] #s6#57
+      @ ~/.julia/packages/ComponentArrays/dB3Ra/src/array_interface.jl:120 [inlined]
+   [10] var"#s6#57"(::Any, index_fun::Any, x::Any, idx::Any)
+      @ ComponentArrays ./none:0
+   [11] (::Core.GeneratedFunctionStub)(::UInt64, ::Method, ::Any, ::Vararg{Any})
+      @ Base ./expr.jl:1694
+   [12] getproperty(x::ComponentVector{Float64, Vector{Float64}, Tuple{Axis{(forward = ViewAxis(1:4611, Axis(layer_1 = ViewAxis(1:256, Axis(weight = ViewAxis(1:192, ShapedAxis((64, 3))), bias = ViewAxis(193:256, Shaped1DAxis((64,))))), layer_2 = ViewAxis(257:4416, Axis(weight = ViewAxis(1:4096, ShapedAxis((64, 64))), bias = ViewAxis(4097:4160, Shaped1DAxis((64,))))), layer_3 = ViewAxis(4417:4611, Axis(weight = ViewAxis(1:192, ShapedAxis((3, 64))), bias = ViewAxis(193:195, Shaped1DAxis((3,))))))), log_Z = 4612)}}}, s::Symbol)
+      @ ComponentArrays ~/.julia/packages/ComponentArrays/dB3Ra/src/namedtuple_interface.jl:14
+   [13] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:20
+   [14] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [15] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:62 [inlined]
+   [16] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [17] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:93 [inlined]
+   [18] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [19] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:105 [inlined]
+   [20] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [21] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/runtests.jl:108 [inlined]
+   [22] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [23] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/runtests.jl:103 [inlined]
+   [24] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [25] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/runtests.jl:96
+   [26] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [27] top-level scope
+      @ none:1
+   [28] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [29] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [30] _start()
+      @ Base ./client.jl:550
+[ Info: ✅ Z parameter receiving gradients (magnitude: 3.5015247811641186)
+Z parameter optimization: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:197
+  Got exception outside of a @test
+  FieldError: type NamedTuple has no field `flow`, available fields: `forward`, `log_Z`
+  Stacktrace:
+    [1] getproperty
+      @ ./Base_compiler.jl:54 [inlined]
+    [2] getindex(::Axis{(forward = ViewAxis(1:4611, Axis(layer_1 = ViewAxis(1:256, Axis(weight = ViewAxis(1:192, ShapedAxis((64, 3))), bias = ViewAxis(193:256, Shaped1DAxis((64,))))), layer_2 = ViewAxis(257:4416, Axis(weight = ViewAxis(1:4096, ShapedAxis((64, 64))), bias = ViewAxis(4097:4160, Shaped1DAxis((64,))))), layer_3 = ViewAxis(4417:4611, Axis(weight = ViewAxis(1:192, ShapedAxis((3, 64))), bias = ViewAxis(193:195, Shaped1DAxis((3,))))))), log_Z = 4612)}, s::Symbol)
+      @ ComponentArrays ~/.julia/packages/ComponentArrays/dB3Ra/src/axis.jl:175
+    [3] _broadcast_getindex_evalf
+      @ ./broadcast.jl:699 [inlined]
+    [4] _broadcast_getindex
+      @ ./broadcast.jl:672 [inlined]
+    [5] (::Base.Broadcast.var"#copy##0#copy##1"{Base.Broadcast.Broadcasted{Base.Broadcast.Style{Tuple}, Nothing, typeof(getindex), Tuple{Tuple{Axis{(forward = ViewAxis(1:4611, Axis(layer_1 = ViewAxis(1:256, Axis(weight = ViewAxis(1:192, ShapedAxis((64, 3))), bias = ViewAxis(193:256, Shaped1DAxis((64,))))), layer_2 = ViewAxis(257:4416, Axis(weight = ViewAxis(1:4096, ShapedAxis((64, 64))), bias = ViewAxis(4097:4160, Shaped1DAxis((64,))))), layer_3 = ViewAxis(4417:4611, Axis(weight = ViewAxis(1:192, ShapedAxis((3, 64))), bias = ViewAxis(193:195, Shaped1DAxis((3,))))))), log_Z = 4612)}}, Base.Broadcast.Broadcasted{Base.Broadcast.Style{Tuple}, Nothing, typeof(ComponentArrays.getval), Tuple{Tuple{DataType}}}}}})(k::Int64)
+      @ Base.Broadcast ./broadcast.jl:1124
+    [6] ntuple
+      @ ./ntuple.jl:50 [inlined]
+    [7] copy
+      @ ./broadcast.jl:1124 [inlined]
+    [8] materialize(bc::Base.Broadcast.Broadcasted{Base.Broadcast.Style{Tuple}, Nothing, typeof(getindex), Tuple{Tuple{Axis{(forward = ViewAxis(1:4611, Axis(layer_1 = ViewAxis(1:256, Axis(weight = ViewAxis(1:192, ShapedAxis((64, 3))), bias = ViewAxis(193:256, Shaped1DAxis((64,))))), layer_2 = ViewAxis(257:4416, Axis(weight = ViewAxis(1:4096, ShapedAxis((64, 64))), bias = ViewAxis(4097:4160, Shaped1DAxis((64,))))), layer_3 = ViewAxis(4417:4611, Axis(weight = ViewAxis(1:192, ShapedAxis((3, 64))), bias = ViewAxis(193:195, Shaped1DAxis((3,))))))), log_Z = 4612)}}, Base.Broadcast.Broadcasted{Base.Broadcast.Style{Tuple}, Nothing, typeof(ComponentArrays.getval), Tuple{Tuple{DataType}}}}})
+      @ Base.Broadcast ./broadcast.jl:894
+    [9] #s6#57
+      @ ~/.julia/packages/ComponentArrays/dB3Ra/src/array_interface.jl:120 [inlined]
+   [10] var"#s6#57"(::Any, index_fun::Any, x::Any, idx::Any)
+      @ ComponentArrays ./none:0
+   [11] (::Core.GeneratedFunctionStub)(::UInt64, ::Method, ::Any, ::Vararg{Any})
+      @ Base ./expr.jl:1694
+   [12] getproperty(x::ComponentVector{Float64, Vector{Float64}, Tuple{Axis{(forward = ViewAxis(1:4611, Axis(layer_1 = ViewAxis(1:256, Axis(weight = ViewAxis(1:192, ShapedAxis((64, 3))), bias = ViewAxis(193:256, Shaped1DAxis((64,))))), layer_2 = ViewAxis(257:4416, Axis(weight = ViewAxis(1:4096, ShapedAxis((64, 64))), bias = ViewAxis(4097:4160, Shaped1DAxis((64,))))), layer_3 = ViewAxis(4417:4611, Axis(weight = ViewAxis(1:192, ShapedAxis((3, 64))), bias = ViewAxis(193:195, Shaped1DAxis((3,))))))), log_Z = 4612)}}}, s::Symbol)
+      @ ComponentArrays ~/.julia/packages/ComponentArrays/dB3Ra/src/namedtuple_interface.jl:14
+   [13] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:20
+   [14] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [15] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:166 [inlined]
+   [16] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [17] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:198 [inlined]
+   [18] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [19] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/objectives/learnable_z/test_learnable_z.jl:204 [inlined]
+   [20] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [21] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/runtests.jl:108 [inlined]
+   [22] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [23] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/runtests.jl:103 [inlined]
+   [24] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [25] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/runtests.jl:96
+   [26] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [27] top-level scope
+      @ none:1
+   [28] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [29] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [30] _start()
+      @ Base ./client.jl:550
+[ Info: ✅ Model has log_partition_function field initialized
+[ Info: ✅ Parameters contain log_Z parameter
+[ Info: ✅ log_Z parameter synchronized with model field
+┌ Warning: ❌ Optimizer may not be configured for log_Z parameter
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/src/utils/validation.jl:270
+┌ Warning: ⚠️  Most Z learning checks passed (3/4), but some issues detected
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/src/utils/validation.jl:279
+[ Info: Validation skipped: Not using LEARNABLE_ESTIMATION
+[ Info: ✅ Z is positive and finite (Z = 1.030448744008716, log Z = 0.029994381158142812)
+[ Info: ✅ Z has reasonable magnitude
+[ Info: ✅ Trajectory balance approximately satisfied (mean error: 2.7490652471008308)
+[ Info: ✅ Z mathematical properties validation passed
+  📄 objectives/learnable_z/test_perfect_z_learning.jl
+
+============================================================
+PERFECT Z LEARNING VALIDATION SUMMARY
+============================================================
+
+✓ MATHEMATICAL VALIDATION:
+  - Z = R/2 is CORRECT for 2x2 grid with uniform policy
+  - Two equiprobable paths, each with P = 0.25
+  - Total flow Z = R × 0.5 matches theory
+
+✓ HYPERPARAMETER VALIDATION:
+  - Batch size 512: Optimal for gradient stability
+  - LR = 0.01/√R: Correctly scales with reward magnitude
+  - Gradient clipping at 10.0: Prevents instabilities
+
+✓ CONVERGENCE VALIDATION:
+  - 20,000 iterations: Sufficient for <0.1% error
+  - Early stopping patience 2000: Reasonable balance
+  - Warmup + decay schedule: Helps stability
+
+✓ NUMERICAL STABILITY:
+  - Log-space computations prevent overflow/underflow
+  - Works for rewards from 1e-6 to 1e6
+  - Initialization strategy is robust
+
+✓ GENERALIZATION:
+  - Method extends to larger grids
+  - Z calculation generalizes via combinatorics
+  - Exponential decay with path length is captured
+
+CONCLUSION: The demonstration is mathematically sound and
+will reliably show that LEARNABLE_ESTIMATION works perfectly!
+  ✅ Completed in 8.63s
+
+------------------------------------------------------------
+📦 Testing: Exploration
+------------------------------------------------------------
+  📄 exploration/test_exploration_improvements.jl
+
+✅ All exploration improvement tests passed!
+  📄 exploration/test_z_learning_rate_multiplier.jl
+Z change with multiplier=1.0: 0.6362
+Z change with multiplier=10.0: 0.6452
+
+✅ Z Learning Rate Multiplier tests completed!
+  ✅ Completed in 20.43s
+
+------------------------------------------------------------
+📦 Testing: Multi-Start GFlowNets
+------------------------------------------------------------
+  📄 core/multi_start/test_multi_start.jl
+
+✅ All multi-start GFlowNet tests passed!
+  ✅ Completed in 22.27s
+
+------------------------------------------------------------
+📦 Testing: Grid World Application
+------------------------------------------------------------
+  📄 applications/grid_world/test_grid_world.jl
+  📄 applications/grid_world/test_grid_world_versions.jl
+🧪 Testing Grid World with Both Policy Versions
+============================================================
+
+1️⃣ Testing Forward-Only Version (Original)
+----------------------------------------
+Training forward-only model...
+✅ Forward-only training completed!
+   Final loss: 19.086830750832547
+   Average trajectory length: 6.0
+
+2️⃣ Testing Full Backward Policy Version
+----------------------------------------
+Training model with backward policy...
+✅ Backward policy training completed!
+   Final loss: 11.791885046120688
+   Average trajectory length: 4.6
+
+3️⃣ Verifying Backward Policy Usage
+----------------------------------------
+   P_F(GridState(1, 2, false)|GridState(1, 1, false)) = 0.6269970536231995
+   P_B(GridState(1, 1, false)|GridState(1, 2, false)) = 0.5134351849555969
+
+   Trajectory balance losses:
+   - Forward-only model: 45.39284168222267
+   - With backward model: 0.8080255576754682
+
+✅ Both versions work correctly!
+
+📊 Summary:
+   - Forward-only version: Uses simplified TB with P_B = 1
+   - Full backward version: Uses complete TB with learned P_B
+   - Both versions converge and sample valid trajectories
+  ✅ Completed in 2.73s
+
+------------------------------------------------------------
+📦 Testing: Molecular Generation
+------------------------------------------------------------
+  📄 applications/molecular/test_state_features.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+  📄 applications/molecular/test_fragment_joining.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+[ Info: Skipping RDKit-dependent fragment joining tests (RDKitBridge not loaded)
+  📄 applications/molecular/test_reward_function.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+[ Info: Skipping reward function tests (RDKitBridge not loaded — reward() requires RDKit)
+  📄 applications/molecular/test_action_masking.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+  📄 applications/molecular/test_fragment_library.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+  📄 applications/molecular/test_diversity.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+  📄 applications/molecular/test_docking.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+[ Info: Skipping RDKitBridge-dependent docking tests (RDKitBridge not loaded)
+  📄 applications/molecular/test_mogfn.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+[ Info: Skipping RDKit-dependent MOGFN tests (trajectory sampling and reward)
+  📄 applications/molecular/test_reaction_constraints.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+[ Info: Skipping reaction type tests (ReactionMolState not available - requires server module)
+  📄 applications/molecular/test_integration.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+[ Info: Skipping trajectory sampling test (RDKitBridge not loaded)
+  📄 applications/molecular/test_state_dim_consistency.jl
+WARNING: ignoring conflicting import of MolecularFixture.rdkit_reason into Main
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/applications/molecular/test_setup.jl:29
+  ✅ Completed in 5.95s
+Test Summary:                                   | Pass  Fail  Error  Broken  Total     Time
+GFlowNet.jl Test Suite                          | 1203     4      2      48   1257  5m57.8s
+  Neural Networks                               |   27     1                    28    20.1s
+    Neural Network Integration                  |   27     1                    28    13.6s
+      Lux.jl Network Creation                   |    2                           2     0.4s
+      ComponentArrays Integration               |    3                           3     0.4s
+      Forward Pass                              |    5                           5     0.8s
+      Gradient Computation                      |    3                           3     9.7s
+      GFlowNet Policy Networks                  |    5                           5     0.3s
+      Flow Estimator Network                    |    3                           3     0.0s
+      Integration with GFlowNet Model           |    6     1                     7     1.9s
+  Core Interface                                |   26                    3     29     0.8s
+  Core Functions                                |   81                          81    17.5s
+  Flow Computation                              |   29                          29     0.8s
+  Policies                                      |                                0     0.7s
+  Training Infrastructure                       |   54                          54     0.5s
+  Training Reorganization                       |   46     1                    47    28.7s
+    Training Code Reorganization                |   46     1                    47    28.6s
+      Module Loading and Exports                |   11                          11     0.0s
+      Training Function Location                |    2                           2     5.4s
+      Backward Policy Validation Functions      |    8                           8     0.4s
+      Training with All Objectives              |    5     1                     6    10.2s
+      Multi-Start Training Integration          |    3                           3     1.0s
+      Gradient Computation After Reorganization |   12                          12    11.5s
+      Import Dependencies                       |    5                           5     0.0s
+  Detailed Balance                              |   31                          31    19.2s
+  Flow Matching                                 |   59     2                    61  3m29.4s
+    Flow Matching Tests                         |   40                          40    26.6s
+    Flow Matching Comprehensive Tests           |   19     2                    21  3m02.8s
+      Mathematical Properties                   |    1                           1     0.0s
+      Convergence Analysis                      |    3                           3    14.4s
+      Comparison with Other Objectives          |    8     1                     9  1m03.4s
+      Flow Conservation Verification            |    2                           2  1m22.2s
+      Edge Cases and Robustness                 |    3                           3    13.0s
+      Integration with Learnable Z              |    2     1                     3     9.8s
+  Learnable Z                                   |  158            2            160     8.6s
+    LEARNABLE_ESTIMATION Tests                  |   62            2             64     8.1s
+      Model Creation                            |    8                           8     0.1s
+      Loss Computation                          |    6            1              7     0.9s
+        Loss includes Z term                    |    6                           6     0.1s
+        Z parameter affects loss                |                 1              1     0.9s
+      Gradient Computation                      |    7                           7     5.9s
+      Training Integration                      |    5            1              6     0.6s
+        Short training runs without errors      |    5                           5     0.6s
+        Z parameter optimization                |                 1              1     0.0s
+      Validation Functions                      |    3                           3     0.4s
+      DAG Functions Integration                 |    5                           5     0.1s
+      Mathematical Properties                   |    8                           8     0.1s
+      Comparison with Simple Estimation         |   20                          20     0.0s
+    Perfect Z Learning Validation               |   96                          96     0.2s
+  Exploration                                   |   44                          44    20.4s
+  Multi-Start GFlowNets                         |   73                          73    22.3s
+  Grid World Application                        |   74                          74     2.7s
+  Molecular Generation                          |  501                   45    546     6.0s
+RNG of the outermost testset: Xoshiro(0x33bbbb015965dd34, 0x0f5b34308efb17f7, 0xcb5b7272d2a066b6, 0x15245e774a03944e, 0xee952914299234c9)
+ERROR: LoadError: Some tests did not pass: 1203 passed, 4 failed, 2 errored, 48 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/tag-tree/test/runtests.jl:95
+EXIT_CODE= END Sat Dec  5 23:44:26 EST 2026

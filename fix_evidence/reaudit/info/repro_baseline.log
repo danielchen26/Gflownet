@@ -1,0 +1,10 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+short training done
+terminal state: GridState(3, 3, true), reward = 10.0
+BASELINE  entropy_estimator(model)  ->  THREW FieldError: FieldError: type GFlowNetModel has no field `partition_function`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+BASELINE  entropy_estimator(model, 100)  ->  THREW FieldError: FieldError: type GFlowNetModel has no field `partition_function`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+BASELINE  kl_divergence(model, t, 100)  ->  THREW FieldError: FieldError: type GFlowNetModel has no field `partition_function`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+BASELINE  mutual_information(model, [1], [2], 200)  ->  0.0655220049310632
+hasfield(model, :partition_function) = false
+hasfield(model, :log_partition_function) = true
+REPRO DONE

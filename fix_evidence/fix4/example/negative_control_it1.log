@@ -1,0 +1,117 @@
+START 17:03:01
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery_nc`
+ERROR: LoadError: CONVERGENCE ASSERTION FAILED [draws in the true equivalence class]: observed share 0.0, required within ±0.17 of the exact probability 0.3038. The sampler is not drawing this state in proportion to its reward.
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] assert_share_in_band(share::Float64, expected::Float64, label::String; band::Float64, n_samples::Int64)
+   @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/convergence_assertions.jl:236
+ [3] assert_share_in_band
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/convergence_assertions.jl:232 [inlined]
+ [4] main()
+   @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery_nc/causal_discovery.jl:421
+ [5] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery_nc/causal_discovery.jl:468
+ [6] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [8] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery_nc/causal_discovery.jl:467
+Causal discovery with a GFlowNet
+============================================================
+Generated 1000 observations of 5 variables from the graph X1→X3 X1→X4 X2→X4 X2→X5 X3→X5
+Enumerating every DAG on 5 nodes to compute the exact posterior...
+   DAGs: 29281 ;  log Z = 431.8208
+   P(graph that generated the data)                 = 0.15190
+   P(its Markov equivalence class, 2 graphs)     = 0.30381
+   P(empty graph)                                   = 2.90e-188
+   mean number of edges                             = 5.5186 (6.02 for a graph drawn uniformly from all DAGs)
+   Three most probable graphs:
+      0.1519  X1→X3 X1→X4 X2→X4 X2→X5 X3→X5
+      0.1519  X1→X4 X2→X4 X2→X5 X3→X1 X3→X5
+      0.0563  X1→X3 X1→X4 X2→X4 X3→X5 X5→X2
+
+Control: 300 iterations WITHOUT the replay buffer
+------------------------------------------------------------
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 300
+     - Batch size: 16
+     - Learning rate: 0.005
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 75:
+     - Loss: 39.7838
+     - Avg Loss (5): 46.0621
+     - Gradient norm: 89.3185
+     - Time: 0.121s
+     - Trajectories: 16
+   Iteration 150:
+     - Loss: 33.2549
+     - Avg Loss (5): 2000.9268
+     - Gradient norm: 81.7663
+     - Time: 0.126s
+     - Trajectories: 16
+   Iteration 225:
+     - Loss: 4.2952
+     - Avg Loss (5): 4.4893
+     - Gradient norm: 29.4328
+     - Time: 0.119s
+     - Trajectories: 16
+   Iteration 300:
+     - Loss: 1.6514
+     - Avg Loss (5): 2.381
+     - Gradient norm: 18.0482
+     - Time: 0.111s
+     - Trajectories: 16
+   ✅ Training completed:
+     - Final loss: 1.6514
+     - Total time: 55.9s
+     - Successful iterations: 300/300
+   ✓ [model without the replay buffer] all 300 iterations produced a finite loss
+   2000 draws: 0.0000 in the true class, 1.0000 in the complete graph, mean edges 10.000, mean loss over the last 10 iterations 2.0960
+   The sampler collapsed onto dense graphs, and its loss does not say so.
+
+Training: TRAJECTORY_BALANCE, 1 iterations, batch 16, learning rate 0.005, hidden width 64, uniform replay
+------------------------------------------------------------
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 1
+     - Batch size: 16
+     - Learning rate: 0.005
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+     - Replay buffer: 10000 capacity, 25% replay
+   Iteration 1:
+     - Loss: 90056.9194
+     - Avg Loss (5): 90056.9194
+     - Gradient norm: 3088.8493
+     - Time: 0.086s
+     - Trajectories: 16
+     - Replay buffer size: 16
+   ✅ Training completed:
+     - Final loss: 90056.9194
+     - Total time: 0.1s
+     - Successful iterations: 1/1
+
+Checking the sampler against the exact posterior
+------------------------------------------------------------
+   ✓ [causal discovery model] all 1 iterations produced a finite loss
+Statistic                                     Sampled      Exact
+P(graph that generated the data)               0.0000    0.1519
+P(its Markov equivalence class, 2 graphs)      0.0000    0.3038
+Mean number of edges                           7.2076    5.5186
+P(complete graph)                              0.2372   2.5e-08
+Largest edge marginal                          0.5792    0.9156
+Partition function                            26.7820  431.8208   (log Z)
+Total variation distance of the drawn graphs to the posterior: 0.9981
+   0.0688 for graphs drawn from the posterior itself; 1.0000 for the run without the replay buffer.
+exit=1 END 17:04:09

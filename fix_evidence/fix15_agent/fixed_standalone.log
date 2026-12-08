@@ -1,0 +1,317 @@
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = TestState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:610
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:636
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:218
+Started at: 2026-12-06T14:27:32.299
+All DIRECT_FLOW_OBJECTIVE tests passed! ✅
+Test Summary:               | Pass  Total   Time
+fixed direct_flow (scratch) |   17     17  26.8s
+=== Testing SUB_TRAJECTORY_BALANCE Implementation ===
+
+1. Testing sub-trajectory balance computation...
+  Sub-trajectory length 2: loss = 5.0894
+  Sub-trajectory length 3: loss = 6.5626
+  Sub-trajectory length 5: loss = 6.7838
+
+2. Testing single trajectory sub-trajectory balance...
+  Trajectory length: 6
+  Sub-trajectory loss (length=3): 2.1694
+  Number of sub-trajectories considered: 12
+
+3. Testing training with SUB_TRAJECTORY_BALANCE...
+  Initial loss: 7.8897
+  Final loss: 2.9619
+  Reduction: 62.5%
+
+4. Comparing SUB_TRAJECTORY_BALANCE vs TRAJECTORY_BALANCE...
+  Training with TRAJECTORY_BALANCE...
+  Training with SUB_TRAJECTORY_BALANCE...
+
+  Final losses:
+    TRAJECTORY_BALANCE: 0.0781
+    SUB_TRAJECTORY_BALANCE: 162.9407
+
+5. Analyzing variance of different objectives...
+  Variance analysis:
+    TB variance: 64.055774
+    STB variance: 0.062953
+    Variance ratio (STB/TB): 0.001
+
+6. Testing edge cases...
+  Loss for 2-state trajectory: 0.0
+  Loss for 1-state trajectory: 0.0
+
+=== All SUB_TRAJECTORY_BALANCE tests passed! ===
+Test Summary:                          | Pass  Total   Time
+fixed sub_trajectory_balance (scratch) |   15     15  22.2s
+Finished at: 2026-12-06T14:28:21.435

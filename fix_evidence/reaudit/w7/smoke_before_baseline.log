@@ -1,0 +1,31 @@
+server ready: true
+=== 1. routes ===
+   GET /api/v2/health -> HTTP 200: error = — | status = ok
+   GET /api/v2/domains -> HTTP 200: grid_world available=—; molecule available=—; reaction_molecule available=—
+   GET /api/v2/training/state (no session) -> HTTP 200: has_session = false
+=== 2. molecule + one oracle, default objective, replay buffer on (the dashboard's default form) ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | session_id = cad0c3e4-1d85-4c21-9da9-b911123862aa
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | last_error = DimensionMismatch: incompatible dimensions for matrix multiplication: tried to multiply a matrix of size (64, 1106) with a matrix of size (1042, 1). The second dimension of the first matrix: 1106, does not match the first dimension of the second matrix: 1042. | error_count = 6
+   GET /api/v2/training/history -> HTTP 200: losses = Float64[]
+   GET /api/v2/trajectories -> HTTP 200
+=== 3. molecule + objective MULTI_OBJECTIVE_TB ===
+   POST /api/v2/training/start -> HTTP 400: error = Failed to initialize model: Unknown objective: MULTI_OBJECTIVE_TB. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE | status = —
+=== 4. control: molecule + TRAJECTORY_BALANCE, no oracles ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | session_id = d81cca55-5891-4834-8335-5c56babaf148
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [99.6839, 93.9069, 91.0238, 94.427, 69.7893, 35.5078]
+   GET /api/v2/trajectories -> HTTP 200
+=== 5. refused at creation: grid_world + MULTI_OBJECTIVE_TB (a plain model) ===
+   POST /api/v2/training/start -> HTTP 400: error = Failed to initialize model: Unknown objective: MULTI_OBJECTIVE_TB. Valid: FM, DIRECT_FLOW_OBJECTIVE, STB, DB, TB, DFO, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, TLM, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE | status = —
+=== 6. refused at the first step: grid_world + DIRECT_FLOW_OBJECTIVE (the library refuses that loss) ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | session_id = c39ecae2-68b7-4e3c-8811-0c90902e4fbd
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | last_error = ArgumentError: DIRECT_FLOW_OBJECTIVE is not implemented correctly and is disabled. Its loss was constant with respect to the model parameters, so training under it silently did nothing. Use TRAJECTORY_BALANCE. | error_count = 6
+   GET /api/v2/training/history -> HTTP 200: losses = Float64[]
+   GET /api/v2/trajectories -> HTTP 200
+=== 7. reaction domain ===
+=== 7. reaction_molecule ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | session_id = fd65ec07-e86a-458f-9602-acad547f9037
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = Float64[]
+   GET /api/v2/trajectories -> HTTP 500
+DONE

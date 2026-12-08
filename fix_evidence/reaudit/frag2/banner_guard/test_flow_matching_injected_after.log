@@ -1,0 +1,46 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+ERROR: Some tests did not pass: 43 passed, 2 failed, 0 errored, 0 broken.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+INJECTED nested failure: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_flow_matching_after.jl:18
+  Expression: 1 == 2
+   Evaluated: 1 == 2
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_flow_matching_after.jl:17
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_flow_matching_after.jl:18 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_flow_matching_after.jl:18 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Flow Matching Tests: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_flow_matching_after.jl:20
+  Expression: 1 == 2
+   Evaluated: 1 == 2
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_flow_matching_after.jl:17
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_flow_matching_after.jl:20 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                   | Pass  Fail  Total   Time
+outer                                           |   43     2     45  54.7s
+  Flow Matching Tests                           |   43     2     45  54.6s
+    INJECTED nested failure                     |          1      1   0.9s
+    Flow Matching Loss Computation              |   23           23   3.0s
+    Flow Matching Training                      |    3            3  28.8s
+    Flow Conservation Validation                |    6            6  16.0s
+    Flow Matching with Different Configurations |    4            4   0.4s
+    Edge Cases and Error Handling               |    1            1   0.1s
+    Integration with Training System            |    2            2   0.7s
+    Comparison with Other Objectives            |    4            4   4.7s
+RNG of the outermost testset: Xoshiro(0x08ef175270bc2fd2, 0x932055b06db22c77, 0xba7d8b9079e4ad59, 0x99e560a431cec88b, 0x9c0976b377f193c1)

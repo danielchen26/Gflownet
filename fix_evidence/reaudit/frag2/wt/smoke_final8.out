@@ -1,0 +1,6 @@
+START 2026-12-07 15:08:41 tag=final8 port=8977
+health after 18 s: {"status":"ok","server":"unified_server","real_training":true}
+client exit=0
+sections started: 8 | DONE lines: 1
+HTTP statuses:   15 HTTP 200    1 HTTP 400    1 HTTP 500    1 HTTP 503 
+END 2026-12-07 15:09:53

@@ -1,0 +1,41 @@
+script                                                           exit  seconds  first ERROR line
+examples/feature_acquisition/main.jl                                0       18  —
+examples/feature_acquisition/archive/development_files/cleanup.jl      0        2  —
+examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl      1        5  ERROR: LoadError: UndefVarError: `create_dag` not defined in `GFlowNet`
+examples/feature_acquisition/archive/development_files/report_generation.jl      0        1  —
+examples/feature_acquisition/archive/development_files/visualization.jl      1       45  ERROR: LoadError: ArgumentError: Package StatsBase not found in current path.
+examples/feature_acquisition/archive/run_both.jl                    1        2  ERROR: LoadError: SystemError: opening file "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83
+examples/feature_acquisition/archive/run_both_versions.jl           1        3  ERROR: IOError: cd("\$(pwd())"): no such file or directory (ENOENT)
+examples/feature_acquisition/archive/v1/main_v1.jl                  1        2  ERROR: LoadError: ArgumentError: Package GFlowNet not found in current path.
+examples/feature_acquisition/archive/v1/run_v1.jl                   0        2  —
+examples/feature_acquisition/archive/v2/main_v2.jl                  1        2  ERROR: LoadError: ArgumentError: Package GFlowNet not found in current path.
+examples/feature_acquisition/archive/v2/run_v2.jl                   1        2  ERROR: LoadError: syntax: "module" expression not at top level
+examples/feature_acquisition/archive/v2/run_v2_direct.jl            1        2  ERROR: LoadError: ArgumentError: Package GFlowNet not found in current path.
+examples/feature_acquisition/archive/v3/main_v3.jl                  1        5  ERROR: LoadError: UndefVarError: `RewardFunction` not defined in `GFlowNet`
+examples/feature_acquisition/archive/v3/run_v3.jl                   1        2  ERROR: LoadError: syntax: "module" expression not at top level
+examples/feature_acquisition/archive/v3/run_v3_direct.jl            1        2  ERROR: LoadError: ArgumentError: Package GFlowNet not found in current path.
+--- tracked and untracked files the scripts created or changed in the copy:
+results/feature_acquisition_report.html
+results/efficiency_analysis.png
+results/strategy_performance_data.csv
+results/ground_truth_comparison.png
+results/gflownet_training_metrics.csv
+results/greedy_detailed_results.csv
+results/gflownet_training.png
+results/entropy_detailed_results.csv
+results/strategy_effectiveness_ranking.png
+results/experiment_ground_truth.csv
+results/strategy_comparison.png
+results/ANALYSIS_REPORT.md
+results/strategy_metrics.csv
+results/feature_selection_heatmap.png
+results/ground_truth_vs_strategies.png
+results/strategy_radar_comparison.png
+results/random_detailed_results.csv
+examples/feature_acquisition/archive/development_files/Manifest.toml
+examples/feature_acquisition/archive/development_files/Project.toml
+--- number of them: 19
+reaudit_examples_archive_final13: 132 files, sha256 of the list e5695429f80bd8ee, dir /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy
+recorded 22:37:55
+working tree: 57e75c2e ci: run the two documented commands on every push, and add the checks the audit used; uncommitted lines in git status: 2
+END 2026-12-07 22:39:30

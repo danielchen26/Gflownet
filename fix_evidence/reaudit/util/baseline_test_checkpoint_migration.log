@@ -1,0 +1,372 @@
+plain model grows by one feature: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:144
+  Test threw exception
+  Expression: ckpt.metadata["trailing_block_width"] == 0
+  KeyError: key "trailing_block_width" not found
+  Stacktrace:
+   [1] getindex(h::Dict{String, Any}, key::String)
+     @ Base ./dict.jl:477
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:107 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:144 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+plain model grows by one feature: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:146
+  Expression: size(ckpt.params.forward.layer_1.weight) == (16, new_dim)
+   Evaluated: (16, 3) == (16, 4)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:107 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:146 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+plain model grows by one feature: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:147
+  Expression: size(ckpt.params.backward.layer_1.weight) == (16, 2new_dim)
+   Evaluated: (16, 6) == (16, 8)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:107 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:147 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+plain model grows by one feature: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:148
+  Expression: size(ckpt.params.flow.layer_1.weight) == (16, new_dim)
+   Evaluated: (16, 3) == (16, 4)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:107 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:148 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+plain model grows by one feature: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:150
+  Test threw exception
+  Expression: ckpt.params.forward.layer_1.weight[:, old_dim + 1:new_dim] == zeros(16, 1)
+  BoundsError: attempt to access 16×3 reshape(view(::Vector{Float32}, 1:48), 16, 3) with eltype Float32 at index [1:16, 4:4]
+  Stacktrace:
+    [1] throw_boundserror(A::Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}, I::Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}})
+      @ Base ./essentials.jl:15
+    [2] checkbounds
+      @ ./abstractarray.jl:699 [inlined]
+    [3] _getindex
+      @ ./multidimensional.jl:955 [inlined]
+    [4] getindex(::Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}, ::Function, ::UnitRange{Int64})
+      @ Base ./abstractarray.jl:1342
+    [5] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+    [6] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [7] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:107 [inlined]
+    [8] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [9] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:150 [inlined]
+   [10] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+plain model grows by one feature: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:155
+  Test threw exception
+  Expression: ckpt.params.backward.layer_1.weight[:, new_dim + 1:new_dim + old_dim] == old_model.parameters.backward.layer_1.weight[:, old_dim + 1:2old_dim]
+  BoundsError: attempt to access 16×6 reshape(view(::Vector{Float32}, 388:483), 16, 6) with eltype Float32 at index [1:16, 5:7]
+  Stacktrace:
+    [1] throw_boundserror(A::Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}, I::Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}})
+      @ Base ./essentials.jl:15
+    [2] checkbounds
+      @ ./abstractarray.jl:699 [inlined]
+    [3] _getindex
+      @ ./multidimensional.jl:955 [inlined]
+    [4] getindex(::Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}, ::Function, ::UnitRange{Int64})
+      @ Base ./abstractarray.jl:1342
+    [5] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+    [6] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [7] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:107 [inlined]
+    [8] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [9] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:155 [inlined]
+   [10] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+plain model grows by one feature: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:157
+  Expression: ckpt.params.backward.layer_1.weight[:, old_dim + 1:new_dim] == zeros(16, 1)
+   Evaluated: Float32[-0.06823597; 0.005583445; … ; 0.84664935; 1.1059694;;] == [0.0; 0.0; … ; 0.0; 0.0;;]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:107 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:157 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+plain model grows by one feature: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:160
+  Expression: ComponentArrays.getaxes(ckpt.params) == ComponentArrays.getaxes(new_model.parameters)
+   Evaluated: (Axis(forward = ViewAxis(1:387, Axis(layer_1 = ViewAxis(1:64, Axis(weight = ViewAxis(1:48, ShapedAxis((16, 3))), bias = ViewAxis(49:64, Shaped1DAxis((16,))))), layer_2 = ViewAxis(65:336, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(337:387, Axis(weight = ViewAxis(1:48, ShapedAxis((3, 16))), bias = ViewAxis(49:51, Shaped1DAxis((3,))))))), backward = ViewAxis(388:788, Axis(layer_1 = ViewAxis(1:112, Axis(weight = ViewAxis(1:96, ShapedAxis((16, 6))), bias = ViewAxis(97:112, Shaped1DAxis((16,))))), layer_2 = ViewAxis(113:384, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(385:401, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), flow = ViewAxis(789:1141, Axis(layer_1 = ViewAxis(1:64, Axis(weight = ViewAxis(1:48, ShapedAxis((16, 3))), bias = ViewAxis(49:64, Shaped1DAxis((16,))))), layer_2 = ViewAxis(65:336, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(337:353, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), log_Z = 1142),) == (Axis(forward = ViewAxis(1:403, Axis(layer_1 = ViewAxis(1:80, Axis(weight = ViewAxis(1:64, ShapedAxis((16, 4))), bias = ViewAxis(65:80, Shaped1DAxis((16,))))), layer_2 = ViewAxis(81:352, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(353:403, Axis(weight = ViewAxis(1:48, ShapedAxis((3, 16))), bias = ViewAxis(49:51, Shaped1DAxis((3,))))))), backward = ViewAxis(404:836, Axis(layer_1 = ViewAxis(1:144, Axis(weight = ViewAxis(1:128, ShapedAxis((16, 8))), bias = ViewAxis(129:144, Shaped1DAxis((16,))))), layer_2 = ViewAxis(145:416, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(417:433, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), flow = ViewAxis(837:1205, Axis(layer_1 = ViewAxis(1:80, Axis(weight = ViewAxis(1:64, ShapedAxis((16, 4))), bias = ViewAxis(65:80, Shaped1DAxis((16,))))), layer_2 = ViewAxis(81:352, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(353:369, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), log_Z = 1206),)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:107 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:160 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+plain model grows by one feature: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:106
+  Got exception outside of a @test
+  DimensionMismatch: incompatible dimensions for matrix multiplication: tried to multiply a matrix of size (16, 3) with a matrix of size (4, 1). The second dimension of the first matrix: 3, does not match the first dimension of the second matrix: 4.
+  Stacktrace:
+    [1] matmul_size_check_error(sizeA::Tuple{Int64, Int64}, sizeB::Tuple{Int64, Int64})
+      @ LinearAlgebra ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/LinearAlgebra/src/matmul.jl:431
+    [2] matmul_size_check
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/LinearAlgebra/src/matmul.jl:418 [inlined]
+    [3] matmul_size_check
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/LinearAlgebra/src/matmul.jl:441 [inlined]
+    [4] gemm_wrapper!(C::Matrix{Float32}, tA::Char, tB::Char, A::Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}, B::Matrix{Float32}, α::Bool, β::Bool)
+      @ LinearAlgebra ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/LinearAlgebra/src/matmul.jl:795
+    [5] _syrk_herk_gemm_wrapper!
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/LinearAlgebra/src/matmul.jl:533 [inlined]
+    [6] generic_matmatmul_wrapper!(C::Matrix{Float32}, tA::Char, tB::Char, A::Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}, B::Matrix{Float32}, α::Bool, β::Bool, val::Val{LinearAlgebra.BlasFlag.GEMM})
+      @ LinearAlgebra ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/LinearAlgebra/src/matmul.jl:507
+    [7] _mul!
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/LinearAlgebra/src/matmul.jl:328 [inlined]
+    [8] mul!
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/LinearAlgebra/src/matmul.jl:297 [inlined]
+    [9] matmul_linalg_default!
+      @ ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:205 [inlined]
+   [10] matmul_cpu_fallback!
+      @ ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:177 [inlined]
+   [11] matmul_cpu!
+      @ ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:164 [inlined]
+   [12] matmul!
+      @ ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:124 [inlined]
+   [13] fused_dense!
+      @ ~/.julia/packages/LuxLib/bYUJG/src/impl/dense.jl:54 [inlined]
+   [14] fused_dense
+      @ ~/.julia/packages/LuxLib/bYUJG/src/impl/dense.jl:42 [inlined]
+   [15] fused_dense
+      @ ~/.julia/packages/LuxLib/bYUJG/src/impl/dense.jl:16 [inlined]
+   [16] fused_dense_bias_activation(σ::typeof(NNlib.tanh_fast), weight::Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}, x::Matrix{Float32}, b::SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true})
+      @ LuxLib.API ~/.julia/packages/LuxLib/bYUJG/src/api/dense.jl:36
+   [17] Dense
+      @ ~/.julia/packages/Lux/FMMvw/src/layers/basic.jl:363 [inlined]
+   [18] apply
+      @ ~/.julia/packages/LuxCore/q0Mrq/src/LuxCore.jl:155 [inlined]
+   [19] macro expansion
+      @ ~/.julia/packages/Lux/FMMvw/src/layers/containers.jl:-1 [inlined]
+   [20] applychain(layers::@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, Int64, Nothing, Nothing, Static.True}, layer_2::Lux.Dense{typeof(tanh), Int64, Int64, Nothing, Nothing, Static.True}, layer_3::Lux.Dense{typeof(identity), Int64, Int64, Nothing, Nothing, Static.True}}, x::Vector{Float32}, ps::ComponentArrays.ComponentVector{Float32, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{ComponentArrays.Axis{(layer_1 = ViewAxis(1:64, Axis(weight = ViewAxis(1:48, ShapedAxis((16, 3))), bias = ViewAxis(49:64, Shaped1DAxis((16,))))), layer_2 = ViewAxis(65:336, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(337:387, Axis(weight = ViewAxis(1:48, ShapedAxis((3, 16))), bias = ViewAxis(49:51, Shaped1DAxis((3,))))))}}}, st::@NamedTuple{layer_1::@NamedTuple{}, layer_2::@NamedTuple{}, layer_3::@NamedTuple{}})
+      @ Lux ~/.julia/packages/Lux/FMMvw/src/layers/containers.jl:511
+   [21] Chain
+      @ ~/.julia/packages/Lux/FMMvw/src/layers/containers.jl:509 [inlined]
+   [22] ckpt_logits(policy_net::Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, Int64, Nothing, Nothing, Static.True}, layer_2::Lux.Dense{typeof(tanh), Int64, Int64, Nothing, Nothing, Static.True}, layer_3::Lux.Dense{typeof(identity), Int64, Int64, Nothing, Nothing, Static.True}}, Nothing}, features::Vector{Float32}, ps::ComponentArrays.ComponentVector{Float32, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{ComponentArrays.Axis{(layer_1 = ViewAxis(1:64, Axis(weight = ViewAxis(1:48, ShapedAxis((16, 3))), bias = ViewAxis(49:64, Shaped1DAxis((16,))))), layer_2 = ViewAxis(65:336, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(337:387, Axis(weight = ViewAxis(1:48, ShapedAxis((3, 16))), bias = ViewAxis(49:51, Shaped1DAxis((3,))))))}}}, st::@NamedTuple{layer_1::@NamedTuple{}, layer_2::@NamedTuple{}, layer_3::@NamedTuple{}})
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:99
+   [23] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+   [24] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [25] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:107 [inlined]
+   [26] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [27] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:176 [inlined]
+   [28] include(mod::Module, _path::String)
+      @ Base ./Base.jl:306
+   [29] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:317
+   [30] _start()
+      @ Base ./client.jl:550
+MOGFN model keeps its trailing preference block: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:221
+  Got exception outside of a @test
+  DimensionMismatch: array could not be broadcast to match destination
+  Stacktrace:
+    [1] check_broadcast_shape
+      @ ./broadcast.jl:559 [inlined]
+    [2] check_broadcast_shape
+      @ ./broadcast.jl:560 [inlined]
+    [3] check_broadcast_axes
+      @ ./broadcast.jl:562 [inlined]
+    [4] instantiate
+      @ ./broadcast.jl:316 [inlined]
+    [5] materialize!
+      @ ./broadcast.jl:905 [inlined]
+    [6] materialize!(dest::SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, bc::Base.Broadcast.Broadcasted{Base.Broadcast.DefaultArrayStyle{2}, Nothing, typeof(identity), Tuple{Base.ReshapedArray{Float32, 2, SubArray{Float32, 1, Vector{Float32}, Tuple{UnitRange{Int64}}, true}, Tuple{}}}})
+      @ Base.Broadcast ./broadcast.jl:902
+    [7] _migrate_params(params::ComponentArrays.ComponentVector{Float32, Vector{Float32}, Tuple{ComponentArrays.Axis{(forward = ViewAxis(1:482, Axis(layer_1 = ViewAxis(1:176, Axis(weight = ViewAxis(1:160, ShapedAxis((16, 10))), bias = ViewAxis(161:176, Shaped1DAxis((16,))))), layer_2 = ViewAxis(177:448, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(449:482, Axis(weight = ViewAxis(1:32, ShapedAxis((2, 16))), bias = ViewAxis(33:34, Shaped1DAxis((2,))))))), backward = ViewAxis(483:979, Axis(layer_1 = ViewAxis(1:208, Axis(weight = ViewAxis(1:192, ShapedAxis((16, 12))), bias = ViewAxis(193:208, Shaped1DAxis((16,))))), layer_2 = ViewAxis(209:480, Axis(weight = ViewAxis(1:256, ShapedAxis((16, 16))), bias = ViewAxis(257:272, Shaped1DAxis((16,))))), layer_3 = ViewAxis(481:497, Axis(weight = ViewAxis(1:16, ShapedAxis((1, 16))), bias = ViewAxis(17:17, Shaped1DAxis((1,))))))), preference = ViewAxis(980:1075, Axis(layer_1 = ViewAxis(1:24, Axis(weight = ViewAxis(1:16, ShapedAxis((8, 2))), bias = ViewAxis(17:24, Shaped1DAxis((8,))))), layer_2 = ViewAxis(25:96, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))))), z_net = ViewAxis(1076:1156, Axis(layer_1 = ViewAxis(1:72, Axis(weight = ViewAxis(1:64, ShapedAxis((8, 8))), bias = ViewAxis(65:72, Shaped1DAxis((8,))))), layer_2 = ViewAxis(73:81, Axis(weight = ViewAxis(1:8, ShapedAxis((1, 8))), bias = ViewAxis(9:9, Shaped1DAxis((1,))))))))}}}, component::Symbol, old_input_dim::Int64, new_input_dim::Int64)
+      @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/checkpoint.jl:125
+    [8] load_checkpoint(path::String, target_state_dim::Int64)
+      @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/checkpoint.jl:76
+    [9] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+   [10] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [11] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:222 [inlined]
+   [12] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [13] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:246 [inlined]
+   [14] include(mod::Module, _path::String)
+      @ Base ./Base.jl:306
+   [15] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:317
+   [16] _start()
+      @ Base ./client.jl:550
+truncation cuts and warns: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:319
+  Expression: load_checkpoint(path, target_dim)
+  Log Pattern: (:warn,)
+  Captured Logs: 
+    LogRecord(Warn, "Checkpoint state_dim (3) > target (2). Truncating weights.", GFlowNet, :checkpoint, :GFlowNet_0ee65d1a, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/checkpoint.jl", 70, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+    LogRecord(Info, "Migrating checkpoint", GFlowNet, :checkpoint, :GFlowNet_4c82c73f, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/checkpoint.jl", 73, Base.Pairs(:from_dim => 3, :to_dim => 2))
+    LogRecord(Info, "Migrated forward.layer_1.weight: (16, 3) → (16, 2)", GFlowNet, :checkpoint, :GFlowNet_9128c0d8, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/checkpoint.jl", 133, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+    LogRecord(Info, "Migrated backward.layer_1.weight: (16, 6) → (16, 4)", GFlowNet, :checkpoint, :GFlowNet_9128c0d8, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/checkpoint.jl", 133, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:308 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:319 [inlined]
+truncation cuts and warns: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:321
+  Expression: size(ckpt.params.forward.layer_1.weight) == (16, target_dim)
+   Evaluated: (16, 3) == (16, 2)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:308 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:321 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+truncation cuts and warns: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:322
+  Expression: size(ckpt.params.backward.layer_1.weight) == (16, 2target_dim)
+   Evaluated: (16, 6) == (16, 4)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:308 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:322 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+truncation cuts and warns: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:325
+  Expression: ckpt.params.forward.layer_1.weight == old_model.parameters.forward.layer_1.weight[:, 1:target_dim]
+   Evaluated: Float32[0.74964976 -1.1993519 -1.0969825; 0.079753 -0.025901 1.0969318; … ; 1.6603646 -1.3601754 -0.9034421; -1.165777 0.6277875 -1.6561911] == Float32[0.74964976 -1.1993519; 0.079753 -0.025901; … ; 1.6603646 -1.3601754; -1.165777 0.6277875]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:308 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:325 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+truncation cuts and warns: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:329
+  Expression: ckpt.params.backward.layer_1.weight[:, target_dim + 1:2target_dim] == old_model.parameters.backward.layer_1.weight[:, old_d + 1:old_d + target_dim]
+   Evaluated: Float32[0.76992124 0.4307042; 0.52816343 -0.5831988; … ; 0.3607632 -0.52102107; 0.5773616 -0.5123624] == Float32[0.4307042 0.5206641; -0.5831988 1.1623412; … ; -0.52102107 -0.8519494; -0.5123624 -1.1439496]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_cT5kHM/plain.bin"
+│   version = 1
+└   state_dim = 3
+┌ Info: Migrating checkpoint
+│   from_dim = 3
+└   to_dim = 4
+[ Info: Migrated forward.layer_1.weight: (16, 3) → (16, 4)
+[ Info: Migrated backward.layer_1.weight: (16, 6) → (16, 8)
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_cT5kHM/mogfn.bin"
+│   version = 1
+└   state_dim = 2
+┌ Info: Migrating checkpoint
+│   from_dim = 2
+└   to_dim = 3
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_cT5kHM/truncate.bin"
+│   version = 1
+└   state_dim = 3
+ERROR: LoadError: Some tests did not pass: 7 passed, 10 failed, 5 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:101
+test_checkpoint_migration.jl:308 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:329 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                     | Pass  Fail  Error  Total     Time
+checkpoint migration                              |    7    10      5     22  1m48.7s
+  plain model grows by one feature                |    4     5      4     13  1m28.9s
+  MOGFN model keeps its trailing preference block |    1            1      2    17.8s
+  truncation cuts and warns                       |    2     5             7     1.9s
+RNG of the outermost testset: Xoshiro(0xa9a59a68cbf351e8, 0x8d2fc3bf6c26f730, 0x9032d2a2d4f289ce, 0x87869c0bb712d98c, 0xd6e147273aa8db52)

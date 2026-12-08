@@ -1,0 +1,6 @@
+START 2026-12-07 22:49:13  args: seed=7 lr=0.003 iters=2000 batch=32 replay=0 neval=3000
+┌ Warning: Assignment to `nonterminal` in soft scope is ambiguous because a global variable by the same name exists: `nonterminal` will be treated as a new local. Disambiguate by using `local nonterminal` to suppress this warning or `global nonterminal` to assign to the existing global variable.
+└ @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/fix2_probe2.jl:104
+RESULT	PASS	seed=7 N=5 iters=2000 b=32 lr=0.003 moves=2 obj=TB bw=false flow=false eps=0.05 epsdecay=true replay=false T=1.0 zmult=1.0	finite=2000/2000	last10=-0.0045	wall=194.3s	logZ=5.4410	Zhat=230.7	TV=0.0260	optimal=0.2073	p*=0.2165	sigma=0.0075	nonterm=0.0000
+DONE
+exit=0 END 2026-12-07 22:52:32

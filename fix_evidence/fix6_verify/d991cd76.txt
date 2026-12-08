@@ -1,0 +1,64 @@
+################ d991cd76  fix: use_replay_buffer silently reverted two repairs; backward validator passed swapped args
+     src/training/training.jl            | 134 +++++++++++++++++++-----------------
+     test/runtests.jl                    |  17 ++++-
+     test/training/test_replay_parity.jl | 123 +++++++++++++++++++++++++++++++++
+     3 files changed, 210 insertions(+), 64 deletions(-)
+---- message ----
+fix: use_replay_buffer silently reverted two repairs; backward validator passed swapped args
+
+TWO COPIES OF THE PARAMETER-UPDATE TAIL, AND THEY DIVERGED
+
+`train_step!` and `train_step_weighted!` each carried their own copy of the tail that applies
+gradients. The replay copy scaled the log_Z gradient and handed it to Adam, and skipped
+`clip_gradients!` entirely. Both had already been repaired in `train_step!`, so setting
+`use_replay_buffer = true` silently reverted two fixes -- no error, no warning, and no
+observable except the training dynamics.
+
+Scaling a gradient before Adam is a no-op: Adam divides by the gradient's own second moment,
+so a uniform rescale cancels and `z_learning_rate_multiplier` had no route to the step size.
+That is precisely why `train_step!` holds log_Z out of Adam and steps it explicitly -- and why
+two functions must not each own a copy of that reasoning.
+
+MEASURED, one step on a 4x4 grid with reward 10 at (4,4), seed 7:
+
+    path         dlog_Z at multiplier 1    at multiplier 10    ratio
+    non-replay          0.060095               0.600954         10.0
+    replay              0.010000               0.010000          1.0     <- knob dead
+
+After factoring the tail into `_apply_gradient_step!`, both paths give 0.060095 and 0.600954,
+identical to the digit.
+
+test/training/test_replay_parity.jl pins PARITY rather than "the multiplier works" -- the
+latter passes on one path alone, which is how the divergence survived. It also asserts that an
+extreme clip norm perturbs both paths identically, which can only hold if both call
+`clip_gradients!`. The clipping assertion is deliberately about equality rather than magnitude:
+measured, clip_norm 1e6 vs 1e-6 over 40 steps moves parameters 1.2488 vs 1.2518, a 0.25%
+difference, because Adam divides out a uniform rescale. Asserting a large behavioural change
+there would be asserting something false.
+
+THE BACKWARD NORMALISATION VALIDATOR PASSED SWAPPED ARGUMENTS
+
+`validate_backward_policy_normalization` called
+`compute_backward_probability(policy, parent, state, ...)` where the contract is
+`(policy, CHILD, PARENT, ...)`. It therefore summed P_B(state | parent) across unrelated
+distributions instead of P_B(parent | state) over one. Measured on the 3x3 grid: at
+GridState(2,2,false), whose true parent-sum is 1.0000000298, it reported 2.0 and
+`is_normalized = false`; at GridState(3,2,false), whose true sum is 0.9999999404, it reported
+exactly 1.0 and passed. The exported validator for the invariant the whole trajectory-balance
+repair rests on could fail a correct policy AND certify a broken one.
+
+Two further silent passes in the same function are gone:
+  - An empty parent set returned `(true, 0.0, [])`. That is the NORMAL case for three of five
+    domains, since `find_parent_for_action` has a default returning nothing and only grid_world
+    and molecular_generation override it -- so the validator was certifying domains it cannot
+    check. It now distinguishes `:source_state` (legitimately parentless) from
+    `:no_parent_enumeration` (unknowable, and not a pass).
+  - Terminal states were skipped outright. A terminal state DOES have a parent -- the same
+    position before Terminate -- and the sum over it is checkable: for (3,3,true) the parent
+    set is [(3,3,false)] and the sum is exactly 1.
+
+Verified after the change: (2,2) multi-parent sums to 1.00000003 and normalises; (3,3,true)
+sums to 1.0; (1,1) reports :source_state.
+
+Suite: 1993 passed, 0 failed, 0 errored.
+

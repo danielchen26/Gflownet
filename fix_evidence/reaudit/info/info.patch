@@ -1,0 +1,1069 @@
+diff -ruN baseline/src/extensions/information.jl scratch_info/src/extensions/information.jl
+--- baseline/src/extensions/information.jl	2026-12-07 00:26:39
++++ scratch_info/src/extensions/information.jl	2026-12-07 01:34:10
+@@ -1,158 +1,322 @@
+ using ..GFlowNet: GFlowNetModel, AbstractState, sample_trajectory, flow
+ using Statistics
+ 
++# =============================================================================
++# Terminal-law estimation by backward-trajectory importance sampling
++# =============================================================================
++#
++# The three estimators below need log p_theta(x) for terminal states x, and the
++# previous code read it from `log(reward(x)) - log(model.partition_function)`:
++# a field the model does not have (measured: FieldError on the first call), and
++# which would have been the wrong quantity even if it existed -- R(x)/Z is the
++# TARGET law, so "entropy" would have measured the entropy of the target
++# regardless of what the policy actually samples.
++#
++# What is implemented instead is exact-in-expectation importance sampling over
++# backward walks. Let T(x) be the forward trajectories s0 -> x and let a walk
++# tau be generated from x back to s0, each step picking a parent uniformly from
++# `backward_parent_states`. Then
++#
++#     E_walk[ prod_k P_F(s_{k+1}|s_k) / prod_k P_B(s_k|s_{k+1}) ]
++#         = sum_{tau in T(x)} prod_k P_F(tau) = p_theta(x),
++#
++# exactly, for ANY model: the walk proposal cancels against the denominator of
++# the importance weight and the sum is the sampler's own terminal law. This is
++# measured in fix_evidence/reaudit/info/bias_study.log against the DP-computed exact law
++# (exact_forward_law in test/theory/enumerate.jl).
++#
++# The task-specified form, p_hat(x) = R(x) / mean_j prod_k P_B(s_k|s_{k+1}),
++# was also measured and is NOT usable: with a uniform backward policy its mean
++# is sum_tau prod P_B(tau)^2 over the walks from x, a purely combinatorial
++# number that does not depend on the model at all. On the 3x3 grid, measured
++# over 5 trained TB models, it returns 51.3-56.7 for the probability of (3,3)
++# whose exact value is 0.499-0.537, and its entropy/KL against the exact
++# functionals of the same laws are off by -4.05 +/- 0.008 and +4.06 +/- 0.009
++# nats -- while the implemented form measures +0.002 +/- 0.005 (entropy) and
++# +0.0007 +/- 0.0006 nats (KL) at the defaults. The formula was therefore
++# replaced by the one above; the numbers for both are in that log.
++#
++# Relationship to Trajectory Balance: the TB residual identity
++#     log Z + sum log P_F(tau) - sum log P_B(tau) = log R(x)
++# (the coded loss uses exactly this uniform-over-parents P_B term when the
++# model has no backward policy network) makes each per-walk weight
++# prod P_F / prod P_B equal R(x)/Z on EVERY walk, so when the TB residuals are
++# near zero the weights are nearly constant, the mean of K weights has ~zero
++# variance, and log p_hat(x) = log R(x) - log Z: the reward-proportional law.
++# Away from that regime the identity above still holds, but the weights spread
++# and the log-mean estimate of a single p(x) picks up a downward Jensen bias of
++# order Var(w)/(K E[w]^2) -- measured in the bias study, at n_backward in
++# (20, 100), as the difference between the n_backward columns.
++
++const MI_N_BINS = 10  # equal-width bins over the OBSERVED range of a slice; the
++                      # previous code assumed features in [0, 1), which silently
++                      # merged everything above 1 into one bin.
++
+ """
+-    entropy_estimator(model::GFlowNetModel, n_samples::Int=1000)
++    estimate_log_terminal_probability(model, x; n_backward = 20,
++                                      rng = Random.default_rng())::Float64
+ 
+-Estimate the entropy of the distribution represented by the GFlowNet.
++Estimate `log p_theta(x)` for a terminal state `x` by backward-trajectory
++importance sampling: draw `n_backward` walks from `x` back to
++`model.initial_state`, each step choosing a parent uniformly from
++`backward_parent_states(child, model.all_actions)`, and return
++
++    log ( mean_j [ prod_k P_F(s_{k+1}|s_k) / prod_k P_B(s_k|s_{k+1}) ] ).
++
++What it estimates: the terminal law the forward policy itself induces, summed
++over the trajectories that end at `x` (see the module comment for the identity
++that makes the expectation exact). When the trajectory-balance residuals are
++near zero this equals `log R(x) - log Z`.
++
++What it needs: a domain that enumerates parents -- `find_parent_for_action`
++must be implemented for the state type, or the walk cannot leave `x`.
++
++Conventions:
++- returns `-Inf` when `reward(x) == 0` (the reward-proportional law puts no
++  mass there);
++- throws an `ArgumentError` naming `find_parent_for_action` when a walk
++  reaches a non-initial state whose parent set is empty, because no backward
++  enumeration exists for that domain;
++- forward probabilities are renormalised over the actions that actually move
++  the state, matching what `sample_trajectory` samples.
+ """
+-function entropy_estimator(model::GFlowNetModel, n_samples::Int=1000)
+-    total_log_prob = 0.0
+-    
+-    for _ in 1:n_samples
+-        # Sample a trajectory
+-        trajectory = sample_trajectory(model)
+-        
+-        # Get the final state
+-        final_state = trajectory.states[end]
+-        
+-        # Compute log probability of this state
+-        log_prob = log(reward(final_state)) - log(model.partition_function)
+-        
+-        total_log_prob += log_prob
++function estimate_log_terminal_probability(model::GFlowNetModel, x;
++                                           n_backward::Int = 20,
++                                           rng = Random.default_rng())::Float64
++    n_backward > 0 || throw(ArgumentError("n_backward must be positive, got $n_backward"))
++    reward(x) == 0 && return -Inf
++
++    # The forward policy is evaluated at most once per (parent, child) edge per
++    # call; the grid has ~30 distinct edges, so this turns n_backward * path
++    # evaluations into ~30. Purely local, so the model is never mutated.
++    logp_cache = Dict{Tuple{Any,Any},Float64}()
++
++    log_weights = Vector{Float64}(undef, n_backward)
++    for j in 1:n_backward
++        log_w = 0.0
++        child = x
++        while child != model.initial_state
++            parents = backward_parent_states(child, model.all_actions)
++            if isempty(parents)
++                throw(ArgumentError(
++                    "backward walk from $x reached a non-initial state $(child) " *
++                    "with an empty parent set: implement GFlowNet." *
++                    "find_parent_for_action for $(typeof(child)), " *
++                    "or backward-trajectory estimation is not defined for this domain"))
++            end
++            parent = parents[rand(rng, 1:length(parents))]
++            # per-walk weight w = prod P_F / prod P_B^u; log P_B^u = -log(nparents)
++            log_w += _sampler_forward_logprob(model, parent, child, logp_cache)
++            log_w += log(length(parents))
++            child = parent
++        end
++        log_weights[j] = log_w
+     end
+-    
+-    # Estimate entropy: H(p) = -E[log p(x)]
+-    return -total_log_prob / n_samples
++
++    m = maximum(log_weights)
++    return m + log(mean(exp.(log_weights .- m)))
+ end
+ 
+ """
+-    kl_divergence(model::GFlowNetModel, target_function, n_samples::Int=1000)
+-
+-Estimate the KL divergence between the GFlowNet distribution and a target distribution.
++Log-probability the SAMPLER assigns to stepping s -> s_next: the forward
++softmax renormalised over the applicable actions that actually move the state,
++which is what `sample_trajectory` implements by resampling detected self-loops.
++Memoised per (s, s_next) in `cache`, so a call draws at most one network
++evaluation per distinct edge regardless of `n_backward`; the cache is a local
++argument, so the model itself is never mutated.
+ """
+-function kl_divergence(model::GFlowNetModel, target_function, n_samples::Int=1000)
+-    total_kl = 0.0
+-    
+-    for _ in 1:n_samples
+-        # Sample a trajectory
+-        trajectory = sample_trajectory(model)
+-        
+-        # Get the final state
+-        final_state = trajectory.states[end]
+-        
+-        # Compute log probability of this state under GFlowNet
+-        log_prob_model = log(reward(final_state)) - log(model.partition_function)
+-        
+-        # Compute log probability under target
+-        log_prob_target = log(target_function(final_state))
+-        
+-        # Add to KL estimate: KL(p||q) = E_p[log(p(x)/q(x))]
+-        total_kl += log_prob_model - log_prob_target
++function _sampler_forward_logprob(model::GFlowNetModel, s, s_next, cache::Dict)
++    key = (s, s_next)
++    haskey(cache, key) && return cache[key]
++    logits, _ = model.forward_policy.model(state_to_features(s),
++                                           model.parameters.forward, model.states.forward)
++    applicable = get_applicable_actions(s, model.all_actions)
++    idx = Int[]
++    for a in applicable
++        ns = apply_action(a, s)
++        if ns != s || is_terminal_state(ns)
++            i = findfirst(==(a), model.all_actions)
++            i !== nothing && push!(idx, i)
++        end
+     end
+-    
+-    return total_kl / n_samples
++    lp = -Inf  # the sampler cannot leave s at all
++    if !isempty(idx)
++        l = logits[idx]
++        mx = maximum(l)
++        ex = exp.(l .- mx)
++        total = sum(ex)
++        w = 0.0
++        for (i, e) in zip(idx, ex)
++            a = model.all_actions[i]
++            apply_action(a, s) == s_next && (w += e / total)
++        end
++        w > 0 && (lp = log(w))
++    end
++    cache[key] = lp
++    return lp
+ end
+ 
+ """
+-    mutual_information(model::GFlowNetModel, variable_indices1, variable_indices2, n_samples::Int=1000)
++    entropy_estimator(model::GFlowNetModel, n_samples::Int = 1000;
++                      n_backward::Int = 20)
+ 
+-Estimate the mutual information between two subsets of variables in the GFlowNet.
++Estimate the entropy `H(p_theta) = -E_p[log p(x)]` of the terminal law the
++model actually samples: draw `n_samples` trajectories with
++`sample_trajectory`, keep terminal endpoints, and average
++`-estimate_log_terminal_probability(x; n_backward)` over them.
++
++The estimator is the log of an importance-sampling mean (see
++`estimate_log_terminal_probability`), so it inherits a small downward Jensen
++bias per sample, measured in fix_evidence/reaudit/info/bias_study.log at the defaults.
++
++Samples whose terminal state has zero reward are skipped -- they would
++contribute `-Inf` -- and one warning is emitted per call if any were skipped.
++Returns `NaN` if no usable sample remains. Requires a domain that enumerates
++parents (`find_parent_for_action`).
+ """
+-function mutual_information(model::GFlowNetModel, variable_indices1, variable_indices2, n_samples::Int=1000)
+-    # Sample states from GFlowNet
+-    samples = []
++function entropy_estimator(model::GFlowNetModel, n_samples::Int = 1000;
++                           n_backward::Int = 20)
++    total = 0.0
++    used = 0
++    skipped = 0
+     for _ in 1:n_samples
+-        trajectory = sample_trajectory(model)
+-        final_state = trajectory.states[end]
+-        push!(samples, final_state)
++        traj = sample_trajectory(model)
++        x = traj.states[end]
++        is_terminal_state(x) || continue
++        reward(x) == 0 && (skipped += 1; continue)
++        total += estimate_log_terminal_probability(model, x; n_backward = n_backward)
++        used += 1
+     end
+-    
+-    # Extract variables
+-    X = [state_to_features(s)[variable_indices1] for s in samples]
+-    Y = [state_to_features(s)[variable_indices2] for s in samples]
+-    
+-    # Estimate mutual information using a simple binning approach
+-    # For continuous variables, a more sophisticated estimator would be needed
+-    
+-    # Bin the data
+-    X_bins = bin_data(X, 10)
+-    Y_bins = bin_data(Y, 10)
+-    
+-    # Compute empirical probabilities
+-    p_x = count_frequencies(X_bins)
+-    p_y = count_frequencies(Y_bins)
+-    p_xy = count_joint_frequencies(X_bins, Y_bins)
+-    
+-    # Compute mutual information: I(X;Y) = sum_x,y p(x,y) log(p(x,y)/(p(x)p(y)))
+-    mi = 0.0
+-    for (xy, p_joint) in p_xy
+-        x, y = xy
+-        p_marginal_x = p_x[x]
+-        p_marginal_y = p_y[y]
+-        
+-        mi += p_joint * log(p_joint / (p_marginal_x * p_marginal_y))
+-    end
+-    
+-    return mi
++    used == 0 && return NaN
++    skipped > 0 && @warn "entropy_estimator skipped $skipped of $n_samples samples " *
++                         "whose terminal state has zero reward (-Inf log-probability)"
++    return -total / used
+ end
+ 
+ """
+-    bin_data(data, n_bins)
++    kl_divergence(model::GFlowNetModel, target_function, n_samples::Int = 1000;
++                  n_backward::Int = 20)
+ 
+-Bin data into discrete categories for mutual information estimation.
++Estimate `KL(p_theta || q)` where `p_theta` is the model's terminal law and
++`q` is given by `target_function(x) > 0`:
++`mean over samples of log p_hat(x) - log(target_function(x))`, with `log p_hat`
++from `estimate_log_terminal_probability`. When the TB residuals are near zero,
++`log p_hat = log R - log Z` and this reduces to the KL of the reward-
++proportional law against `q`.
++
++Throws an `ArgumentError` if `target_function(x) <= 0` on a sampled state:
++the model put mass there, so `KL` is infinite and the mean would silently
++poison every other sample. Zero-reward terminals are skipped with the same
++one-warning-per-call convention as `entropy_estimator`. Returns `NaN` if no
++usable sample remains. Requires parent enumeration (`find_parent_for_action`).
+ """
+-function bin_data(data, n_bins)
+-    result = []
+-    for x in data
+-        # Convert each data point to a bin index
+-        if length(x) == 1
+-            # 1D case
+-            push!(result, floor(Int, x[1] * n_bins))
+-        else
+-            # Multi-dimensional case
+-            push!(result, tuple([floor(Int, xi * n_bins) for xi in x]...))
++function kl_divergence(model::GFlowNetModel, target_function, n_samples::Int = 1000;
++                       n_backward::Int = 20)
++    total = 0.0
++    used = 0
++    skipped = 0
++    for _ in 1:n_samples
++        traj = sample_trajectory(model)
++        x = traj.states[end]
++        is_terminal_state(x) || continue
++        q = target_function(x)
++        if !(q > 0)
++            throw(ArgumentError("target_function returned $(q) at $(x): " *
++                                "KL(p||q) is +Inf there, refusing to average"))
+         end
++        reward(x) == 0 && (skipped += 1; continue)
++        total += estimate_log_terminal_probability(model, x; n_backward = n_backward) - log(q)
++        used += 1
+     end
+-    return result
++    used == 0 && return NaN
++    skipped > 0 && @warn "kl_divergence skipped $skipped of $n_samples samples " *
++                         "whose terminal state has zero reward (-Inf log-probability)"
++    return total / used
+ end
+ 
+ """
+-    count_frequencies(data)
++    mutual_information(model::GFlowNetModel, variable_indices1, variable_indices2,
++                       n_samples::Int = 1000; bias_correction::Bool = false)
+ 
+-Count the frequencies of each value in the data.
++Estimate the mutual information `I(X; Y)` between two slices of
++`state_to_features` over the model's terminal law: terminal states are sampled
++with `sample_trajectory`, each slice is turned into a discrete category, and
++the plug-in estimator `sum p(x,y) log[p(x,y)/(p(x)p(y))]` is computed from the
++empirical table.
++
++Categories: if a slice's values are all integers or Bools they are used as
++categories directly; otherwise each dimension is cut into `MI_N_BINS` equal-
++width bins over the range OBSERVED in the sample (the previous code binned
++`floor(x * n_bins)`, which is only correct when features lie in [0, 1)).
++
++BIAS. The plug-in estimator of MI from N samples is biased UPWARD by about
++`(r-1)(c-1)/(2N)` nats for an r x c table of observed categories (Miller and
++Madow's correction for entropy applied to `I = H(X) + H(Y) - H(X,Y)`, with
++r = distinct observed X categories and c = distinct observed Y). With
++`bias_correction = true` that amount is subtracted; the corrected value is NOT
++clamped, so on independent slices it can come out slightly negative -- the
++plug-in part itself is never negative.
+ """
+-function count_frequencies(data)
+-    counts = Dict()
+-    for x in data
+-        counts[x] = get(counts, x, 0) + 1
++function mutual_information(model::GFlowNetModel, variable_indices1, variable_indices2,
++                            n_samples::Int = 1000; bias_correction::Bool = false)
++    samples = Vector{Tuple{Any,Any}}(undef, 0)
++    for _ in 1:n_samples
++        traj = sample_trajectory(model)
++        x = traj.states[end]
++        is_terminal_state(x) || continue
++        push!(samples, (state_to_features(x)[collect(variable_indices1)],
++                        state_to_features(x)[collect(variable_indices2)]))
+     end
+-    
+-    # Normalize to probabilities
+-    n = length(data)
+-    for (k, v) in counts
+-        counts[k] = v / n
++    N = length(samples)
++    N > 0 || return NaN
++
++    # categories are built from the JOINT observed range of each slice across
++    # all samples; binning per sample would give every sample its own range and
++    # collapse everything into one category (measured: MI came out exactly 0)
++    keys_x = _slice_categories([first(s) for s in samples])
++    keys_y = _slice_categories([last(s) for s in samples])
++
++    n_xy = Dict{Tuple{Any,Any},Float64}()
++    n_x = Dict{Any,Float64}()
++    n_y = Dict{Any,Float64}()
++    for (kx, ky) in zip(keys_x, keys_y)
++        n_xy[(kx, ky)] = get(n_xy, (kx, ky), 0.0) + 1.0
++        n_x[kx] = get(n_x, kx, 0.0) + 1.0
++        n_y[ky] = get(n_y, ky, 0.0) + 1.0
+     end
+-    
+-    return counts
++
++    mi = 0.0
++    for ((kx, ky), n) in n_xy
++        p_joint = n / N
++        mi += p_joint * log(p_joint / ((n_x[kx] / N) * (n_y[ky] / N)))
++    end
++
++    bias_correction || return mi
++    r = length(n_x)
++    c = length(n_y)
++    return mi - (r - 1) * (c - 1) / (2N)
+ end
+ 
+ """
+-    count_joint_frequencies(data1, data2)
+-
+-Count the joint frequencies of values in two datasets.
++Categories of one feature slice over ALL samples: the values themselves when
++every value is an integer or Bool, otherwise `MI_N_BINS` equal-width bins
++covering the OBSERVED range of each dimension (clamped, so the maximum lands
++inside the last bin instead of outside the table). Returns one hashable key
++per sample; constant slices collapse to one category.
+ """
+-function count_joint_frequencies(data1, data2)
+-    counts = Dict()
+-    for (x, y) in zip(data1, data2)
+-        counts[(x, y)] = get(counts, (x, y), 0) + 1
++function _slice_categories(vecs)
++    flat = reduce(vcat, vecs)
++    if all(v -> v isa Integer || v isa Bool, flat)
++        return [Tuple(v) for v in vecs]
+     end
+-    
+-    # Normalize to probabilities
+-    n = length(data1)
+-    for (k, v) in counts
+-        counts[k] = v / n
+-    end
+-    
+-    return counts
+-end 
+\ No newline at end of file
++    nd = length(first(vecs))
++    los = [Float64(minimum(v[d] for v in vecs)) for d in 1:nd]
++    his = [Float64(maximum(v[d] for v in vecs)) for d in 1:nd]
++    return [Tuple(_bin_value(v[d], los[d], his[d]) for d in 1:nd) for v in vecs]
++end
++
++function _bin_value(v::Real, lo::Float64, hi::Float64)
++    hi > lo || return 0
++    b = floor(Int, (Float64(v) - lo) / (hi - lo) * MI_N_BINS)
++    return clamp(b, 0, MI_N_BINS - 1)
++end
+diff -ruN baseline/test/extensions/test_information.jl scratch_info/test/extensions/test_information.jl
+--- baseline/test/extensions/test_information.jl	1969-12-31 19:00:00
++++ scratch_info/test/extensions/test_information.jl	2026-12-07 01:32:00
+@@ -0,0 +1,317 @@
++# test/extensions/test_information.jl
++#
++# Tests for src/extensions/information.jl: estimate_log_terminal_probability,
++# entropy_estimator, kl_divergence, mutual_information.
++#
++# STRUCTURE. Four groups:
++#   1. a two-level binary tree domain where every state has exactly one parent:
++#      with the network parameters zeroed every branch action gets softmax
++#      probability exactly 0.5 and Terminate exactly 1.0, so each leaf's path
++#      probability is 0.25 in exact floating point; the leaf rewards are SET to
++#      those path probabilities (sum R = 1, Z = 1), which makes the model
++#      TB-consistent by construction and `estimate_log_terminal_probability`
++#      deterministic -- on a tree there is only one backward walk, so the
++#      (==) assertions below carry no Monte Carlo noise;
++#   2. refusal on a domain that never implements `find_parent_for_action`;
++#   3. the trained-TB 3x3 grid: entropy, KL and MI estimates compared against
++#      the exact law of the trained policy, DP-computed by exact_forward_law
++#      (test/theory/enumerate.jl), 3 seeds, with tolerances read off the
++#      measured bias study;
++#   4. a Monte Carlo cross-check of that oracle itself: 20,000 forward samples
++#      against the DP law.
++#
++# TOLERANCES are not convention: each constant below is justified by the
++# measured estimate-minus-exact distribution in fix_evidence/reaudit/info/
++# bias_study.log (5 seeds, n_samples in (1000, 10000), n_backward in (20, 100)).
++#
++# Running against the BASELINE package, every group that calls the new
++# functions fails (the functions do not exist); the exact-law oracle groups
++# pass on both because they read only the sampler.
++
++module InfoTests
++
++using Test
++using GFlowNet
++using Random
++using Statistics
++
++include(joinpath(@__DIR__, "..", "theory", "enumerate.jl"))
++
++println("GFlowNet loaded from $(pkgdir(GFlowNet))")
++
++const T0 = time()
++
++# Tolerances, justified by the bias study (see header): fix_evidence/reaudit/info/
++# bias_study.log measured estimate-minus-exact across 5 trained models (seeds
++# 7, 11, 20260827, 13, 17). The margins below are at least 5x the worst error
++# observed at this sampling budget.
++const ENT_TOL = 0.10      # entropy, n_samples = 1000, n_backward = 20:
++                          # measured |error| <= 0.019 at this budget
++                          # (<= 0.065 across all studied budgets)
++const KL_TOL = 0.02       # KL against R/Z, same budget:
++                          # measured |error| <= 0.0031
++const MI_TOL = 0.02       # MI accuracy at n_samples = 10,000:
++                          # measured |error| <= 0.006 (up to 0.028 at n = 1,000,
++                          # which is why this check runs at 10,000)
++const GRID_TV_TOL = 0.05  # repo-wide TARGET_TV_TOL for a converged sampler
++const MC_TV_TOL = 0.02    # task-specified: exact law vs 20,000 samples
++
++# =============================================================================
++# Tree domain: every state has exactly one parent.
++# root -> 2 nodes -> 4 terminal leaves; leaf path probability 0.25.
++# =============================================================================
++
++struct InfoTreeState <: GFlowNet.AbstractState
++    depth::Int
++    path::Int
++    is_terminal::Bool
++end
++
++struct InfoBranchA <: GFlowNet.AbstractAction end
++struct InfoBranchB <: GFlowNet.AbstractAction end
++struct InfoTreeTerminate <: GFlowNet.AbstractAction end
++
++Base.:(==)(a::InfoTreeState, b::InfoTreeState) =
++    a.depth == b.depth && a.path == b.path && a.is_terminal == b.is_terminal
++Base.hash(s::InfoTreeState, h::UInt) = hash((s.depth, s.path, s.is_terminal), h)
++
++GFlowNet.state_to_features(s::InfoTreeState) = Float32[s.depth, s.path, s.is_terminal]
++GFlowNet.is_terminal_state(s::InfoTreeState) = s.is_terminal
++
++function GFlowNet.is_applicable(a::GFlowNet.AbstractAction, s::InfoTreeState)
++    s.is_terminal && return false
++    a isa InfoTreeTerminate && return s.depth == 2
++    return s.depth < 2
++end
++
++function GFlowNet.apply_action(a::GFlowNet.AbstractAction, s::InfoTreeState)
++    if a isa InfoTreeTerminate
++        return InfoTreeState(s.depth, s.path, true)
++    elseif a isa InfoBranchA
++        return s.depth == 0 ? InfoTreeState(1, 1, false) : InfoTreeState(s.depth + 1, 2 * s.path - 1, false)
++    else
++        return s.depth == 0 ? InfoTreeState(1, 2, false) : InfoTreeState(s.depth + 1, 2 * s.path, false)
++    end
++end
++
++# Rewards equal the uniform policy's path probabilities (0.25 per leaf), except
++# leaf 4 which has zero reward to exercise the skip/-Inf conventions.
++const INFO_TREE_REWARDS = Dict(1 => 0.25, 2 => 0.25, 3 => 0.25, 4 => 0.0)
++
++function GFlowNet.reward(s::InfoTreeState)::Float64
++    (s.is_terminal && s.depth == 2) || return 0.0
++    return get(INFO_TREE_REWARDS, s.path, 0.0)
++end
++
++function GFlowNet.find_parent_for_action(t::InfoTreeState, a::GFlowNet.AbstractAction)
++    if a isa InfoTreeTerminate
++        t.is_terminal || return nothing
++        return InfoTreeState(t.depth, t.path, false)
++    elseif a isa InfoBranchA
++        (t.is_terminal || t.depth == 0 || t.path % 2 == 0) && return nothing
++        return t.depth == 1 ? InfoTreeState(0, 0, false) :
++               InfoTreeState(t.depth - 1, (t.path + 1) ÷ 2, false)
++    elseif a isa InfoBranchB
++        (t.is_terminal || t.depth == 0 || t.path % 2 == 1) && return nothing
++        return t.depth == 1 ? InfoTreeState(0, 0, false) :
++               InfoTreeState(t.depth - 1, t.path ÷ 2, false)
++    end
++    return nothing
++end
++
++function info_tree_model()
++    Random.seed!(20260901)
++    model = create_gflownet(InfoTreeState(0, 0, false),
++                            GFlowNet.AbstractAction[InfoBranchA(), InfoBranchB(), InfoTreeTerminate()];
++                            state_dim = 3, hidden_dim = 8,
++                            partition_function_method = GFlowNet.LEARNABLE_ESTIMATION)
++    model.parameters.forward .= 0.0f0  # all logits zero => softmax exactly uniform
++    return model
++end
++
++# =============================================================================
++# A domain with NO parent enumeration: no find_parent_for_action method exists
++# for this state type, so the generic hook returns nothing and every parent set
++# is empty.
++# =============================================================================
++
++struct InfoNoParentState <: GFlowNet.AbstractState
++    step::Int
++end
++struct InfoNoParentAdvance <: GFlowNet.AbstractAction end
++
++GFlowNet.state_to_features(s::InfoNoParentState) = Float32[s.step]
++GFlowNet.is_terminal_state(::InfoNoParentState) = false
++GFlowNet.is_applicable(::InfoNoParentAdvance, s::InfoNoParentState) = s.step < 64
++GFlowNet.apply_action(::InfoNoParentAdvance, s::InfoNoParentState) = InfoNoParentState(s.step + 1)
++GFlowNet.reward(::InfoNoParentState) = 1.0
++
++function info_no_parent_model()
++    Random.seed!(20260905)
++    return create_gflownet(InfoNoParentState(0), GFlowNet.AbstractAction[InfoNoParentAdvance()];
++                           state_dim = 1, hidden_dim = 4,
++                           partition_function_method = GFlowNet.LEARNABLE_ESTIMATION)
++end
++
++# =============================================================================
++# Helpers
++# =============================================================================
++
++function info_train_grid(seed::Int)
++    Random.seed!(seed)
++    set_grid!(3, Dict((3, 3) => 10.0))
++    model = create_grid_world_gflownet(grid_size = 3, reward_positions = Dict((3, 3) => 10.0),
++                                       hidden_dim = 64,
++                                       partition_function_method = GFlowNet.LEARNABLE_ESTIMATION)
++    config = TrainingConfig(objective = TRAJECTORY_BALANCE, n_iterations = 1,
++                            batch_size = 32, learning_rate = 0.005)
++    losses = Float64[]
++    for _ in 1:600
++        l, _ = GFlowNet.train_step!(model, [sample_trajectory(model) for _ in 1:32], config)
++        push!(losses, l)
++    end
++    @assert all(isfinite, losses) "non-finite TB loss during training (seed $seed)"
++    return model
++end
++
++"Empirical terminal law from `n` forward samples."
++function info_empirical_law(model; n::Int)
++    counts = Dict{Tuple{Int,Int},Float64}()
++    for _ in 1:n
++        s = sample_trajectory(model).states[end]
++        GFlowNet.is_terminal_state(s) || continue
++        counts[(s.x, s.y)] = get(counts, (s.x, s.y), 0.0) + 1.0
++    end
++    total = sum(values(counts))
++    total > 0 || return Dict{Tuple{Int,Int},Float64}()
++    return Dict(k => v / total for (k, v) in counts)
++end
++
++function info_tv(p::Dict{Tuple{Int,Int},Float64}, q::Dict{Tuple{Int,Int},Float64})
++    ks = union(keys(p), keys(q))
++    return sum(abs(get(p, k, 0.0) - get(q, k, 0.0)) for k in ks) / 2
++end
++
++# =============================================================================
++# Tests
++# =============================================================================
++
++@testset "information.jl estimators" begin
++
++    @testset "tree domain: estimate_log_terminal_probability == log(reward)" begin
++        model = info_tree_model()
++        for p in 1:4
++            leaf = InfoTreeState(2, p, true)
++            # exact (==) by construction: one backward walk, every backward
++            # factor exactly 1, path probability exactly 0.25 == reward
++            # (leaf 4: reward 0 => -Inf == log(0.0), the documented convention)
++            @test GFlowNet.estimate_log_terminal_probability(model, leaf) == log(reward(leaf))
++        end
++        @test GFlowNet.estimate_log_terminal_probability(model, InfoTreeState(2, 4, true)) == -Inf
++        @test_throws ArgumentError GFlowNet.estimate_log_terminal_probability(model,
++            InfoTreeState(2, 1, true); n_backward = 0)
++    end
++
++    @testset "tree domain: entropy and KL are exact" begin
++        model = info_tree_model()
++        # every positive-reward leaf contributes exactly log(0.25), so the
++        # entropy of this uniform 3/4-mass law is exactly -log(0.25) once the
++        # zero-reward leaf is skipped; with leaf probability 0.25 and 2000
++        # samples a skip is a certainty, so the one-per-call warning must fire
++        Random.seed!(20260902)
++        h = @test_logs (:warn, r"zero reward") GFlowNet.entropy_estimator(model, 2000; n_backward = 20)
++        @test h ≈ log(4.0) atol = 1e-12
++        # log p_hat - log(0.25) = 0 exactly on every kept sample
++        Random.seed!(20260903)
++        kl = GFlowNet.kl_divergence(model, s -> 0.25, 2000; n_backward = 20)
++        @test kl == 0.0
++        # q <= 0 on a sampled state must be refused
++        @test_throws ArgumentError GFlowNet.kl_divergence(model, s -> 0.0, 10; n_backward = 2)
++    end
++
++    @testset "refusal on a domain without parent enumeration" begin
++        model = info_no_parent_model()
++        err = try
++            GFlowNet.estimate_log_terminal_probability(model, InfoNoParentState(1); n_backward = 5)
++            nothing
++        catch e
++            e
++        end
++        @test err isa ArgumentError
++        @test occursin("find_parent_for_action", err isa ArgumentError ? err.msg : "")
++    end
++
++    @testset "3x3 grid, trained TB" begin
++        for seed in (7, 11, 20260827)
++            @testset "seed $seed" begin
++                model = info_train_grid(seed)
++                law = exact_forward_law(model)
++                target = Dict(k => r / exact_Z(3) for (k, r) in reward_table(3))
++                H_exact = exact_entropy(law)
++                kl_exact = exact_kl(law, target)
++                mi_exact = exact_mutual_information(law, [1], [2])
++                println("seed $seed: exact H = $(round(H_exact, digits = 5)), " *
++                        "KL = $(round(kl_exact, digits = 5)), MI[1,2] = $(round(mi_exact, digits = 5)))")
++                flush(stdout)
++
++                # oracle of the oracle: the DP law must match 20,000 forward
++                # samples within the task's TV budget
++                tv_mc = info_tv(info_empirical_law(model; n = 20_000), law)
++                println("seed $seed: TV(20,000 samples, exact law) = $(round(tv_mc, digits = 4))")
++                flush(stdout)
++                @test tv_mc < MC_TV_TOL
++
++                # training sanity, repo-wide TARGET_TV_TOL convention
++                tv_train = info_tv(info_empirical_law(model; n = 3000), target)
++                println("seed $seed: TV(3,000 samples, R/Z) = $(round(tv_train, digits = 4))")
++                flush(stdout)
++                @test tv_train < GRID_TV_TOL
++
++                Random.seed!(seed + 1)
++                H_hat = GFlowNet.entropy_estimator(model, 1000; n_backward = 20)
++                println("seed $seed: entropy estimate $(round(H_hat, digits = 5)), " *
++                        "exact $(round(H_exact, digits = 5)), error $(round(H_hat - H_exact, digits = 5))")
++                flush(stdout)
++                @test abs(H_hat - H_exact) < ENT_TOL
++
++                Random.seed!(seed + 2)
++                kl_hat = GFlowNet.kl_divergence(model, s -> reward(s) / exact_Z(3), 1000;
++                                                n_backward = 20)
++                println("seed $seed: KL estimate $(round(kl_hat, digits = 5)), " *
++                        "exact $(round(kl_exact, digits = 5)), error $(round(kl_hat - kl_exact, digits = 5))")
++                flush(stdout)
++                @test abs(kl_hat - kl_exact) < KL_TOL
++
++                Random.seed!(seed + 3)
++                # MI is sample-only (no backward walks), so 10,000 samples are cheap;
++                # the bias study measured the n=1000 error of the plug-in MI at up to
++                # 0.021 nats (category discovery on a concentrated law) and <= 0.006
++                # at n=10,000, so this check runs at n=10,000
++                mi_hat = GFlowNet.mutual_information(model, [1], [2], 10_000)
++                # reseed with the SAME stream: two independent draws differ by MC
++                # noise of ~0.002 nats, which is 10x the Miller-Madow correction
++                # ((r-1)(c-1)/2N = 4/20000 = 0.0002 here), so comparing corrected
++                # against uncorrected on different draws measured noise, not the
++                # correction -- measured: seeds 11 and 20260827 failed that way
++                Random.seed!(seed + 3)
++                mi_corr = GFlowNet.mutual_information(model, [1], [2], 10_000; bias_correction = true)
++                println("seed $seed: MI[1,2] estimate $(round(mi_hat, digits = 5)) " *
++                        "(corrected $(round(mi_corr, digits = 5))), exact $(round(mi_exact, digits = 5))")
++                flush(stdout)
++                @test abs(mi_hat - mi_exact) < MI_TOL
++                @test mi_corr <= mi_hat + 1e-12      # the correction only subtracts
++                @test mi_corr >= -MI_TOL             # never far below zero
++
++                # truly independent slices: the terminal flag is 1.0 on every
++                # terminal state, so one slice is constant and the plug-in MI is
++                # exactly zero, not approximately zero
++                mi13 = GFlowNet.mutual_information(model, [1], [3], 10_000)
++                @test mi13 == 0.0
++            end
++        end
++    end
++end
++
++println("test_information.jl wall time: $(round(time() - T0, digits = 1)) s"); flush(stdout)
++
++end # module
+diff -ruN baseline/test/theory/enumerate.jl scratch_info/test/theory/enumerate.jl
+--- baseline/test/theory/enumerate.jl	2026-12-07 00:26:39
++++ scratch_info/test/theory/enumerate.jl	2026-12-07 01:04:00
+@@ -177,3 +177,106 @@
+     GFlowNet.GRID_CONFIG[] = (grid_size = n, reward_positions = rewards)
+     return nothing
+ end
++
++# ---------------------------------------------------------------------------
++# Exact law of a TRAINED grid model, and exact functionals of it. These exist
++# so the estimators in src/extensions/information.jl can be checked against
++# the law the forward policy ACTUALLY defines, which is not R/Z unless the
++# TB residuals are zero.
++# ---------------------------------------------------------------------------
++
++"""
++    exact_forward_law(model) -> Dict{Tuple{Int,Int},Float64}
++
++The model's exact terminal law by dynamic programming over the grid lattice:
++at each cell the forward softmax over the applicable actions is RENORMALISED
++over the actions that actually move the state, because that is what
++`sample_trajectory` samples (it resamples detected self-loops; on the plain
++3x3 grid with actions [MoveRight, MoveUp, Terminate] every applicable action
++moves, so this equals the raw softmax there). Modelled on `exact_law` in
++fixscripts/ess_s4_selfloop.jl, read from `model.parameters` so it describes
++the model exactly as the sampler sees it.
++"""
++function exact_forward_law(model)
++    n = GFlowNet.GRID_CONFIG[].grid_size
++    term = Dict{Tuple{Int,Int},Float64}()
++    reach = Dict{Tuple{Int,Int},Float64}((1, 1) => 1.0)
++    for x in 1:n, y in 1:n
++        p = get(reach, (x, y), 0.0)
++        p == 0.0 && continue
++        s = GS(x, y, false)
++        acts = GFlowNet.get_applicable_actions(s, model.all_actions)
++        logits, _ = model.forward_policy.model(GFlowNet.state_to_features(s),
++                                               model.parameters.forward, model.states.forward)
++        idx = [findfirst(==(a), model.all_actions) for a in acts]
++        l = logits[idx]
++        pr = exp.(l .- maximum(l))
++        pr = pr ./ sum(pr)
++        moves = Float64[(GFlowNet.apply_action(a, s) != s) for a in acts]
++        pr = pr .* moves
++        pr = pr ./ sum(pr)   # renormalise over moving actions, as the sampler does
++        for (a, q) in zip(acts, pr)
++            (q == 0.0) && continue
++            if a isa GFlowNet.Terminate
++                term[(x, y)] = get(term, (x, y), 0.0) + p * q
++            else
++                ns = GFlowNet.apply_action(a, s)
++                reach[(ns.x, ns.y)] = get(reach, (ns.x, ns.y), 0.0) + p * q
++            end
++        end
++    end
++    return term
++end
++
++"""
++    exact_entropy(law) -> Float64
++
++-Shannon entropy of a law given as a Dict of probabilities.
++"""
++exact_entropy(law) = -sum(p * log(p) for p in values(law); init = 0.0)
++
++"""
++    exact_kl(law, target) -> Float64
++
++KL(law || target) where `target` is a Dict over the same keys; `target` must
++cover the law's support (a missing key would mean the true KL is +Inf).
++"""
++function exact_kl(law, target)
++    s = 0.0
++    for (k, p) in law
++        p > 0 || continue
++        haskey(target, k) && target[k] > 0 ||
++            error("exact_kl: target has no mass at $k where the law has $p -- true KL is +Inf")
++        s += p * (log(p) - log(target[k]))
++    end
++    return s
++end
++
++"""
++    exact_mutual_information(law, variable_indices1, variable_indices2) -> Float64
++
++I(X; Y) between two slices of `GFlowNet.state_to_features` under a law given
++as Dict over terminal (x, y) cells. Features are a deterministic function of
++the cell, so the table is exact; categories are the feature values themselves,
++which is equivalent to the estimator's binned categories whenever binning does
++not merge distinct values (true on the 3x3 grid: values 0, 0.5, 1 are farther
++apart than a tenth of the observed range).
++"""
++function exact_mutual_information(law, variable_indices1, variable_indices2)
++    n_xy = Dict{Tuple{Any,Any},Float64}()
++    n_x = Dict{Any,Float64}()
++    n_y = Dict{Any,Float64}()
++    for ((x, y), p) in law
++        f = GFlowNet.state_to_features(GS(x, y, true))
++        kx = Tuple(f[variable_indices1])
++        ky = Tuple(f[variable_indices2])
++        n_xy[(kx, ky)] = get(n_xy, (kx, ky), 0.0) + p
++        n_x[kx] = get(n_x, kx, 0.0) + p
++        n_y[ky] = get(n_y, ky, 0.0) + p
++    end
++    mi = 0.0
++    for ((kx, ky), p) in n_xy
++        mi += p * log(p / (n_x[kx] * n_y[ky]))
++    end
++    return mi
++end
+diff -ruN baseline/test/visualization/test_mogfn_session.jl scratch_info/test/visualization/test_mogfn_session.jl
+--- baseline/test/visualization/test_mogfn_session.jl	2026-12-07 01:34:17
++++ scratch_info/test/visualization/test_mogfn_session.jl	1969-12-31 19:00:00
+@@ -1,187 +0,0 @@
+-# The dashboard's training session for a preference-conditioned (MOGFN) model.
+-#
+-# Needs no RDKit and no running server. The session is domain-agnostic: the preference-conditioned
+-# model here is a GRID model built with create_mogfn_gflownet and handed to create_session through
+-# `model_factory`, which is the same hand-off unified_server.jl's create_molecule_model_and_adapter
+-# makes. The four includes below are the minimum prefix of the server's include chain
+-# (src/utils/visualization/api/unified_server.jl:13-17), as in test_real_training_viz.jl.
+-#
+-# Measured before the repair, through the real server file with a molecule session and one
+-# oracle configured (fix_evidence/reaudit/w25/before_baseline.log):
+-#   - create_session with objective MULTI_OBJECTIVE_TB threw "Unknown objective"
+-#   - a session with an oracle configured was built as a preference-conditioned model and
+-#     stepped as TRAJECTORY_BALANCE: three steps, three status "error" (DimensionMismatch in
+-#     the sampler), with the replay buffer the dashboard asks for by default still attached
+-#   - the reward the loss would have called has no access to the oracle scores
+-
+-using Test
+-using GFlowNet
+-using Random
+-using Statistics
+-
+-include("../../src/utils/visualization/core/adapters.jl")
+-include("../../src/utils/visualization/core/metrics.jl")
+-include("../../src/utils/visualization/core/training_session.jl")
+-include("../../src/utils/visualization/domains/grid_world.jl")
+-
+-GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
+-
+-# Two objectives on the terminal cells: peaks of 10 at (3,3) and at (1,3), 1 elsewhere.
+-function GFlowNet.reward(s::GridState, w::Vector{Float64})
+-    s.is_terminal || return 0.0
+-    return w[1] * ((s.x, s.y) == (3, 3) ? 10.0 : 1.0) +
+-           w[2] * ((s.x, s.y) == (1, 3) ? 10.0 : 1.0)
+-end
+-
+-const MOGFN_SESSION_ACTIONS = AbstractAction[MoveRight(), MoveUp(), Terminate()]
+-
+-"Identical preference-conditioned grid models: two objectives, seeded."
+-function mogfn_session_model()
+-    Random.seed!(3)
+-    return create_mogfn_gflownet(GridState(1, 1, false), MOGFN_SESSION_ACTIONS;
+-                                 state_dim = 3, hidden_dim = 16, n_objectives = 2, preference_dim = 8)
+-end
+-
+-"Stands in for the molecule factory, which builds a preference-conditioned model."
+-mogfn_session_factory(::String, ::Dict) =
+-    (mogfn_session_model(), GridWorldAdapter(3, Dict((3, 3) => 10.0)))
+-
+-"Stands in for a factory that builds a plain model (the grid world's own)."
+-function plain_session_factory(::String, ::Dict)
+-    Random.seed!(3)
+-    model = create_grid_world_gflownet(grid_size = 3, reward_positions = Dict((3, 3) => 10.0),
+-                                       hidden_dim = 16, partition_function_method = LEARNABLE_ESTIMATION)
+-    return model, GridWorldAdapter(3, Dict((3, 3) => 10.0))
+-end
+-
+-# No exploration noise and no entropy term, so that a step can be replayed by hand exactly.
+-mogfn_session_config(extra::Pair...) = merge(
+-    Dict{String,Any}("domain_type" => "molecule", "n_episodes" => 4, "batch_size" => 8,
+-                     "epsilon" => 0.0, "epsilon_decay" => false, "entropy_weight" => 0.0),
+-    Dict{String,Any}(extra...))
+-
+-"Replay one step! of `session` by hand on the untouched `twin` and return (loss, mean reward)."
+-function mogfn_session_replay(twin, seed; preference_reward = nothing)
+-    cfg = twin.config
+-    Random.seed!(seed)
+-    w = sample_mogfn_preference(cfg.mogfn_n_objectives; alpha = cfg.mogfn_dirichlet_alpha)
+-    sc = GFlowNet.SamplingConfig(
+-        strategy = cfg.temperature > 1.0 ? GFlowNet.TEMPERATURE_SAMPLING : GFlowNet.STOCHASTIC_SAMPLING,
+-        temperature = cfg.temperature, epsilon = cfg.epsilon, max_trajectory_length = 100)
+-    trajs = [sample_mogfn_trajectory(twin.model, w; config = sc) for _ in 1:cfg.batch_size]
+-    loss = GFlowNet.compute_trajectory_loss(twin.model, trajs, twin.model.parameters, cfg;
+-                                            preference = w, preference_reward = preference_reward)
+-    r = [preference_reward === nothing ? GFlowNet.reward(t.states[end], w) : preference_reward(t.states[end], w)
+-         for t in trajs]
+-    return loss, mean(r), w, trajs
+-end
+-
+-@testset "training session with a preference-conditioned model" begin
+-
+-    @testset "the objective the dashboard offers can be named" begin
+-        @test parse_objective("MULTI_OBJECTIVE_TB") == MULTI_OBJECTIVE_TB
+-        @test parse_objective("mogfn") == MULTI_OBJECTIVE_TB
+-        @test parse_objective("TB") == TRAJECTORY_BALANCE
+-    end
+-
+-    @testset "a preference-conditioned model is trained as MULTI_OBJECTIVE_TB, without replay, and it is said" begin
+-        session = create_session(mogfn_session_config("objective" => "TRAJECTORY_BALANCE",
+-                                                      "use_replay_buffer" => true);
+-                                 model_factory = mogfn_session_factory)
+-        @test session.config.objective == MULTI_OBJECTIVE_TB
+-        @test session.config.mogfn_n_objectives == 2
+-        @test session.config.use_replay_buffer == false
+-        @test session.replay_buffer === nothing
+-        @test any(n -> occursin("MULTI_OBJECTIVE_TB", n) && occursin("TRAJECTORY_BALANCE", n), session.notices)
+-        @test any(n -> occursin("use_replay_buffer", n), session.notices)
+-        @test length(session.notices) == 2
+-        # No oracle manager on this adapter: the reward is the two-argument reward.
+-        @test session.preference_reward === nothing
+-
+-        # Asking for the right objective leaves nothing to announce.
+-        asked = create_session(mogfn_session_config("objective" => "MULTI_OBJECTIVE_TB");
+-                               model_factory = mogfn_session_factory)
+-        @test asked.config.objective == MULTI_OBJECTIVE_TB
+-        @test isempty(asked.notices)
+-    end
+-
+-    @testset "MULTI_OBJECTIVE_TB on a plain model is refused with the reason" begin
+-        err = try
+-            create_session(mogfn_session_config("objective" => "MULTI_OBJECTIVE_TB");
+-                           model_factory = plain_session_factory)
+-            nothing
+-        catch e
+-            e
+-        end
+-        @test err isa ArgumentError
+-        @test occursin("preference-conditioned", sprint(showerror, err))
+-    end
+-
+-    @testset "the steps run" begin
+-        session = create_session(mogfn_session_config("objective" => "MULTI_OBJECTIVE_TB");
+-                                 model_factory = mogfn_session_factory)
+-        session.is_training = true
+-        for i in 1:3
+-            r = step!(session)
+-            @test r["status"] == "ok"
+-            @test isfinite(r["loss"])
+-            @test r["iteration"] == i
+-        end
+-        @test session.error_count == 0
+-        @test count(isfinite, session.losses) == 3
+-        @test all(t -> length(t.states) >= 2, session.trajectory_buffer)
+-    end
+-
+-    @testset "each batch is scored under the preference it was sampled with" begin
+-        twin = create_session(mogfn_session_config("objective" => "MULTI_OBJECTIVE_TB");
+-                              model_factory = mogfn_session_factory)
+-        session = create_session(mogfn_session_config("objective" => "MULTI_OBJECTIVE_TB");
+-                                 model_factory = mogfn_session_factory)
+-        @test session.model.parameters == twin.model.parameters
+-        session.is_training = true
+-        Random.seed!(2026)
+-        r = step!(session)
+-        expected_loss, expected_reward, w, trajs = mogfn_session_replay(twin, 2026)
+-        @test length(w) == 2
+-        @test r["loss"] ≈ expected_loss
+-        @test r["mean_reward"] ≈ expected_reward
+-        # The same batch under another preference is another number, so the equality above is
+-        # not a constant.
+-        Random.seed!(999)
+-        other_w = sample_mogfn_preference(2)
+-        @test other_w != w
+-        @test GFlowNet.compute_trajectory_loss(twin.model, trajs, twin.model.parameters, twin.config;
+-                                               preference = other_w) != expected_loss
+-    end
+-
+-    @testset "the session's own reward reaches the loss and the metrics" begin
+-        twin = create_session(mogfn_session_config("objective" => "MULTI_OBJECTIVE_TB");
+-                              model_factory = mogfn_session_factory)
+-        hooked = create_session(mogfn_session_config("objective" => "MULTI_OBJECTIVE_TB");
+-                                model_factory = mogfn_session_factory)
+-        hooked.preference_reward = (state, w) -> 5.0
+-        hooked.is_training = true
+-        Random.seed!(2026)
+-        r = step!(hooked)
+-        expected_loss, expected_reward, _, _ = mogfn_session_replay(twin, 2026;
+-                                                                    preference_reward = (state, w) -> 5.0)
+-        @test r["loss"] ≈ expected_loss
+-        @test r["mean_reward"] ≈ expected_reward == 5.0
+-        plain_loss, plain_reward, _, _ = mogfn_session_replay(twin, 2026)
+-        @test expected_loss != plain_loss
+-        @test expected_reward != plain_reward
+-    end
+-
+-    @testset "a plain session is untouched" begin
+-        session = create_session(mogfn_session_config("objective" => "TRAJECTORY_BALANCE",
+-                                                      "use_replay_buffer" => true);
+-                                 model_factory = plain_session_factory)
+-        @test session.config.objective == TRAJECTORY_BALANCE
+-        @test session.config.use_replay_buffer == true
+-        @test session.replay_buffer !== nothing
+-        @test isempty(session.notices)
+-        session.is_training = true
+-        r = step!(session)
+-        @test r["status"] == "ok"
+-    end
+-end

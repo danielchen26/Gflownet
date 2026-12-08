@@ -1,0 +1,51 @@
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = Main.Page1.Counter
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = Main.Page2.Counter
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = Main.var"##V#389".Counter
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = Main.var"##V#390".Counter
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+######## the two blocks of the page, run twice
+rep 1: last line returns [0.066, 0.118, 0.219, 0.24, 0.357] | finite losses: true | iterations: 200 | learned Z: 14.1113 (exact 15.0) | exact law: [0.0667, 0.1333, 0.2, 0.2667, 0.3333]
+rep 2: last line returns [0.066, 0.118, 0.219, 0.24, 0.357] | finite losses: true | iterations: 200 | learned Z: 14.1113 (exact 15.0) | exact law: [0.0667, 0.1333, 0.2, 0.2667, 0.3333]
+
+######## the training example on api/training.md
+
+######## the example in the train_gflownet docstring, as corrected
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 3
+     - Batch size: 64
+     - Learning rate: 0.001 (config; overrides the 0.01 the model was built with)
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   ✅ Training completed:
+     - Final loss: 11.6397
+     - Total time: 0.3s
+     - Successful iterations: 3/3
+Learned partition function: 1.1987073
+
+######## facts stated on the API pages
+partition_function before training: 57.0
+partition_function after 20 iterations: 57.0 | learned exp(log_Z): 3.033
+model built with SIMPLE_ESTIMATION: hasproperty(model.parameters, :log_Z) = false ; exp(model.parameters.log_Z) -> FieldError: type NamedTuple has no field `log_Z`, available fields: `forward`
+old docstring example, model.partition_function_method -> FieldError: type GFlowNetModel has no field `partition_function_method`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, 
+
+######## training options on the counter domain (for the page's wording)
+DETAILED_BALANCE, include_backward=true, no parent lookup -> ok: (finite = true, n = 50)
+with find_parent_for_action defined -> ok: (finite = true, n = 50)
+FLOW_MATCHING, include_flow_estimator=true -> ok: (finite = true, n = 50)
+replay buffer -> ok: (finite = true, n = 50)
+DETAILED_BALANCE without a backward policy -> ArgumentError: DETAILED_BALANCE cannot be trained on this model. Missing: a backward policy (include_backward = true). DB enforces P_F(s'|s) F(s) = P_B(s|s') F(s'), so it needs P_B. A flow estimator is optional: with one, F is learned; without one, F is the recursive flow and carries no gradient. Z 

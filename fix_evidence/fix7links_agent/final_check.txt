@@ -1,0 +1,2 @@
+SUMMARY {"OK": 176, "BROKEN": 0, "CASEMISMATCH": 0, "skipped": 42}
+{"file": "docs/src/api/partition_function.md", "line": 235, "kind": "inline", "target": "training.md#trainingconfig", "resolved": "docs/src/api/training.md", "status": "MISSINGANCHOR"}

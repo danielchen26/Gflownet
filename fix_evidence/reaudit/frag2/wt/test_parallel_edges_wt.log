@@ -1,0 +1,128 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+┌ Info: parallel edges
+│   SubTB through train_gflownet = "SubTB through train_gflownet"
+│   finite = 100
+└   n = 100
+┌ Info: parallel edges
+│   SubTB through train_gflownet, lattice_size 1 = "SubTB through train_gflownet, lattice_size 1"
+│   finite = 100
+└   n = 100
+ERROR: Some tests did not pass: 363 passed, 2 failed, 3 errored, 0 broken.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+parallel_actions names the actions of a transition: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:219
+  Expression: parallel_actions(one, done, actions) == [TerminateMoleculeAction()]
+   Evaluated: AbstractAction[] == [TerminateMoleculeAction()]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:190
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:217 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:219 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+the flow recursions sum over children: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:242
+  Test threw exception
+  Expression: flow(model, s) ≈ below[length(s.data.atoms)]
+  KeyError: key 0 not found
+  Stacktrace:
+   [1] getindex(h::Dict{Int64, Float64}, key::Int64)
+     @ Base ./dict.jl:477
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:190
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:232 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:242 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+the flow recursions sum over children: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:242
+  Test threw exception
+  Expression: flow(model, s) ≈ below[length(s.data.atoms)]
+  KeyError: key 0 not found
+  Stacktrace:
+   [1] getindex(h::Dict{Int64, Float64}, key::Int64)
+     @ Base ./dict.jl:477
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:190
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:232 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:242 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+the flow recursions sum over children: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:252
+  Expression: flow(ms, root) ≈ z
+   Evaluated: 2.2500000000000004 ≈ 3.0000000000000013
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:190
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:232 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:252 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+the law at lattice_size = 2: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:330
+  Got exception outside of a @test
+  UndefVarError: `train_step!` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+    [1] pe_train!(model::GFlowNetModel, objective::TrainingObjective; n_iterations::Int64)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:182
+    [2] pe_train!(model::GFlowNetModel, objective::TrainingObjective)
+      @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:176
+    [3] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:190
+    [4] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [5] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:332 [inlined]
+    [6] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [7] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_parallel_edges.jl:343 [inlined]
+    [8] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+    [9] top-level scope
+      @ none:1
+   [10] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [11] macro expansion
+      @ none:1 [inlined]
+   [12] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [13] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [14] _start()
+      @ Base ./client.jl:550
+Test Summary:                                                         | Pass  Fail  Error  Total      Time
+outer                                                                 |  363     2      3    368  11m24.1s
+  Parallel edges                                                      |  363     2      3    368  11m21.1s
+    the DAG                                                           |    8                   8      0.3s
+    parallel_actions names the actions of a transition                |  273     1           274      1.2s
+    the flow recursions sum over children                             |   71     1      2     74      4.2s
+    every trajectory residual reads the probability of the transition |    8                   8      3.5s
+    the law at lattice_size = 2                                       |                 1      1      0.3s
+    train_gflownet under Sub-trajectory balance returns finite losses |    3                   3  11m11.1s
+RNG of the outermost testset: Xoshiro(0x066207606a9fb8eb, 0x5121d288236a22c0, 0xa90d40f3eae845bc, 0x00d4bdcf4832fcb5, 0x4cdaf46764cc66ca)

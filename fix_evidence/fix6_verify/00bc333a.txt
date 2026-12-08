@@ -1,0 +1,49 @@
+################ 00bc333a  perf: make flow memoization actually memoize; 145x on the 8x8 grid
+     src/core/flows.jl | 102 ++++++++++++++++++++++++++++++++++++++----------------
+     1 file changed, 72 insertions(+), 30 deletions(-)
+---- message ----
+perf: make flow memoization actually memoize; 145x on the 8x8 grid
+
+compute_recursive_flow_memoized cached only the ROOT call and then delegated to
+compute_recursive_flow, whose internal recursive calls went to ITSELF rather than
+back through the memo. Every interior node was therefore recomputed once per path
+reaching it. The docstring's claim of "O(|S|) time complexity instead of
+potentially exponential" was false: it was exponential with exactly one cached
+entry. Measured on a 4x4 grid, one call left the cache holding 0 entries.
+
+Rewritten so the recursion itself goes through the memo. Timings are the minimum
+of repeated runs after warming both paths, so they are not JIT artifacts:
+
+  grid   unmemoized     memoized     speedup   agreement
+  4x4       2.18 ms      0.735 ms       3.0x   bit-exact
+  6x6      34.67 ms      1.642 ms      21.1x   bit-exact
+  8x8     434.98 ms      3.003 ms     144.9x   bit-exact
+
+The old column grows about 16x per +2 of grid size, which is the exponential
+blowup; the new one grows roughly linearly.
+
+8x8 is the size the dashboard actually runs, and compute_flow_field calls flow()
+once per grid cell, so a single Flow-view request was doing 64 x 435 ms of
+recursion, about 28 seconds, on the same thread that serves every other endpoint
+and runs the training loop. That is the head-of-line blocking that made unrelated
+endpoints look slow.
+
+CORRECTNESS. The memoized result is bit-identical to the exact unmemoized
+definition at every state on the 3x3 grid, under both a uniform and a learned
+backward policy (max deviation 0.000e+00), and flow(s0) is still exactly 19.0 =
+sum_x R(x). Test suite: theory + flow groups 113/113 pass.
+
+DIFFERENTIABILITY. The memoized path is non-differentiable by design and is now
+marked so. A cache hit returns a plain Float64 carrying no tape, so memoizing a
+differentiable recursion would silently drop gradients -- which is presumably why
+the original only cached the root. Verified that no caller differentiates through
+it: every loss-path use of flow() is already inside Zygote.@ignore (the DB and FM
+fallbacks), and the validators, metrics and server paths run outside any gradient.
+compute_recursive_flow remains the exact differentiable definition, unchanged, and
+the tests compare against it.
+
+Also hoisted hash(model.parameters) out of the per-probe path. It was recomputed
+inside get_cache_key on every lookup at 5.4 us for a 2597-element parameter
+vector, which would have become the dominant cost once the interior was actually
+memoized. It is now computed once per top-level call and threaded through.
+

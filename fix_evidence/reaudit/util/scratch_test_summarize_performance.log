@@ -1,0 +1,6 @@
+┌ Info: summarize_performance flow_consistency (TB-trained model)
+│   summary["flow_consistency"] = 0.9624610992571023
+│   F_theta = 0.7132391171391589
+└   F_rec = 19.000000080559232
+Test Summary:         | Pass  Total     Time
+summarize_performance |   12     12  2m39.8s

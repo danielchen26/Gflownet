@@ -1,0 +1,160 @@
+
+[66555] signal 15: Terminated: 15
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/theory/test_samples_proportional_to_reward.jl:142
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+.Lgemv_n_kernel_F4 at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libopenblas64_.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 7292243983 (Pool: 7292232916; Big: 11067); GC: 12954
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Info: reward-proportionality (corrected TB)
+│   Z_true = 19.0
+└   worst_deviation = 0.0
+┌ Info: uncorrected objective, for contrast
+└   worst_deviation = 0.7564102564102564
+┌ Info: path-count bias
+│   Z_coded = 78.0
+│   Z_true = 19.0
+└   ratio = 4.105263157894737
+┌ Info: coded TB, forward-only P_B
+│   seed = 20260828
+│   Z_learned = 19.00231f0
+│   err_true = 0.00012156837864925987
+│   tv_correct = 0.023710526315789456
+└   tv_biased = 0.25423076923076926
+┌ Info: coded TB, forward-only P_B
+│   seed = 7
+│   Z_learned = 18.999546f0
+│   err_true = 2.3892051295230265e-5
+│   tv_correct = 0.01782894736842107
+└   tv_biased = 0.25573076923076926
+┌ Info: coded TB, forward-only P_B
+│   seed = 11
+│   Z_learned = 18.998999f0
+│   err_true = 5.2703054327713816e-5
+│   tv_correct = 0.02165789473684212
+└   tv_biased = 0.23498076923076924
+┌ Info: gradient norms
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   norms =
+│    Dict{Symbol, Float64} with 2 entries:
+│      :forward => 5.49767
+└      :log_Z   => 4.3068
+┌ Info: gradient norms
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   norms =
+│    Dict{Symbol, Float32} with 2 entries:
+│      :flow    => 2.42223
+└      :forward => 0.755028
+┌ Info: gradient norms
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   norms =
+│    Dict{Symbol, Float32} with 3 entries:
+│      :backward => 0.0216336
+│      :flow     => 1.61814
+└      :forward  => 0.647416
+┌ Info: gradient norms
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   norms =
+│    Dict{Symbol, Float64} with 2 entries:
+│      :flow    => 0.677169
+└      :forward => 1.8518
+┌ Info: reward sensitivity
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   loss_R10 = 5.532110800132631
+│   loss_R1000 = 12.746541140985345
+└   delta = 7.214430340852714
+┌ Info: reward sensitivity
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   loss_R10 = 1.2907965164396176
+│   loss_R1000 = 4.803373106060225
+└   delta = 3.5125765896206076
+┌ Info: reward sensitivity
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   loss_R10 = 0.8757085650288643
+│   loss_R1000 = 2.8610779417709455
+└   delta = 1.9853693767420812
+┌ Info: reward sensitivity
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   loss_R10 = 2.1141064174576476
+│   loss_R1000 = 4.255530307816895
+└   delta = 2.1414238903592473
+┌ Info: P_B normalisation
+│   worst_multi_parent = 5.960464477539063e-8
+└   worst_single_parent = 0.0
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 7
+│   tv = 0.011157894736842103
+│   observed_max = 0.5306666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 11
+│   tv = 0.03008771929824563
+│   observed_max = 0.5483333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 20260827
+│   tv = 0.025456140350877222
+│   observed_max = 0.546
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 7
+│   tv = 0.016824561403508798
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 11
+│   tv = 0.02342105263157894
+│   observed_max = 0.5416666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 20260827
+│   tv = 0.020824561403508784
+│   observed_max = 0.5353333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 7
+│   tv = 0.015157894736842117
+│   observed_max = 0.5323333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 11
+│   tv = 0.02178947368421052
+│   observed_max = 0.5396666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 20260827
+│   tv = 0.016824561403508766
+│   observed_max = 0.5366666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 7
+│   tv = 0.02712280701754385
+│   observed_max = 0.5416666666666666
+└   target_max = 0.5263157894736842
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+🧪 Running GFlowNet.jl Test Suite
+Started at: 2026-12-07T12:57:47.220
+============================================================
+
+------------------------------------------------------------
+📦 Testing: Mathematical Correctness
+------------------------------------------------------------
+  📄 theory/test_reward_proportionality.jl
+  📄 theory/test_objective_health.jl
+  ✅ Completed in 204.46s
+
+------------------------------------------------------------
+📦 Testing: Sampling Accuracy
+------------------------------------------------------------
+  📄 theory/test_samples_proportional_to_reward.jl

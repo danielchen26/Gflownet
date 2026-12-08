@@ -1,0 +1,20 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/objective_comparison`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/objective_comparison
+Simple TB vs DB Comparison
+
+Training with TRAJECTORY_BALANCE...
+Final TB loss: 0.206
+
+Training with DETAILED_BALANCE...
+Final DB loss: 0.0602
+
+Sampling 100 trajectories from each...
+
+Results:
+TB - Mean reward: 2.04
+DB - Mean reward: 3.02
+
+Key difference - Backward policy (DB only):
+For state (3,3), DB can compute P(previous state | current state)
+✓ DB model has backward policy for credit assignment
+✓ TB model correctly has no backward policy

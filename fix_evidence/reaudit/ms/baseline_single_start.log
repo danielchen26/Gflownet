@@ -1,0 +1,10 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+reachable cells from (2,2): [(2, 2), (2, 3), (3, 2), (3, 3)]
+target law R/Z, Z_true = 15.0: Dict((3, 2) => 0.13333333333333333, (3, 3) => 0.6666666666666666, (2, 2) => 0.06666666666666667, (2, 3) => 0.13333333333333333)
+predicted biased law m(x)R/Z: Dict((3, 2) => 0.125, (3, 3) => 0.625, (2, 2) => 0.125, (2, 3) => 0.125)
+TV(predicted biased, R/Z) = 0.0583
+include_backward=false learned Z=7.9995 (Z_true=15.0000, biased pred=8.0000)  TV(sampled, R/Z)=0.0585  TV(sampled, biased)=0.0037  t=67.4s
+   sampled law: Dict((3, 2) => 0.12125, (3, 3) => 0.626, (2, 2) => 0.125125, (2, 3) => 0.127625)
+include_backward=true  learned Z=3.5202 (Z_true=15.0000, biased pred=8.0000)  TV(sampled, R/Z)=0.2191  TV(sampled, biased)=0.1691  t=65.6s
+   sampled law: Dict((3, 2) => 0.13775, (3, 3) => 0.49575, (2, 2) => 0.281375, (2, 3) => 0.085125)
+DONE

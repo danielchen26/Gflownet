@@ -1,0 +1,30 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+B.backward_policy is nothing: false   B has :backward parameters: true   A has :backward parameters: false
+forward parameters of A and B differ by: 0.0
+one-atom C state: 1 parents (distinct children of root: 2)  learned 1.0   uniform 1.0
+two-atom C,O state: 1 parents (distinct children of root: 2)  learned 1.0   uniform 1.0
+completed C,O molecule: 1 parents (distinct children of root: 2)  learned 1.0   uniform 1.0
+the two models sample the same states: true
+  trajectory 1  of length 5:  loss uniform P_B 1.0012371235028237   learned P_B 1.0012371235028237   difference 0.0
+  trajectory 2  of length 5:  loss uniform P_B 1.0012371235028237   learned P_B 1.0012371235028237   difference 0.0
+  trajectory 3  of length 5:  loss uniform P_B 0.38799703572903144   learned P_B 0.38799703572903144   difference 0.0
+  trajectory 4  of length 5:  loss uniform P_B 0.38799703572903144   learned P_B 0.38799703572903144   difference 0.0
+  trajectory 5  of length 2:  loss uniform P_B 1.7537691303797598   learned P_B 1.7537691303797598   difference 0.0
+  trajectory 6  of length 2:  loss uniform P_B 1.8572060624871516   learned P_B 1.8572060624871516   difference 0.0
+  trajectory 7  of length 5:  loss uniform P_B 0.42775820019810495   learned P_B 0.42775820019810495   difference 0.0
+  trajectory 8  of length 5:  loss uniform P_B 1.617736509740448   learned P_B 1.617736509740448   difference 0.0
+  trajectory 9  of length 5:  loss uniform P_B 0.0071721953297679605   learned P_B 0.0071721953297679605   difference 0.0
+  trajectory 10 of length 4:  loss uniform P_B 5.839493588017016   learned P_B 5.839493588017016   difference 0.0
+  trajectory 11 of length 5:  loss uniform P_B 0.39079970110722656   learned P_B 0.39079970110722656   difference 0.0
+  trajectory 12 of length 5:  loss uniform P_B 1.15007705665829   learned P_B 1.15007705665829   difference 0.0
+  trajectory 13 of length 4:  loss uniform P_B 9.1053023853979   learned P_B 9.1053023853979   difference 0.0
+  trajectory 14 of length 5:  loss uniform P_B 0.0071721953297679605   learned P_B 0.0071721953297679605   difference 0.0
+  trajectory 15 of length 5:  loss uniform P_B 1.297967052507652   learned P_B 1.297967052507652   difference 0.0
+  trajectory 16 of length 5:  loss uniform P_B 1.297967052507652   learned P_B 1.297967052507652   difference 0.0
+trajectories whose loss is identical under both: 16 of 16
+one train_step! on the same batch: loss uniform P_B 1.720680590507778   learned P_B 1.720680590507778
+forward parameters now differ by: 0.0
+backward parameter sum before re-init check: 512.1792122299958
+END

@@ -1,0 +1,6 @@
+┌ Info: estimate vs measured wall time
+│   estimate = 2.253711223602295
+│   n_iterations = 50
+└   wall = 4.920546917
+Test Summary:          | Pass  Total   Time
+estimate_training_time |    9      9  55.4s

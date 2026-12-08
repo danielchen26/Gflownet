@@ -1,0 +1,17 @@
+START 18:21:58
+lr=0.01 iters=200 seed=1 finite=true Z=56.617 (exact 18.0) p(5,5)=0.111 (exact 0.444) p(3,3)=0.17 (exact 0.556) last loss=0.013
+lr=0.01 iters=200 seed=2 finite=true Z=55.878 (exact 18.0) p(5,5)=0.118 (exact 0.444) p(3,3)=0.168 (exact 0.556) last loss=0.018
+lr=0.01 iters=200 seed=3 finite=true Z=57.046 (exact 18.0) p(5,5)=0.15 (exact 0.444) p(3,3)=0.185 (exact 0.556) last loss=0.002
+lr=0.01 iters=500 seed=1 finite=true Z=56.727 (exact 18.0) p(5,5)=0.154 (exact 0.444) p(3,3)=0.164 (exact 0.556) last loss=-0.006
+lr=0.01 iters=500 seed=2 finite=true Z=56.318 (exact 18.0) p(5,5)=0.138 (exact 0.444) p(3,3)=0.2 (exact 0.556) last loss=0.001
+lr=0.01 iters=500 seed=3 finite=true Z=57.056 (exact 18.0) p(5,5)=0.138 (exact 0.444) p(3,3)=0.173 (exact 0.556) last loss=-0.006
+lr=0.01 iters=1000 seed=1 finite=true Z=56.873 (exact 18.0) p(5,5)=0.158 (exact 0.444) p(3,3)=0.169 (exact 0.556) last loss=-0.007
+lr=0.01 iters=1000 seed=2 finite=true Z=57.235 (exact 18.0) p(5,5)=0.132 (exact 0.444) p(3,3)=0.176 (exact 0.556) last loss=-0.004
+lr=0.01 iters=1000 seed=3 finite=true Z=56.349 (exact 18.0) p(5,5)=0.143 (exact 0.444) p(3,3)=0.169 (exact 0.556) last loss=0.006
+lr=0.005 iters=500 seed=1 finite=true Z=56.849 (exact 18.0) p(5,5)=0.131 (exact 0.444) p(3,3)=0.176 (exact 0.556) last loss=-0.007
+lr=0.005 iters=500 seed=2 finite=true Z=56.841 (exact 18.0) p(5,5)=0.143 (exact 0.444) p(3,3)=0.195 (exact 0.556) last loss=-0.006
+lr=0.005 iters=500 seed=3 finite=true Z=56.811 (exact 18.0) p(5,5)=0.144 (exact 0.444) p(3,3)=0.169 (exact 0.556) last loss=-0.005
+lr=0.001 iters=1000 seed=1 finite=true Z=56.761 (exact 18.0) p(5,5)=0.16 (exact 0.444) p(3,3)=0.153 (exact 0.556) last loss=-0.0
+lr=0.001 iters=1000 seed=2 finite=true Z=56.537 (exact 18.0) p(5,5)=0.131 (exact 0.444) p(3,3)=0.163 (exact 0.556) last loss=0.003
+lr=0.001 iters=1000 seed=3 finite=true Z=56.535 (exact 18.0) p(5,5)=0.158 (exact 0.444) p(3,3)=0.152 (exact 0.556) last loss=0.003
+exit=0 END 18:33:14

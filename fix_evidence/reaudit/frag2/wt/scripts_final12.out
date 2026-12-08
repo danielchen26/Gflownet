@@ -1,0 +1,10 @@
+estimate_tv_noise_floor: exit=0 END 2026-12-07 22:23:05
+fragment_rejected_joins: exit=0 END 2026-12-07 22:23:19
+fragment_path_count: exit=0 END 2026-12-07 22:23:29
+fragment_exact_table_budget: exit=0 END 2026-12-07 22:24:23
+fragment_law_series: exit=0 END 2026-12-07 22:28:00
+--- files the scripts created in the copy (status of untracked outputs):
+reaudit_scripts_final12: 132 files, sha256 of the list e5695429f80bd8ee, dir /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_scripts_final12/copy
+recorded 22:23:03
+working tree: 57e75c2e ci: run the two documented commands on every push, and add the checks the audit used; uncommitted lines in git status: 0
+END 2026-12-07 22:28:00

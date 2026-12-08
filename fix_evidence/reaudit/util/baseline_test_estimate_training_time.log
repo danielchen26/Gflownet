@@ -1,0 +1,25 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_estimate_training_time.jl:19
+estimate_training_time: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_estimate_training_time.jl:19
+  Got exception outside of a @test
+  FieldError: type GFlowNetModel has no field `dag`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+  Stacktrace:
+   [1] getproperty
+     @ ./Base_compiler.jl:54 [inlined]
+   [2] estimate_training_time(config::TrainingConfig, model::GFlowNetModel)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/training/configuration.jl:905
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_estimate_training_time.jl:33 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_estimate_training_time.jl:20
+   [6] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [7] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [8] _start()
+     @ Base ./client.jl:550
+Test Summary:          | Error  Total  Time
+estimate_training_time |     1      1  5.4s
+RNG of the outermost testset: Xoshiro(0xfe178d6064571a8d, 0xa9f526e4572cdd01, 0xc89d2f7001322131, 0xbfb9ce8d47b5f1ac, 0x251d951a65d1f339)

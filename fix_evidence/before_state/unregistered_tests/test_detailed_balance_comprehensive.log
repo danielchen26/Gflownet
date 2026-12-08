@@ -1,0 +1,38 @@
+START 22:39:05 core/detailed_balance/test_detailed_balance_comprehensive.jl
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+=== Final Verification of DETAILED_BALANCE Implementation ===
+
+1. Testing gradient computation...
+✓ Gradient computation successful!
+  Loss value: 1.6204
+  Gradient norm: 3.1038
+
+2. Comparing training objectives...
+✓ TRAJECTORY_BALANCE training completed
+  Initial loss: 9.1312
+  Final loss: 0.0143
+  Reduction: 99.8%
+
+✓ DETAILED_BALANCE training completed
+  Initial loss: 0.3328
+  Final loss: 0.0082
+  Reduction: 97.5%
+
+3. Verifying detailed balance equation...
+✓ Balance ratio analysis:
+  Mean ratio: 0.9641 (should be ≈ 1.0)
+  Std deviation: 0.1366
+  Min ratio: 0.6927
+  Max ratio: 1.1873
+
+4. Testing backward policy normalization...
+✓ Backward policy normalization:
+  Number of valid previous states: 2
+  Sum of probabilities: 1.0 (should be ≈ 1.0)
+  Individual probabilities: [0.58, 0.42]
+
+=== All verifications completed successfully! ===
+Test Summary: | Pass  Total   Time
+outer         |    4      4  39.3s
+exit=0 END 22:39:47

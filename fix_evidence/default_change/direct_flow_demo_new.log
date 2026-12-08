@@ -1,0 +1,109 @@
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = TreeState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+=== Learned Flow Networks Training Demo ===
+
+Domain: Binary tree with depth 4
+Actions: Choose branch 1 or 2 at each node
+Reward: Higher for alternating paths (1-2-1-2 pattern)
+
+=== Creating Models ===
+
+1. Traditional model (TRAJECTORY_BALANCE with recursive flow):
+   - Uses recursive flow computation
+   - Flow network NOT included
+
+2. DETAILED_BALANCE model (neural network estimates flows):
+   - Uses a neural network to estimate flows
+   - Flow estimator network included
+   - No recursive flow computation needed
+
+=== Before Training ===
+
+Sample trajectories (untrained DETAILED_BALANCE model):
+  1. Path: root → 1 → 1 → 1 → 1
+Reward: 1.0
+  2. Path: root → 1 → 1 → 1 → 1
+Reward: 1.0
+  3. Path: root → 1 → 1 → 1 → 2
+Reward: 4.482
+
+=== Training Phase ===
+
+Training TRAJECTORY_BALANCE model...
+  Final loss: 0.4562
+
+Training DETAILED_BALANCE model...
+  Final loss: 0.0092
+
+=== After Training ===
+
+TRAJECTORY_BALANCE Results:
+
+  Top 5 most sampled paths:
+    1-2-1-1: 12.6% (reward: 2.72)
+    1-1-2-1: 11.1% (reward: 2.72)
+    1-2-1-2: 10.1% (reward: 4.48)
+    2-1-2-1: 9.9% (reward: 4.48)
+    2-1-1-2: 8.2% (reward: 2.72)
+
+  Statistics:
+    Mean reward: 4.102
+    Max reward: 7.389
+    Unique paths found: 16
+    Optimal paths frequency: 20.0%
+
+==================================================
+
+DETAILED_BALANCE Results:
+
+  Top 5 most sampled paths:
+    1-1-2-1: 13.5% (reward: 2.72)
+    1-2-1-1: 12.2% (reward: 2.72)
+    2-1-2-1: 10.3% (reward: 4.48)
+    1-1-1-2: 10.0% (reward: 1.65)
+    1-2-1-2: 7.8% (reward: 4.48)
+
+  Statistics:
+    Mean reward: 4.253
+    Max reward: 7.389
+    Unique paths found: 16
+    Optimal paths frequency: 18.1%
+
+=== Key Differences ===
+
+TRAJECTORY_BALANCE (Recursive Flow):
+  - Computes F(s) = Σ P_F(s'|s) × F(s') recursively
+  - Exact but computationally expensive for large state spaces
+  - Requires traversing the graph structure
+  
+DETAILED_BALANCE (Neural Network Estimation):
+  - Uses neural network Z(s) to directly estimate F(s)
+  - Loss: (log P_F(τ) + log Z(s₀) - log R(sT))²
+  - Faster inference, no recursion needed
+  - Learns flow patterns from data
+  - May be less accurate but more scalable
+
+Both methods enforce the same mathematical constraint:
+  P_F(τ) × Z ∝ R(sT)
+  
+But DETAILED_BALANCE learns F(s) with a network instead of recursing.
+
+
+=== Flow Estimation Comparison ===
+
+Comparing flow estimates for intermediate states:
+  Path [1]: Z(s) = 29.2465
+  Path [1, 2]: Z(s) = 14.7079
+  Path [1, 2, 1]: Z(s) = 10.6751
+
+Note: DETAILED_BALANCE's flow estimates are learned by the neural network,
+while traditional methods would compute these recursively.
+
+
+=== Demo Complete ===
+Key Takeaway: DETAILED_BALANCE replaces expensive recursive flow computation
+with a learned neural network estimator. This trades some accuracy for
+significant computational efficiency, especially in large state spaces.
+

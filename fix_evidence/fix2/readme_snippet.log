@@ -1,0 +1,31 @@
+---- snippet as read from the README (lines 285-311) ----
+using GFlowNet
+
+# 5×5 grid with Right / Up / Terminate moves. Z is learnable by default.
+model = create_grid_world_gflownet(
+    grid_size=5,
+    reward_positions=Dict(
+        (5, 5) => 50.0, (1, 5) => 40.0, (5, 1) => 40.0,
+        (3, 3) => 30.0, (2, 4) => 20.0, (4, 2) => 20.0
+    ),
+    learning_rate=0.003
+)
+
+config = TrainingConfig(
+    objective=TRAJECTORY_BALANCE,
+    partition_function_method=LEARNABLE_ESTIMATION,
+    n_iterations=2000, batch_size=32, learning_rate=0.003,
+    use_replay_buffer=true
+)
+history = train_gflownet(model, config; verbose=false)
+
+# Draw from the trained policy. A GFlowNet samples terminal states in proportion
+# to their reward, so the best cell comes up 50/231 = 21.65% of the time, not always.
+trajectories = [sample_trajectory(model) for _ in 1:3000]
+rewards = [reward(traj.states[end]) for traj in trajectories]
+
+exp(model.parameters.log_Z)                  # the total reward, 231.0
+count(>=(50.0), rewards) / length(rewards)   # the best cell's share, 0.2165
+---- running ----
+RESULT	finite_iterations=2000/2000	Z_learned=230.1005	best_cell_share=0.201	mean_reward=31.473	draws=3000
+DONE

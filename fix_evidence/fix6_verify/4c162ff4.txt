@@ -1,0 +1,72 @@
+################ 4c162ff4  fix: repair the regressions and stale assertions the core-math fixes exposed
+     src/core/flows.jl                                  | 31 +++++++--
+     src/training/losses.jl                             | 78 ++++++++++++----------
+     src/training/objectives.jl                         |  7 +-
+     .../test_detailed_balance_comprehensive.jl         | 36 +++++++---
+     test/core/neural_networks/test_neural_networks.jl  |  5 +-
+     .../objectives/flow_matching/test_flow_matching.jl | 34 +++-------
+     .../test_flow_matching_comprehensive.jl            | 56 +++++++++++-----
+     test/objectives/learnable_z/test_learnable_z.jl    | 23 +++----
+     8 files changed, 162 insertions(+), 108 deletions(-)
+---- message ----
+fix: repair the regressions and stale assertions the core-math fixes exposed
+
+Full suite: 1253 passed, 0 failed, 0 errored (was 1237 passed / 14 failed /
+3 errored immediately after the math repair).
+
+REGRESSIONS I INTRODUCED, now fixed:
+
+  DB and FM hard-errored without a flow estimator. Both now fall back to the
+  recursive flow exactly as before, so every existing caller that omitted the
+  estimator keeps working. There is no flow network to train in that case, so
+  nothing is lost by the fallback being non-differentiable, and the reward still
+  enters through the terminal boundary. Erroring broke 5 test files.
+
+  _compute_gradient_norm threw ArgumentError("reducing over an empty collection")
+  on an empty NamedTuple. Latent until gradient clipping was actually wired up,
+  then it surfaced as "Gradient computation failed". Fixed with init=0.0.
+
+  validate_flow_conservation used `isempty(parents) ? 0.0`, which silently drove
+  every flow to 0 for any domain that does not implement find_parent_for_action,
+  reporting a conservation violation for custom state types. Now treats an
+  unknown parent set as a unique parent (P_B = 1), matching
+  compute_recursive_flow and exactly correct when the DAG is a tree.
+
+STALE ASSERTIONS -- tests that encoded the bugs, updated with the reason:
+
+  validate_flow_conservation itself, plus two flow-matching testsets, computed
+  the child sum weighted by P_F(s'|s). That is a convex combination, which pins
+  F(s0) between min and max R instead of equalling sum_x R(x) -- the very defect
+  that made partition_function return 2.2184 instead of 19.0. All three now use
+  the P_B-weighted law.
+
+  "avg_final_loss < 1.0" failed at 21.17 for TB because the test built the model
+  with the default SIMPLE_ESTIMATION, which fixes Z = 1 and makes the TB residual
+  unsatisfiable unless Z_true = 1 -- as unified_server.jl:154 already documented.
+  Measured: TB sat at 21.17 after 200 iterations and got WORSE at 1000 (25.46),
+  since sharpening the policy only grows the residual, while FM and DB both
+  reached about 0.0. TB now gets LEARNABLE_ESTIMATION. A broken model, not a
+  broken objective, and not a threshold to loosen.
+
+  "initial_log_Z != final_log_Z" under FLOW_MATCHING asserted a fiction: log_Z
+  appears nowhere in the FM loss, so its gradient is exactly zero and no correct
+  optimiser can move it. Inverted to assert log_Z does NOT move.
+
+  test_learnable_z.jl rebuilt parameters as ComponentArray(forward=..., flow=...,
+  log_Z=...) at two sites, but include_flow_estimator defaults to false so the
+  axis is (forward, log_Z) and reading .flow threw. Sets the field in place now,
+  which is the actual intent and shape-agnostic.
+
+  test_neural_networks.jl asserted model.flow_estimator isa FlowEstimator on a
+  model built without one.
+
+SWALLOWED FAILURE:
+
+  test_detailed_balance_comprehensive.jl wrapped its gradient check in a bare
+  try/catch that printed "Gradient computation failed" and continued, so it
+  could never fail the suite. The gradient was fine; the throw came from the
+  file's own norm expression, which reduces over an empty collection for a
+  ComponentArray. A green run was printing a failure about working code. Now a
+  real assertion, including grad_norm > 0 so a dead DB gradient fails loudly.
+  Measured norm: 0.7296.
+

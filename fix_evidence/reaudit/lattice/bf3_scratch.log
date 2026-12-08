@@ -1,0 +1,13 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_lattice
+n_actions = 12
+reachable states = 3653
+reachable edges (s, applicable a, child) = 3676
+states with >= 2 reachable parents = 24 (max parents of one state = 2)
+COMPLETENESS: edges checked = 3676, hook returns the edge's source = 3676, wrong-or-nothing = 0 (of which returned nothing = 0)
+EXACTNESS: children with >= 1 reachable parent = 3652
+  backward_parent_states returned 3676 parent entries in total; children with empty hook set = 0
+  hook parents NOT reachable (extra) = 0
+  reachable parents MISSING from hook set = 0
+  children with any mismatch = 0
+BF_RESULT: PASS (parents complete and exact)
+BF_DONE

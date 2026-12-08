@@ -1,0 +1,6 @@
+=== ALLO test_oracles started 01:10:48 ===
+exit=0 for test_oracles wall=38s
+=== ALLO test_pmo started 01:11:27 ===
+exit=0 for test_pmo wall=18s
+=== ALLO test_detailed_balance_comprehensive started 01:11:45 ===
+exit=0 for test_detailed_balance_comprehensive wall=126s

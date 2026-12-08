@@ -1,0 +1,10 @@
+start 14:59:02 cap 900s
+snapshotted 151 tracked files present
+core_features_sub_trajectory_balance_sub_trajectory_balance_demo: exit=0 in 95 s; from examples/core_features/sub_trajectory_balance; ERROR lines 0; NaN/Inf lines 0
+runs ended 15:00:39
+restored 1 tracked files; removed 0 files the runs created
+status diff: 0 lines; file-list diff: 0 lines
+==> /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/examples_all_stb_rerun/status_diff.txt <==
+
+==> /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/examples_all_stb_rerun/files_diff.txt <==
+end 15:00:39

@@ -1,0 +1,31 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn
+include_backward false, batch 32, seed 7, hidden_dim 32, preference_dim 16
+schedule: 6000 iterations at lr 0.005, then 6000 iterations at lr 0.001, then 6000 iterations at lr 0.0002
+stage of 6000 iterations at lr 0.005 finished in 143.7 s (6000 in total); finite losses 6000 / 6000; mean of the last 100 0.007902
+   w = [1.0, 0.0]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0335  Z from the network = 16.9314  slope of log(p/target) on log n(x) = 0.0607
+      per cell (law / target): (1, 2) 0.813  (1, 3) 1.06  (2, 1) 0.917  (2, 2) 0.863  (2, 3) 0.955  (3, 1) 0.906  (3, 2) 0.978  (3, 3) 1.051
+   w = [0.0, 1.0]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0312  Z from the network = 17.2133  slope of log(p/target) on log n(x) = 0.1334
+      per cell (law / target): (1, 2) 1.07  (1, 3) 0.987  (2, 1) 0.901  (2, 2) 0.886  (2, 3) 1.073  (3, 1) 0.909  (3, 2) 0.901  (3, 3) 1.387
+   w = [0.5, 0.5]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0263  Z from the network = 17.0248  slope of log(p/target) on log n(x) = 0.0308
+      per cell (law / target): (1, 2) 0.94  (1, 3) 1.043  (2, 1) 0.884  (2, 2) 0.927  (2, 3) 0.922  (3, 1) 0.922  (3, 2) 0.957  (3, 3) 1.038
+   w = [0.8, 0.2]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.048  Z from the network = 17.043  slope of log(p/target) on log n(x) = 0.091
+      per cell (law / target): (1, 2) 0.825  (1, 3) 0.918  (2, 1) 0.888  (2, 2) 0.895  (2, 3) 0.917  (3, 1) 0.935  (3, 2) 0.955  (3, 3) 1.1
+stage of 6000 iterations at lr 0.001 finished in 134.0 s (12000 in total); finite losses 6000 / 6000; mean of the last 100 0.000182
+   w = [1.0, 0.0]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0044  Z from the network = 16.9845  slope of log(p/target) on log n(x) = -0.0123
+      per cell (law / target): (1, 2) 1.01  (1, 3) 1.057  (2, 1) 0.998  (2, 2) 0.983  (2, 3) 0.999  (3, 1) 1.0  (3, 2) 1.008  (3, 3) 0.995
+   w = [0.0, 1.0]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0049  Z from the network = 16.9552  slope of log(p/target) on log n(x) = 0.0105
+      per cell (law / target): (1, 2) 1.012  (1, 3) 0.999  (2, 1) 0.996  (2, 2) 0.971  (2, 3) 0.997  (3, 1) 1.012  (3, 2) 0.967  (3, 3) 1.058
+   w = [0.5, 0.5]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0016  Z from the network = 16.9376  slope of log(p/target) on log n(x) = -0.0028
+      per cell (law / target): (1, 2) 1.002  (1, 3) 1.0  (2, 1) 1.003  (2, 2) 0.999  (2, 3) 1.004  (3, 1) 1.01  (3, 2) 1.006  (3, 3) 0.995
+   w = [0.8, 0.2]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0017  Z from the network = 16.9746  slope of log(p/target) on log n(x) = -0.0027
+      per cell (law / target): (1, 2) 1.003  (1, 3) 1.006  (2, 1) 1.001  (2, 2) 1.003  (2, 3) 1.001  (3, 1) 1.002  (3, 2) 1.002  (3, 3) 0.997
+stage of 6000 iterations at lr 0.0002 finished in 139.2 s (18000 in total); finite losses 6000 / 6000; mean of the last 100 3.5e-5
+   w = [1.0, 0.0]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.004  Z from the network = 17.0073  slope of log(p/target) on log n(x) = -0.0075
+      per cell (law / target): (1, 2) 1.0  (1, 3) 1.058  (2, 1) 0.992  (2, 2) 0.991  (2, 3) 1.01  (3, 1) 0.991  (3, 2) 0.999  (3, 3) 0.996
+   w = [0.0, 1.0]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0038  Z from the network = 17.0134  slope of log(p/target) on log n(x) = 0.0086
+      per cell (law / target): (1, 2) 1.013  (1, 3) 0.997  (2, 1) 1.005  (2, 2) 0.987  (2, 3) 0.997  (3, 1) 1.002  (3, 2) 0.981  (3, 3) 1.044
+   w = [0.5, 0.5]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0007  Z from the network = 16.9938  slope of log(p/target) on log n(x) = 0.0031
+      per cell (law / target): (1, 2) 1.0  (1, 3) 1.0  (2, 1) 0.995  (2, 2) 0.999  (2, 3) 1.004  (3, 1) 0.994  (3, 2) 1.001  (3, 3) 1.001
+   w = [0.8, 0.2]  sum of the exact law 1.0  TV(exact policy law, R/Z) = 0.0022  Z from the network = 16.9996  slope of log(p/target) on log n(x) = 0.0029
+      per cell (law / target): (1, 2) 1.001  (1, 3) 1.007  (2, 1) 0.991  (2, 2) 1.001  (2, 3) 1.012  (3, 1) 0.992  (3, 2) 1.004  (3, 3) 0.997
+DONE

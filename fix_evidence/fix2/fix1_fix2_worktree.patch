@@ -1,0 +1,1339 @@
+diff --git a/.claude/critical_context/high_level_api.md b/.claude/critical_context/high_level_api.md
+index 95868ce6..df34b3d6 100644
+--- a/.claude/critical_context/high_level_api.md
++++ b/.claude/critical_context/high_level_api.md
+@@ -27,10 +27,13 @@ flow_estimator, flow_ps, flow_st = GFlowNet.create_flow_estimator(input_dim, hid
+ 
+ All examples must use these high-level functions:
+ 
+-1. **Neural Network Creation:**
+-   - `GFlowNet.create_forward_policy(input_dim, hidden_dim, n_actions, rng)`
+-   - `GFlowNet.create_flow_estimator(input_dim, hidden_dim, rng)`
+-   - `GFlowNet.create_backward_policy()` (if needed)
++1. **Model Creation:**
++   - `GFlowNet.create_gflownet(initial_state, all_actions; state_dim, hidden_dim, ...)` for a user-defined domain
++   - a domain factory such as `GFlowNet.create_grid_world_gflownet(...)` where one exists
++
++   `GFlowNet.create_forward_policy`, `GFlowNet.create_flow_estimator` and
++   `GFlowNet.create_backward_policy` are what `create_gflownet` calls internally. Examples
++   do not call them, and do not assemble parameters by hand.
+ 
+ 2. **Training:**
+    - `GFlowNet.TrainingConfig()` for configuration
+@@ -42,31 +45,38 @@ All examples must use these high-level functions:
+ ## ✅ Complete Working Example Pattern
+ 
+ ```julia
+-# 1. Create model using HIGH-LEVEL functions
+-forward_policy, forward_ps, forward_st = GFlowNet.create_forward_policy(3, 64, 5, rng)
+-flow_estimator, flow_ps, flow_st = GFlowNet.create_flow_estimator(3, 64, rng)
+-
+-# 2. Setup parameters with ComponentArray
+-parameters = ComponentArray(
+-    forward=ComponentArray(forward_ps),
+-    flow=ComponentArray(flow_ps)
++# 1. Create the model with the high-level factory
++model = GFlowNet.create_grid_world_gflownet(
++    grid_size = 5,
++    reward_positions = Dict((5, 5) => 10.0),
++    hidden_dim = 64
+ )
+ 
+-# 3. Use high-level training
++# 2. Configure training. TRAJECTORY_BALANCE needs LEARNABLE_ESTIMATION unless the
++#    rewards really sum to 1: with Z pinned to 1 the residual cannot reach zero, and
++#    validate_training_config warns about the configuration.
+ config = GFlowNet.TrainingConfig(
+-    objective=GFlowNet.TRAJECTORY_BALANCE,
+-    partition_function_method=GFlowNet.SIMPLE_ESTIMATION,
+-    n_iterations=50,
+-    batch_size=16,
+-    learning_rate=0.01
++    objective = GFlowNet.TRAJECTORY_BALANCE,
++    partition_function_method = GFlowNet.LEARNABLE_ESTIMATION,
++    n_iterations = 1000,
++    batch_size = 32,
++    learning_rate = 0.001
+ )
+ 
+-training_history = GFlowNet.train_gflownet(model, config; verbose=true)
++# 3. Train
++training_history = GFlowNet.train_gflownet(model, config; verbose = true)
+ 
+-# 4. Use high-level evaluation
+-trajectories = [GFlowNet.sample_trajectory(model) for _ in 1:50]
++# 4. Evaluate: sample from the trained policy
++trajectories = [GFlowNet.sample_trajectory(model) for _ in 1:1000]
+ ```
+ 
++A configuration is a measured claim, not a default. The pattern above was run on three
++seeds: the learned Z came out within 0.3 % of the exact 51.0 and (5,5) was drawn
++0.179-0.206 of the time against an exact 0.196. `examples/grid_world/README.md` records
++the budget, the learning rate and the seed counts the flagship example was measured at;
++start from those numbers for a grid of that size, and say in the example what was
++measured.
++
+ ## Configuration Helpers (Convenience Functions)
+ 
+ GFlowNet provides preset configuration templates for common scenarios:
+@@ -91,10 +101,10 @@ Use the high-level training interface:
+ # ✅ CORRECT - High-level training
+ config = GFlowNet.TrainingConfig(
+     objective=GFlowNet.TRAJECTORY_BALANCE,
+-    partition_function_method=GFlowNet.SIMPLE_ESTIMATION,
+-    n_iterations=50,
+-    batch_size=16,
+-    learning_rate=0.01
++    partition_function_method=GFlowNet.LEARNABLE_ESTIMATION,
++    n_iterations=1000,
++    batch_size=32,
++    learning_rate=0.001
+ )
+ 
+ training_history = GFlowNet.train_gflownet(model, config; verbose=true)
+@@ -160,7 +170,8 @@ model = GFlowNet.create_gflownet(
+     hidden_dim = 64,                  # Neural network hidden layer size
+     learning_rate = 0.01,
+     include_backward = false,         # Set true for DETAILED_BALANCE
+-    include_flow_estimator = false    # Set true for FLOW_MATCHING/DIRECT_FLOW
++    include_flow_estimator = false,   # Set true for FLOW_MATCHING/DIRECT_FLOW
++    partition_function_method = GFlowNet.LEARNABLE_ESTIMATION
+ )
+ 
+ # ✅ DOMAIN-SPECIFIC CONVENIENCE (Grid World example)
+@@ -172,4 +183,10 @@ model = GFlowNet.create_grid_world_gflownet(
+ )
+ ```
+ 
++Pass `partition_function_method` explicitly. `create_gflownet` and
++`create_molecular_design_model` still default to `SIMPLE_ESTIMATION` (Z fixed at 1)
++while `TrainingConfig` defaults to `LEARNABLE_ESTIMATION`, so a model built from the
++bare default is paired with a configuration the validator warns about.
++`create_grid_world_gflownet` already defaults to `LEARNABLE_ESTIMATION`.
++
+ This ensures users interact with GFlowNet at the appropriate abstraction level without getting bogged down in neural network implementation details.
+diff --git a/README.md b/README.md
+index ab3bda77..e854bdbe 100644
+--- a/README.md
++++ b/README.md
+@@ -210,7 +210,7 @@ Extensions (Advanced Features)
+ - **Configuration System**: Comprehensive training configuration with validation
+ - **Hyperparameter Management**: Learning rate, batch size, objective selection
+ - **Training Objectives**: TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING
+-- **Partition Function Methods**: SIMPLE_ESTIMATION, LEARNABLE_ESTIMATION, ADAPTIVE
++- **Partition Function Methods**: `LEARNABLE_ESTIMATION` (Z is learned), `SIMPLE_ESTIMATION` (Z fixed at 1)
+ - **Optimization Methods**: ADAM, RMSPROP, SGD, ADAMW
+ 
+ ### 3. Professional Tooling (`utils/`)
+@@ -225,7 +225,7 @@ Each application demonstrates GFlowNet usage in specific domains:
+ 
+ | Application | Domain | Key Features | Complexity |
+ |-------------|--------|--------------|------------|
+-| **Grid World** | Navigation | Professional visualization, acyclic control | Beginner |
++| **Grid World** | Navigation | Sampler checked against the exact law | Beginner |
+ | **Molecular Design** | Chemistry | Constraint handling, validity checking | Advanced |
+ | **Causal Discovery** | Statistics | DAG structure learning, interventions | Research |
+ | **Active Learning** | ML | Experiment selection, information gain | Intermediate |
+@@ -277,31 +277,44 @@ using PythonCall
+ pyimport("rdkit").__version__     # e.g. "2026.03.5"
+ ```
+ 
+-### 30-Second Professional Demo
++### Quick Start: Proportional Sampling on a Grid
++
++About three minutes on a laptop, 2000 training iterations being about 160 s of that.
++
+ ```julia
+ using GFlowNet
+ 
+-# Create professional grid world model
++# 5×5 grid with Right / Up / Terminate moves. Z is learnable by default.
+ model = create_grid_world_gflownet(
+     grid_size=5,
+-    reward_positions=Dict((5,5)=>50.0, (1,5)=>40.0, (5,1)=>40.0),
+-    allow_all_moves=true
++    reward_positions=Dict(
++        (5, 5) => 50.0, (1, 5) => 40.0, (5, 1) => 40.0,
++        (3, 3) => 30.0, (2, 4) => 20.0, (4, 2) => 20.0
++    ),
++    learning_rate=0.003
+ )
+ 
+-# Train with professional configuration
+-config = TrainingConfig(objective=TRAJECTORY_BALANCE, n_iterations=50)
+-history = train_gflownet(model, config; verbose=true)
++config = TrainingConfig(
++    objective=TRAJECTORY_BALANCE,
++    partition_function_method=LEARNABLE_ESTIMATION,
++    n_iterations=2000, batch_size=32, learning_rate=0.003,
++    use_replay_buffer=true
++)
++history = train_gflownet(model, config; verbose=false)
+ 
+-# Sample with acyclic control
+-trajectories = [sample_trajectory(model; 
+-    config=create_default_sampling_config(acyclic_rate=0.8)
+-) for _ in 1:100]
++# Draw from the trained policy. A GFlowNet samples terminal states in proportion
++# to their reward, so the best cell comes up 50/231 = 21.65% of the time, not always.
++trajectories = [sample_trajectory(model) for _ in 1:3000]
++rewards = [reward(traj.states[end]) for traj in trajectories]
+ 
+-# Generate professional results
+-generate_comprehensive_results(history, trajectories, rewards)
++exp(model.parameters.log_Z)                  # the total reward, 231.0
++count(>=(50.0), rewards) / length(rewards)   # the best cell's share, 0.2165
+ ```
+ 
+-**Result**: Professional HTML report + publication-quality visualizations + complete CSV export!
++**Result**: the two last lines come out close to `231.0` and `0.2165` (measured over 12
++seeds: Z within 0.3 %, best-cell share 0.208-0.234). The
++[grid world example](examples/grid_world/README.md) runs the same model with assertions,
++four figures, an HTML report and CSV export.
+ 
+ ## 📚 Complete Application Suite
+ 
+@@ -311,14 +324,16 @@ cd examples/grid_world
+ julia --project=../.. grid_world.jl
+ ```
+ 
+-**Demonstrates**: Core concepts, professional visualization, comprehensive reporting
++**Demonstrates**: Core concepts, proportional sampling checked against the exact law, reporting
+ 
+-**Generated Output**:
+-- `comprehensive_report_*.html` (12KB) - Professional analysis
+-- `grid_trajectories_*.png` (350KB) - Publication-quality visualization  
+-- `training_progress_*.png` (200KB) - Training dynamics
+-- `trajectories_*.csv` (56KB) - Complete step-by-step data
+-- `rewards_*.csv` (2.4KB) - Performance analysis
++**Generated Output** (in `examples/grid_world/results/`):
++- `comprehensive_report_*.html` (12KB) - Analysis with the exact law
++- `grid_trajectories_*.png` (350KB) - Grid, reward cells, visit counts, drawn paths
++- `reward_distribution_*.png` (270KB) - Reward histogram
++- `training_progress_*.png` (290KB) - Training dynamics
++- `position_heatmap_*.png` (120KB) - Visit count per cell
++- `trajectories_*.csv` (740KB) - Complete step-by-step data
++- `rewards_*.csv` (70KB) - Reward per trajectory
+ 
+ ### 🧪 Active Learning
+ ```bash
+@@ -385,22 +400,26 @@ Benchmark results: [`reports/2026-03-01_molecular_generation_benchmark_report.md
+ 
+ ## 📈 Performance & Validation
+ 
+-### Grid World Results (v1.0.0)
++### Grid World Results
++
++The flagship example, seed 42: 2000 training iterations, then 3000 draws from the
++trained policy.
++
+ ```
+-✅ Training Performance:
+-├── Valid Trajectories: 100/100 (100% success rate)
+-├── Optimal Achievement: 21% (theoretically correct)
+-├── Mean Reward: 15.2, Maximum: 50.0
+-├── Exploration: 21 unique positions discovered
+-└── Convergence: 50/50 successful iterations
+-
+-✅ Mathematical Validation:
+-├── Proportional Sampling: ✓ Verified (21% optimal rate)
+-├── Flow Conservation: ✓ Maintained throughout training
+-├── Balance Conditions: ✓ Trajectory Balance achieved
+-└── Acyclic Control: ✓ 80% cycle prevention effective
++Training:         2000/2000 iterations produced a finite loss
++Learned Z:        230.1   (exact 231.0, 0.4% low)
++Best-cell share:  20.1%   (exact 21.65%)
++Mean reward:      31.5    (exact 32.3)
++Terminal cells:   24 of 24 reached
++TV from exact:    0.045   (a perfect sampler shows 0.026 at 3000 draws)
++
++Over 12 seeds at this configuration:
++Learned Z within 0.3% of 231.0, best-cell share 0.208-0.234
+ ```
+ 
++The example exits non-zero when any of its three assertions fails: every iteration
++finite, learned Z within 5 % of 231.0, best-cell share within ±0.05 of 0.2165.
++
+ ### Output Quality
+ - **Visualizations**: 300+ DPI publication-ready plots
+ - **Data Export**: Complete CSV files with all metrics
+diff --git a/examples/README.md b/examples/README.md
+index 90558be0..d0020678 100644
+--- a/examples/README.md
++++ b/examples/README.md
+@@ -29,17 +29,20 @@ cd examples/core_features/objective_comparison && julia objective_comparison.jl
+ 
+ ### **🎯 Grid World** *(Perfect for Beginners)*
+ ```bash
+-cd examples/grid_world && julia grid_world.jl
++cd examples/grid_world && julia --project=../.. grid_world.jl
+ ```
+-**Configuration**: `TRAJECTORY_BALANCE` + `SIMPLE_ESTIMATION`
++**Configuration**: `TRAJECTORY_BALANCE` + `LEARNABLE_ESTIMATION`
+ 
+ **Features**:
+ - Clean introduction to GFlowNet concepts
+ - 5×5 grid navigation with multiple reward positions
++- Checks the trained sampler against the exact law and fails when it is off
+ - Automatic path visualization and training progress plots
+ - Modern interface demonstration
+ 
+-**Why this configuration**: Deterministic backward paths, enumerable terminal states
++**Why this configuration**: Right/Up moves make the state graph a DAG, and the target law is computable exactly (Z = 231.0; the best cell is drawn 21.65 % of the time)
++
++See [grid_world/README.md](grid_world/README.md) for the reward table, the measured settings and the expected output.
+ 
+ ---
+ 
+@@ -47,7 +50,7 @@ cd examples/grid_world && julia grid_world.jl
+ ```bash
+ cd examples/active_learning && julia active_learning.jl
+ ```
+-**Configuration**: `SUB_TRAJECTORY_BALANCE` + `ADAPTIVE_ESTIMATION`
++**Configuration**: `TRAJECTORY_BALANCE` + `SIMPLE_ESTIMATION`
+ 
+ **Features**:
+ - Intelligent experiment selection strategy
+@@ -63,7 +66,7 @@ cd examples/active_learning && julia active_learning.jl
+ ```bash
+ cd examples/feature_acquisition && julia main.jl
+ ```
+-**Configuration**: `ADAPTIVE_SUB_TB` + `ADAPTIVE_ESTIMATION`
++**Configuration**: `SUB_TRAJECTORY_BALANCE` + `LEARNABLE_ESTIMATION`
+ 
+ **Features**:
+ - Strategic experimental design with budget constraints
+@@ -79,7 +82,7 @@ cd examples/feature_acquisition && julia main.jl
+ ```bash
+ cd examples/causal_discovery && julia causal_discovery.jl
+ ```
+-**Configuration**: `GENERAL_TRAJECTORY_BALANCE` + `SAMPLING_BASED`
++**Configuration**: `TRAJECTORY_BALANCE` + `LEARNABLE_ESTIMATION`
+ 
+ **Features**:
+ - DAG structure learning from observational data
+@@ -95,7 +98,7 @@ cd examples/causal_discovery && julia causal_discovery.jl
+ ```bash
+ cd examples/molecule_design && julia molecule_example.jl
+ ```
+-**Configuration**: `HIERARCHICAL_SUB_TB` + `SIMPLE_ESTIMATION`
++**Configuration**: `TRAJECTORY_BALANCE` + `LEARNABLE_ESTIMATION`
+ 
+ **Features**:
+ - Sequential molecule construction (atom-by-atom)
+@@ -116,7 +119,7 @@ julia examples/setup_examples.jl
+ ### **Run Any Example**
+ ```bash
+ # Choose your experience level
+-cd examples/grid_world && julia grid_world.jl           # Beginner
++cd examples/grid_world && julia --project=../.. grid_world.jl  # Beginner
+ cd examples/active_learning && julia active_learning.jl # Intermediate  
+ cd examples/feature_acquisition && julia main.jl        # Advanced
+ cd examples/causal_discovery && julia causal_discovery.jl # Research
+@@ -127,11 +130,14 @@ cd examples/molecule_design && julia molecule_example.jl  # Specialized
+ 
+ | **Example** | **Objective** | **Z Method** | **Complexity** | **Key Feature** |
+ |-------------|---------------|--------------|----------------|-----------------|
+-| Grid World | `TRAJECTORY_BALANCE` | `SIMPLE_ESTIMATION` | Beginner | Clean introduction |
+-| Active Learning | `SUB_TRAJECTORY_BALANCE` | `ADAPTIVE_ESTIMATION` | Intermediate | Sequential decisions |
+-| Feature Acquisition | `ADAPTIVE_SUB_TB` | `ADAPTIVE_ESTIMATION` | Advanced | Non-deterministic handling |
+-| Causal Discovery | `GENERAL_TRAJECTORY_BALANCE` | `SAMPLING_BASED` | Research | Complete theory |
+-| Molecular Design | `HIERARCHICAL_SUB_TB` | `SIMPLE_ESTIMATION` | Specialized | Multi-scale structure |
++| Grid World | `TRAJECTORY_BALANCE` | `LEARNABLE_ESTIMATION` | Beginner | Checked against the exact law |
++| Active Learning | `TRAJECTORY_BALANCE` | `SIMPLE_ESTIMATION` | Intermediate | Sequential decisions |
++| Feature Acquisition | `SUB_TRAJECTORY_BALANCE` | `LEARNABLE_ESTIMATION` | Advanced | Budget-constrained selection |
++| Causal Discovery | `TRAJECTORY_BALANCE` | `LEARNABLE_ESTIMATION` | Research | DAG structure learning |
++| Molecular Design | `TRAJECTORY_BALANCE` | `LEARNABLE_ESTIMATION` | Specialized | Molecule construction |
++
++These are the configurations the example scripts pass today, not recommendations.
++`SIMPLE_ESTIMATION` fixes Z at 1, which only suits rewards that sum to 1.
+ 
+ ## 🎓 **Learning Progression**
+ 
+@@ -174,7 +180,7 @@ Training GFlowNet with modern training interface...
+ 
+ Training configuration:
+   Objective: TRAJECTORY_BALANCE (standard GFlowNet theory)
+-  Partition function method: SIMPLE_ESTIMATION (enumerable terminal states)
++  Partition function method: LEARNABLE_ESTIMATION
+   Batch size: 32
+   Iterations: 1000
+ 
+@@ -209,7 +215,7 @@ end
+ # Clean, consistent, optimized training
+ config = TrainingConfig(
+     objective=TRAJECTORY_BALANCE,
+-    partition_function_method=SIMPLE_ESTIMATION,
++    partition_function_method=LEARNABLE_ESTIMATION,
+     batch_size=32,
+     n_iterations=1000
+ )
+@@ -217,19 +223,20 @@ config = TrainingConfig(
+ history = train_gflownet(model, config; verbose=true)
+ ```
+ 
+-## 🎯 **Domain-Specific Quick Config**
++## 🎯 **Preset Configurations**
+ 
+-Each domain now has optimized default configurations:
++Three exported presets return a `TrainingConfig`; each example also states its own
++configuration with the values it was measured at:
+ 
+ ```julia
+-# Automatic optimal setup for each domain
+-config_grid = create_modern_training_config(:grid_world)
+-config_active = create_modern_training_config(:active_learning)  
+-config_feature = create_modern_training_config(:feature_acquisition)
+-config_causal = create_modern_training_config(:causal_discovery)
+-config_molecular = create_modern_training_config(:molecular_design)
++config = create_default_config()                    # 1000 iterations, batch 32, learning rate 1e-3
++config = create_default_config(DETAILED_BALANCE)    # same, with the objective's own adjustments
++config = create_fast_config()                       # 100 iterations, batch 16, learning rate 1e-2
++config = create_robust_config()                     # 2000 iterations, batch 64, learning rate 5e-4
+ ```
+ 
++There is no per-domain configuration helper.
++
+ ## 📁 **Example Structure**
+ 
+ Each example is **self-contained** with:
+@@ -249,7 +256,7 @@ If you have old GFlowNet code, the **modernization is straightforward**:
+ 4. **Add error handling** with try-catch blocks
+ 5. **Use training history** for metrics and visualization
+ 
+-See the [Migration Guide](../docs/MIGRATION_GUIDE.md) for detailed instructions.
++See the [Migration Guide](../docs/src/manual/migration.md) for detailed instructions.
+ 
+ ## ✅ **Validation**
+ 
+diff --git a/examples/convergence_assertions.jl b/examples/convergence_assertions.jl
+index 120d40a9..074d8d3f 100644
+--- a/examples/convergence_assertions.jl
++++ b/examples/convergence_assertions.jl
+@@ -215,6 +215,36 @@ function assert_beats_untrained(trained_rewards, untrained_rewards,
+     return gain
+ end
+ 
++"""
++    assert_share_in_band(share, expected, label; band, n_samples) -> Float64
++
++Require `|share - expected| <= band`, where `share` is the fraction of `n_samples` draws
++that landed on one outcome and `expected` is that outcome's exact probability.
++
++Use for the terminal law itself: a GFlowNet draws each terminal state x with probability
++`R(x) / Z`, which is exact, so no threshold has to be calibrated. The call site states the
++band it was measured against, and the band must leave room for sampling noise: the
++binomial standard error of `share` is `sqrt(p (1 - p) / n)`, about 0.041 at p = 0.22 with
++only 100 samples, so a band a few points wide cannot be checked on 100 draws.
++
++Returns the observed share.
++"""
++function assert_share_in_band(share::Real, expected::Real, label::AbstractString;
++                              band::Real, n_samples::Integer)
++    n_samples > 0 || error("CONVERGENCE ASSERTION FAILED [$label]: no samples were drawn.")
++    if !(abs(share - expected) <= band)
++        error("CONVERGENCE ASSERTION FAILED [$label]: observed share " *
++              "$(round(share, digits=4)), required within ±$(band) of the exact " *
++              "probability $(round(expected, digits=4)). The sampler is not drawing " *
++              "this state in proportion to its reward.")
++    end
++    sigma = sqrt(expected * (1 - expected) / n_samples)
++    println("   ✓ [$label] share $(round(share, digits=4)) within ±$(band) of the exact " *
++            "probability $(round(expected, digits=4)) (binomial standard error " *
++            "$(round(sigma, digits=4)) at n = $n_samples)")
++    return share
++end
++
+ """
+     assert_relative_error_below(observed, expected, label; max_rel_error) -> Float64
+ 
+diff --git a/examples/grid_world/README.md b/examples/grid_world/README.md
+index b6dda37b..7af933f7 100644
+--- a/examples/grid_world/README.md
++++ b/examples/grid_world/README.md
+@@ -1,172 +1,166 @@
+-# Grid World GFlowNet Example - Proportional Sampling & Acyclic Control
+-
+-A comprehensive demonstration of GFlowNet training on a 5×5 grid world with all actions enabled and cycle prevention.
+-
+-## 🎯 **What This Example Demonstrates**
+-
+-This example showcases **optimal GFlowNet usage** with key insights:
+-
+-### **Core GFlowNet Principles:**
+-- **Proportional Sampling**: P_F(τ) ∝ R(s_T) - samples trajectories proportional to rewards
+-- **NOT Greedy Optimization**: GFlowNet explores diverse high-reward trajectories
+-- **Acyclic Control**: Prevents wasteful cycles while preserving exploration benefits
+-
+-### **Key Features:**
+-- All 5 actions enabled (Right, Left, Up, Down, Terminate) for maximum exploration
+-- Strategic reward placement requiring diverse movement directions
+-- Acyclic rate control (80% cycle prevention) for optimal performance
+-- Proportional sampling analysis showing theoretically correct behavior
+-
+-## 🚀 **How to Run**
+-
+-From this directory (`examples/grid_world/`):
++# Grid World GFlowNet Example
++
++Trains a GFlowNet on a 5×5 grid and checks the result against the exact answer.
++
++A GFlowNet does not search for the best cell. It learns to draw terminal states in
++proportion to their reward, `p(x) = R(x) / Z`. On this grid that law can be computed
++exactly, so the example asserts on it and exits with an error when the sampler is off.
++
++## The grid
++
++- 5×5 cells, start at (1, 1).
++- Actions are `MoveRight`, `MoveUp` and `Terminate`. The start cell may not terminate.
++- With Right and Up moves no state can be revisited, so the state graph is a DAG:
++  25 non-terminal states and 24 terminal ones, 49 reachable in total. That is the
++  setting Trajectory Balance is stated for.
++
++The six cells in `reward_positions` carry their named reward. Every other terminal cell
++gets the package's distance-based reward:
++
++| Cells | Reward |
++|---|---|
++| (5, 5) | 50.0 |
++| (1, 5), (5, 1) | 40.0 |
++| (3, 3) | 30.0 |
++| (2, 4), (4, 2) | 20.0 |
++| 13 cells more than two moves from the start | 2.0 |
++| 5 cells one or two moves from the start | 1.0 |
++
++The rewards sum to `Z = 231.0`, so each cell is drawn with probability `R / 231`:
++
++| Cell | Reward | Exact probability |
++|---|---|---|
++| (5, 5) | 50.0 | 21.65 % |
++| (1, 5) | 40.0 | 17.32 % |
++| (5, 1) | 40.0 | 17.32 % |
++| (3, 3) | 30.0 | 12.99 % |
++| (2, 4) | 20.0 | 8.66 % |
++| (4, 2) | 20.0 | 8.66 % |
++| each of the 13 cells at 2.0 | 2.0 | 0.87 % |
++| each of the 5 cells at 1.0 | 1.0 | 0.43 % |
++
++The best cell therefore comes up about one time in five, not every time. A sampler that
++went to (5, 5) on every draw would be wrong. Two more exact figures to compare a run
++against: the mean reward is `Σ R² / Z = 32.3`, and the mean path length is 5.9 steps
++(between 2 and 9).
++
++## How to run
+ 
+ ```bash
+-# Main optimized example
+-julia grid_world.jl
+-
+-# Proportional sampling analysis
+-julia gflownet_analysis.jl
+-
+-# Acyclic control demonstration  
+-julia acyclic_example.jl
++cd examples/grid_world
++julia --project=../.. grid_world.jl
+ ```
+ 
+-## 📊 **Expected Results & Interpretation**
++This uses the package's own environment, which already has the plotting dependencies.
++The run takes about three minutes, 2000 training iterations being about 160 s of that.
+ 
+-### **Main Example Output:**
+-- **~23% optimal reward rate** (reward=50.0) - **This is CORRECT!** 
+-- **Mean reward: ~15-20** - Shows balanced exploration
+-- **21 unique positions** - Demonstrates diverse exploration
+-- **No significant cycles** - Acyclic control working
++The seed is fixed at 42, so a run is reproducible.
+ 
+-### **Why 23% is Optimal (Not 100%):**
++## What the script checks
+ 
+-**GFlowNet Theory**: Sampling frequency ∝ Reward value
++After training, the script draws 3000 trajectories from the trained policy. Three
++assertions follow, from `examples/convergence_assertions.jl`, and any failure raises:
+ 
+-| Reward | Expected % | Why Not 100%? |
+-|--------|------------|----------------|
+-| 50.0 | ~24% | Proportional sampling, not greedy |
+-| 40.0 | ~19% | High rewards get high probability |
+-| 30.0 | ~15% | Medium rewards get medium probability |
+-| 20.0 | ~10% | Lower rewards get lower probability |
++1. `assert_finite_iterations`: all 2000 iterations produced a finite loss.
++   `train_gflownet` records NaN for an iteration that raised and keeps going, so a run
++   that threw on every iteration would otherwise look finished.
++2. `assert_relative_error_below`: the learned Z is within 5 % of 231.0.
++3. `assert_share_in_band`: the best cell is drawn in 0.2165 ± 0.05 of the draws.
+ 
+-**Key Insight**: 100% optimal would violate GFlowNet principles and prevent exploration!
++3000 draws, not 100: the share of the best cell has a binomial standard error of
++`sqrt(p(1 - p) / n)`, which is 0.041 at 100 draws and 0.0075 at 3000. At 100 draws no
++useful band can be checked.
+ 
+-## ⚙️ **Optimal Configuration**
++## Configuration
+ 
+ ```julia
+-# 1. Enable all actions for full exploration
+ model = create_grid_world_gflownet(
+     grid_size=5,
+-    allow_all_moves=true,  # All 5 actions
+     reward_positions=Dict(
+-        (5, 5) => 50.0,  # Requires optimal navigation
+-        (1, 5) => 40.0,  # Requires left movement  
+-        (5, 1) => 40.0,  # Requires down movement
+-        (3, 3) => 30.0   # Center position
+-    )
++        (5, 5) => 50.0, (1, 5) => 40.0, (5, 1) => 40.0,
++        (3, 3) => 30.0, (2, 4) => 20.0, (4, 2) => 20.0
++    ),
++    hidden_dim=64,
++    learning_rate=0.003
+ )
+ 
+-# 2. Use acyclic control to prevent cycles
+-config = create_default_sampling_config(acyclic_rate=0.8)
+-trajectories = [sample_trajectory(model; config=config) for _ in 1:100]
+-```
+-
+-**Why This Works:**
+-- **All 5 actions**: Can reach positions requiring any movement direction
+-- **Acyclic control**: Eliminates ~80% of wasteful cycles
+-- **Strategic rewards**: Encourage optimal navigation patterns
+-- **Proportional sampling**: Achieves theoretically correct reward distribution
+-
+-## 🔧 **Acyclic Rate Control**
+-
+-### **Key Parameter: `acyclic_rate`**
+-
+-```julia
+-# No cycle control (baseline - many cycles)
+-config = SamplingConfig(acyclic_rate=0.0)
+-
+-# Light cycle prevention (50% reduction)
+-config = create_default_sampling_config(acyclic_rate=0.5)
+-
+-# Recommended setting (80% cycle prevention)
+-config = create_default_sampling_config(acyclic_rate=0.8)
+-
+-# Strict DAG enforcement (100% cycle prevention)
+-config = create_default_sampling_config(acyclic_rate=1.0)
++config = TrainingConfig(
++    objective=TRAJECTORY_BALANCE,
++    partition_function_method=LEARNABLE_ESTIMATION,
++    n_iterations=2000,
++    batch_size=32,
++    learning_rate=0.003,
++    use_replay_buffer=true,
++    validation_frequency=500
++)
+ ```
+ 
+-### **Performance Impact:**
+-
+-| acyclic_rate | Cycles | Efficiency | Trade-off |
+-|--------------|--------|------------|-----------|
+-| 0.0 | Many | Low | Full exploration, wasteful |
+-| 0.8 | Few | High | **Optimal balance** |
+-| 1.0 | None | Highest | May limit exploration |
+-
+-## 📈 **Learning Objectives**
+-
+-This example teaches:
+-
+-### **1. GFlowNet vs Optimization:**
+-- **GFlowNet**: Samples diverse trajectories ∝ rewards
+-- **Optimization**: Finds single best solution
+-- **Use GFlowNet when**: You want diverse high-quality solutions
+-
+-### **2. Proportional Sampling:**
+-- **23% optimal rate is CORRECT** - shows proper GFlowNet behavior
+-- **100% would be WRONG** - violates proportional sampling principle
+-- **Higher rewards → higher probability** (not certainty)
+-
+-### **3. Acyclic Control:**
+-- **Problem**: 5-action models can waste computation on cycles
+-- **Solution**: `acyclic_rate` parameter prevents cycles
+-- **Benefit**: Exploration + efficiency in one framework
++Each choice is a measured one.
+ 
+-### **4. Production Guidelines:**
+-- **Start with**: `acyclic_rate=0.8` for most grid-like problems
+-- **Monitor**: Cycle statistics during development
+-- **Expect**: Proportional reward distribution, not greedy behavior
++**Right and Up moves.** `allow_all_moves=true` adds Left and Down, and the state graph
++gets cycles. The library does handle cyclic graphs: with no backward policy, P_B is
++uniform over a state's parents, and the Trajectory Balance target becomes the reversal of
++a uniform-over-parents walk. On this grid that walk takes 78 steps on average, and 27 %
++of the target trajectories are longer than the 100-step cap the sampler applies, so part
++of the target cannot be sampled at all.
+ 
+-## 🔬 **Advanced Analysis**
++**Learnable Z.** `LEARNABLE_ESTIMATION` is the default of both the grid world factory and
++`TrainingConfig`, and the example states it anyway. With `SIMPLE_ESTIMATION` Z is pinned
++to 1 and the Trajectory Balance residual cannot reach zero on rewards that do not sum to
++1; the validator warns about the pairing. The run this example used to ship with (Z
++pinned to 1, 50 iterations) drew the best cell in 2-3 % of 100 draws.
+ 
+-### **Files Included:**
++**Replay buffer.** Over 12 seeds at this budget, one run without the buffer stopped short
++(Z = 208.6, 9.7 % below the exact 231, which the Z assertion rejects). The other 11
++matched the runs that used it. With the buffer, all 12 ended with Z within 0.3 % of 231.
+ 
+-1. **`grid_world.jl`** - Main optimized example with acyclic control
+-2. **`gflownet_analysis.jl`** - Theoretical proportional sampling analysis  
+-3. **`acyclic_example.jl`** - Demonstrates acyclic rate effects
+-4. **`report_generation.jl`** - Visualization and analysis tools
++**Learning rate 0.003.** At 0.01 all 12 seeds also pass the assertions, but the law as a
++whole is less accurate: the TV distance from the exact law ranged 0.023-0.081, against
++0.020-0.042 at 0.003.
+ 
+-### **Key Metrics to Monitor:**
++**Sampling from the trained policy.** Evaluation calls `sample_trajectory(model)` with no
++`acyclic_rate`, because the check is on the policy that was trained. `acyclic_rate` is a
++sampling-time filter that rejects a move back to an already visited state with a given
++probability; it changes the sampler, and on a DAG it never triggers.
+ 
+-- **Proportional sampling**: Reward distribution matches theory
+-- **Cycle statistics**: Reduced with acyclic control
+-- **Exploration diversity**: Number of unique positions reached
+-- **Training stability**: Consistent convergence across runs
++**`validation_frequency=500`** only sets how often the verbose training loop prints
++progress. It does not run a validation step.
+ 
+-## 💡 **Common Misconceptions Addressed**
++## Expected output
+ 
+-### **❌ "GFlowNet should achieve 100% optimal"**
+-**✅ Reality**: GFlowNet samples proportionally to rewards (P_F(τ) ∝ R(s_T))
+-
+-### **❌ "More actions always help"** 
+-**✅ Reality**: More actions help IF cycles are controlled via acyclic_rate
+-
+-### **❌ "Cycles don't matter much"**
+-**✅ Reality**: Cycles can waste 80%+ of computation without control
+-
+-### **❌ "Acyclic control limits exploration"**
+-**✅ Reality**: Smart acyclic control (rate=0.8) improves both efficiency AND exploration
+-
+-## 🎯 **Success Criteria**
+-
+-A well-trained model should show:
+-
+-✅ **Proportional reward distribution** (not greedy optimization)  
+-✅ **~20-25% optimal reward rate** (for reward=50.0 in this setup)  
+-✅ **Diverse exploration** (15+ unique terminal positions)  
+-✅ **Minimal cycles** (with acyclic_rate=0.8)  
+-✅ **Stable training** (consistent convergence)  
++```
++   ✓ [grid world main model] all 2000 iterations produced a finite loss
++   ✓ [learned Z] 230.1005 vs target 231.0 — relative error 0.39% <= 5.0%
++   ✓ [optimal-state share] share 0.201 within ±0.05 of the exact probability 0.2165 (binomial standard error 0.0075 at n = 3000)
++```
+ 
+-Perfect for understanding GFlowNet theory and building intuition for more complex applications!
+\ No newline at end of file
++Mean reward 31.5 against the exact 32.3, all 24 terminal cells reached, path lengths
++between 2 and 9. The empirical law is 0.045 in TV distance from the exact one; a perfect
++sampler still shows about 0.026 at 3000 draws. Over 12 seeds at this configuration the
++learned Z stays within 0.3 % of 231 and the best cell's share between 0.208 and 0.234.
++
++## Files
++
++- `grid_world.jl`: the example.
++- `report_generation.jl`: figures, HTML report and CSV export. The example includes it.
++- `results/`: written on each run.
++  - `comprehensive_report_*.html`
++  - `grid_trajectories_*.png`: the grid with its reward cells, visit counts and five
++    drawn paths
++  - `reward_distribution_*.png`
++  - `training_progress_*.png`
++  - `position_heatmap_*.png`
++  - `trajectories_*.csv`, `rewards_*.csv`, `training_*.csv`, `positions_*.csv`
++  - `summary_*.txt`, `grid_world_summary_*.txt`
++
++## Reading the report
++
++- **Optimal Rate** is the share of draws ending on the best cell, (5, 5). Exact value
++  21.65 %. **Expected Range** is that value ± 0.05, the band the assertion uses.
++- **Success Rate** is the share of draws with reward 20 or more. Exact value 86.6 %.
++- The reward figure's **Reward ≥ 40** counts the three best cells. Exact value 56.3 %.
++- The training figure plots the recorded loss: the Trajectory Balance residual plus an
++  entropy bonus, so it can go negative once the run converges. Its **Convergence Zone**
++  marks the last quarter when the whole of it lies within a band a tenth as wide as the
++  run's own scale. **Lowest Loss** is the smallest recorded value; for a signed loss that
++  is not "the best iteration".
+diff --git a/examples/grid_world/grid_world.jl b/examples/grid_world/grid_world.jl
+index 16870606..d9071f83 100644
+--- a/examples/grid_world/grid_world.jl
++++ b/examples/grid_world/grid_world.jl
+@@ -10,7 +10,11 @@ Key Features:
+ - Demonstrates different grid world configurations
+ - Shows proper training workflow with TrainingConfig
+ - Includes comprehensive evaluation and analysis
++- Checks the sampler against the exact law and fails loudly when it is off
+ - Follows GFlowNet best practices throughout
++
++The grid's reward table makes the target law computable: Z = 231.0 and the best cell
++(5,5) is drawn 50/231 = 21.65% of the time. The script asserts both.
+ """
+ 
+ using GFlowNet
+@@ -29,6 +33,21 @@ catch
+     false
+ end
+ 
++# Training budget and evaluation size. Both were chosen by measurement; the README records
++# the numbers. A share near 0.22 has a binomial standard error of 0.041 at 100 draws and
++# 0.0075 at 3000, so the terminal law cannot be checked on a handful of samples.
++const N_ITERATIONS = 2000
++const BATCH_SIZE = 32
++const LEARNING_RATE = 0.003
++const N_EVALUATION = 3000
++
++# Exact targets for the reward table below. Every cell but (1,1) may terminate: the six
++# named cells sum to 200, five cells within two steps of the start are worth 1.0, and the
++# other thirteen get the exploration reward of 2.0.
++const OPTIMAL_REWARD = 50.0
++const TRUE_Z = 200.0 + 5 * 1.0 + 13 * 2.0       # 231.0
++const P_OPTIMAL = OPTIMAL_REWARD / TRUE_Z        # 0.2165: how often the best cell is drawn
++
+ println("🎯 Grid World GFlowNet Example - Core Package Demo")
+ println("="^60)
+ println("🕐 Started at: $(Dates.format(now(), "HH:MM:SS"))")
+@@ -47,21 +66,26 @@ println("   📦 Using create_grid_world_gflownet() from GFlowNet.jl...")
+ # Set random seed for reproducibility
+ Random.seed!(42)
+ 
+-# Create the model with challenging reward structure and all actions
++# Create the model with a challenging reward structure.
++#
++# Right / Up / Terminate only, the default. With allow_all_moves=true the grid has cycles,
++# and the Trajectory-Balance target on a cyclic grid is the reversal of a uniform-over-
++# parents backward walk. On this grid that walk takes 78 steps on average (terminate step
++# included) and 27% of the target trajectories are longer than the sampler's 100-step cap,
++# so training slows as the trajectories lengthen and the cap truncates the target itself.
++# (1,1) may not terminate, so it carries no reward entry.
+ model = create_grid_world_gflownet(
+     grid_size=5,
+     reward_positions=Dict(
+-        (5, 5) => 50.0,  # Corner - highest reward (requires optimal navigation)
+-        (1, 5) => 40.0,  # Top-left corner (requires left movement)
+-        (5, 1) => 40.0,  # Bottom-right corner (requires down movement)
++        (5, 5) => 50.0,  # Far corner - highest reward (8 moves from the start)
++        (1, 5) => 40.0,  # Top-left corner
++        (5, 1) => 40.0,  # Bottom-right corner
+         (3, 3) => 30.0,  # Center - good intermediate reward
+         (2, 4) => 20.0,  # Intermediate positions
+-        (4, 2) => 20.0,
+-        (1, 1) => 5.0    # Starting position - low reward to encourage exploration
++        (4, 2) => 20.0
+     ),
+-    allow_all_moves=true,   # All 5 actions: enables optimal exploration with acyclic control
+     hidden_dim=64,
+-    learning_rate=0.01
++    learning_rate=LEARNING_RATE
+ )
+ 
+ println("   ✅ Grid world model created successfully!")
+@@ -87,15 +111,27 @@ println("      - Complete exploration: $(space_analysis.exploration_complete)")
+ println("\n2️⃣ Training the GFlowNet Model")
+ println("="^50)
+ 
+-# Create training configuration using core package
++# Create training configuration using core package.
++#
++# LEARNABLE_ESTIMATION matches the model (it is the model's default too). With Z pinned
++# to 1 the trajectory-balance residual cannot reach zero on rewards that do not sum to 1.
++# The two tuned settings were compared over 12 seeds each at this budget, 2000 iterations
++# and batch 32, evaluating 3000 draws:
++#   - Replay buffer. Without it one run stopped short (Z = 208.6, 9.7% below the exact
++#     231, which the Z assertion below rejects) and the other 11 matched the runs with it.
++#     With it all 12 ended with Z within 0.3% of 231.
++#   - Learning rate. 0.01 also passes the assertions on 12 of 12 seeds, but the whole
++#     law is less accurate: TV distance from the exact law 0.023-0.081, against
++#     0.020-0.042 at 0.003.
++# validation_frequency only sets how often the verbose training loop prints progress.
+ config = TrainingConfig(
+     objective=TRAJECTORY_BALANCE,
+-    partition_function_method=SIMPLE_ESTIMATION,
+-    n_iterations=50,
+-    batch_size=16,
+-    learning_rate=0.01,
+-    validation_frequency=10,
+-    early_stopping_patience=20
++    partition_function_method=LEARNABLE_ESTIMATION,
++    n_iterations=N_ITERATIONS,
++    batch_size=BATCH_SIZE,
++    learning_rate=LEARNING_RATE,
++    use_replay_buffer=true,
++    validation_frequency=500
+ )
+ 
+ println("   ⚙️  Training configuration:")
+@@ -103,6 +139,7 @@ println("      - Objective: $(config.objective)")
+ println("      - Iterations: $(config.n_iterations)")
+ println("      - Batch size: $(config.batch_size)")
+ println("      - Learning rate: $(config.learning_rate)")
++println("      - Replay buffer: $(config.use_replay_buffer)")
+ 
+ # Train using core package function
+ println("   🚀 Starting training...")
+@@ -131,18 +168,15 @@ println("      - Avg gradient norm: $(round(mean(training_history[:gradient_norm
+ println("\n3️⃣ Evaluating Model Performance")
+ println("="^50)
+ 
+-# Sample trajectories with acyclic control for optimal performance
+-n_trajectories = 100
+-println("   🎯 Sampling $n_trajectories trajectories with acyclic control...")
+-
+-# Use acyclic control to prevent cycles while maintaining exploration
+-acyclic_config = create_default_sampling_config(acyclic_rate=0.8)
+-println("   🔧 Using acyclic_rate = 0.8 (80% cycle prevention)")
++# Draw from the trained policy itself: the check below is on the terminal law, so the
++# sampler has to be the one that was trained.
++n_trajectories = N_EVALUATION
++println("   🎯 Sampling $n_trajectories trajectories from the trained policy...")
+ 
+ trajectories = []
+ for i in 1:n_trajectories
+     try
+-        traj = sample_trajectory(model; config=acyclic_config)
++        traj = sample_trajectory(model)
+         push!(trajectories, traj)
+     catch e
+         println("   ⚠️  Trajectory $i failed: $e")
+@@ -156,24 +190,14 @@ analyze_grid_world_results(trajectories, 5)
+ global main_trajectories = trajectories
+ global main_rewards = [reward(traj.states[end]) for traj in trajectories]
+ 
+-# This model is built with partition_function_method=SIMPLE_ESTIMATION, which pins
+-# log Z = 0 i.e. Z = 1 (src/training/losses.jl: "SIMPLE_ESTIMATION: Z = 1, so
+-# log Z = 0"). With rewards up to 50 the trajectory-balance residual
+-# (log P(tau) - log R)^2 cannot reach 0, and measured on comparable SIMPLE_ESTIMATION
+-# runs the loss RISES over training (28.021 -> 36.939). A loss-decrease assertion
+-# would therefore be asserting something false. What must hold is that training pulls
+-# the sampler toward the high-reward cells, so that is asserted.
+-let untrained = create_grid_world_gflownet(
+-        grid_size=5,
+-        reward_positions=Dict(
+-            (5, 5) => 50.0, (1, 5) => 40.0, (5, 1) => 40.0, (3, 3) => 30.0,
+-            (2, 4) => 20.0, (4, 2) => 20.0, (1, 1) => 5.0
+-        ),
+-        allow_all_moves=true, hidden_dim=64, learning_rate=0.01)
+-    untrained_rewards = [reward(sample_trajectory(untrained; config=acyclic_config).states[end])
+-                         for _ in 1:n_trajectories]
+-    assert_beats_untrained(main_rewards, untrained_rewards, "grid world sampler"; min_gain=1.15)
+-end
++# What a GFlowNet must do on this grid, against exact targets: the learned Z is the total
++# reward over every cell that may terminate, and each cell is drawn in proportion to its
++# reward. The best cell (5,5) is therefore drawn P_OPTIMAL of the time, not every time.
++assert_relative_error_below(exp(Float64(model.parameters.log_Z)), TRUE_Z,
++                            "learned Z"; max_rel_error=0.05)
++optimal_share = count(r -> r >= OPTIMAL_REWARD, main_rewards) / length(main_rewards)
++assert_share_in_band(optimal_share, P_OPTIMAL, "optimal-state share";
++                     band=0.05, n_samples=length(main_rewards))
+ 
+ # =============================================================================
+ # 4. Demonstrate Different Configurations
+@@ -222,6 +246,7 @@ for (name, params, description) in configurations
+         )
+ 
+         test_history = train_gflownet(test_model, test_config; verbose=false)
++        assert_finite_iterations(test_history, test_config.n_iterations, "$name model")
+ 
+         # Quick evaluation with acyclic control
+         test_config = create_default_sampling_config(acyclic_rate=0.8)
+@@ -331,7 +356,9 @@ Optimal Reward Trajectories (≥50): $(count(r -> r >= 50.0, main_rewards))
+ 
+ === Key Success Metrics ===
+ ✅ State Space: Successful ($state_count states discovered)
+-✅ Training: Converged in $successful_iterations iterations
++✅ Training: $successful_iterations/$(config.n_iterations) iterations produced a finite loss
++✅ Partition Function: Learned Z = $(round(exp(Float64(model.parameters.log_Z)), digits=1)) against the exact $TRUE_Z
++✅ Proportional Sampling: Best cell drawn in $(round(100 * optimal_share, digits=1))% of draws (exact value $(round(100 * P_OPTIMAL, digits=1))%)
+ ✅ High Reward Discovery: Found maximum reward of $(maximum(main_rewards))
+ ✅ Exploration: $(length(unique([(s.x, s.y) for traj in main_trajectories for s in [traj.states[end]]]))) unique end positions
+ """)
+@@ -352,29 +379,31 @@ println("""
+    📚 Key Takeaways - Optimized GFlowNet.jl Usage:
+ 
+    1️⃣ Optimal Model Creation:
+-      model = create_grid_world_gflownet(grid_size=5, allow_all_moves=true)
++      model = create_grid_world_gflownet(grid_size=5, hidden_dim=64)
+ 
+    2️⃣ Strategic Rewards:
+       model = create_grid_world_gflownet(
+-          reward_positions=Dict((5,5)=>50.0, (1,5)=>40.0, (5,1)=>40.0),
+-          allow_all_moves=true
++          reward_positions=Dict((5,5)=>50.0, (1,5)=>40.0, (5,1)=>40.0)
+       )
+ 
+    3️⃣ Training:
+-      config = TrainingConfig(n_iterations=50, batch_size=16)
++      config = TrainingConfig(
++          objective=TRAJECTORY_BALANCE,
++          partition_function_method=LEARNABLE_ESTIMATION,
++          n_iterations=2000, batch_size=32, learning_rate=0.003,
++          use_replay_buffer=true
++      )
+       history = train_gflownet(model, config; verbose=true)
+ 
+-   4️⃣ Acyclic Sampling (Optimal):
+-      config = create_default_sampling_config(acyclic_rate=0.8)
+-      trajectories = [sample_trajectory(model; config=config) for _ in 1:100]
++   4️⃣ Sampling from the trained policy:
++      trajectories = [sample_trajectory(model) for _ in 1:3000]
+ 
+    5️⃣ Analysis:
+       analyze_grid_world_results(trajectories, grid_size)
+ 
+-   ✨ All 5 actions enabled for optimal exploration!
+-   ✨ Acyclic control prevents wasted cycles!
+-   ✨ High-reward policies through smart navigation!
+-   ✨ Best of both worlds: exploration + efficiency!
++   ✨ Right / Up moves keep the state graph a DAG, which is what Trajectory Balance is stated for!
++   ✨ Learnable Z: the learned partition function equals the total reward, 231.0!
++   ✨ Terminal states are drawn in proportion to their reward, so the best cell comes up about 1 time in 5!
+ """)
+ 
+ println("\n🎯 Grid World Example Completed Successfully!")
+diff --git a/examples/grid_world/report_generation.jl b/examples/grid_world/report_generation.jl
+index 226a6632..e4ccb488 100644
+--- a/examples/grid_world/report_generation.jl
++++ b/examples/grid_world/report_generation.jl
+@@ -149,9 +149,10 @@ function analyze_performance(eval_trajectories, eval_rewards)
+     max_reward = maximum(eval_rewards)
+     min_reward = minimum(eval_rewards)
+ 
+-    # Performance thresholds
++    # Reward thresholds. "Optimal" is reserved for the best cell (OPTIMAL_REWARD) throughout
++    # the report, so the three best cells are the "top" band.
+     high_reward_count = count(r -> r >= 20.0, eval_rewards)
+-    optimal_reward_count = count(r -> r >= 40.0, eval_rewards)
++    top_reward_count = count(r -> r >= 40.0, eval_rewards)
+ 
+     # Exploration metrics
+     final_positions = [(traj.states[end].x, traj.states[end].y) for traj in eval_trajectories if !isempty(traj.states)]
+@@ -179,7 +180,7 @@ function analyze_performance(eval_trajectories, eval_rewards)
+         max_reward = max_reward,
+         min_reward = min_reward,
+         high_reward_count = high_reward_count,
+-        optimal_reward_count = optimal_reward_count,
++        top_reward_count = top_reward_count,
+         success_rate = success_rate,
+         unique_positions = unique_positions,
+         performance_level = performance_level
+@@ -191,21 +192,28 @@ function analyze_proportional_sampling(eval_rewards)
+         return (valid=false, message="No reward data available")
+     end
+ 
+-    # Count optimal trajectories (assuming 50.0 is max reward)
+-    optimal_count = count(r -> r >= 50.0, eval_rewards)
++    # Count trajectories ending on the best cell
++    optimal_count = count(r -> r >= OPTIMAL_REWARD, eval_rewards)
+     optimal_rate = optimal_count / length(eval_rewards)
+ 
+-    # Expected rate for proportional sampling (approximately 20-25%)
+-    expected_rate_min = 0.18
+-    expected_rate_max = 0.28
++    # Under proportional sampling the best cell is drawn P_OPTIMAL of the time (exact
++    # value for this reward table, defined next to it in grid_world.jl). The band is ±0.05
++    # around that value: it covers the spread of a converged run (optimal share 0.208-0.234
++    # over 12 seeds at the configuration this example ships with, and 0.196-0.238 over 12
++    # without the replay buffer) and the binomial noise at 3000 samples (standard error
++    # 0.0075), and it excludes the failure modes: 0% once the corner has been dropped from
++    # the policy, 2-3% for the 50-iteration run this example used to ship with. With only
++    # 100 samples the standard error is 0.041, too wide to check any band.
++    expected_rate = P_OPTIMAL
++    expected_band = 0.05
+ 
+-    is_correct = expected_rate_min <= optimal_rate <= expected_rate_max
++    is_correct = abs(optimal_rate - expected_rate) <= expected_band
+ 
+     return (
+         valid = true,
+         optimal_count = optimal_count,
+         optimal_rate = optimal_rate,
+-        expected_range = (expected_rate_min, expected_rate_max),
++        expected_range = (expected_rate - expected_band, expected_rate + expected_band),
+         is_correct = is_correct,
+         behavior = is_correct ? "Correct proportional sampling" : "May need adjustment"
+     )
+@@ -330,7 +338,9 @@ function create_grid_trajectory_plot(eval_trajectories, filepath)
+         size=(900, 900), dpi=300,
+         fontfamily="Arial",
+         legendfontsize=10, legendfontcolor=:white,
+-        legend=:bottomleft, legendtitle="", legendtitlefontsize=0,
++        # Outside the grid: every corner of it holds one of the top-reward cells, and an
++        # inside legend covers the start point at (1,1) and the note along the bottom.
++        legend=:outerbottom,
+         margin=5Plots.mm
+     )
+ 
+@@ -448,8 +458,9 @@ function create_grid_trajectory_plot(eval_trajectories, filepath)
+         end
+     end
+ 
+-    # Add visit frequency indicator in legend
+-    scatter!(p, [0.5], [0.5],  # Outside visible area
++    # Add visit frequency indicator in legend. A point at NaN is never drawn, so the entry
++    # gets a handle without leaving a marker in the corner of the grid.
++    scatter!(p, [NaN], [NaN],
+         marker=:circle, markersize=15, alpha=0.6,
+         color=:lightblue, markerstrokewidth=1,
+         markerstrokecolor=:steelblue, label="Visit Frequency")
+@@ -474,35 +485,38 @@ function create_grid_trajectory_plot(eval_trajectories, filepath)
+ end
+ 
+ function create_reward_distribution_plot(eval_rewards, filepath)
++    # Manual histogram. Its counts drive both the bars below and the y-axis range.
++    bins = 0:5:55
++    hist_counts = zeros(Int, length(bins)-1)
++    for reward in eval_rewards
++        for i in 1:length(bins)-1
++            if bins[i] <= reward < bins[i+1]
++                hist_counts[i] += 1
++                break
++            end
++        end
++    end
++
+     # Professional dark theme reward analysis
+     p = plot(
+         size=(900, 700), dpi=300,
+         title="GFlowNet Reward Distribution & Performance Analysis",
+         titlefontsize=18, titlefontcolor=:white,
+         xlabel="Reward Value", ylabel="Frequency (Count)",
+-        xlims=(-2, 55), ylims=(0, maximum(fit(Histogram, eval_rewards, 0:5:55).weights) * 1.15),
++        xlims=(-2, 55), ylims=(0, max(1, maximum(hist_counts)) * 1.15),
+         background_color=:gray10, plot_bgcolor=:gray10,
+         fontfamily="Arial",
+         guidefontsize=14, guidefontcolor=:white,
+         tickfontsize=11, tickfontcolor=:lightgray,
+         legendfontsize=12, legendfontcolor=:white,
+-        legend=:topright, legendtitle="Distribution Analysis",
++        # Below the axes: inside, the legend covers the top of the tallest bar (reward 40,
++        # the two 40-cells together) and of the mean and median lines.
++        legend=:outerbottom, legendtitle="Distribution Analysis",
+         margin=5Plots.mm,
+         grid=true, gridwidth=1, gridcolor=:gray30, gridalpha=0.3
+     )
+ 
+-    # Create elegant histogram with manual binning
+-    bins = 0:5:55
+-    hist_counts = zeros(Int, length(bins)-1)
+-    for reward in eval_rewards
+-        for i in 1:length(bins)-1
+-            if bins[i] <= reward < bins[i+1]
+-                hist_counts[i] += 1
+-                break
+-            end
+-        end
+-    end
+-
++    # Create elegant histogram
+     bin_centers = [bins[i] + 2.5 for i in 1:length(bins)-1]
+ 
+     bar!(p, bin_centers, hist_counts,
+@@ -516,33 +530,35 @@ function create_reward_distribution_plot(eval_rewards, filepath)
+         color=:cyan, linewidth=0,
+         label="")
+ 
+-    # Performance zone highlighting
+-    vspan!(p, [40, 55], alpha=0.15, color=:gold, label="🏆 Optimal Zone (≥40)")
+-    vspan!(p, [20, 40], alpha=0.15, color=:orange, label="⭐ High Zone (20-40)")
+-    vspan!(p, [0, 20], alpha=0.15, color=:lightcoral, label="📍 Standard Zone (<20)")
++    # Performance zone highlighting. "Optimal" is reserved for the best cell (reward 50)
++    # everywhere in this report, so the band holding the three best cells is the top zone.
++    # Labels carry no emoji: the GR font has no glyphs for them and draws empty boxes.
++    vspan!(p, [40, 55], alpha=0.15, color=:gold, label="Top Zone (≥40)")
++    vspan!(p, [20, 40], alpha=0.15, color=:orange, label="High Zone (20-40)")
++    vspan!(p, [0, 20], alpha=0.15, color=:lightcoral, label="Standard Zone (<20)")
+ 
+     # Statistical markers with elegant styling
+     mean_val = mean(eval_rewards)
+     vline!(p, [mean_val], linewidth=4, color=:yellow, linestyle=:dash,
+-           label="📊 Mean: $(@sprintf("%.1f", mean_val))", alpha=0.9)
++           label="Mean: $(@sprintf("%.1f", mean_val))", alpha=0.9)
+ 
+     median_val = median(eval_rewards)
+     vline!(p, [median_val], linewidth=3, color=:lime, linestyle=:dot,
+-           label="📈 Median: $(@sprintf("%.1f", median_val))", alpha=0.9)
++           label="Median: $(@sprintf("%.1f", median_val))", alpha=0.9)
+ 
+     # Performance statistics annotations
+     high_count = count(r -> r >= 20.0, eval_rewards)
+-    optimal_count = count(r -> r >= 40.0, eval_rewards)
++    top_count = count(r -> r >= 40.0, eval_rewards)
+     total_count = length(eval_rewards)
+ 
+-    # Add performance summary box
++    # Add performance summary box (top left, above the short low-reward bar)
+     max_count = maximum(hist_counts)
+-    annotate!(p, 35, max_count * 0.85,
++    annotate!(p, 0.5, max_count * 0.97,
+               text("Performance Summary\n" *
+-                   "High Reward: $(high_count)/$(total_count) ($(@sprintf("%.1f", high_count/total_count*100))%)\n" *
+-                   "Optimal: $(optimal_count)/$(total_count) ($(@sprintf("%.1f", optimal_count/total_count*100))%)\n" *
++                   "Reward ≥ 20: $(high_count)/$(total_count) ($(@sprintf("%.1f", high_count/total_count*100))%)\n" *
++                   "Reward ≥ 40: $(top_count)/$(total_count) ($(@sprintf("%.1f", top_count/total_count*100))%)\n" *
+                    "Mean ± Std: $(@sprintf("%.1f", mean_val)) ± $(@sprintf("%.1f", std(eval_rewards)))",
+-                   11, :white, :left, "Arial"))
++                   11, :white, :left, :top, "Arial"))
+ 
+     savefig(p, filepath)
+ end
+@@ -567,27 +583,37 @@ function create_training_progress_plot(training_history, filepath)
+         return
+     end
+ 
++    # A log axis is only valid for positive data. The recorded Trajectory-Balance loss is
++    # signed (it carries the entropy term) and crosses zero once the run converges -- 1064
++    # of 2000 values were <= 0 in one run -- so the scale follows the data. Non-positive
++    # values on a log axis wreck this figure and leave the GR backend unable to lay out the
++    # next plot ("total_plotarea_horizontal > 0mm").
++    log_scale = all(>(0), losses)
++
+     # Professional dark theme training visualization
+     p = plot(
+         size=(900, 700), dpi=300,
+         title="GFlowNet Training Dynamics & Convergence Analysis",
+         titlefontsize=18, titlefontcolor=:white,
+-        xlabel="Training Iteration", ylabel="Loss Value (Log Scale)",
++        xlabel="Training Iteration", ylabel=log_scale ? "Loss Value (Log Scale)" : "Loss Value",
+         background_color=:gray10, plot_bgcolor=:gray10,
+-        yscale=:log10,
++        yscale=log_scale ? :log10 : :identity,
+         fontfamily="Arial",
+         guidefontsize=14, guidefontcolor=:white,
+         tickfontsize=11, tickfontcolor=:lightgray,
+         legendfontsize=12, legendfontcolor=:white,
+-        legend=:topright, legendtitle="Training Metrics",
++        # Below the axes: inside, the six-entry legend collides with the summary box on a
++        # log axis, where the box spans most of a decade in height.
++        legend=:outerbottom, legendtitle="Training Metrics",
+         margin=5Plots.mm,
+         grid=true, gridwidth=1, gridcolor=:gray30, gridalpha=0.4
+     )
+ 
+-    # Main training loss curve with gradient effect
++    # Main training loss curve with gradient effect. Figure labels carry no emoji: the GR
++    # font has no glyphs for them and draws empty boxes.
+     plot!(p, 1:length(losses), losses,
+         linewidth=4, color=:orange, alpha=0.9,
+-        label="📉 Training Loss")
++        label="Training Loss")
+ 
+     # Add subtle shadow effect
+     plot!(p, 1:length(losses), losses,
+@@ -601,7 +627,7 @@ function create_training_progress_plot(training_history, filepath)
+         short_avg = [mean(losses[max(1, i-short_window):i]) for i in short_window:length(losses)]
+         plot!(p, short_window:length(losses), short_avg,
+             linewidth=3, color=:cyan, alpha=0.8,
+-            label="📊 Short-term Trend")
++            label="Short-term Trend")
+ 
+         # Long-term moving average
+         if length(losses) > 20
+@@ -609,7 +635,7 @@ function create_training_progress_plot(training_history, filepath)
+             long_avg = [mean(losses[max(1, i-long_window):i]) for i in long_window:length(losses)]
+             plot!(p, long_window:length(losses), long_avg,
+                 linewidth=2, color=:lime, alpha=0.7,
+-                label="📈 Long-term Trend")
++                label="Long-term Trend")
+         end
+     end
+ 
+@@ -623,39 +649,48 @@ function create_training_progress_plot(training_history, filepath)
+     scatter!(p, [1], [initial_loss],
+         marker=:circle, markersize=8, color=:red,
+         markerstrokewidth=2, markerstrokecolor=:white,
+-        label="🚀 Start", alpha=0.9)
++        label="Start", alpha=0.9)
+ 
+     scatter!(p, [length(losses)], [final_loss],
+         marker=:diamond, markersize=10, color=:gold,
+         markerstrokewidth=2, markerstrokecolor=:white,
+-        label="🏁 Final", alpha=0.9)
++        label="Final", alpha=0.9)
+ 
+     scatter!(p, [min_loss_iter], [min_loss],
+         marker=:star5, markersize=12, color=:lime,
+         markerstrokewidth=2, markerstrokecolor=:darkgreen,
+-        label="⭐ Best", alpha=0.9)
++        label="Lowest", alpha=0.9)
+ 
+-    # Performance statistics box
+-    improvement = (initial_loss - final_loss) / initial_loss * 100
+-    convergence_rate = abs(final_loss - min_loss) / min_loss * 100
++    # Performance statistics box. The recorded loss can be signed (Trajectory Balance adds
++    # an entropy bonus to the residual), so the lowest value is reported as that, not as
++    # "best"; the distance to it is a difference, not a ratio; and the improvement is only
++    # stated when the opening loss is positive.
++    improvement = initial_loss > 0 ? (initial_loss - final_loss) / initial_loss * 100 : NaN
++    gap_to_lowest = final_loss - min_loss
+ 
+     annotate!(p, length(losses) * 0.7, initial_loss * 0.5,
+               text("Training Summary\n" *
+                    "Initial Loss: $(@sprintf("%.1f", initial_loss))\n" *
+-                   "Final Loss: $(@sprintf("%.1f", final_loss))\n" *
+-                   "Best Loss: $(@sprintf("%.1f", min_loss))\n" *
+-                   "Improvement: $(@sprintf("%.1f", improvement))%\n" *
+-                   "Convergence: $(@sprintf("%.1f", convergence_rate))% from best",
++                   "Final Loss: $(@sprintf("%.3g", final_loss))\n" *
++                   "Lowest Loss: $(@sprintf("%.3g", min_loss))\n" *
++                   (isnan(improvement) ? "" : "Improvement: $(@sprintf("%.1f", improvement))%\n") *
++                   "Final - Lowest: $(@sprintf("%.4f", gap_to_lowest))",
+                    11, :white, :left, "Arial"))
+ 
+-    # Add convergence zones
++    # Highlight the final quarter as a convergence zone when the whole of it lies within a
++    # band one tenth as wide as the run's own scale, meaning how far the loss ever was
++    # above its final value. A spread-to-mean ratio cannot be used: the recorded loss is
++    # signed and a converged run oscillates around zero, so its mean carries no scale. A
++    # run that never moved, one still trending, or a diverging one has a band as wide as
++    # its scale, or no scale, and stays unmarked.
+     if length(losses) > 10
+         final_quarter_start = max(1, length(losses) - length(losses)÷4)
+         final_quarter_losses = losses[final_quarter_start:end]
+-        if std(final_quarter_losses) / mean(final_quarter_losses) < 0.1
+-            # Highlight convergence zone
++        scale = maximum(losses .- final_loss)
++        band = maximum(final_quarter_losses) - minimum(final_quarter_losses)
++        if scale > 0 && band < 0.1 * scale
+             vspan!(p, [final_quarter_start, length(losses)],
+-                   alpha=0.1, color=:green, label="🎯 Convergence Zone")
++                   alpha=0.1, color=:green, label="Convergence Zone")
+         end
+     end
+ 
+@@ -803,8 +838,9 @@ function export_rewards_csv(eval_rewards, filepath)
+     data = []
+ 
+     for (i, reward) in enumerate(eval_rewards)
++        # "Optimal" is reserved for the best cell everywhere in the report
+         category = if reward >= 40.0
+-            "Optimal"
++            "Top"
+         elseif reward >= 20.0
+             "High"
+         elseif reward >= 5.0
+@@ -818,7 +854,7 @@ function export_rewards_csv(eval_rewards, filepath)
+             reward = reward,
+             category = category,
+             is_high_reward = reward >= 20.0,
+-            is_optimal = reward >= 40.0
++            is_top_reward = reward >= 40.0
+         ))
+     end
+ 
+@@ -1044,7 +1080,7 @@ function generate_html_report(eval_trajectories, eval_rewards, training_history,
+                 <div class="status-box $status_class">
+                     <h3>Performance Level: $(performance_analysis.performance_level)</h3>
+                     <p><strong>Success Rate:</strong> $(@sprintf("%.1f", performance_analysis.success_rate))% of trajectories achieved high rewards (≥20.0)</p>
+-                    <p><strong>Key Achievement:</strong> $(@sprintf("%.1f", performance_analysis.optimal_reward_count / performance_analysis.n_trajectories * 100))% reached optimal rewards (≥40.0)</p>
++                    <p><strong>Key Achievement:</strong> $(@sprintf("%.1f", performance_analysis.top_reward_count / performance_analysis.n_trajectories * 100))% reached the top three cells (reward ≥40.0)</p>
+                 </div>
+ 
+                 <h4>📊 Performance Statistics:</h4>

@@ -1,0 +1,45 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/GFlowNet.jl
+julia 1.12.4, started 2026-12-07 13:42:29
+grid config after the factory: (grid_size = 6, reward_positions = Dict((5, 5) => 8.0, (3, 3) => 10.0))
+target: 35 terminating cells, Z = 79.0, log Z = 4.3694
+  SUB_TRAJECTORY_BALANCE seed 42 100 iterations: finite 100/100, losses[1] 14.0986, final 1.9348, mean(last 25) 2.8118, ratio 0.1994, learned log Z 1.1163, mean reward 1.6933 (untrained 1.5433; gain 1.097x), unique terminals 24/300, TV(exact law, R / Z) = NaN, 55.4 s
+  SUB_TRAJECTORY_BALANCE seed  7 100 iterations: finite 100/100, losses[1] 206.8099, final 173.2557, mean(last 25) 175.0608, ratio 0.8465, learned log Z -6.2452, mean reward 1.0 (untrained 1.8733; gain 0.534x), unique terminals 3/300, TV(exact law, R / Z) = NaN, 5.1 s
+  SUB_TRAJECTORY_BALANCE seed  1 100 iterations: finite 100/100, losses[1] 185.471, final 173.3767, mean(last 25) 175.3701, ratio 0.9455, learned log Z -6.217, mean reward 1.0 (untrained 1.73; gain 0.578x), unique terminals 4/300, TV(exact law, R / Z) = NaN, 6.7 s
+  SUB_TRAJECTORY_BALANCE seed  2 100 iterations: finite 100/100, losses[1] 51.7437, final 1.6439, mean(last 25) 1.7631, ratio 0.0341, learned log Z 1.1841, mean reward 1.7433 (untrained 1.7567; gain 0.992x), unique terminals 31/300, TV(exact law, R / Z) = NaN, 22.7 s
+  SUB_TRAJECTORY_BALANCE seed  3 100 iterations: finite 100/100, losses[1] 6.6094, final 1.5139, mean(last 25) 1.5657, ratio 0.2369, learned log Z 1.2182, mean reward 1.8967 (untrained 1.9067; gain 0.995x), unique terminals 30/300, TV(exact law, R / Z) = NaN, 24.0 s
+  SUB_TRAJECTORY_BALANCE seed  4 100 iterations: finite 100/100, losses[1] 182.4427, final 173.3087, mean(last 25) 175.5068, ratio 0.962, learned log Z -6.2255, mean reward 1.0 (untrained 1.95; gain 0.513x), unique terminals 4/300, TV(exact law, R / Z) = NaN, 5.8 s
+  SUB_TRAJECTORY_BALANCE seed  5 100 iterations: finite 100/100, losses[1] 13.9017, final 1.4405, mean(last 25) 2.3318, ratio 0.1677, learned log Z 1.0312, mean reward 1.68 (untrained 1.9067; gain 0.881x), unique terminals 18/300, TV(exact law, R / Z) = NaN, 20.6 s
+  SUB_TRAJECTORY_BALANCE seed  6 100 iterations: finite 100/100, losses[1] 121.6664, final 0.8459, mean(last 25) 4.1851, ratio 0.0344, learned log Z -0.0887, mean reward 1.0433 (untrained 1.7333; gain 0.602x), unique terminals 7/300, TV(exact law, R / Z) = NaN, 7.8 s
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline`
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+   4516.6 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+
+done 13:44:58

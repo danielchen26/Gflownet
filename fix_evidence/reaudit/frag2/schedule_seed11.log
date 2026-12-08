@@ -1,0 +1,6 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_frag
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_frag
+exact table: nodes=107 edges=130 apply_action calls=130
+raw DAG: 1 nodes, 5 applicable (state, action) pairs, of which 0 leave the state unchanged; 0 terminal molecules
+stage of 300 iterations at lr 0.005 done: finite losses 300/300; Z = 28.4917
+exit=1

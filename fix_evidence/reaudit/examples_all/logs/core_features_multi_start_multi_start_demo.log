@@ -1,0 +1,160 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/multi_start`
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/BTt3T/src/impl/matmul.jl:190
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/multi_start
+🚀 Multi-Start GFlowNet Demonstration
+
+Multiple initial states, each with its own partition function Z(s₀).
+The model learns which initial states lead to better rewards.
+
+Creating multi-start GFlowNet with 4 initial states...
+
+Training multi-start GFlowNet...
+🚀 Starting Multi-Start GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Initial states: 4
+     - Iterations: 500
+     - Batch size: 32
+
+   Iteration 50:
+     - Loss: 5.251
+     - Gradient norm: 35.5549
+     - Initial state distribution:
+       State 1: P=0.25, Count=413, Avg R=1.898
+       State 2: P=0.25, Count=419, Avg R=2.046
+       State 3: P=0.25, Count=394, Avg R=2.095
+       State 4: P=0.25, Count=374, Avg R=2.235
+
+   Iteration 100:
+     - Loss: 5.6583
+     - Gradient norm: 18.3414
+     - Initial state distribution:
+       State 1: P=0.25, Count=785, Avg R=1.92
+       State 2: P=0.25, Count=813, Avg R=2.248
+       State 3: P=0.25, Count=816, Avg R=2.208
+       State 4: P=0.25, Count=786, Avg R=2.323
+
+   Iteration 150:
+     - Loss: 4.8913
+     - Gradient norm: 22.1652
+     - Initial state distribution:
+       State 1: P=0.25, Count=1178, Avg R=2.015
+       State 2: P=0.25, Count=1204, Avg R=2.256
+       State 3: P=0.25, Count=1222, Avg R=2.235
+       State 4: P=0.25, Count=1196, Avg R=2.307
+
+   Iteration 200:
+     - Loss: 4.9319
+     - Gradient norm: 14.9916
+     - Initial state distribution:
+       State 1: P=0.251, Count=1577, Avg R=2.111
+       State 2: P=0.25, Count=1608, Avg R=2.27
+       State 3: P=0.249, Count=1612, Avg R=2.259
+       State 4: P=0.25, Count=1603, Avg R=2.31
+
+   Iteration 250:
+     - Loss: 4.5728
+     - Gradient norm: 23.3596
+     - Initial state distribution:
+       State 1: P=0.251, Count=1992, Avg R=2.141
+       State 2: P=0.249, Count=1989, Avg R=2.254
+       State 3: P=0.249, Count=1998, Avg R=2.23
+       State 4: P=0.25, Count=2021, Avg R=2.279
+
+   Iteration 300:
+     - Loss: 4.6776
+     - Gradient norm: 27.4565
+     - Initial state distribution:
+       State 1: P=0.252, Count=2381, Avg R=2.151
+       State 2: P=0.249, Count=2368, Avg R=2.265
+       State 3: P=0.249, Count=2417, Avg R=2.235
+       State 4: P=0.251, Count=2434, Avg R=2.293
+
+   Iteration 350:
+     - Loss: 4.0883
+     - Gradient norm: 11.0075
+     - Initial state distribution:
+       State 1: P=0.252, Count=2788, Avg R=2.144
+       State 2: P=0.248, Count=2737, Avg R=2.251
+       State 3: P=0.25, Count=2850, Avg R=2.224
+       State 4: P=0.25, Count=2825, Avg R=2.285
+
+   Iteration 400:
+     - Loss: 4.5544
+     - Gradient norm: 16.4862
+     - Initial state distribution:
+       State 1: P=0.252, Count=3174, Avg R=2.159
+       State 2: P=0.248, Count=3128, Avg R=2.254
+       State 3: P=0.25, Count=3263, Avg R=2.233
+       State 4: P=0.25, Count=3235, Avg R=2.27
+
+   Iteration 450:
+     - Loss: 3.3377
+     - Gradient norm: 14.6984
+     - Initial state distribution:
+       State 1: P=0.252, Count=3588, Avg R=2.158
+       State 2: P=0.248, Count=3526, Avg R=2.257
+       State 3: P=0.25, Count=3645, Avg R=2.225
+       State 4: P=0.25, Count=3641, Avg R=2.28
+
+   Iteration 500:
+     - Loss: 3.4227
+     - Gradient norm: 8.2926
+     - Initial state distribution:
+       State 1: P=0.252, Count=3974, Avg R=2.153
+       State 2: P=0.248, Count=3939, Avg R=2.242
+       State 3: P=0.25, Count=4050, Avg R=2.217
+       State 4: P=0.25, Count=4037, Avg R=2.273
+
+   ✅ Training completed!
+     - Final loss: 3.4227
+     - Total time: 101.6s
+     - Final initial state distribution:
+       State 1: P=0.252
+       State 2: P=0.248
+       State 3: P=0.25
+       State 4: P=0.25
+
+📊 Analyzing multi-start behavior...
+
+Initial State Statistics:
+  State 1 (1,1):
+    - Learned P(s₀): 0.252
+    - Actual usage: 25.8%
+    - Avg reward: 2.194
+    - Final log Z: 0.477
+  State 2 (5,1):
+    - Learned P(s₀): 0.248
+    - Actual usage: 25.1%
+    - Avg reward: 2.339
+    - Final log Z: 0.463
+  State 3 (1,5):
+    - Learned P(s₀): 0.25
+    - Actual usage: 26.4%
+    - Avg reward: 2.568
+    - Final log Z: 0.468
+  State 4 (5,5):
+    - Learned P(s₀): 0.25
+    - Actual usage: 22.7%
+    - Avg reward: 2.15
+    - Final log Z: 0.47
+
+📈 Creating visualizations...
+
+✅ Results saved to multi_start_results.png
+
+🔑 Key Insights:
+1. Each initial state learns its own partition function Z(s₀)
+2. P(s₀) = Z(s₀) / Σ Z(s₀') - states with better rewards get higher probability
+3. The model automatically discovers which starting positions are advantageous
+4. This enables efficient exploration from multiple starting configurations
+
+🎯 Sampling demonstration:
+  Started at (1,1), ended at (3,2), reward: 2.0
+  Started at (5,5), ended at (4,5), reward: 2.0
+  Started at (1,1), ended at (1,5), reward: 2.0
+  Started at (5,1), ended at (5,3), reward: 2.0
+  Started at (1,5), ended at (2,5), reward: 2.0
+
+🎉 Multi-start GFlowNet demonstration complete!

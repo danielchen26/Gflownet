@@ -1,0 +1,78 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features
+======================================================================
+EXPLORATION FEATURES ON THE 70-PATHS-AGAINST-1 GRID
+======================================================================
+
+Testing what each exploration feature costs and buys here:
+  • ε-Uniform Exploration (Malkin et al. 2022)
+  • Entropy Regularization (AISTATS 2024)
+  • Experience Replay Buffer (JMLR 2023)
+  • Faster Z Learning (peptide paper)
+
+Configuration:
+  Grid: 5×5, peaks at (5,5) and (1,5), R = 10.0 each
+  Path ratio: 70:1 (structural; does not enter the target law)
+  Enumerated target: each peak 10/59 = 16.95% -> 67.8 of 400 samples
+
+----------------------------------------------------------------------
+TEST 1: BASELINE (no exploration features)
+----------------------------------------------------------------------
+Training baseline (400 iter)... done!
+   ✓ [baseline] all 400 iterations produced a finite loss
+   ✓ [baseline] loss fell 5.6782 → 0.0153 (ratio 0.0027 <= 0.5)
+  Results: Peak(5,5)=63, Peak(1,5)=81
+   ✓ [baseline both peaks] every mode drew >= 30/400 samples (counts = [63, 81])
+   ✓ [baseline peak ratio] 1.2857 vs target 1.0 — relative error 28.57% <= 300.0%
+
+----------------------------------------------------------------------
+TEST 2: ε-Uniform + Entropy (no replay buffer)
+----------------------------------------------------------------------
+Training ε+entropy (400 iter)... done!
+   ✓ [eps+entropy] all 400 iterations produced a finite loss
+   ✓ [eps+entropy] loss fell 5.0921 → -0.0202 (ratio -0.004 <= 0.5)
+  Results: Peak(5,5)=96, Peak(1,5)=65
+   ✓ [eps+entropy both peaks] every mode drew >= 30/400 samples (counts = [96, 65])
+   ✓ [eps+entropy peak ratio] 1.4769 vs target 1.0 — relative error 47.69% <= 300.0%
+
+----------------------------------------------------------------------
+TEST 3: ALL FEATURES (ε + entropy + replay buffer)
+----------------------------------------------------------------------
+Training ALL FEATURES (1500 iter)... done!
+   ✓ [all features] all 1500 iterations produced a finite loss
+   ✓ [all features] loss fell 7.4325 → -0.0301 (ratio -0.0041 <= 0.5)
+  Results: Peak(5,5)=54, Peak(1,5)=67
+   ✓ [all features both peaks] every mode drew >= 30/400 samples (counts = [54, 67])
+   ✓ [all features peak ratio] 1.2407 vs target 1.0 — relative error 24.07% <= 300.0%
+
+----------------------------------------------------------------------
+TEST 4: ALL FEATURES at ε=0.4, entropy=0.1
+----------------------------------------------------------------------
+Training ALL FEATURES extended (1500 iter)... done!
+   ✓ [all features extended] all 1500 iterations produced a finite loss
+   ✓ [all features extended] loss fell 5.4567 → -0.0691 (ratio -0.0127 <= 0.5)
+  Results: Peak(5,5)=62, Peak(1,5)=62
+   ✓ [all features extended both peaks] every mode drew >= 30/400 samples (counts = [62, 62])
+   ✓ [all features extended peak ratio] 1.0 vs target 1.0 — relative error 0.0% <= 300.0%
+
+======================================================================
+SUMMARY - Exploration features on the 70-paths-against-1 grid
+======================================================================
+
+Enumerated target law: each peak 10/59 = 16.95%, i.e. 67.8 of 400
+
+| Configuration                    | Peak(5,5) | Peak(1,5) | Modes |
+|----------------------------------|-----------|-----------|-------|
+| Baseline (no features, 400)      |   63      |   81      | 2/2   |
+| ε-Uniform + Entropy (400)        |   96      |   65      | 2/2   |
+| ALL Features (+ replay, 1500)    |   54      |   67      | 2/2   |
+| ALL Features, ε=0.4 (1500)       |   62      |   62      | 2/2   |
+
+Every configuration reached both peaks, the weakest at 54 of 400
+against an enumerated target of 67.8 each. The 70:1 path ratio does
+not appear in R(x)/Z, so there is no mode collapse here for these
+features to fix. What they change is cost: the two replay arms need
+1500 iterations to reach the law the two on-policy arms reach in 400,
+because half of every replay batch comes from an older policy.
+
+======================================================================

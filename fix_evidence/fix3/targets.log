@@ -1,0 +1,41 @@
+== exact target law, p(s) = R(s) / Z ==
+best experiment: #15 (value 1.0000); runner-up #5 (0.9949); median value 0.5095; smallest 0.0000
+Z = 2.09499e+08   (number of terminal selections = 259898500)
+   P(length = 1) = 0.00000   [ 0.00% of all sequences]
+   P(length = 2) = 0.00001   [ 0.00% of all sequences]
+   P(length = 3) = 0.00041   [ 0.05% of all sequences]
+   P(length = 4) = 0.02048   [ 2.13% of all sequences]
+   P(length = 5) = 0.97910   [97.83% of all sequences]
+E[length] = 4.9787
+P(contains the best experiment) = 0.12351
+P(max value is the runner-up's) = 0.11289
+E[R] = 0.82951
+P(value of the selected maximum = v_(i)), i ascending (top 12 and the tail):
+   sum over i = 1.000000
+   i=50  v=1.0000  p=0.12351
+   i=49  v=0.9949  p=0.11289
+   i=48  v=0.9178  p=0.09551
+   i=47  v=0.8852  p=0.08430
+   i=46  v=0.8729  p=0.07594
+   i=45  v=0.8369  p=0.06637
+   i=44  v=0.8209  p=0.05921
+   i=43  v=0.7469  p=0.04889
+   i=42  v=0.7212  p=0.04273
+   i=41  v=0.7177  p=0.03840
+   i=40  v=0.7101  p=0.03421
+   i=39  v=0.7063  p=0.03056
+   mass on the 12 smallest values: 0.00017
+
+== a policy uniform over applicable actions (no training) ==
+   P(length = 1) = 0.00000
+   P(length = 2) = 0.00001
+   P(length = 3) = 0.00045
+   P(length = 4) = 0.02127
+   P(length = 5) = 0.97827
+E[R] = 0.80608
+P(contains the best experiment) = 0.09956
+
+== distance between the two, as TV, on each statistic ==
+   TV over length            = 0.0008
+   TV over the maximum value = 0.0739
+DONE

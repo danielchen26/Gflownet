@@ -1,0 +1,31 @@
+Grid World GFlowNet Results Summary
+Generated: 2026-12-06 01:54:33
+
+=== Model Configuration ===
+Grid Size: 5×5
+Reachable States: 49
+Parameters: 4612
+Actions: 3
+Complete Exploration: true
+
+=== Training Results ===
+Iterations: 2000/2000
+Final Loss: -0.0002
+Training Time: 158.1s
+Avg Gradient Norm: 1.2284
+
+=== Evaluation Results ===
+Valid Trajectories: 3000/3000
+Mean Reward: 31.47
+Max Reward: 50.0
+High Reward Trajectories (≥30): 1997
+Very High Reward Trajectories (≥40): 1590
+Optimal Reward Trajectories (≥50): 603
+
+=== Key Success Metrics ===
+✅ State Space: Successful (49 states discovered)
+✅ Training: 2000/2000 iterations produced a finite loss
+✅ Partition Function: Learned Z = 230.1 against the exact 231.0
+✅ Proportional Sampling: Best cell drawn in 20.1% of draws (exact value 21.6%)
+✅ High Reward Discovery: Found maximum reward of 50.0
+✅ Exploration: 24 unique end positions

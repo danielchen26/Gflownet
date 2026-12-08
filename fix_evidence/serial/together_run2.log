@@ -1,0 +1,156 @@
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:571
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:571
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:571
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:571
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:571
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = DirectFlowState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = SubTBState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/balance.jl:223
+┌ Warning: Model carries a learnable log_Z, so Z WILL be updated regardless of config.partition_function_method = SIMPLE_ESTIMATION. The model decides; the config field is not read when stepping log_Z.
+│   fix = "set partition_function_method = LEARNABLE_ESTIMATION on the TrainingConfig too, so the config describes what actually happens"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:674
+┌ Warning: checkpoint_frequency, early_stopping_patience are NOT USED: train_gflownet writes no checkpoints and never stops early. save_checkpoint is a separate call.
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:735
+ERROR: LoadError: Some tests did not pass: 499 passed, 0 failed, 4 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/run_three_together.jl:11
+Started at: 2026-12-06T16:07:50.461
+  including core/test_core_functions.jl
+  including objectives/direct_flow/test_direct_flow.jl
+  including objectives/sub_trajectory_balance/test_sub_trajectory_balance.jl
+  including core/flow_computation/test_flow_functions.jl
+Flow function tests completed!
+  including training/test_inert_config_fields.jl
+Presets and display no longer describe them: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:135
+  Test threw exception
+  Expression: preset.optimization_method == ADAM
+  UndefVarError: `ADAM` not defined in `Main`
+  Hint: It looks like two or more modules export different bindings with this name, resulting in ambiguity. Try explicitly importing it from a particular module, or qualifying the name with the module it should come from.
+  Hint: a global variable of this name also exists in Optimisers.
+  Hint: a global variable of this name also exists in GFlowNet.
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:57
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:129 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:135 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+Presets and display no longer describe them: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:135
+  Test threw exception
+  Expression: preset.optimization_method == ADAM
+  UndefVarError: `ADAM` not defined in `Main`
+  Hint: It looks like two or more modules export different bindings with this name, resulting in ambiguity. Try explicitly importing it from a particular module, or qualifying the name with the module it should come from.
+  Hint: a global variable of this name also exists in Optimisers.
+  Hint: a global variable of this name also exists in GFlowNet.
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:57
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:129 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:135 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+Presets and display no longer describe them: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:135
+  Test threw exception
+  Expression: preset.optimization_method == ADAM
+  UndefVarError: `ADAM` not defined in `Main`
+  Hint: It looks like two or more modules export different bindings with this name, resulting in ambiguity. Try explicitly importing it from a particular module, or qualifying the name with the module it should come from.
+  Hint: a global variable of this name also exists in Optimisers.
+  Hint: a global variable of this name also exists in GFlowNet.
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:57
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:129 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:135 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+Presets and display no longer describe them: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:135
+  Test threw exception
+  Expression: preset.optimization_method == ADAM
+  UndefVarError: `ADAM` not defined in `Main`
+  Hint: It looks like two or more modules export different bindings with this name, resulting in ambiguity. Try explicitly importing it from a particular module, or qualifying the name with the module it should come from.
+  Hint: a global variable of this name also exists in Optimisers.
+  Hint: a global variable of this name also exists in GFlowNet.
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:57
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:129 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/training/test_inert_config_fields.jl:135 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+  including applications/active_learning/test_experiment_parents.jl
+  including applications/causal_discovery/test_bic_reward.jl
+  including applications/causal_discovery/test_dag_parents.jl
+  including integration/test_training.jl
+  including core/test_core_interface.jl
+Test Summary:                                                              | Pass  Error  Total     Time
+together                                                                   |  499      4    503  2m22.7s
+  Core GFlowNet Functions                                                  |  209           209    41.7s
+  DIRECT_FLOW_OBJECTIVE                                                    |   24            24    10.0s
+  SUB_TRAJECTORY_BALANCE                                                   |   30            30    21.0s
+  Flow Functions                                                           |   29            29     0.8s
+  Configuration fields training does not read                              |   51      4     55    11.6s
+    One training step: the fields are inert, the controls are not          |    9             9     7.1s
+    Through the whole loop: 40 iterations are identical with the field set |    6             6     3.4s
+    Setting one is said out loud                                           |   17            17     0.1s
+    Presets and display no longer describe them                            |   17      4     21     0.7s
+    The docstring says so                                                  |    2             2     0.3s
+  ExperimentState parents                                                  |   30            30     7.9s
+  reward(dag, data)                                                        |   14            14     1.1s
+  Causal discovery parent enumeration                                      |   13            13    43.1s
+  Training Infrastructure                                                  |   54            54     0.2s
+  Core Interface                                                           |   45            45     0.3s
+RNG of the outermost testset: Xoshiro(0xe80d5ce760211ee3, 0xa9ab6aec97ba14d0, 0xd085dba449a53223, 0xf5a3e59b81a6db88, 0xaf282f23231958ba)
+exit=1

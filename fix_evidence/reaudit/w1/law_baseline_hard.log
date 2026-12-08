@@ -1,0 +1,134 @@
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 7
+│   tv = 0.011157894736842103
+│   observed_max = 0.5306666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 11
+│   tv = 0.03008771929824563
+│   observed_max = 0.5483333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 20260827
+│   tv = 0.025456140350877222
+│   observed_max = 0.546
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 7
+│   tv = 0.016824561403508798
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 11
+│   tv = 0.02342105263157894
+│   observed_max = 0.5416666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 20260827
+│   tv = 0.020824561403508784
+│   observed_max = 0.5353333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 7
+│   tv = 0.015157894736842117
+│   observed_max = 0.5323333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 11
+│   tv = 0.02178947368421052
+│   observed_max = 0.5396666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 20260827
+│   tv = 0.016824561403508766
+│   observed_max = 0.5366666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 7
+│   tv = 0.8947368421052633
+│   observed_max = 0.5136666666666667
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 11
+│   tv = 0.894736842105263
+│   observed_max = 0.507
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 20260827
+│   tv = 0.0191578947368421
+│   observed_max = 0.5426666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 7
+│   tv = 0.01712280701754388
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 11
+│   tv = 0.025456140350877187
+│   observed_max = 0.5406666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 20260827
+│   tv = 0.0225263157894737
+│   observed_max = 0.5333333333333333
+└   target_max = 0.5263157894736842
+ERROR: Some tests did not pass: 45 passed, 2 failed, 0 errored, 0 broken.
+SUB_TRAJECTORY_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/run_against_baseline/test/theory/test_samples_proportional_to_reward.jl:200
+  Expression: tv < TARGET_TV_TOL
+   Evaluated: 0.8947368421052633 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/run_against_baseline/test/theory/test_samples_proportional_to_reward.jl:200 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/run_against_baseline/test/theory/test_samples_proportional_to_reward.jl:188 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/run_against_baseline/test/theory/test_samples_proportional_to_reward.jl:144
+SUB_TRAJECTORY_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/run_against_baseline/test/theory/test_samples_proportional_to_reward.jl:200
+  Expression: tv < TARGET_TV_TOL
+   Evaluated: 0.894736842105263 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/run_against_baseline/test/theory/test_samples_proportional_to_reward.jl:200 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/run_against_baseline/test/theory/test_samples_proportional_to_reward.jl:188 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/run_against_baseline/test/theory/test_samples_proportional_to_reward.jl:144
+Test Summary:                                      | Pass  Fail  Total      Time
+outer                                              |   45     2     47  17m40.2s
+  Every objective samples proportionally to reward |   45     2     47  17m37.1s
+    TRAJECTORY_BALANCE                             |    9            9   2m50.6s
+    DETAILED_BALANCE                               |    9            9   4m48.4s
+    FLOW_MATCHING                                  |    9            9   1m12.3s
+    SUB_TRAJECTORY_BALANCE                         |    7     2      9   5m27.5s
+    TRAJECTORY_LIKELIHOOD_MAXIMIZATION             |    9            9   3m18.2s
+RNG of the outermost testset: Xoshiro(0xde8109fef5c20e11, 0x07f6af656eed80a8, 0x09287d41c3bd0e2c, 0x43fcfd503d3307b3, 0x001a77a9c1a10cca)

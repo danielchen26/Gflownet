@@ -1,0 +1,114 @@
+################ b7536186  fix: cyclic graphs crashed, multi-start normalised P_B over the wrong parent set
+     src/applications/causal_discovery.jl               | 160 ++++++-
+     src/applications/molecular_generation.jl           | 110 ++++-
+     src/core/flows.jl                                  | 110 +++--
+     src/core/interface.jl                              |  65 +++
+     src/core/multi_start.jl                            | 147 +++++++
+     src/core/policies.jl                               | 293 ++++++++-----
+     src/training/configuration.jl                      |  99 ++++-
+     src/training/multi_start_training.jl               | 200 +++++----
+     src/training/replay_buffer.jl                      |  37 +-
+     src/training/training.jl                           |  38 +-
+     .../molecular/test_fragment_dag_is_tree.jl         | 478 +++++++++++++++------
+     test/core/multi_start/test_multi_start.jl          |  96 ++++-
+     test/core/policies/test_backward_contracts.jl      | 211 +++++++++
+     13 files changed, 1628 insertions(+), 416 deletions(-)
+---- message ----
+fix: cyclic graphs crashed, multi-start normalised P_B over the wrong parent set
+
+Found by four adversarial read-only audits run against the repaired losses. Three of the
+findings are corrections to repairs I made earlier the same day, and each was caught by the
+same check: after a fix, the observable must CHANGE, and in the right direction.
+
+1. CYCLIC STATE GRAPHS CRASHED INSTEAD OF REFUSING
+
+`allow_all_moves=true` gives the start state parents, so the uniform-over-parents backward
+chain is never absorbed at s_0 and the conservation recursion has no solution. Measured on
+the 2x2 allow_all model: the backward transfer matrix has spectral radius exactly
+1.0000000000, sigma_min(I - W') = 1.507e-16, a direct solve throws SingularException, and
+the partial sums for sum_tau P_B(tau|x) diverge as 2.0 / 12.0 / 49.5 / 249.5 / 999.5 at
+horizons 10 / 50 / 200 / 1000 / 4000 where the value must be 1. The Z candidate m(s0)
+diverges alongside: 24 / 144 / 594 / 2994 against exact_Z = 12.
+
+Before this commit `partition_function` and `flow` hit StackOverflowError there, and since
+DETAILED_BALANCE and FLOW_MATCHING fall back to `flow()` whenever include_flow_estimator is
+false -- the default -- both crashed on iteration 1, which train_gflownet caught and
+recorded as NaN. A full history of NaN, reported as a completed run.
+
+Now the recursion detects the revisit and throws ArgumentError naming the cause. TB is
+deliberately NOT refused: it carries Z as a learned parameter, so cycles are absorbed into
+log_Z and it trains -- it just has no analytic ground truth there.
+
+I patched this in the wrong place first. `compute_recursive_flow` got the guard, I
+re-measured, and the acyclic value was still 19.0 while the cyclic call still overflowed --
+because `flow` and `partition_function` reach `_memoized_flow`, a second recursion in the
+same file. Both are guarded now. The detection tracks the current PATH and pops on the way
+out; a visited-set would report a false cycle on any state reachable by two paths, which is
+exactly the multi-parent structure this file exists to handle.
+
+2. MULTI-START TB NORMALISED P_B OVER THE GLOBAL PARENT SET
+
+My earlier repair added the missing backward term but divided by
+`length(backward_parent_states(child, all_actions))`, which enumerates parents in the WHOLE
+state graph. For a start that is not the source, that counts parents the model's own DAG
+cannot reach: on a 4x4 with rewards {(4,4): 10.0, (1,4): 8.0}, the cell (3,2) has global
+parents {(2,2), (3,1)} but (3,1) is unreachable from (2,2). sum_tau P_B(tau|x) then leaks
+below 1 -- measured as low as 0.125 -- and by Z = sum_x R(x) sum_tau P_B(tau|x) the learned
+Z collapses:
+
+    start    global-parent Z    true sum_x R(x)    error
+    (1,1)         39.000            39.000         +0.0%   <- source, exact by luck
+    (2,2)         10.250            25.000        -59.0%
+    (3,1)         10.375            23.000        -54.9%
+    (1,3)         16.375            29.000        -43.5%
+
+End to end, 900 iterations, two seeds: start (2,2) landed on 10.18 and 10.17 -- the bug's
+fixed point -- while the start-(1,1) control arm was correct in the same run.
+
+`reachable_from` and `reachable_parent_count` filter to the cone of that trajectory's
+initial state. After the fix, same configuration: Z2 = 24.36 and 24.26 against a true 25.0,
+with the control arm at 38.22 against 39.0. Reachability depends only on the initial state,
+the action set and the domain's applicability rules -- never on parameters -- so it is
+computed once per run and the cache is cleared at the top of train_gflownet, because grid
+world installs a process-global GRID_CONFIG at model construction and a stale cone would
+otherwise survive into the next model.
+
+The comment I had written above that code asserted "F(s) is START-INDEPENDENT". That was
+precisely the false precondition: the recursion does not mention s_0, but the P_B it
+normalises with does.
+
+3. A MESSAGE I WROTE THE SAME DAY WAS FACTUALLY FALSE
+
+`validate_training_config` claimed "train_step! reads it from the CONFIG when deciding
+whether to update log_Z" and threw on a mismatch. train_step! gates that step on
+`haskey(grads[1], :log_Z)` (training.jl:398) -- the model's parameter vector, fixed at
+construction. `config.partition_function_method` is never read there. Measured: a model with
+a learnable log_Z trained under a config saying SIMPLE still moves log_Z from 0.0 to
+0.8645532, byte-identical to the LEARNABLE run. The warned-about freeze does not occur. It
+now warns, names the model as authoritative, and the throw is gone.
+
+4. MULTI-START DETAILED_BALANCE AND FLOW_MATCHING NOW TRAIN
+
+They had never run a single step -- no `forward_transition_probability` or `flow` method
+existed for MultiStartGFlowNetModel, so every iteration threw a MethodError that became
+NaN. Fixing that took three attempts and each failure was informative: the methods were
+missing, then Zygote refused the structural `push!` that builds the state pairs, then the
+loss read P_F from `model.parameters` instead of the differentiated `params` and the
+gradient came out exactly 0.0. All six combinations of the three objectives with and without
+a backward policy now give 20/20 finite losses and 20/20 non-zero gradient norms on an
+acyclic action set.
+
+The test that covered them asserted `length(history.losses) == 20`, which twenty NaN
+satisfy. It now asserts finiteness AND non-zero gradients, and it uses two action sets
+because they are not interchangeable: acyclic trains all three objectives, cyclic trains
+only TB and refuses DB and FM. The old single cyclic set hid that split.
+
+Also: `find_parent_for_action` for MoveLeft and MoveDown read GRID_CONFIG[] bare while three
+other sites in that file guard with `isassigned`; `create_multi_start_gflownet` never
+assigns it, so any parent enumeration on a multi-start grid model threw UndefRefError. That
+was latent until fix 2 made the call reachable -- it turned multi-start TB from 10/10 finite
+losses to 0/10, which is how it surfaced.
+
+Suite: 1900 passed, 0 failed, 0 errored, 28 broken (all RDKit-gated, all verified passing
+with the gate open).
+

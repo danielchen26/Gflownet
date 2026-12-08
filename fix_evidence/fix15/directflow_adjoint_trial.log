@@ -1,0 +1,6 @@
+adjoint declared; methods of GFlowNet.direct_flow_loss: 1
+direct_flow_loss = 0.7383981969893322
+attempting Zygote.withgradient(ps -> direct_flow_loss(model, traj), model.parameters) with @nograd...
+gradient call raised: ArgumentError: direct_flow_loss cannot be differentiated: DIRECT_FLOW_OBJECTIVE is not trainable (its loss does not depend on the parameters through this function). Use TRAJECTORY_BALANCE.
+forward call still works: 0.7383981969893322
+SURVIVED

@@ -1,0 +1,41 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_frag
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_frag
+instance: fragment ids [1, 2, 5, 41, 42, 43, 44, 45]
+exact table: nodes=107 edges=130 apply_action calls=130
+raw DAG: 107 nodes, 130 applicable (state, action) pairs, of which 0 leave the state unchanged; 41 terminal molecules
+stage of 100 iterations at lr 0.005, entropy weight 0.01 done: finite losses 100/100; Z = 28.5192
+  exact laws: TV(L_loss, R/Z) = 0.0177  TV(L_sampler, R/Z) = 0.0177  TV(L_loss, L_sampler) = 0.0
+stage of 100 iterations at lr 0.005, entropy weight 0.01 done: finite losses 100/100; Z = 28.4945
+  exact laws: TV(L_loss, R/Z) = 0.0033  TV(L_sampler, R/Z) = 0.0033  TV(L_loss, L_sampler) = 0.0
+stage of 100 iterations at lr 0.005, entropy weight 0.01 done: finite losses 100/100; Z = 28.4959
+  exact laws: TV(L_loss, R/Z) = 0.0013  TV(L_sampler, R/Z) = 0.0013  TV(L_loss, L_sampler) = 0.0
+stage of 100 iterations at lr 0.005, entropy weight 0.01 done: finite losses 100/100; Z = 28.4961
+  exact laws: TV(L_loss, R/Z) = 0.0018  TV(L_sampler, R/Z) = 0.0018  TV(L_loss, L_sampler) = 0.0
+stage of 100 iterations at lr 0.005, entropy weight 0.01 done: finite losses 100/100; Z = 28.5038
+  exact laws: TV(L_loss, R/Z) = 0.0042  TV(L_sampler, R/Z) = 0.0042  TV(L_loss, L_sampler) = 0.0
+stage of 100 iterations at lr 0.005, entropy weight 0.01 done: finite losses 100/100; Z = 28.4663
+  exact laws: TV(L_loss, R/Z) = 0.02  TV(L_sampler, R/Z) = 0.02  TV(L_loss, L_sampler) = 0.0
+stage of 100 iterations at lr 0.005, entropy weight 0.01 done: finite losses 100/100; Z = 28.5247
+  exact laws: TV(L_loss, R/Z) = 0.0261  TV(L_sampler, R/Z) = 0.0261  TV(L_loss, L_sampler) = 0.0
+stage of 100 iterations at lr 0.005, entropy weight 0.01 done: finite losses 100/100; Z = 28.3918
+  exact laws: TV(L_loss, R/Z) = 0.0139  TV(L_sampler, R/Z) = 0.0139  TV(L_loss, L_sampler) = 0.0
+stage of 100 iterations at lr 0.005, entropy weight 0.01 done: finite losses 100/100; Z = 28.5254
+  exact laws: TV(L_loss, R/Z) = 0.0082  TV(L_sampler, R/Z) = 0.0082  TV(L_loss, L_sampler) = 0.0
+training took 164.6 s
+after training:
+  exact laws: TV(L_loss, R/Z) = 0.0082  TV(L_sampler, R/Z) = 0.0082  TV(L_loss, L_sampler) = 0.0
+terminals: 41 canonical molecules; terminal states whose stored SMILES is not canonical: 0
+no-op probability mass per non-terminal state: max 0.0  mean 0.0  states with any: 0 of 66
+sum of laws: loss 1.0  sampler 1.0
+TV(L_sample, R/Z) = 0.277   (100 trajectories)
+TV(L_sample, L_sampler) = 0.2766
+TV(L_sample, L_loss) = 0.2766
+largest |L_loss - target| (abs, molecule, L_loss, L_sampler, target):
+   0.0011  Cc1ccsc1  loss 0.0208  sampler 0.0208  target 0.0219
+   0.0008  c1ccc(-c2cccc(-c3ccccc3)n2)cc1  loss 0.0258  sampler 0.0258  target 0.025
+   0.0008  c1ccccc1  loss 0.0216  sampler 0.0216  target 0.0208
+   0.0007  c1ccc(-c2cccc(-c3ccccc3)c2)cc1  loss 0.0237  sampler 0.0237  target 0.023
+   0.0007  c1ccc(Cc2ccsc2)nc1  loss 0.0262  sampler 0.0262  target 0.0269
+   0.0007  c1cc(Cc2ccsc2)cs1  loss 0.0257  sampler 0.0257  target 0.0264
+DONE
+exit=0

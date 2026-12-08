@@ -1,0 +1,386 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+tree domain: estimate_log_terminal_probability == log(reward): Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:208
+  Test threw exception
+  Expression: GFlowNet.estimate_log_terminal_probability(model, leaf) == log(reward(leaf))
+  UndefVarError: `estimate_log_terminal_probability` not defined in `GFlowNet`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] getproperty(x::Module, f::Symbol)
+     @ Base ./Base_compiler.jl:47
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:202 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:208 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+tree domain: estimate_log_terminal_probability == log(reward): Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:208
+  Test threw exception
+  Expression: GFlowNet.estimate_log_terminal_probability(model, leaf) == log(reward(leaf))
+  UndefVarError: `estimate_log_terminal_probability` not defined in `GFlowNet`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] getproperty(x::Module, f::Symbol)
+     @ Base ./Base_compiler.jl:47
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:202 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:208 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+tree domain: estimate_log_terminal_probability == log(reward): Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:208
+  Test threw exception
+  Expression: GFlowNet.estimate_log_terminal_probability(model, leaf) == log(reward(leaf))
+  UndefVarError: `estimate_log_terminal_probability` not defined in `GFlowNet`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] getproperty(x::Module, f::Symbol)
+     @ Base ./Base_compiler.jl:47
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:202 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:208 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+tree domain: estimate_log_terminal_probability == log(reward): Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:208
+  Test threw exception
+  Expression: GFlowNet.estimate_log_terminal_probability(model, leaf) == log(reward(leaf))
+  UndefVarError: `estimate_log_terminal_probability` not defined in `GFlowNet`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] getproperty(x::Module, f::Symbol)
+     @ Base ./Base_compiler.jl:47
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:202 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:208 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+tree domain: estimate_log_terminal_probability == log(reward): Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:210
+  Test threw exception
+  Expression: GFlowNet.estimate_log_terminal_probability(model, InfoTreeState(2, 4, true)) == -Inf
+  UndefVarError: `estimate_log_terminal_probability` not defined in `GFlowNet`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] getproperty(x::Module, f::Symbol)
+     @ Base ./Base_compiler.jl:47
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:202 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:210 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+tree domain: estimate_log_terminal_probability == log(reward): Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:211
+  Expression: GFlowNet.estimate_log_terminal_probability(model, InfoTreeState(2, 1, true); n_backward = 0)
+    Expected: ArgumentError
+      Thrown: UndefVarError
+      UndefVarError: `estimate_log_terminal_probability` not defined in `GFlowNet`
+      Suggestion: check for spelling errors or missing imports.
+      Stacktrace:
+       [1] getproperty(x::Module, f::Symbol)
+         @ Base ./Base_compiler.jl:47
+       [2] top-level scope
+         @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+       [3] macro expansion
+         @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+       [4] macro expansion
+         @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:202 [inlined]
+       [5] macro expansion
+         @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+       [6] macro expansion
+         @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:211 [inlined]
+       [7] macro expansion
+         @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:774 [inlined]
+       [8] macro expansion
+         @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:211 [inlined]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:202 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:211 [inlined]
+tree domain: entropy and KL are exact: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:222
+  Test threw exception
+  Expression: GFlowNet.entropy_estimator(model, 2000; n_backward = 20)
+  MethodError: no method matching entropy_estimator(::GFlowNet.GFlowNetModel, ::Int64; n_backward::Int64)
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    entropy_estimator(::GFlowNet.GFlowNetModel, ::Int64) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:9
+    entropy_estimator(::GFlowNet.GFlowNetModel) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:9
+  
+  Stacktrace:
+    [1] (::Main.InfoTests.var"#15#16"{GFlowNet.GFlowNetModel})()
+      @ Main.InfoTests ./none:-1
+    [2] with_logstate(f::Main.InfoTests.var"#15#16"{GFlowNet.GFlowNetModel}, logstate::Base.CoreLogging.LogState)
+      @ Base.CoreLogging ./logging/logging.jl:542
+    [3] with_logger(f::Function, logger::Test.TestLogger)
+      @ Base.CoreLogging ./logging/logging.jl:653
+    [4] #collect_test_logs#50
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:126 [inlined]
+    [5] collect_test_logs
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:124 [inlined]
+    [6] #match_logs#51
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:274 [inlined]
+    [7] match_logs(f::Function, patterns::Tuple{Symbol, Regex})
+      @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:273
+    [8] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+    [9] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [10] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:216 [inlined]
+   [11] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [12] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:222 [inlined]
+tree domain: entropy and KL are exact: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:223
+  Test threw exception
+  Expression: ≈(h, log(4.0), atol = 1.0e-12)
+  MethodError: no method matching isapprox(::Nothing, ::Float64; atol::Float64)
+  The function `isapprox` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    isapprox(!Matched::Missing, ::Any; kwargs...)
+     @ Base missing.jl:90
+    isapprox(!Matched::Union{StatsBase.PValue, StatsBase.TestStat}, ::Real; kwargs...)
+     @ StatsBase ~/.julia/packages/StatsBase/s2YJR/src/statmodels.jl:104
+    isapprox(!Matched::Number, ::Number; atol, rtol, nans, norm)
+     @ Base floatfuncs.jl:220
+    ...
+  
+  Stacktrace:
+   [1] eval_test(evaluated::Expr, quoted::Expr, source::LineNumberNode, negate::Bool)
+     @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:375
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:216 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:223 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+tree domain: entropy and KL are exact: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:215
+  Got exception outside of a @test
+  MethodError: no method matching kl_divergence(::GFlowNet.GFlowNetModel, ::Main.InfoTests.var"#17#18", ::Int64; n_backward::Int64)
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    kl_divergence(::GFlowNet.GFlowNetModel, ::Any, ::Int64) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:34
+    kl_divergence(::GFlowNet.GFlowNetModel, ::Any) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:34
+  
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:216 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:226 [inlined]
+   [6] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [7] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [8] _start()
+     @ Base ./client.jl:550
+refusal on a domain without parent enumeration: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:240
+  Expression: err isa ArgumentError
+   Evaluated: UndefVarError(:estimate_log_terminal_probability, 0x000000000000986d, GFlowNet) isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:233 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:240 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+refusal on a domain without parent enumeration: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:241
+  Expression: occursin("find_parent_for_action", if err isa ArgumentError
+        err.msg
+    else
+        ""
+    end)
+   Evaluated: occursin("find_parent_for_action", "")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:233 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:241 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+seed 7: exact H = 1.58425, KL = 1.0e-5, MI[1,2] = 0.06287)
+seed 7: TV(20,000 samples, exact law) = 0.0076
+seed 7: TV(3,000 samples, R/Z) = 0.0158
+seed 7: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:246
+  Got exception outside of a @test
+  MethodError: no method matching entropy_estimator(::GFlowNet.GFlowNetModel, ::Int64; n_backward::Int64)
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    entropy_estimator(::GFlowNet.GFlowNetModel, ::Int64) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:9
+    entropy_estimator(::GFlowNet.GFlowNetModel) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:9
+  
+  Stacktrace:
+    [1] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+    [2] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [3] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:245 [inlined]
+    [4] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [5] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:247 [inlined]
+    [6] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [7] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:271 [inlined]
+    [8] include(mod::Module, _path::String)
+      @ Base ./Base.jl:306
+    [9] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:317
+   [10] _start()
+      @ Base ./client.jl:550
+seed 11: exact H = 1.58804, KL = 0.0, MI[1,2] = 0.06264)
+seed 11: TV(20,000 samples, exact law) = 0.0058
+seed 11: TV(3,000 samples, R/Z) = 0.0139
+seed 11: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:246
+  Got exception outside of a @test
+  MethodError: no method matching entropy_estimator(::GFlowNet.GFlowNetModel, ::Int64; n_backward::Int64)
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    entropy_estimator(::GFlowNet.GFlowNetModel, ::Int64) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:9
+    entropy_estimator(::GFlowNet.GFlowNetModel) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:9
+  
+  Stacktrace:
+    [1] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+    [2] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [3] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:245 [inlined]
+    [4] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [5] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:247 [inlined]
+    [6] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [7] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:271 [inlined]
+    [8] include(mod::Module, _path::String)
+      @ Base ./Base.jl:306
+    [9] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:317
+   [10] _start()
+      @ Base ./client.jl:550
+seed 20260827: exact H = 1.58871, KL = 1.0e-5, MI[1,2] = 0.06276)
+seed 20260827: TV(20,000 samples, exact law) = 0.0132
+seed 20260827: TV(3,000 samples, R/Z) = 0.0068
+ERROR: LoadError: Some tests did not pass: 6 passed, 3 failed, 11 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:31
+seed 20260827: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:246
+  Got exception outside of a @test
+  MethodError: no method matching entropy_estimator(::GFlowNet.GFlowNetModel, ::Int64; n_backward::Int64)
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    entropy_estimator(::GFlowNet.GFlowNetModel, ::Int64) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:9
+    entropy_estimator(::GFlowNet.GFlowNetModel) got unsupported keyword argument "n_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/extensions/information.jl:9
+  
+  Stacktrace:
+    [1] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:201
+    [2] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [3] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:245 [inlined]
+    [4] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [5] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:247 [inlined]
+    [6] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [7] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_info/test/extensions/test_information.jl:271 [inlined]
+    [8] include(mod::Module, _path::String)
+      @ Base ./Base.jl:306
+    [9] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:317
+   [10] _start()
+      @ Base ./client.jl:550
+Test Summary:                                                   | Pass  Fail  Error  Total     Time
+information.jl estimators                                       |    6     3     11     20  1m53.5s
+  tree domain: estimate_log_terminal_probability == log(reward) |          1      5      6     2.2s
+  tree domain: entropy and KL are exact                         |                 3      3     0.9s
+  refusal on a domain without parent enumeration                |          2             2     0.1s
+  3x3 grid, trained TB                                          |    6            3      9  1m50.2s
+    seed 7                                                      |    2            1      3    53.2s
+    seed 11                                                     |    2            1      3    28.3s
+    seed 20260827                                               |    2            1      3    28.8s
+RNG of the outermost testset: Random.Xoshiro(0x328200441802e9c2, 0x00e433cd35bcdd56, 0x435a4b6e9b3dd4ed, 0xc7c89fddc0ec3f48, 0xfc6e73e507e4655d)

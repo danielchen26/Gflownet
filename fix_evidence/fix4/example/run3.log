@@ -1,0 +1,75 @@
+START 16:23:53
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery`
+Causal discovery with a GFlowNet
+============================================================
+Generated 1000 observations of 5 variables from the graph X1→X3 X1→X4 X2→X4 X2→X5 X3→X5
+Enumerating every DAG on 5 nodes to compute the exact posterior...
+   DAGs: 29281 ;  log Z = 431.8208
+   P(graph that generated the data)                 = 0.15190
+   P(its Markov equivalence class, 2 graphs)     = 0.30381
+   P(empty graph)                                   = 2.90e-188
+   mean number of edges                             = 5.5186 (6.02 for a graph drawn uniformly from all DAGs)
+   Three most probable graphs:
+      0.1519  X1→X3 X1→X4 X2→X4 X2→X5 X3→X5
+      0.1519  X1→X4 X2→X4 X2→X5 X3→X1 X3→X5
+      0.0563  X1→X3 X1→X4 X2→X4 X3→X5 X5→X2
+
+Control: 300 iterations WITHOUT the replay buffer
+------------------------------------------------------------
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 300
+     - Batch size: 16
+     - Learning rate: 0.005
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   ✅ Training completed:
+     - Final loss: 1.1774
+     - Total time: 95.0s
+     - Successful iterations: 300/300
+   ✓ [model without the replay buffer] all 300 iterations produced a finite loss
+   2000 draws: 0.0000 in the true class, 1.0000 in the complete graph, mean edges 10.000, mean loss over the last 10 iterations 22.6302
+   The sampler collapsed onto dense graphs, and its loss does not say so.
+
+Training: TRAJECTORY_BALANCE, 3000 iterations, batch 16, learning rate 0.005, hidden width 64, uniform replay
+------------------------------------------------------------
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 3000
+     - Batch size: 16
+     - Learning rate: 0.005
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   ✅ Training completed:
+     - Final loss: 0.5258
+     - Total time: 377.3s
+     - Successful iterations: 3000/3000
+
+Checking the sampler against the exact posterior
+------------------------------------------------------------
+   ✓ [causal discovery model] all 3000 iterations produced a finite loss
+Statistic                                     Sampled      Exact
+P(graph that generated the data)               0.1814    0.1519
+P(its Markov equivalence class, 2 graphs)      0.3568    0.3038
+Mean number of edges                           5.3392    5.5186
+P(complete graph)                              0.0000   2.5e-08
+Largest edge marginal                          0.9984    0.9156
+Partition function                           431.5838  431.8208   (log Z)
+   ✓ [draws in the true equivalence class] share 0.3568 within ±0.08 of the exact probability 0.3038 (binomial standard error 0.0065 at n = 5000)
+   ✓ [mean number of edges] mean 5.3392 within ±0.28 of the exact value 5.5186
+   ✓ [log partition function] mean 431.5838 within ±0.85 of the exact value 431.8208
+
+The three most probable graphs, sampled against exact:
+   0.1814  0.1519  X1→X3 X1→X4 X2→X4 X2→X5 X3→X5
+   0.1754  0.1519  X1→X4 X2→X4 X2→X5 X3→X1 X3→X5
+   0.0896  0.0563  X1→X3 X1→X4 X2→X4 X3→X5 X5→X2
+
+Wrote causal_discovery_training.csv, causal_discovery_summary.csv, causal_discovery_loss.png and causal_discovery_edge_marginals.png to /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/causal_discovery/results
+All convergence assertions passed.
+exit=0 END 16:32:09

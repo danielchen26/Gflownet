@@ -1,0 +1,373 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+unit: AddAtomAction: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:28
+  Expression: parent !== nothing
+   Evaluated: nothing !== nothing
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:26 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:28 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unit: AddAtomAction: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:29
+  Expression: parent == MoleculeState(MoleculeData([:C], Tuple{Int, Int, Int}[]), false)
+   Evaluated: nothing == MoleculeState(1 atoms, 0 bonds, in progress)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:26 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:29 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unit: AddAtomAction: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:30
+  Test threw exception
+  Expression: GFlowNet.apply_action(AddAtomAction(:O, pos0), parent) == child
+  MethodError: no method matching apply_action(::AddAtomAction, ::Nothing)
+  The function `apply_action` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    apply_action(::AddAtomAction, !Matched::MoleculeState)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:240
+    apply_action(!Matched::AddBondAction, !Matched::MoleculeState)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:258
+    apply_action(!Matched::TerminateMoleculeAction, !Matched::MoleculeState)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:276
+    ...
+  
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:26 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:30 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+unit: AddBondAction: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:49
+  Expression: parent !== nothing
+   Evaluated: nothing !== nothing
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:47 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:49 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unit: AddBondAction: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:50
+  Expression: parent == MoleculeState(MoleculeData([:C, :O], Tuple{Int, Int, Int}[]), false)
+   Evaluated: nothing == MoleculeState(2 atoms, 0 bonds, in progress)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:47 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:50 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unit: AddBondAction: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:51
+  Test threw exception
+  Expression: GFlowNet.apply_action(AddBondAction(1, 2, 1), parent) == child
+  MethodError: no method matching apply_action(::AddBondAction, ::Nothing)
+  The function `apply_action` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    apply_action(::AddBondAction, !Matched::MoleculeState)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:258
+    apply_action(!Matched::AddAtomAction, !Matched::MoleculeState)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:240
+    apply_action(!Matched::TerminateMoleculeAction, !Matched::MoleculeState)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:276
+    ...
+  
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:47 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:51 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+unit: AddBondAction: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:59
+  Expression: p2 == MoleculeState(MoleculeData([:C, :O, :C], [(1, 2, 1)]), false)
+   Evaluated: nothing == MoleculeState(3 atoms, 1 bonds, in progress)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:47 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:59 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unit: TerminateMoleculeAction: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:71
+  Expression: parent !== nothing
+   Evaluated: nothing !== nothing
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:69 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:71 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unit: TerminateMoleculeAction: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:72
+  Expression: parent == MoleculeState(MoleculeData([:C, :O], [(1, 2, 1)]), false)
+   Evaluated: nothing == MoleculeState(2 atoms, 1 bonds, in progress)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:69 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:72 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unit: TerminateMoleculeAction: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:73
+  Test threw exception
+  Expression: GFlowNet.apply_action(TerminateMoleculeAction(), parent) == child
+  MethodError: no method matching apply_action(::TerminateMoleculeAction, ::Nothing)
+  The function `apply_action` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    apply_action(::TerminateMoleculeAction, !Matched::MoleculeState)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:276
+    apply_action(!Matched::AddAtomAction, !Matched::MoleculeState)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:240
+    apply_action(!Matched::AddBondAction, !Matched::MoleculeState)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:258
+    ...
+  
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:69 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:73 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+unit: TerminateMoleculeAction: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:75
+  Test threw exception
+  Expression: GFlowNet.find_parent_for_action(parent, TerminateMoleculeAction()) === nothing
+  MethodError: no method matching find_parent_for_action(::Nothing, ::TerminateMoleculeAction)
+  The function `find_parent_for_action` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    find_parent_for_action(!Matched::AbstractState, ::AbstractAction)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/core/interface.jl:876
+    find_parent_for_action(!Matched::DAGState, !Matched::AddEdgeAction)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/causal_discovery.jl:500
+    find_parent_for_action(!Matched::DAGState, !Matched::RemoveEdgeAction)
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/causal_discovery.jl:536
+    ...
+  
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:69 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:75 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+unit: backward_parent_states on a hand-built multi-parent state: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:85
+  Expression: length(parents) == 2
+   Evaluated: 0 == 2
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:79 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:85 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unit: backward_parent_states on a hand-built multi-parent state: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:86
+  Expression: any((p->begin
+            #= /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:86 =#
+            p == MoleculeState(MoleculeData([:C, :O, :C], Tuple{Int, Int, Int}[]), false)
+        end), parents)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:79 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:86 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+unit: backward_parent_states on a hand-built multi-parent state: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:87
+  Expression: any((p->begin
+            #= /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:87 =#
+            p == MoleculeState(MoleculeData([:C, :O], [(1, 2, 1)]), false)
+        end), parents)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:79 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:87 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+brute force: reachable states = 1061, edges = 1084, multi-parent states = 24
+completeness: 0 of 1084 edges have find_parent_for_action(apply(a,s), a) == s
+  failing edge: MoleculeState(3 atoms, 2 bonds, in progress) --TerminateMoleculeAction()--> MoleculeState(3 atoms, 2 bonds, complete)
+  failing edge: MoleculeState(1 atoms, 0 bonds, in progress) --AddAtomAction(C at (1.0, 1.0, 1.0))--> MoleculeState(2 atoms, 0 bonds, in progress)
+  failing edge: MoleculeState(1 atoms, 0 bonds, in progress) --AddAtomAction(O at (1.0, 1.0, 1.0))--> MoleculeState(2 atoms, 0 bonds, in progress)
+brute force over the reachable set: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:137
+  Expression: isempty(complete_bad)
+   Evaluated: isempty(Tuple{MoleculeState, Any}[(MoleculeState(3 atoms, 2 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(1 atoms, 0 bonds, in progress), AddAtomAction(C at (1.0, 1.0, 1.0))), (MoleculeState(1 atoms, 0 bonds, in progress), AddAtomAction(O at (1.0, 1.0, 1.0))), (MoleculeState(1 atoms, 0 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(3 atoms, 2 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(3 atoms, 2 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(3 atoms, 2 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(3 atoms, 2 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(3 atoms, 2 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(3 atoms, 2 bonds, in progress), TerminateMoleculeAction())  …  (MoleculeState(3 atoms, 1 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(3 atoms, 1 bonds, in progress), AddBondAction(1-2 type:1)), (MoleculeState(3 atoms, 1 bonds, in progress), AddBondAction(1-2 type:2)), (MoleculeState(3 atoms, 1 bonds, in progress), AddBondAction(1-2 type:3)), (MoleculeState(3 atoms, 1 bonds, in progress), AddBondAction(1-3 type:1)), (MoleculeState(3 atoms, 1 bonds, in progress), AddBondAction(1-3 type:2)), (MoleculeState(3 atoms, 1 bonds, in progress), AddBondAction(1-3 type:3)), (MoleculeState(3 atoms, 1 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(3 atoms, 2 bonds, in progress), TerminateMoleculeAction()), (MoleculeState(3 atoms, 2 bonds, in progress), TerminateMoleculeAction())])
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:91 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:137 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+exactness: children with >= 1 reachable parent = 1060; hook entries extra = 0, reachable parents missing = 1084, mismatched children = 1060, children with empty hook set = 1060
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline`
+ERROR: Some tests did not pass: 13 passed, 12 failed, 5 errored, 0 broken.
+brute force over the reachable set: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:157
+  Expression: missing_total == 0
+   Evaluated: 1084 == 0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:91 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:157 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+test_molecular_design_parents.jl wall time: 12.1 s
+create_molecular_design_model builds what each objective needs: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:177
+  Got exception outside of a @test
+  MethodError: no method matching create_molecular_design_model(; atom_types::Vector{Symbol}, lattice_size::Int64, max_atoms::Int64, max_bonds::Int64, hidden_dim::Int64, include_backward::Bool, include_flow_estimator::Bool, rng::Xoshiro)
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    create_molecular_design_model(; atom_types, lattice_size, max_atoms, max_bonds, hidden_dim, learning_rate, include_flow_estimator, partition_function_method, rng) got unsupported keyword argument "include_backward"
+     @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/applications/molecular_design.jl:341
+  
+  Stacktrace:
+    [1] kwerr(kw::@NamedTuple{atom_types::Vector{Symbol}, lattice_size::Int64, max_atoms::Int64, max_bonds::Int64, hidden_dim::Int64, include_backward::Bool, include_flow_estimator::Bool, rng::Xoshiro}, args::Function)
+      @ Base ./error.jl:175
+    [2] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:196 [inlined]
+    [3] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [4] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/applications/test_molecular_design_parents.jl:178
+    [5] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+    [6] top-level scope
+      @ none:1
+    [7] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [8] macro expansion
+      @ none:1 [inlined]
+    [9] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [10] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [11] _start()
+      @ Base ./client.jl:550
+Test Summary:                                                       | Pass  Fail  Error  Total   Time
+outer                                                               |   13    12      5     30  21.5s
+  molecular_design find_parent_for_action                           |   13    12      4     29  11.6s
+    unit: AddAtomAction                                             |    4     2      1      7   4.9s
+    unit: AddBondAction                                             |    5     3      1      9   0.1s
+    unit: TerminateMoleculeAction                                   |          2      2      4   0.2s
+    unit: backward_parent_states on a hand-built multi-parent state |          3             3   4.5s
+    brute force over the reachable set                              |    4     2             6   1.9s
+  create_molecular_design_model builds what each objective needs    |                 1      1   0.6s
+RNG of the outermost testset: Xoshiro(0x7bec50b03c7800fe, 0x59c62d4029cb541b, 0x529f29bd0e519dc9, 0x3a03061571810f77, 0xbc6fd3b81bf97e7d)

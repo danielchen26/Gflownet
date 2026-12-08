@@ -1,0 +1,317 @@
+diff -ruN baseline/src/applications/molecular_design.jl scratch_lattice/src/applications/molecular_design.jl
+--- baseline/src/applications/molecular_design.jl	2026-12-07 00:26:39
++++ scratch_lattice/src/applications/molecular_design.jl	2026-12-07 00:54:02
+@@ -21,6 +21,20 @@
+     MoleculeState <: AbstractState
+ 
+ A state representing a molecule in construction.
++
++Two limits of this domain are properties of this representation and remain after
++`find_parent_for_action` made the parents recoverable (see the inverse methods below):
++
++1. `state_to_features` is a function of atom-type COUNTS, the bond count and the
++   complete flag only, so the policy network cannot distinguish states whose feature
++   vectors coincide. A trained sampler can therefore match a reward-proportional
++   terminal law only up to the coarseness of those counts; the residual total
++   variation against the exact law is a property of this domain and is measured
++   rather than asserted anywhere the parents are audited.
++2. `==` and `hash` compare the atom and bond lists in the order they were written, so
++   the state space distinguishes one molecule by the ORDER its atoms and bonds were
++   written, not by its chemistry: the same set of atoms and bonds written in k
++   different orders is k distinct states with k distinct action histories.
+ """
+ struct MoleculeState <: AbstractState
+     data::MoleculeData
+@@ -281,7 +295,97 @@
+     )
+ end
+ 
++# =============================================================================
++# Backward parent recovery
++# =============================================================================
++#
++# This domain had no `find_parent_for_action`, so `backward_parent_states`
++# (core/policies.jl) returned an empty parent set for every state, P_B was taken as 1
++# and the Trajectory Balance loss was missing its -log P_B term entirely -- the
++# measured consequence is a terminal law biased by n(x), the number of distinct action
++# orders that write x. The three inverses below are the data that fixes it. The
++# truncations they return are exact inverses of `apply_action`, which for this domain
++# means: remove the LAST-written atom or bond, or clear the complete flag.
++#
++# Note the QUALIFIED names, for the reason spelled out at `GFlowNet.is_terminal_state`
++# above: this file's `using ..GFlowNet: ...` list does not import
++# `find_parent_for_action`, so an unqualified definition would create a module-local
++# function the package never calls. Same pattern as grid_world.jl and
++# causal_discovery.jl.
++
+ """
++    GFlowNet.find_parent_for_action(target_state::MoleculeState, action::AddAtomAction)
++
++Inverse of `apply_action(::AddAtomAction, ::MoleculeState)`: `apply_action` appends
++`action.atom_type` and records nothing else (the `position` field is never written
++into the state), so the parent is `target` without its LAST atom, and it exists only
++if that last atom has exactly `action.atom_type`.
++
++`nothing` unless `target` is incomplete, has at least one atom whose last entry equals
++`action.atom_type`, and NO bond touches the last atom's index. That last condition is
++reachability, not style: a bond may only be written once both of its endpoints exist
++(`is_applicable(::AddBondAction, ·)` checks the indices against the atom count), and
++atoms are never removed, so a bond touching index n in `target` proves atom n was
++written before that bond and the truncated parent -- which still carries that bond
++with only n-1 atoms -- cannot be produced by any action.
++"""
++function GFlowNet.find_parent_for_action(target_state::MoleculeState, action::AddAtomAction)
++    target_state.complete && return nothing
++    n = length(target_state.data.atoms)
++    n >= 1 || return nothing
++    target_state.data.atoms[n] == action.atom_type || return nothing
++    for (a1, a2, _) in target_state.data.bonds
++        (a1 == n || a2 == n) && return nothing
++    end
++    return MoleculeState(
++        MoleculeData(target_state.data.atoms[1:n-1], copy(target_state.data.bonds)),
++        false
++    )
++end
++
++"""
++    GFlowNet.find_parent_for_action(target_state::MoleculeState, action::AddBondAction)
++
++Inverse of `apply_action(::AddBondAction, ::MoleculeState)`: the parent is `target`
++without its LAST bond, and it exists only if that last bond equals
++`(action.atom1_idx, action.atom2_idx, action.bond_type)` in the stored order.
++
++`nothing` for a complete `target`: `apply_action(::AddBondAction, ·)` always returns
++`complete = false`, so only `TerminateMoleculeAction` can reach a complete state.
++"""
++function GFlowNet.find_parent_for_action(target_state::MoleculeState, action::AddBondAction)
++    target_state.complete && return nothing
++    bonds = target_state.data.bonds
++    isempty(bonds) && return nothing
++    last(bonds) == (action.atom1_idx, action.atom2_idx, action.bond_type) || return nothing
++    return MoleculeState(
++        MoleculeData(copy(target_state.data.atoms), bonds[1:end-1]),
++        false
++    )
++end
++
++"""
++    GFlowNet.find_parent_for_action(target_state::MoleculeState, action::TerminateMoleculeAction)
++
++Inverse of `apply_action(::TerminateMoleculeAction, ::MoleculeState)`: the parent is
++the same molecule with `complete = false`.
++
++`nothing` unless `target` is complete: `apply_action` of an atom or a bond keeps
++`complete = false`, so an incomplete `target` cannot have been reached by terminating.
++(The one theoretical edge, a complete empty molecule, is unreachable --
++`is_applicable(::TerminateMoleculeAction, ·)` requires at least one atom -- and
++`backward_parent_states` would drop its parent anyway when re-validating the
++transition.)
++"""
++function GFlowNet.find_parent_for_action(target_state::MoleculeState, action::TerminateMoleculeAction)
++    target_state.complete || return nothing
++    return MoleculeState(
++        MoleculeData(copy(target_state.data.atoms), copy(target_state.data.bonds)),
++        false
++    )
++end
++
++"""
+     create_initial_molecule_state()
+ 
+ Create an empty initial molecule state.
+@@ -323,10 +427,18 @@
+ - `partition_function_method::PartitionFunctionMethod=LEARNABLE_ESTIMATION`: the same default as `create_gflownet` and `TrainingConfig`
+ - `rng::AbstractRNG`: random number generator
+ 
+-There is no `include_backward`: a backward policy is only usable together with
+-`get_previous_states` (core/graphs.jl:216), which recovers parents by brute-force
+-enumeration of the reachable state space. That is fine for a 5x5 grid and hopeless
+-here, so DETAILED_BALANCE is not offered for this domain.
++`GFlowNet.find_parent_for_action` is defined below for all three actions, so
++`backward_parent_states` (core/policies.jl) recovers every parent of a reachable state
++exactly from the state alone -- verified against a brute-force enumeration of the
++reachable set in test/applications/test_molecular_design_parents.jl -- and objectives
++that need P_B get uniform-over-parents. DETAILED_BALANCE still cannot be selected
++through this factory, but no longer because parents are unrecoverable: it needs a
++LEARNED backward policy (`include_backward = true` at the `create_gflownet` call
++below, which this factory does not expose). Trajectory balance trained through this
++factory carries the uniform-over-parents `-log P_B` correction in its loss
++(training/losses.jl, `compute_single_trajectory_loss`); before the hook existed that
++term was identically 0 and the terminal law was biased by the number of action orders
++reaching each molecule.
+ 
+ # Returns
+ - `GFlowNetModel`: ready for `train_gflownet` / `sample_trajectory`
+diff -ruN baseline/test/applications/test_molecular_design_parents.jl scratch_lattice/test/applications/test_molecular_design_parents.jl
+--- baseline/test/applications/test_molecular_design_parents.jl	1969-12-31 19:00:00
++++ scratch_lattice/test/applications/test_molecular_design_parents.jl	2026-12-07 00:47:02
+@@ -0,0 +1,168 @@
++# Tests for GFlowNet.find_parent_for_action on the molecular design domain
++# (src/applications/molecular_design.jl).
++#
++# Before the hook was implemented this domain had no parent recovery:
++# backward_parent_states returned [] everywhere, P_B was taken as 1, and the TB loss
++# lost its -log P_B term. The brute-force @tests below FAIL on that baseline (the hook
++# returns nothing for every edge) and PASS once the three inverses exist.
++#
++# Run standalone against either package copy:
++#   julia --project=<package copy> test/applications/test_molecular_design_parents.jl
++
++using Test
++using GFlowNet
++
++const MDP_T0 = time()
++println("GFlowNet loaded from $(pkgdir(GFlowNet))"); flush(stdout)
++
++@testset "molecular_design find_parent_for_action" begin
++    pos0 = (0.0, 0.0, 0.0)
++
++    @testset "unit: AddAtomAction" begin
++        # ([C, O], no bonds) was reached from [C] by appending :O. pos0 is deliberately
++        # not the factory's lattice site: apply_action records only the atom type, so
++        # the inverse must not read the position.
++        child = MoleculeState(MoleculeData([:C, :O], Tuple{Int,Int,Int}[]), false)
++        parent = GFlowNet.find_parent_for_action(child, AddAtomAction(:O, pos0))
++        @test parent !== nothing
++        @test parent == MoleculeState(MoleculeData([:C], Tuple{Int,Int,Int}[]), false)
++        @test GFlowNet.apply_action(AddAtomAction(:O, pos0), parent) == child
++        # A different action atom type did not write the last atom.
++        @test GFlowNet.find_parent_for_action(child, AddAtomAction(:C, pos0)) === nothing
++        # apply_action(::AddAtomAction, ·) returns complete = false, so a complete
++        # target can only have been reached by terminating.
++        done = MoleculeState(MoleculeData([:C], Tuple{Int,Int,Int}[]), true)
++        @test GFlowNet.find_parent_for_action(done, AddAtomAction(:C, pos0)) === nothing
++        # Nothing to remove.
++        empty_state = create_initial_molecule_state()
++        @test GFlowNet.find_parent_for_action(empty_state, AddAtomAction(:C, pos0)) === nothing
++        # Reachability, not just shape: a bond touching the last index proves that atom
++        # was written before the bond, so the truncated parent is not producible.
++        bonded = MoleculeState(MoleculeData([:C, :O], [(1, 2, 1)]), false)
++        @test GFlowNet.find_parent_for_action(bonded, AddAtomAction(:O, pos0)) === nothing
++    end
++
++    @testset "unit: AddBondAction" begin
++        child = MoleculeState(MoleculeData([:C, :O], [(1, 2, 1)]), false)
++        parent = GFlowNet.find_parent_for_action(child, AddBondAction(1, 2, 1))
++        @test parent !== nothing
++        @test parent == MoleculeState(MoleculeData([:C, :O], Tuple{Int,Int,Int}[]), false)
++        @test GFlowNet.apply_action(AddBondAction(1, 2, 1), parent) == child
++        # The action's indices must equal the LAST bond in the stored (i, j, t) order.
++        @test GFlowNet.find_parent_for_action(child, AddBondAction(2, 1, 1)) === nothing
++        @test GFlowNet.find_parent_for_action(child, AddBondAction(1, 2, 2)) === nothing
++        # A bond action matching an EARLIER bond is not the inverse.
++        two = MoleculeState(MoleculeData([:C, :O, :C], [(1, 2, 1), (1, 3, 2)]), false)
++        @test GFlowNet.find_parent_for_action(two, AddBondAction(1, 2, 1)) === nothing
++        p2 = GFlowNet.find_parent_for_action(two, AddBondAction(1, 3, 2))
++        @test p2 == MoleculeState(MoleculeData([:C, :O, :C], [(1, 2, 1)]), false)
++        # Complete targets come only from terminating.
++        done = MoleculeState(MoleculeData([:C, :O], [(1, 2, 1)]), true)
++        @test GFlowNet.find_parent_for_action(done, AddBondAction(1, 2, 1)) === nothing
++        # No bond to remove.
++        unbonded = MoleculeState(MoleculeData([:C], Tuple{Int,Int,Int}[]), false)
++        @test GFlowNet.find_parent_for_action(unbonded, AddBondAction(1, 1, 1)) === nothing
++    end
++
++    @testset "unit: TerminateMoleculeAction" begin
++        child = MoleculeState(MoleculeData([:C, :O], [(1, 2, 1)]), true)
++        parent = GFlowNet.find_parent_for_action(child, TerminateMoleculeAction())
++        @test parent !== nothing
++        @test parent == MoleculeState(MoleculeData([:C, :O], [(1, 2, 1)]), false)
++        @test GFlowNet.apply_action(TerminateMoleculeAction(), parent) == child
++        # Incomplete targets are not reached by terminating.
++        @test GFlowNet.find_parent_for_action(parent, TerminateMoleculeAction()) === nothing
++    end
++
++    @testset "unit: backward_parent_states on a hand-built multi-parent state" begin
++        model = create_molecular_design_model(atom_types = [:C, :O], max_atoms = 3, max_bonds = 2)
++        # ([C, O, C], [(1, 2, 1)]) has two parents: the same atoms with no bonds
++        # (AddBondAction(1, 2, 1) undone), and ([C, O], [(1, 2, 1)]) (AddAtomAction(:C)
++        # undone; no bond touches index 3, so the truncation is reachable).
++        child = MoleculeState(MoleculeData([:C, :O, :C], [(1, 2, 1)]), false)
++        parents = GFlowNet.backward_parent_states(child, model.all_actions)
++        @test length(parents) == 2
++        @test any(p -> p == MoleculeState(MoleculeData([:C, :O, :C], Tuple{Int,Int,Int}[]), false), parents)
++        @test any(p -> p == MoleculeState(MoleculeData([:C, :O], [(1, 2, 1)]), false), parents)
++    end
++
++    @testset "brute force over the reachable set" begin
++        model = create_molecular_design_model(atom_types = [:C, :O], max_atoms = 3, max_bonds = 2)
++        all_actions = model.all_actions
++        init = create_initial_molecule_state()
++
++        # BFS: every reachable state and its DISTINCT reachable one-action parents.
++        parents = Dict{MoleculeState,Vector{MoleculeState}}()
++        seen = Set{MoleculeState}([init])
++        queue = MoleculeState[init]
++        n_edges = 0
++        while !isempty(queue)
++            s = popfirst!(queue)
++            for a in all_actions
++                GFlowNet.is_applicable(a, s) || continue
++                child = GFlowNet.apply_action(a, s)
++                n_edges += 1
++                plist = get!(Vector{MoleculeState}, parents, child)
++                any(p -> p == s, plist) || push!(plist, s)
++                if !(child in seen)
++                    push!(seen, child)
++                    push!(queue, child)
++                end
++            end
++        end
++        n_states = length(seen)
++        n_multi = count(length(v) >= 2 for v in values(parents))
++        println("brute force: reachable states = $n_states, edges = $n_edges, multi-parent states = $n_multi")
++        flush(stdout)
++
++        # Completeness: for every reachable (s, applicable a), the hook must return s
++        # as the parent of apply(a, s).
++        complete_bad = Tuple{MoleculeState,Any}[]
++        for s in seen
++            for a in all_actions
++                GFlowNet.is_applicable(a, s) || continue
++                child = GFlowNet.apply_action(a, s)
++                p = GFlowNet.find_parent_for_action(child, a)
++                if p === nothing || !(p == s)
++                    push!(complete_bad, (s, a))
++                end
++            end
++        end
++        println("completeness: $(n_edges - length(complete_bad)) of $n_edges edges have find_parent_for_action(apply(a,s), a) == s")
++        for (s, a) in first(complete_bad, 3)
++            println("  failing edge: $s --$a--> $(GFlowNet.apply_action(a, s))")
++        end
++        flush(stdout)
++        @test isempty(complete_bad)
++
++        # Exactness: backward_parent_states(child) == reachable parent set of child,
++        # no extra and none missing, for every reachable child.
++        extra_total = 0
++        missing_total = 0
++        mismatches = 0
++        children_hook_empty = 0
++        for (child, reach) in parents
++            hook = GFlowNet.backward_parent_states(child, all_actions)
++            isempty(hook) && (children_hook_empty += 1)
++            e = count(h -> !any(p -> p == h, reach), hook)
++            m = count(p -> !any(h -> h == p, hook), reach)
++            extra_total += e
++            missing_total += m
++            (e > 0 || m > 0) && (mismatches += 1)
++        end
++        println("exactness: children with >= 1 reachable parent = $(length(parents)); hook entries extra = $extra_total, reachable parents missing = $missing_total, mismatched children = $mismatches, children with empty hook set = $children_hook_empty")
++        flush(stdout)
++        @test extra_total == 0
++        @test missing_total == 0
++
++        # Sanity on the space itself: measured on this exact config the reachable set
++        # is 1061 states, 1084 edges, 24 multi-parent states. Keep loose bounds so the
++        # test stays meaningful if the domain grows, but big enough that the multi-parent
++        # machinery is actually exercised.
++        @test n_states >= 1000
++        @test n_edges >= 1000
++        @test n_multi >= 10
++    end
++end
++
++println("test_molecular_design_parents.jl wall time: $(round(time() - MDP_T0; digits = 1)) s")

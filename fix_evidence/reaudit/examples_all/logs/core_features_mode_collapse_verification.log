@@ -1,0 +1,74 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features`
+Precompiling packages...
+   4713.6 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 401 already precompiled.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features
+======================================================================
+MODE COLLAPSE VERIFICATION
+======================================================================
+
+This script verifies that the exploration improvements solve mode collapse.
+
+Grid Configuration:
+  - Size: 6×6
+  - Peak 1: (6,4) with R=10 (21 paths)
+  - Peak 2: (4,6) with R=8 (35 paths)
+  - Path-adjusted expected ratio: (10×21)/(8×35) ≈ 0.75
+  - Reward-only ratio: 10/8 = 1.25
+
+----------------------------------------------------------------------
+TEST 1: Training WITHOUT exploration (ε=0, entropy=0)
+----------------------------------------------------------------------
+Training configuration:
+  - Iterations: 150
+  - Batch size: 16
+  - Epsilon: 0.0 (NO exploration)
+  - Entropy weight: 0.0
+
+Training... done!
+   ✓ [TB without exploration] all 150 iterations produced a finite loss
+   ✓ [TB without exploration] loss fell 4.0572 → 0.3021 (ratio 0.0745 <= 0.5)
+Sampling 500 trajectories... done!
+   ✓ [TB without exploration coverage] every mode drew >= 8/500 samples (counts = [18, 11])
+
+Results WITHOUT exploration:
+  - Peak (6,4) samples: 18 / 500 (3.6%)
+  - Peak (4,6) samples: 11 / 500 (2.2%)
+  - Modes discovered: 2 / 2
+
+----------------------------------------------------------------------
+TEST 2: Training WITH exploration (ε=0.05, entropy=0.01)
+----------------------------------------------------------------------
+Training configuration:
+  - Iterations: 150
+  - Batch size: 16
+  - Epsilon: 0.1 (WITH exploration)
+  - Epsilon decay: true
+  - Entropy weight: 0.01
+  - Z learning rate: 10.0x
+
+Training... done!
+   ✓ [TB with exploration] all 150 iterations produced a finite loss
+   ✓ [TB with exploration] loss fell 4.9188 → 0.2782 (ratio 0.0566 <= 0.5)
+Sampling 500 trajectories... done!
+   ✓ [TB with exploration coverage] every mode drew >= 8/500 samples (counts = [26, 19])
+
+Results WITH exploration:
+  - Peak (6,4) samples: 26 / 500 (5.2%)
+  - Peak (4,6) samples: 19 / 500 (3.8%)
+  - Modes discovered: 2 / 2
+  - Expected ratio: 1.25
+  - Actual ratio: 1.37
+  - Ratio error: 9.5%
+
+======================================================================
+VERIFICATION SUMMARY
+======================================================================
+
+  WITHOUT exploration: 2/2 modes discovered
+  WITH exploration:    2/2 modes discovered
+
+✅ SUCCESS: Both methods discovered all modes!
+(This can happen with favorable random initialization)
+
+======================================================================

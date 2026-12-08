@@ -1,0 +1,72 @@
+START 2026-12-06 22:20:35 smoke check, second run (three script mistakes fixed)
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+clone: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+output dir: /var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_LRxfjx
+GFlowNet path: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+OK      | baseline: train_gflownet, 5 iterations, all losses finite | all finite: true; 5 iterations, state_dim 3
+
+== checkpoints
+OK      | save_checkpoint(path, model, config; state_dim) | params identical to model: true; file 2901 bytes
+OK      | load_checkpoint(path, same state_dim) | params identical: true; state_dim 3; config Dict{String, Any}("objective" => "TB")
+OK      | load_checkpoint(path, state_dim + 2): does the migration change the weights? | reported state_dim 5; first-layer weight size (8, 3) (expected 5 columns if migrated); params identical to the saved ones: true
+== plots
+OK      | plot_training_progress(history) + savefig PNG | Plot, png 47739 bytes
+OK      | plot_trajectory(trajectory) | Plot, png 18341 bytes
+OK      | plot_multiple_trajectories | Plot, png 26538 bytes
+OK      | plot_reward_distribution | Plot, png 16001 bytes
+OK      | plot_state_visitation | Plot, png 23279 bytes
+OK      | create_training_dashboard(model, history, trajectories) | Plot, png 110034 bytes
+OK      | analyze_trajectories_visual(trajectories) | returned Plots.Plot{Plots.GRBackend}
+== functions that read model.dag (GFlowNetModel has no such field)
+ERROR   | estimate_training_time(config, model) | FieldError: FieldError: type GFlowNetModel has no field `dag`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+OK      | validate_flow_consistency(model) with the default sample_size | value 0.0
+OK      | validate_flow_consistency(model; sample_size=5) | value 0.0
+ERROR   | summarize_performance(model with flow estimator, 20) | FieldError: FieldError: type GFlowNetModel has no field `dag`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+OK      | summarize_performance(model without flow estimator, 20) | Dict with keys ["Z_estimate", "flow_consistency", "n_samples", "reward_max", "reward_mean", "reward_min", "reward_std"]
+== continuous (Gaussian policy)
+OK      | create_gaussian_policy(2, 8, 2) | GaussianPolicy with 32 first-layer parameters
+OK      | sample_continuous_action(policy, state, ps, st) | action dim 2; log_prob value -2.183156; state type Tuple
+OK      | continuous_action_log_prob equals the sampler's log_prob for the same action | |difference| = 0.0
+OK      | Zygote gradient of the log-probability with respect to the policy parameters | 228 gradient entries, all finite: true, largest |entry| value 2.108965
+== cyclic (non-acyclic)
+OK      | create_cyclic_network(initial, terminals, sink, actions) | CyclicFlowNetwork: 2 states, 1 edges, max_steps 100
+ERROR   | sample_cyclic_trajectory(standard GFlowNetModel) | FieldError: FieldError: type GFlowNetModel has no field `dag`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+ERROR   | sample_cyclic_trajectory(CyclicFlowNetwork) | FieldError: FieldError: type CyclicFlowNetwork has no field `dag`, available fields: `graph`, `states`, `actions`, `state_to_idx`, `initial_state`, `terminal_states`, `terminal_sink`, `max_steps`
+ERROR   | cyclic_trajectory_balance_loss(standard model, trajectories) | UndefVarError: UndefVarError: `forward_transition_prob` not defined in `GFlowNet`
+== information-theoretic estimators
+ERROR   | entropy_estimator(model, 20) | FieldError: FieldError: type GFlowNetModel has no field `partition_function`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+ERROR   | kl_divergence(model, target, 20) | FieldError: FieldError: type GFlowNetModel has no field `partition_function`, available fields: `initial_state`, `all_actions`, `forward_policy`, `backward_policy`, `flow_estimator`, `log_partition_function`, `parameters`, `optimizer`, `states`, `preference_encoder`, `z_network`
+OK      | mutual_information(model, [1], [2], 20) | value 0.022367
+== lattice molecular design (no RDKit)
+OK      | create_molecular_design_model(max_atoms=4, max_bonds=4, hidden_dim=8) | GFlowNetModel with 23 actions, state_dim 13
+OK      | molecular design: train_gflownet, 5 iterations, all losses finite | all finite: true; 5 iterations
+Molecule Visualization:
+  Atoms (4): N, C, C, C
+  Bonds (4):
+    N - C
+    C ≡ C
+    N = C
+    N ≡ C
+  Status: Complete
+OK      | molecular design: sample + visualize_molecule | terminal state with 4 atoms, 4 bonds
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_LRxfjx/ckpt.bin"
+│   version = 1
+└   state_dim = 3
+┌ Info: Checkpoint loaded (state_dim matches)
+└   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_LRxfjx/ckpt.bin"
+┌ Info: Migrating checkpoint
+│   from_dim = 3
+└   to_dim = 5
+[ Info: Migrated forward.layer_1.weight: (8, 3) → (8, 5)
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Matrix{Float32}] x B [Matrix{Float64}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = MoleculeState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:633
+
+summary: 23 OK, 7 ERROR
+results written to /var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_LRxfjx/results.txt
+exit=0 END 2026-12-06 22:21:22

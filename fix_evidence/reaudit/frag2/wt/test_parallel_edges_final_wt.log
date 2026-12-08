@@ -1,0 +1,58 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+┌ Info: parallel edges
+│   label = "Trajectory Balance"
+│   tv = 0.0017058084304830932
+│   finite = 600
+└   n = 600
+┌ Info: parallel edges
+│   validate_balance_conditions = "validate_balance_conditions"
+│   db = (mean_residual = 0.0011916025688136, max_residual = 0.0073989117288406625, n_samples = 544)
+└   fm = (mean_residual = 0.0017901731940290794, max_residual = 0.0073989117288406625, n_samples = 60)
+┌ Info: parallel edges
+│   label = "Detailed Balance, recursive flow"
+│   tv = 0.001692936374459924
+│   finite = 600
+└   n = 600
+┌ Info: parallel edges
+│   label = "Flow Matching, recursive flow"
+│   tv = 0.0004949057468450757
+│   finite = 600
+└   n = 600
+┌ Info: parallel edges
+│   label = "two parents: Trajectory Balance"
+│   tv = 0.0033758381188356956
+│   finite = 600
+└   n = 600
+┌ Info: parallel edges
+│   label = "two parents: Trajectory Balance, learned P_B"
+│   tv = 0.0019004246495724717
+│   finite = 600
+└   n = 600
+┌ Info: parallel edges
+│   label = "two parents: Detailed Balance, flow network"
+│   tv = 0.0013770646404488492
+│   finite = 600
+└   n = 600
+┌ Info: parallel edges
+│   label = "two parents: Detailed Balance, recursive flow"
+│   tv = 0.001179796770695453
+│   finite = 600
+└   n = 600
+┌ Info: parallel edges
+│   label = "two parents: Flow Matching, flow network"
+│   tv = 0.0014178204452399753
+│   finite = 600
+└   n = 600
+┌ Info: parallel edges
+│   SubTB through train_gflownet = "SubTB through train_gflownet"
+│   finite = 5
+└   n = 5
+┌ Info: parallel edges
+│   SubTB through train_gflownet, lattice_size 1 = "SubTB through train_gflownet, lattice_size 1"
+│   finite = 5
+└   n = 5
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+Test Summary: | Pass  Total     Time
+outer         |  894    894  6m08.8s

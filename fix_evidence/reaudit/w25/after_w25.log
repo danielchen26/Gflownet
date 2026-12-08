@@ -1,0 +1,508 @@
+server file included; RDKit available: true
+=== (a) control: molecule, TRAJECTORY_BALANCE, no oracles, no replay ===
+[01:38:37] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] Kekulization somehow screwed up valence on 10: 0!=1
+
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] Can't kekulize mol.  Unkekulized atoms: 0 1 2 3 4
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+[01:38:38] DEPRECATION WARNING: please use MorganGenerator
+   model is preference-conditioned: false;   objective = TRAJECTORY_BALANCE;   mogfn_n_objectives = 4;   use_replay_buffer = false;   oracle manager: false;   session reward is oracle-aware: false
+   step 1: status = ok  loss = 123.798067  mean_reward = 0.739899
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+   step 2: status = ok  loss = 157.611766  mean_reward = 0.761716
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] Kekulization somehow screwed up valence on 19: 0!=1
+
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+   step 3: status = ok  loss = 65.665822  mean_reward = 0.746262
+=== (a2) control: molecule, TRAJECTORY_BALANCE, no oracles, replay buffer ON ===
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] Kekulization somehow screwed up valence on 11: 0!=1
+
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+   model is preference-conditioned: false;   objective = TRAJECTORY_BALANCE;   mogfn_n_objectives = 4;   use_replay_buffer = true;   oracle manager: false;   session reward is oracle-aware: false
+   step 1: status = ok  loss = 177.838185  mean_reward = 0.691189
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] Kekulization somehow screwed up valence on 15: 0!=1
+
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+[01:39:00] DEPRECATION WARNING: please use MorganGenerator
+   step 2: status = ok  loss = 128.491579  mean_reward = 0.715264
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] Kekulization somehow screwed up valence on 16: 0!=1
+
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+[01:39:02] DEPRECATION WARNING: please use MorganGenerator
+   step 3: status = ok  loss = 73.571943  mean_reward = 0.732777
+=== (b) molecule, TRAJECTORY_BALANCE, one oracle configured (API-level key) ===
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+[01:39:03] DEPRECATION WARNING: please use MorganGenerator
+   model is preference-conditioned: true;   objective = MULTI_OBJECTIVE_TB;   mogfn_n_objectives = 5;   use_replay_buffer = false;   oracle manager: true;   session reward is oracle-aware: true
+   notice: This session's model is preference-conditioned, so it is trained with MULTI_OBJECTIVE_TB. The request asked for TRAJECTORY_BALANCE, which cannot train this model.
+   step 1: status = ok  loss = 96.241645  mean_reward = 0.588356
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] Kekulization somehow screwed up valence on 11: 0!=1
+
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+   step 2: status = ok  loss = 228.894838  mean_reward = 0.73049
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] Kekulization somehow screwed up valence on 11: 0!=1
+
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+   step 3: status = ok  loss = 89.103465  mean_reward = 0.627265
+=== (c) molecule, objective MULTI_OBJECTIVE_TB, no oracles ===
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] Kekulization somehow screwed up valence on 15: 0!=1
+
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+[01:39:10] DEPRECATION WARNING: please use MorganGenerator
+   model is preference-conditioned: true;   objective = MULTI_OBJECTIVE_TB;   mogfn_n_objectives = 4;   use_replay_buffer = false;   oracle manager: false;   session reward is oracle-aware: false
+   step 1: status = ok  loss = 130.400199  mean_reward = 0.718409
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] Kekulization somehow screwed up valence on 11: 0!=1
+
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+   step 2: status = ok  loss = 110.484858  mean_reward = 0.783856
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:15] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+   step 3: status = ok  loss = 173.612612  mean_reward = 0.672441
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[01:39:16] DEPRECATION WARNING: please use MorganGenerator
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+[ Info: All 50 fragments validated successfully
+[ Info: RDKit initialized successfully — molecular domain available
+[ Info: Registered domain: grid_world => GridWorldAdapter
+[ Info: Registered domain: molecule => MolecularAdapter
+[ Info: Registered domain: reaction_molecule => ReactionMolecularAdapter
+=== reward wiring on the terminal state of one preference-conditioned trajectory ===
+   terminal: smiles = "NC(=O)Cn1ccnc1"  is_terminated = true
+   objective vector without the manager: length 4;   with the manager: length 5;   the model was built for 5 objectives
+   cached oracle scores for it: Dict("qed" => 0.5)
+   reward(s, w)        = THROWS DimensionMismatch: arrays could not be broadcast to a common size: a has axes Base.OneTo(5) and b has axes Base.OneTo(4)      <- the two-argument method the loss calls
+   reward(s, w, mgr)   = 0.527741      <- the oracle-aware method, called by no training code
+   reward(s)           = 0.596546      <- the single-objective method step! uses for its metrics
+   reward(s, w0)       = 0.569353      <- same call with a 4-entry preference
+DONE

@@ -1,0 +1,44 @@
+################ 637c2143  fix: P_B is now a distribution over parents, not a per-edge sigmoid
+     src/core/policies.jl                       |  79 +++++++++++++-----
+     test/theory/test_objective_health.jl       | 125 +++++++++++++++++++++++++++++
+     test/theory/test_reward_proportionality.jl |  65 +++++++++++++++
+     3 files changed, 249 insertions(+), 20 deletions(-)
+---- message ----
+fix: P_B is now a distribution over parents, not a per-edge sigmoid
+
+src/core/policies.jl:510 returned clamp(sigmoid(logit)) for a single
+(parent, child) edge. Independent sigmoids cannot sum to 1 over a parent set
+except by coincidence, and a GFlowNet requires
+sum over parents of P_B(parent | child) == 1.
+
+Measured before, on the 3x3 grid:
+  multi-parent  sum_parents P_B  1.1967 .. 1.2922   worst deviation 0.292212
+  single-parent P_B              0.51   .. 0.68     worst deviation 0.488225
+                                 (the only correct value there is exactly 1)
+Measured after:
+  all 8 states with parents sum to exactly 1.0, deviation 0.0
+
+Implementation: one scalar logit per parent, then a softmax over the parent
+set, via a new `backward_parent_states` built on the `find_parent_for_action`
+hook each domain already provides. A unique parent returns exactly 1.0 -- that
+is the definition, not a shortcut, and it is what fixes the single-parent case.
+
+The parent SET is discrete graph structure with no parameter dependence, so it
+is enumerated inside Zygote.@ignore; enumerating it uses push!, which Zygote
+rejects with "Mutating arrays is not supported". Only the logits are
+differentiated. Verified this preserved differentiability: DETAILED_BALANCE's
+:backward gradient norm is 0.104294, not zero.
+
+Also documents the argument-order trap: the signature reads
+(policy, target_state, source_state, ...) but is_valid_backward_transition and
+the DB call site at losses.jl:143-150 make source_state the PARENT and
+target_state the CHILD. Reversing them silently returns 0.0 -- it cost me one
+wrong measurement before I checked the call site.
+
+Adds test/theory/: the exact-enumeration oracle plus objective health checks.
+Current state of those tests, all with measured numbers:
+  reward-proportionality        RED, worst deviation 0.7564 (target < 0.05)
+  P_B normalisation             GREEN (this commit)
+  gradient coverage             20 pass, 2 fail -- DETAILED_BALANCE :flow = 0.0
+                                and FLOW_MATCHING :forward = 0.0028 vs TB 7.86
+

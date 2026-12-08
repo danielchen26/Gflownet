@@ -1,0 +1,20 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Warning: Flow conservation violation detected
+│   state = MoleculeState(0 atoms, 0 bonds, in progress)
+│   left_side = 3.0000000000000004
+│   right_side = 24.000000000000004
+│   relative_error = 0.875
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/flows.jl:625
+┌ Warning: Flow conservation violation detected
+│   state = MoleculeState(1 atoms, 0 bonds, in progress)
+│   left_side = 1.5000000000000002
+│   right_side = 11.299999999999997
+│   relative_error = 0.8672566371681416
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/flows.jl:625
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+flow(model, root) = 3.0000000000000004   (sum of rewards 3.0)
+ validate_flow_conservation(model, root) = false   (flow(model, s) = 3.0, tolerance 1e-6 relative)
+ validate_flow_conservation(model, [:C]) = false   (flow(model, s) = 1.5, tolerance 1e-6 relative)
+ flow_analysis(model, [:C]): 17 next_states (distinct: 3); sum of transition_probs 7.598492; conservation_check false; conservation_error 3.78453; flow_value 1.5
+END

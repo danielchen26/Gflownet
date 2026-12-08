@@ -1,0 +1,82 @@
+GKS: Character height is invalid in routine SET_TEXT_HEIGHT
+GKS: Character height is invalid in routine SET_TEXT_HEIGHT
+GKS: glyph missing from current font: 127942
+GKS: glyph missing from current font: 11088
+GKS: glyph missing from current font: 128205
+GKS: glyph missing from current font: 128202
+GKS: glyph missing from current font: 128200
+GKS: glyph missing from current font: 127942
+GKS: glyph missing from current font: 127942
+GKS: glyph missing from current font: 11088
+GKS: glyph missing from current font: 11088
+GKS: glyph missing from current font: 128205
+GKS: glyph missing from current font: 128205
+GKS: glyph missing from current font: 128202
+GKS: glyph missing from current font: 128202
+GKS: glyph missing from current font: 128200
+GKS: glyph missing from current font: 128200
+GKS: glyph missing from current font: 128201
+GKS: glyph missing from current font: 128202
+GKS: glyph missing from current font: 128200
+GKS: glyph missing from current font: 128640
+GKS: glyph missing from current font: 127937
+GKS: glyph missing from current font: 11088
+GKS: glyph missing from current font: 127919
+GKS: glyph missing from current font: 128201
+GKS: glyph missing from current font: 128201
+GKS: glyph missing from current font: 128202
+GKS: glyph missing from current font: 128202
+GKS: glyph missing from current font: 128200
+GKS: glyph missing from current font: 128200
+GKS: glyph missing from current font: 128640
+GKS: glyph missing from current font: 128640
+GKS: glyph missing from current font: 127937
+GKS: glyph missing from current font: 127937
+GKS: glyph missing from current font: 11088
+GKS: glyph missing from current font: 11088
+GKS: glyph missing from current font: 127919
+GKS: glyph missing from current font: 127919
+┌ Warning: No strict ticks found
+└ @ PlotUtils ~/.julia/packages/PlotUtils/k30nd/src/ticks.jl:194
+┌ Warning: No strict ticks found
+└ @ PlotUtils ~/.julia/packages/PlotUtils/k30nd/src/ticks.jl:194
+📊 Plots.jl loaded - high-quality visualizations enabled
+💾 DataFrames/CSV loaded - data export enabled
+DUMPED	traj=3000	logZ=5.4385	optimal=0.201
+   ✅ Grid trajectory plot: grid_trajectories_2026-12-06_01-11-43.png
+   ✅ Reward distribution plot: reward_distribution_2026-12-06_01-11-43.png
+   ✅ Training progress plot: training_progress_2026-12-06_01-11-43.png
+   ⚠️  Heatmap failed: AssertionError("total_plotarea_horizontal > 0mm")
+AssertionError: total_plotarea_horizontal > 0mm
+Stacktrace:
+  [1] update_child_bboxes!(layout::Plots.GridLayout, minimum_perimeter::Vector{Measures.AbsoluteLength})
+    @ Plots ~/.julia/packages/Plots/78rqe/src/layouts.jl:358
+  [2] update_child_bboxes!(layout::Plots.GridLayout)
+    @ Plots ~/.julia/packages/Plots/78rqe/src/layouts.jl:331
+  [3] prepare_output(plt::Plots.Plot{Plots.GRBackend})
+    @ Plots ~/.julia/packages/Plots/78rqe/src/plot.jl:256
+  [4] show
+    @ ~/.julia/packages/Plots/78rqe/src/output.jl:238 [inlined]
+  [5] #png##0
+    @ ~/.julia/packages/Plots/78rqe/src/output.jl:5 [inlined]
+  [6] open(::Plots.var"#png##0#png##1"{Plots.Plot{Plots.GRBackend}}, ::String, ::Vararg{String}; kwargs::@Kwargs{})
+    @ Base ./io.jl:410
+  [7] open
+    @ ./io.jl:407 [inlined]
+  [8] png(plt::Plots.Plot{Plots.GRBackend}, fn::String)
+    @ Plots ~/.julia/packages/Plots/78rqe/src/output.jl:5
+  [9] savefig(plt::Plots.Plot{Plots.GRBackend}, fn::String)
+    @ Plots ~/.julia/packages/Plots/78rqe/src/output.jl:148
+ [10] create_position_heatmap(eval_trajectories::Vector{Trajectory}, filepath::String)
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix2/diag/report_generation_patched.jl:701
+ [11] create_visualizations(eval_trajectories::Vector{Trajectory}, eval_rewards::Vector{Float64}, training_history::TrainingHistory, timestamp::String, results_dir::String)
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix2/diag/report_generation_patched.jl:315
+ [12] top-level scope
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/fix2_dump.jl:24
+ [13] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [14] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [15] _start()
+    @ Base ./client.jl:550
+DONE

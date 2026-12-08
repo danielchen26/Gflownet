@@ -1,0 +1,18 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+julia 1.12.4, started 2026-12-07 13:52:26
+grid config after the factory: (grid_size = 6, reward_positions = Dict((5, 5) => 8.0, (3, 3) => 10.0))
+target: 35 terminating cells, Z = 79.0, log Z = 4.3694
+      TRAJECTORY_BALANCE seed 42 800 iterations: finite 800/800, losses[1] 6.5171, final 0.1819, mean(last 25) 0.1873, ratio 0.0287, learned log Z 4.2693, mean reward 2.6367 (untrained 1.5433; gain 1.708x), unique terminals 34/300, TV(exact law, R / Z) = 0.1627, 73.6 s
+      TRAJECTORY_BALANCE seed  7 800 iterations: finite 800/800, losses[1] 10.3491, final 0.2244, mean(last 25) 0.1403, ratio 0.0136, learned log Z 4.2382, mean reward 2.4933 (untrained 1.8733; gain 1.331x), unique terminals 35/300, TV(exact law, R / Z) = 0.1634, 36.6 s
+      TRAJECTORY_BALANCE seed 42 3000 iterations: finite 3000/3000, losses[1] 6.5171, final 0.0136, mean(last 25) 0.0318, ratio 0.0049, learned log Z 4.3453, mean reward 3.35 (untrained 1.5433; gain 2.171x), unique terminals 35/300, TV(exact law, R / Z) = 0.0599, 137.7 s
+      TRAJECTORY_BALANCE seed  7 3000 iterations: finite 3000/3000, losses[1] 10.3491, final 0.0297, mean(last 25) 0.0275, ratio 0.0027, learned log Z 4.3419, mean reward 3.22 (untrained 1.8733; gain 1.719x), unique terminals 35/300, TV(exact law, R / Z) = 0.0748, 132.3 s
+        DETAILED_BALANCE seed 42 800 iterations: finite 800/800, losses[1] 1.1541, final 0.0379, mean(last 25) 0.0183, ratio 0.0158, learned log Z 0.0, mean reward 2.6433 (untrained 1.5433; gain 1.713x), unique terminals 35/300, TV(exact law, R / Z) = 0.1548, 95.4 s
+        DETAILED_BALANCE seed  7 800 iterations: finite 800/800, losses[1] 1.5055, final 0.0073, mean(last 25) 0.023, ratio 0.0153, learned log Z 0.0, mean reward 2.5633 (untrained 1.8733; gain 1.368x), unique terminals 35/300, TV(exact law, R / Z) = 0.1458, 81.9 s
+        DETAILED_BALANCE seed 42 3000 iterations: finite 3000/3000, losses[1] 1.1541, final -0.0082, mean(last 25) -0.0082, ratio -0.0071, learned log Z 0.0, mean reward 3.6867 (untrained 1.5433; gain 2.389x), unique terminals 35/300, TV(exact law, R / Z) = 0.0149, 305.0 s
+        DETAILED_BALANCE seed  7 3000 iterations: finite 3000/3000, losses[1] 1.5055, final -0.0078, mean(last 25) -0.0077, ratio -0.0051, learned log Z 0.0, mean reward 3.6533 (untrained 1.8733; gain 1.95x), unique terminals 35/300, TV(exact law, R / Z) = 0.0201, 307.2 s
+  SUB_TRAJECTORY_BALANCE seed 42 3000 iterations: finite 3000/3000, losses[1] 3.3434, final 0.0256, mean(last 25) 0.0216, ratio 0.0065, learned log Z 4.3068, mean reward 2.91 (untrained 1.5433; gain 1.886x), unique terminals 35/300, TV(exact law, R / Z) = 0.1035, 1300.7 s
+  SUB_TRAJECTORY_BALANCE seed  7 3000 iterations: finite 3000/3000, losses[1] 3.4207, final 0.0217, mean(last 25) 0.0235, ratio 0.0069, learned log Z 4.3009, mean reward 2.8433 (untrained 1.8733; gain 1.518x), unique terminals 34/300, TV(exact law, R / Z) = 0.1086, 1219.9 s
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+
+done 14:53:58

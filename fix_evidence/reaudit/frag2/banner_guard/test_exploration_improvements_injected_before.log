@@ -1,0 +1,46 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+ERROR: Some tests did not pass: 24 passed, 2 failed, 0 errored, 0 broken.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+INJECTED nested failure: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_exploration_improvements_before.jl:15
+  Expression: 1 == 2
+   Evaluated: 1 == 2
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_exploration_improvements_before.jl:14
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_exploration_improvements_before.jl:15 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_exploration_improvements_before.jl:15 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+GFlowNet Exploration Improvements: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_exploration_improvements_before.jl:17
+  Expression: 1 == 2
+   Evaluated: 1 == 2
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_exploration_improvements_before.jl:14
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/banner_guard/test_exploration_improvements_before.jl:17 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+
+✅ All exploration improvement tests passed!
+Test Summary:                                            | Pass  Fail  Total   Time
+outer                                                    |   24     2     26  29.5s
+  GFlowNet Exploration Improvements                      |   24     2     26  29.4s
+    INJECTED nested failure                              |          1      1   0.9s
+    Phase 1: Entropy Regularization Integration          |    4            4   0.1s
+    Phase 2: Adaptive Z Learning Rate                    |    4            4   0.0s
+    Phase 3: Experience Replay Buffer                    |   11           11   0.5s
+    Phase 4: Importance Sampling                         |    2            2   0.0s
+    Integration: Full Training with Exploration Features |    3            3  27.9s
+RNG of the outermost testset: Random.Xoshiro(0xde488a78b4a576b1, 0x3dbebbca36d1d41d, 0xca8a0d0d69ed8157, 0x5d610168e3c85bce, 0x19de08f8a538fc5d)

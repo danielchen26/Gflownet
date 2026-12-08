@@ -1,0 +1,51 @@
+diff --git a/examples/grid_world/report_generation.jl b/examples/grid_world/report_generation.jl
+index 226a6632..39a5b1f4 100644
+--- a/examples/grid_world/report_generation.jl
++++ b/examples/grid_world/report_generation.jl
+@@ -474,13 +474,25 @@ function create_grid_trajectory_plot(eval_trajectories, filepath)
+ end
+ 
+ function create_reward_distribution_plot(eval_rewards, filepath)
++    # Manual histogram. Its counts drive both the bars below and the y-axis range.
++    bins = 0:5:55
++    hist_counts = zeros(Int, length(bins)-1)
++    for reward in eval_rewards
++        for i in 1:length(bins)-1
++            if bins[i] <= reward < bins[i+1]
++                hist_counts[i] += 1
++                break
++            end
++        end
++    end
++
+     # Professional dark theme reward analysis
+     p = plot(
+         size=(900, 700), dpi=300,
+         title="GFlowNet Reward Distribution & Performance Analysis",
+         titlefontsize=18, titlefontcolor=:white,
+         xlabel="Reward Value", ylabel="Frequency (Count)",
+-        xlims=(-2, 55), ylims=(0, maximum(fit(Histogram, eval_rewards, 0:5:55).weights) * 1.15),
++        xlims=(-2, 55), ylims=(0, max(1, maximum(hist_counts)) * 1.15),
+         background_color=:gray10, plot_bgcolor=:gray10,
+         fontfamily="Arial",
+         guidefontsize=14, guidefontcolor=:white,
+@@ -491,18 +503,7 @@ function create_reward_distribution_plot(eval_rewards, filepath)
+         grid=true, gridwidth=1, gridcolor=:gray30, gridalpha=0.3
+     )
+ 
+-    # Create elegant histogram with manual binning
+-    bins = 0:5:55
+-    hist_counts = zeros(Int, length(bins)-1)
+-    for reward in eval_rewards
+-        for i in 1:length(bins)-1
+-            if bins[i] <= reward < bins[i+1]
+-                hist_counts[i] += 1
+-                break
+-            end
+-        end
+-    end
+-
++    # Create elegant histogram
+     bin_centers = [bins[i] + 2.5 for i in 1:length(bins)-1]
+ 
+     bar!(p, bin_centers, hist_counts,

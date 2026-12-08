@@ -1,0 +1,51 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms
+union size (D): 16
+A((2,3)) for single start (2,1): Any[GridState(2, 2, false)]
+union size (S): 12
+m((3,3,false)) for D = 1.0
+TRAJECTORY_BALANCE ib=false finite 30/30  mean loss 0.9399
+TRAJECTORY_BALANCE ib=true  finite 30/30  mean loss 3.6532
+DETAILED_BALANCE ib=false finite 30/30  mean loss 0.4202
+DETAILED_BALANCE ib=true  finite 30/30  mean loss 0.3002
+FLOW_MATCHING ib=false finite 30/30  mean loss 0.3478
+FLOW_MATCHING ib=true  finite 30/30  mean loss 0.4275
+TB on cyclic graph: finite 5/5
+DETAILED_BALANCE refused cyclic graph: ArgumentError
+FLOW_MATCHING refused cyclic graph: ArgumentError
+Precompiling packages...
+    GFlowNet Being precompiled by another process (pid: 2432, pidfile: /Users/tianchichen/.julia/compiled/v1.12/GFlowNet/Zp2uH_MFUDu.ji.pidfile)
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+  10664.9 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 13 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+check root (1,1): nothing
+check root (2,2): (state = GridState(2, 2, false), parent = GridState(1, 2, false), states_visited = 8, action_calls_used = 8, reason = "parent is not reachable from the initial state, so the training objective normalises P_B over a set no trajectory from this initial state can visit")
+train root (1,1): finite 3/3
+non-root refused: ArgumentError("initial state GridState(2, 2, false) is not the root of this domain's reachable DAG: its parent GridState(1, 2, false) is not reachable from it, so the training objective normalises P_B over parents no trajectory from this initial state can visit and the sampled terminal law is biased. Use create_multi_start_gflownet, whose backward policy is normalised over reachable parents only.")
+SMOKE OK

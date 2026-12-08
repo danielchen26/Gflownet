@@ -1,0 +1,14 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+reward: the domain's (0.1 per completed molecule)
+  FM, flow network: loss = 2.8525640213874253
+      gradient block forward: non-finite entries 0 of 2065, max |g| 0.1018
+      gradient block flow: non-finite entries 0 of 1537, max |g| 2.034728
+      gradient block log_Z: non-finite entries 0 of 1, max |g| 0.0
+      train_step! returns 2.8525640213874253
+  FM, recursive flow: loss = 0.21628473948735677
+      gradient block forward: non-finite entries 0 of 2065, max |g| 0.194041
+      gradient block log_Z: non-finite entries 0 of 1, max |g| 0.0
+      train_step! returns 0.21628473948735677
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+END

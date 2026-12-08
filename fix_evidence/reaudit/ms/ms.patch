@@ -1,0 +1,2056 @@
+diff -ruN baseline/src/GFlowNet.jl scratch_ms/src/GFlowNet.jl
+--- baseline/src/GFlowNet.jl	2026-12-07 00:26:39
++++ scratch_ms/src/GFlowNet.jl	2026-12-07 00:53:50
+@@ -71,6 +71,9 @@
+ # Multi-start GFlowNets core types
+ include("core/multi_start.jl")
+ 
++# Root check for single-start initial states
++include("core/initial_state_check.jl")
++
+ # =============================================================================
+ # Training Infrastructure
+ # =============================================================================
+diff -ruN baseline/src/core/initial_state_check.jl scratch_ms/src/core/initial_state_check.jl
+--- baseline/src/core/initial_state_check.jl	1969-12-31 19:00:00
++++ scratch_ms/src/core/initial_state_check.jl	2026-12-07 01:08:40
+@@ -0,0 +1,124 @@
++# Root check for single-start models: refuse training when the initial state is not the
++# root of the domain's reachable DAG.
++#
++# WHY. The generic single-start losses normalise P_B over ALL parents
++# (`backward_parent_states`), so a model created with a non-root initial state --
++# `create_gflownet` accepts any state -- trains against parents no trajectory from that
++# initial state can visit. The backward measure at a terminal then lands below 1 and the
++# sampled law is biased. MEASURED on the 3x3 grid, initial state (2,2), Right/Up/
++# Terminate, 1000 iterations at batch 32, seed 7, TRAJECTORY_BALANCE with
++# LEARNABLE_ESTIMATION: learned Z = 8.00 against a true 15.0 over the reachable cells
++# (x >= 2, y >= 2), TV(sampled, R/Z) = 0.0585, and the sampled law matches the leak
++# prediction m(x)R/Z to 0.0037 -- m(x) = 1/2 at every terminal except the start cell,
++# because (2,3) and (3,2) each have one unreachable global parent. The same run from the
++# root (1,1) learns Z = 19.0 and matches R/Z. The multi-start model does not have this
++# defect: its backward policy is normalised over the union of the start cones
++# (union_parent_set in core/multi_start.jl), which excludes unreachable parents by
++# construction.
++
++using ..GFlowNet: GFlowNetModel
++using ..GFlowNet: is_applicable, apply_action, backward_parent_states
++
++"""
++    check_root_initial_state(model::GFlowNetModel; max_action_calls = 20_000)
++
++Check that `model.initial_state` is the root of the domain's reachable DAG.
++
++Breadth-first traversal from `model.initial_state` over applicable actions, bounded by
++`max_action_calls` `apply_action` calls made by the traversal itself. For every REACHED
++state the check then enumerates its global parents (`backward_parent_states`) and tests
++each against the reached set. The parent pass runs after the traversal, against the
++COMPLETE reached set -- checking inline would flag a reachable parent that BFS has not
++visited yet (a reachable parent can sit in the same BFS layer as its child in a general
++DAG). The bound on `apply_action` bounds the number of reached states, and therefore the
++parent pass too: one `backward_parent_states` call per reached state, each O(#actions).
++
++# Returns
++- `nothing`: every parent of every reached state is itself reachable. The initial state
++  is the root, P_B normalises over a set the trajectories can actually visit, and
++  sum_tau P_B(tau | x) = 1 at every terminal.
++- A named tuple `(state = ..., parent = ..., ...)`: the FIRST leaking pair in BFS
++  discovery order -- `parent` is a global parent of `state` and is not reachable from
++  the initial state.
++- `(budget_exceeded = true, ...)`: the bound tripped before the traversal finished. This
++  is an INCONCLUSIVE result, not a refusal -- the caller proceeds.
++- `(not_applicable = true, ...)`: the domain enumerates no parents at all -- the first
++  non-self-loop child of the initial state has an empty parent set (or there is no
++  non-self-loop child). P_B is then 1 on every edge and there is nothing to leak; this
++  is the same probe as the parent-enumeration warning in validate_training_config.
++
++Measured cost (ms/initial_state_check_cost.jl in the evidence tree): steady-state 0.06-0.13 ms
++on a 3x3 grid model (8 apply_action calls for the leaking (2,2) case; 0.13 ms per call after
++the first) and 0.17-0.21 ms on a 3-node causal-discovery model built as in
++test/applications/causal_discovery/test_dag_parents.jl; the FIRST call on each model costs
++~1.1 s of JIT in both domains, which validate_training_config pays once per training run.
++`max_action_calls = 5` on the (2,2) grid model trips after 3 states and returns
++`budget_exceeded` -- confirmed, and confirmed NOT to be a refusal: validate_training_config
++only throws on a leak tuple.
++"""
++function check_root_initial_state(model::GFlowNetModel; max_action_calls::Int = 20_000)
++    all_actions = model.all_actions
++
++    # Parent-enumeration probe, same heuristic as the warning in validate_training_config:
++    # `find_parent_for_action` has a default that returns nothing, so a domain that never
++    # overrode it looks parentless everywhere and P_B silently degenerates to 1. On such a
++    # domain there is nothing to leak and nothing this check can say.
++    first_child = nothing
++    for a in all_actions
++        is_applicable(a, model.initial_state) || continue
++        c = apply_action(a, model.initial_state)
++        c == model.initial_state && continue
++        first_child = c
++        break
++    end
++    if isnothing(first_child) || isempty(backward_parent_states(first_child, all_actions))
++        return (not_applicable = true,
++                reason = isnothing(first_child) ?
++                    "no applicable action advances the initial state, so there are no " *
++                    "trajectories to leak mass on" :
++                    "the domain enumerates no parents (first non-self-loop child has an " *
++                    "empty parent set), so P_B is 1 on every edge and there is nothing to " *
++                    "leak")
++    end
++
++    # Pass 1: bounded BFS over the reachable states, in discovery order.
++    calls_left = Ref(max_action_calls)
++    seen = Set{Any}()
++    order = Any[]
++    queue = Any[model.initial_state]
++    head = 1
++    while head <= length(queue)
++        s = queue[head]
++        head += 1
++        s in seen && continue
++        push!(seen, s)
++        push!(order, s)
++        for a in all_actions
++            calls_left[] <= 0 && return (budget_exceeded = true,
++                                         states_visited = length(seen),
++                                         max_action_calls = max_action_calls)
++            is_applicable(a, s) || continue
++            calls_left[] -= 1
++            child = apply_action(a, s)
++            # A silent self-loop is not a DAG edge and adds no state.
++            child == s && continue
++            child in seen || push!(queue, child)
++        end
++    end
++
++    # Pass 2: the first reached state (in discovery order) with a global parent outside
++    # the reached set is the first leaking pair.
++    for s in order
++        for p in backward_parent_states(s, all_actions)
++            p in seen && continue
++            return (state = s, parent = p,
++                    states_visited = length(seen),
++                    action_calls_used = max_action_calls - calls_left[],
++                    reason = "parent is not reachable from the initial state, so the " *
++                             "training objective normalises P_B over a set no trajectory " *
++                             "from this initial state can visit")
++        end
++    end
++
++    return nothing
++end
+diff -ruN baseline/src/core/multi_start.jl scratch_ms/src/core/multi_start.jl
+--- baseline/src/core/multi_start.jl	2026-12-07 00:26:39
++++ scratch_ms/src/core/multi_start.jl	2026-12-07 01:20:28
+@@ -1,13 +1,20 @@
+ # Multi-Start GFlowNets - Support for Multiple Initial States
+ # Each initial state has its own partition function Z(s₀)
++#
++# The state graph a multi-start model trains on is the UNION U of the cones of its
++# initial states, plus one super-source node ⊥ with one edge ⊥ -> s₀ⁱ per start.
++# Every objective below (TB, DB, FM) is the single-start objective for that one
++# augmented DAG, with log_Z[i] the log of the flow on the start edge ⊥ -> s₀ⁱ.
+ 
+ using ComponentArrays
+ using Random
+ using ..GFlowNet: AbstractState, AbstractAction, ForwardPolicy, BackwardPolicy, FlowEstimator
+-using ..GFlowNet: forward_action_probabilities, sample_action_from_policy
++using ..GFlowNet: forward_action_probabilities
+ using ..GFlowNet: state_to_features, is_terminal_state, reward, apply_action, is_applicable
+ using ..GFlowNet: Trajectory, SamplingConfig, TEMPERATURE_SAMPLING, GREEDY_SAMPLING
+ using ..GFlowNet: create_forward_policy, create_backward_policy, create_flow_estimator
++using ..GFlowNet: backward_parent_states, get_applicable_actions, compute_next_state
++using ..GFlowNet: safe_model_call, terminal_flow
+ using Zygote
+ using Optimisers
+ 
+@@ -46,7 +53,7 @@
+     parameters::ComponentArray
+     optimizer
+     states::NamedTuple
+-    
++
+     function MultiStartGFlowNetModel(
+         initial_states::Vector{<:AbstractState},
+         all_actions::Vector{<:AbstractAction},
+@@ -67,11 +74,28 @@
+         if length(log_partition_functions) != length(initial_states)
+             throw(ArgumentError("Must have one log Z per initial state"))
+         end
+-        new(initial_states, all_actions, forward_policy, backward_policy, 
++        new(initial_states, all_actions, forward_policy, backward_policy,
+             flow_estimator, log_partition_functions, parameters, optimizer, states)
+     end
+ end
+ 
++"""
++    log_partition_function(model::MultiStartGFlowNetModel) -> Float64
++
++log Z of the whole multi-start model: `logsumexp(model.log_partition_functions)`.
++
++There was no method of this name for MultiStartGFlowNetModel before -- on this type
++`log_partition_function` existed only as a FIELD of the single-start GFlowNetModel.
++log_Z[i] is the log of the flow on the start edge ⊥ -> s₀ⁱ of the union DAG, so the
++flow out of the super-source -- the partition function over the union -- is
++sum_i exp(log_Z[i]), whose log is the logsumexp. This is NOT the reward sum of any
++single start's cone; see the union-DAG comment below for what log_Z[i] means and what
++it converges to.
++"""
++function log_partition_function(model::MultiStartGFlowNetModel)
++    logsumexp(model.log_partition_functions)
++end
++
+ # =============================================================================
+ # Initial State Selection
+ # =============================================================================
+@@ -87,12 +111,12 @@
+ function sample_initial_state(model::MultiStartGFlowNetModel)
+     # Get log probabilities from log partition functions
+     log_probs = model.log_partition_functions
+-    
++
+     # Convert to probabilities using softmax
+     max_log_prob = maximum(log_probs)
+     exp_probs = exp.(log_probs .- max_log_prob)
+     probs = exp_probs ./ sum(exp_probs)
+-    
++
+     # Sample from categorical distribution
+     cumsum_probs = cumsum(probs)
+     r = rand()
+@@ -100,7 +124,7 @@
+     if isnothing(idx)
+         idx = length(model.initial_states)
+     end
+-    
++
+     return model.initial_states[idx], idx
+ end
+ 
+@@ -128,43 +152,72 @@
+ Sample a trajectory starting from a sampled initial state.
+ 
+ The initial state is selected based on the learned partition functions.
++
++TRAJECTORY_BALANCE (and every other objective) keeps training on a cyclic state graph --
++the learned log_Z absorbs the cycles, so there is no analytic ground truth for the
++sampled law there and none is claimed. DETAILED_BALANCE and FLOW_MATCHING are refused on
++a cyclic graph before the loop (see train_gflownet), because their flows come from the
++conservation recursion, which has no solution on a cycle.
+ """
+ function sample_trajectory(model::MultiStartGFlowNetModel; config::SamplingConfig = SamplingConfig())
+     # Sample initial state
+     initial_state, initial_idx = sample_initial_state(model)
+-    
++
+     # Continue with standard trajectory sampling
+     trajectory_states = [initial_state]
+     trajectory_actions = AbstractAction[]
+-    
++
+     current_state = initial_state
+     steps = 0
+-    
++
+     while !is_terminal_state(current_state) && steps < config.max_trajectory_length
+         steps += 1
+-        
++
+         # Get applicable actions
+         applicable_actions = ChainRulesCore.@ignore_derivatives begin
+             [a for a in model.all_actions if is_applicable(a, current_state)]
+         end
+-        
++
+         if isempty(applicable_actions)
+             break
+         end
+-        
+-        # Sample action
+-        action = sample_action_multi_start(model, current_state, applicable_actions; config = config)
+-        
+-        # Apply action
+-        next_state = apply_action(action, current_state)
+-        
++
++        # Sample an action that ACTUALLY ADVANCES the state, mirroring the single-start
++        # sampler (interface.jl). An action leaving the state unchanged is not a DAG
++        # edge: a domain can approve an action in `is_applicable` and then fail to
++        # perform it, returning the state untouched -- the fragment domain does exactly
++        # that when RDKit rejects a join, measured at 3.1% of applied actions. A
++        # recorded self-loop makes the state its own parent, which inflates the parent
++        # set every P_B here normalises over. Resampling only on a detected self-loop
++        # keeps the common path free; filtering upfront would need one
++        # compute_next_state for EVERY action every step, which in the molecular domain
++        # is 51 RDKit joins per step. Terminating actions are exempt: they legitimately
++        # produce a state that may compare equal on the fields `==` inspects.
++        action = nothing
++        next_state = current_state
++        candidates = applicable_actions
++        while true
++            candidate = sample_action_multi_start(model, current_state, candidates; config = config)
++            proposed = compute_next_state(candidate, current_state)
++            if proposed != current_state || is_terminal_state(proposed)
++                action = candidate
++                next_state = proposed
++                break
++            end
++            candidates = ChainRulesCore.@ignore_derivatives filter(a -> a != candidate, candidates)
++            isempty(candidates) && break
++        end
++
++        # Every applicable action was a self-loop; this state cannot advance.
++        action === nothing && break
++
+         # Update trajectory
+         push!(trajectory_actions, action)
+         push!(trajectory_states, next_state)
+-        
++
+         current_state = next_state
+     end
+-    
++
+     # Return trajectory with initial state index for loss computation
+     traj = Trajectory(trajectory_states, trajectory_actions)
+     return traj, initial_idx
+@@ -180,25 +233,25 @@
+                                   config::SamplingConfig = SamplingConfig())
+     # Get state features
+     features = state_to_features(state)
+-    
++
+     # Compute forward logits
+     logits_vec, _ = model.forward_policy.model(features, model.parameters.forward, model.states.forward)
+-    
++
+     # Find applicable indices
+     applicable_indices = ChainRulesCore.@ignore_derivatives [i for (i, a) in enumerate(model.all_actions) if a in applicable_actions]
+-    
++
+     if isempty(applicable_indices)
+         return applicable_actions[1]
+     end
+-    
++
+     # Extract logits for applicable actions
+     applicable_logits = logits_vec[applicable_indices]
+-    
++
+     # Apply temperature if needed
+     if config.strategy == TEMPERATURE_SAMPLING
+         applicable_logits = applicable_logits ./ config.temperature
+     end
+-    
++
+     # Convert to probabilities
+     max_logit = maximum(applicable_logits)
+     exp_logits = exp.(applicable_logits .- max_logit)
+@@ -260,18 +313,18 @@
+ )
+     n_actions = length(all_actions)
+     n_initial_states = length(initial_states)
+-    
++
+     # Create neural networks
+     forward_policy, forward_ps, forward_st = GFlowNet.create_forward_policy(state_dim, hidden_dim, n_actions, rng)
+     flow_estimator, flow_ps, flow_st = GFlowNet.create_flow_estimator(state_dim, hidden_dim, rng)
+-    
++
+     # Initialize log partition functions
+     log_partition_functions = fill(initialize_log_z, n_initial_states)
+-    
++
+     # Create backward policy if requested
+     if include_backward
+         backward_policy, backward_ps, backward_st = GFlowNet.create_backward_policy(state_dim, hidden_dim, rng)
+-        
++
+         # Organize parameters with multiple log Z values
+         parameters = ComponentArray(
+             forward = forward_ps,
+@@ -279,24 +332,24 @@
+             flow = flow_ps,
+             log_Z = log_partition_functions
+         )
+-        
++
+         states = (forward = forward_st, backward = backward_st, flow = flow_st)
+     else
+         backward_policy = nothing
+-        
++
+         parameters = ComponentArray(
+             forward = forward_ps,
+             flow = flow_ps,
+             log_Z = log_partition_functions
+         )
+-        
++
+         states = (forward = forward_st, flow = flow_st)
+     end
+-    
++
+     # Setup optimizer
+     opt = Optimisers.Adam(learning_rate)
+     optimizer = Optimisers.setup(opt, parameters)
+-    
++
+     return MultiStartGFlowNetModel(
+         initial_states,
+         all_actions,
+@@ -311,118 +364,303 @@
+ end
+ 
+ # =============================================================================
+-# Reachability, flow and transition probabilities for multi-start models
++# The union DAG and its super-source
+ # =============================================================================
+ #
+-# The flow and transition methods existed only for GFlowNetModel, which is why
+-# DETAILED_BALANCE and FLOW_MATCHING threw MethodError on every iteration for a multi-start
+-# model and the training loop recorded the result as NaN.
++# WHAT THE MODEL TRAINS ON. One DAG: the union U of the cones of all starts, plus a
++# super-source node ⊥ with one edge ⊥ -> s₀ⁱ per start. For a state c in U the
++# backward parent set is
+ #
+-# F(s) IS NOT START-INDEPENDENT, and an earlier version of this comment claimed it was.
+-# The recursion F(s) = sum_children F(c) P_B(s|c) reads only the action set and the backward
+-# policy, so the RECURSION does not mention the initial state -- but the P_B it uses must be
+-# normalised over the parents of each child WITHIN THE DAG ROOTED AT THAT START, and that
+-# set does depend on the start.
++#     A(c) = { regular parents of c that lie in U } ∪ ({⊥} if c is an initial state)
+ #
+-# Measured consequence of getting this wrong, 4x4 grid, rewards {(4,4): 10.0, (1,4): 8.0},
+-# normalising over the GLOBAL parent set:
++# and the backward policy is a distribution over A(c) at EVERY node: uniform 1/|A(c)|
++# when the model has no backward network, otherwise a softmax of the backward network's
++# logits over A(c), with ⊥ represented by the all-zero feature vector.
+ #
+-#     start    Z with global parents    true sum_x R(x)    error    P_B trajectory mass
+-#     (1,1)              39.000              39.000        +0.0%    [1.000, 1.000]
+-#     (2,2)              10.250              25.000       -59.0%    [0.250, 1.000]
+-#     (3,1)              10.375              23.000       -54.9%    [0.125, 1.000]
+-#     (1,3)              16.375              29.000       -43.5%    [0.125, 1.000]
++# WHY. The previous code normalised P_B over the parents INSIDE THE CONE OF THE
++# TRAJECTORY'S OWN START (and had no term for the start edge at all), so each start
++# solved its own trajectory-balance problem and the mixture sampled proportionally to
++# k(x) R(x), where k(x) is the number of starts that can reach x. MEASURED on the 3x3
++# grid, starts (1,2) and (2,1), Right/Up/Terminate, reward 10 at (3,3): after 1000
++# iterations at batch 32, seeds 7/11/20260827, TV(sampled, R/Z over the union) =
++# 0.0899/0.0988/0.0932 while TV(sampled, k(x)R) = 0.0092/0.0243/0.0203 -- the sampler
++# tracked the k(x)-weighted law, not the reward. Under the union DAG below, the same
++# run lands on TV(sampled, R/Z) = 0.0126/0.0096/0.0133 and TV(sampled, k(x)R) =
++# 0.0945/0.0884/0.0916 (same seeds, same budget): the roles of the two laws swapped,
++# which is the signature of the fix and not of a re-tuned bias.
+ #
+-# The source start is exact because every global parent is reachable from it. For any other
+-# start, cells outside its cone are counted as parents, sum_tau P_B(tau|x) leaks below 1 --
+-# measured as low as 0.125 -- and by Z = sum_x R(x) sum_tau P_B(tau|x) the learned Z
+-# collapses. End-to-end training confirmed it: 900 iterations, two seeds, start (1,1)
+-# landed on 38.90 and 38.88 against a true 39.0 while start (2,2) landed on 10.18 and
+-# 10.17 against a true 25.0.
+-#
+-# `reachable_from` below is the fix: parents are filtered to the reachable cone before
+-# normalising. Only F(s_0^i) = Z_i is per-start in the log_Z VECTOR, but the P_B used to
+-# get there is per-start too.
++# "PARENTS INSIDE U" IS NOT "ALL PARENTS". With the single start (2,1) on this grid,
++# cell (2,3) has global parents (1,3) and (2,2) but (1,3) is unreachable from (2,1);
++# normalising over both leaks half of the backward mass to a state no trajectory can
++# visit. Nested starts (a start reachable from another start, e.g. (1,1) and (2,2),
++# which is what every existing test and example uses) are valid: the inner start simply
++# has regular parents in A alongside ⊥.
+ 
+ """
+-    reachable_from(model::MultiStartGFlowNetModel, idx::Int; max_states) -> Set
++    SuperSource, SUPER_SOURCE
+ 
+-Every state reachable from `model.initial_states[idx]` by applicable actions.
++Sentinel standing for the super-source node ⊥ of the union DAG. It appears as a member
++of `union_parent_set` wherever the child is an initial state, and as the `parent`
++argument of `log_backward_probability_union` / `backward_probability_union` to request
++the start edge. It is never a state and has no features: the backward network scores it
++with the all-zero feature vector, matching the input dimension of a real parent.
++"""
++struct SuperSource end
++const SUPER_SOURCE = SuperSource()
+ 
+-Depends only on the initial state, the action set and the domain's applicability rules --
+-never on parameters -- so it is safe to compute once per training run and reuse across
+-iterations. It is NOT safe to cache across runs: a domain whose configuration changes
+-(grid world installs a global `GRID_CONFIG` at model construction) can change what is
+-applicable. `clear_reachability_cache!` is called at the top of `train_gflownet`.
++"""
++    reachable_union(model::MultiStartGFlowNetModel; max_states = 200_000) -> Set
+ 
+-`max_states` refuses rather than exhausting memory on a domain whose reachable set is not
+-enumerable. A domain that trips it cannot use multi-start with a P_B-dependent objective.
++The union U of the cones of ALL starts: every state reachable from any initial state by
++applicable actions, computed by ONE breadth-first pass seeded with all starts together.
++
++Depends only on the initial states, the action set and the domain's applicability rules
++-- never on parameters -- so it is safe to compute once per training run and reuse
++across iterations. It is NOT safe to cache across runs: a domain whose configuration
++changes (grid world installs a global `GRID_CONFIG` at model construction) can change
++what is applicable. `clear_reachability_cache!` is called at the top of `train_gflownet`.
++
++`max_states` refuses rather than exhausting memory on a domain whose reachable set is
++not enumerable. A domain that trips it cannot use multi-start with a P_B-dependent
++objective.
+ """
+-const REACHABILITY_CACHE = Dict{Tuple{UInt64,Int},Set{Any}}()
++const REACHABILITY_CACHE = Dict{UInt64,Tuple{WeakRef,Set{Any}}}()
+ 
+ clear_reachability_cache!() = (empty!(REACHABILITY_CACHE); nothing)
+ 
+-function reachable_from(model::MultiStartGFlowNetModel, idx::Int;
+-                        max_states::Int = 200_000)
+-    key = (objectid(model), idx)
++function reachable_union(model::MultiStartGFlowNetModel;
++                         max_states::Int = 200_000)
++    key = objectid(model)
+     cached = get(REACHABILITY_CACHE, key, nothing)
+-    isnothing(cached) || return cached
++    if !isnothing(cached)
++        ref, u = cached
++        # The WeakRef check is load-bearing, not belt-and-braces: the cache is keyed by
++        # objectid ALONE, and after a model is garbage-collected Julia may hand its
++        # address to a NEW model, which would silently inherit the dead model's union --
++        # different starts, different action sets, wrong parent sets in every loss. One
++        # identity comparison per call settles it; a live object's address is unique.
++        ref.value === model && return u
++        delete!(REACHABILITY_CACHE, key)
++    end
+ 
+     seen = Set{Any}()
+-    stack = Any[model.initial_states[idx]]
++    stack = Any[s for s in model.initial_states]
+     while !isempty(stack)
+         s = pop!(stack)
+         s in seen && continue
+         push!(seen, s)
+         if length(seen) > max_states
+             throw(ArgumentError(
+-                "reachable set from initial state $idx exceeded $max_states states. " *
+-                "Multi-start objectives that need P_B must normalise over the parents " *
+-                "reachable from each start, which requires enumerating that cone; this " *
+-                "domain's cone is too large. Use a single-start model."))
++                "the union of the start cones exceeded $max_states states. " *
++                "Multi-start objectives must normalise P_B over the parents of every " *
++                "visited state that lie in that union, which requires enumerating it; " *
++                "this domain's union is too large. Use a single-start model."))
+         end
+         for a in get_applicable_actions(s, model.all_actions)
+             push!(stack, apply_action(a, s))
+         end
+     end
+ 
+-    REACHABILITY_CACHE[key] = seen
++    REACHABILITY_CACHE[key] = (WeakRef(model), seen)
+     return seen
+ end
+ 
+ """
+-    reachable_parent_count(model, child, idx) -> Int
++    union_parent_set(model, child) -> Vector
+ 
+-Number of parents of `child` that lie in the cone of `model.initial_states[idx]`.
++A(child): the regular parents of `child` (via `backward_parent_states`) that lie in the
++union of the start cones, plus `SUPER_SOURCE` when `child` is one of the initial states.
++This is the set every backward probability of a multi-start model normalises over.
++"""
++function union_parent_set(model::MultiStartGFlowNetModel, child)
++    u = reachable_union(model)
++    # The comprehension MUST be typed Any explicitly. Left to inference it becomes
++    # Vector{GridState} -- every element it yields is a GridState -- and the
++    # push!(parents, SUPER_SOURCE) below then raises
++    # MethodError: Cannot convert SuperSource to GridState, exactly and only for a
++    # nested start that has regular parents in the union (start set N). Found by the
++    # cyclic-TB smoke run, not by the acyclic one: for D every start's A-set is empty of
++    # regular parents, so the inferred comprehension is empty and untyped.
++    parents = Any[p for p in backward_parent_states(child, model.all_actions) if p in u]
++    if any(s -> s == child, model.initial_states)
++        push!(parents, SUPER_SOURCE)
++    end
++    return parents
++end
+ 
+-This is the denominator a uniform backward policy must use. `backward_parent_states`
+-returns the GLOBAL parent set, which over-counts for any start that is not the source.
+ """
+-function reachable_parent_count(model::MultiStartGFlowNetModel, child, idx::Int)
+-    cone = reachable_from(model, idx)
+-    n = 0
+-    for p in backward_parent_states(child, model.all_actions)
+-        p in cone && (n += 1)
++    log_backward_probability_union(model, params, child, parent) -> Float64
++
++log P_B(parent | child) under the union-DAG backward policy: uniform -log|A(child)|
++when the model has no backward network, otherwise a log-softmax of the backward
++network's logits over A(child), where ⊥ is scored with the all-zero feature vector.
++`parent === SUPER_SOURCE` requests the start edge.
++
++Returns 0.0 when A(child) is empty -- a domain that cannot enumerate parents has P_B = 1
++on every edge, the same convention `compute_backward_probability` uses. Returns -Inf
++when `parent` is not in A(child): a probability-0 transition, whose log must never be
++clamped silently by a caller that does not check.
++"""
++function log_backward_probability_union(model::MultiStartGFlowNetModel, params, child, parent)
++    A = ChainRulesCore.@ignore_derivatives union_parent_set(model, child)
++    isempty(A) && return 0.0
++
++    pos = ChainRulesCore.@ignore_derivatives begin
++        if parent === SUPER_SOURCE
++            findfirst(p -> p === SUPER_SOURCE, A)
++        else
++            findfirst(p -> !(p === SUPER_SOURCE) && p == parent, A)
++        end
+     end
+-    return n
++    isnothing(pos) && return -Inf
++
++    if isnothing(model.backward_policy) || !haskey(params, :backward)
++        return -log(length(A))
++    end
++
++    # One scalar logit per parent, softmax over them; written without mutation so it
++    # stays Zygote-differentiable. Same shape as compute_backward_probability, over A
++    # instead of the global parent set.
++    child_features = ChainRulesCore.@ignore_derivatives state_to_features(child)
++    logits = map(A) do p
++        pf = p === SUPER_SOURCE ? ChainRulesCore.@ignore_derivatives(zero(child_features)) :
++             ChainRulesCore.@ignore_derivatives state_to_features(p)
++        joint = ChainRulesCore.@ignore_derivatives vcat(child_features, pf)
++        first(safe_model_call(model.backward_policy.model, joint, params.backward,
++                              model.states.backward)[1])
++    end
++    return logits[pos] - logsumexp(logits)
+ end
+ 
+-# CAVEAT on the two flow methods below, stated because it is load-bearing and easy to miss:
+-# they delegate to the policy-context recursion in flows.jl, which normalises P_B over the
+-# GLOBAL parent set. That is exact only for a start from which every global parent is
+-# reachable -- the source. For any other start these return the flow of the global network,
+-# not of that start's cone, and the two differ by the same factor documented above. The TB
+-# loss does NOT use them; it uses `reachable_parent_count`. DETAILED_BALANCE and
+-# FLOW_MATCHING do use them, so their multi-start optimum is the global-network reading.
+-# Fixing that means threading the start index into the flow recursion, which changes a
+-# public signature and is out of scope here; it is recorded rather than hidden.
++"""
++    backward_probability_union(model, params, child, parent) -> Float64
+ 
+-compute_recursive_flow(model::MultiStartGFlowNetModel, state::AbstractState)::Float64 =
+-    compute_recursive_flow(model.all_actions, model.backward_policy,
+-                           model.parameters, model.states, state)
++exp of `log_backward_probability_union`; the probability form used by the flow
++recursion and the backward-measure recursion, which multiply probabilities.
++"""
++function backward_probability_union(model::MultiStartGFlowNetModel, params, child, parent)
++    return exp(log_backward_probability_union(model, params, child, parent))
++end
+ 
+-# No memoized variant: memoization in flows.jl caches per single-start model, and the
+-# multi-start grids in use are small. Correctness first; add a cache when a profile asks.
++"""
++    backward_measure(model::MultiStartGFlowNetModel, state) -> Float64
++
++The backward measure m(state): the total probability, under the union-DAG backward
++policy, of the set of backward paths from `state` that end at the super-source.
++m(⊥) = 1 and m(c) = sum over p in A(c) of P_B(p | c) m(p).
++
++Because the backward policy is a distribution over A(c) at every node, m(c) = 1 at
++every node of U: measured on the 3x3 grid for start sets D = [(1,2),(2,1)] and
++N = [(1,1),(2,2)], min and max of m over the terminals of U are exactly 1.0 on both
++sets, this function and an independent recursion written in
++test/core/multi_start/test_multi_start_union.jl agreeing to 0.0. That is the property
++the old per-cone normalisation lacked -- it leaked mass to unreachable parents and
++dropped the terminal measure as low as 0.25 of the true value on the 4x4 grid, start
++(2,2).
++
++When A(state) is empty (a domain that cannot enumerate parents) the chain ends here and
++m = 1 by the P_B = 1 convention. Throws on a cyclic state graph, like the flow
++recursion: a cycle makes the backward chain never absorb.
++"""
++function backward_measure(model::MultiStartGFlowNetModel, state::AbstractState;
++                          memo = nothing, in_progress = nothing)
++    m = isnothing(memo) ? Dict{Any,Float64}() : memo
++    active = isnothing(in_progress) ? Set{Any}() : in_progress
++    _backward_measure(model, state, m, active)
++end
++
++function _backward_measure(model::MultiStartGFlowNetModel, state, memo::Dict, active::Set)
++    haskey(memo, state) && return memo[state]
++    state in active && throw(ArgumentError(
++        "cyclic state graph: $state was reached again on its own backward path, so the " *
++        "backward chain never absorbs at the super-source and m has no finite value."))
++    A = union_parent_set(model, state)
++    m = if isempty(A)
++        1.0
++    else
++        push!(active, state)
++        total = 0.0
++        for p in A
++            mp = p === SUPER_SOURCE ? 1.0 : _backward_measure(model, p, memo, active)
++            total += backward_probability_union(model, model.parameters, state, p) * mp
++        end
++        delete!(active, state)
++        total
++    end
++    memo[state] = m
++    return m
++end
++
++# =============================================================================
++# Through-flows on the union DAG
++# =============================================================================
++#
++# F(s) = sum over children c of F(c) P_B(s | c), F(x) = R(x) at terminals, with P_B
++# normalised over A(c) -- the super-source included for a child that is a start. The
++# recursion never mentions WHICH start a trajectory came from; what is per-start is
++# F(s₀ⁱ) = Z_i, the flow the start edge ⊥ -> s₀ⁱ carries, and at the TB/DB optimum
++# log_Z[i] = log F(s₀ⁱ) + log P_B(⊥ | s₀ⁱ), the log of the flow on that edge, so
++# F(⊥) = sum_i exp(log_Z[i]) = sum_x R(x) over the union.
++#
++# An earlier version of this file claimed F(s) was START-INDEPENDENT and delegated to
++# the policy-context recursion in flows.jl, which normalises P_B over the GLOBAL parent
++# set. Both halves were wrong: the P_B the recursion must use is normalised over A(c),
++# and the global normalisation leaks backward mass to states no trajectory can visit --
++# measured as low as 0.25 of the terminal measure on the 4x4 grid, start (2,2), which
++# collapsed the learned Z to 10.25 against a true 25.0. That claim is recorded here
++# because it shipped as a comment and cost a wrong DB/FM optimum for the whole life of
++# the multi-start code.
++
++function compute_recursive_flow(model::MultiStartGFlowNetModel, state::AbstractState)::Float64
++    _union_flow(model, state, Set{Any}())
++end
++
++function _union_flow(model::MultiStartGFlowNetModel, state, seen::Set)::Float64
++    # CYCLE DETECTION, same contract as compute_recursive_flow in flows.jl: on a cyclic
++    # state graph the backward chain is never absorbed and no finite F satisfies the
++    # recursion -- measured on the 2x2 allow-all-moves grid, the backward transfer
++    # matrix has spectral radius exactly 1 and the partial sums for sum_tau P_B(tau|x)
++    # diverge as 2.0/12.0/49.5/249.5 at horizons 10/50/200/1000 where the value must
++    # be 1. train_gflownet probes this recursion once for DETAILED_BALANCE and
++    # FLOW_MATCHING and refuses before the loop; TRAJECTORY_BALANCE is not probed
++    # because its learned log_Z absorbs cycles.
++    if state in seen
++        throw(ArgumentError(
++            "cyclic state graph: $state was reached again on its own path, so the backward " *
++            "chain is not absorbed at the super-source and no finite F satisfies " *
++            "F(s) = sum_children F(c) P_B(s|c) on the union DAG. Trajectory balance has no " *
++            "Z on this graph. For grid world this is allow_all_moves=true; train with " *
++            "TRAJECTORY_BALANCE, whose learnable partition function absorbs the cycles, " *
++            "and do not read flow() as a ground truth there."))
++    end
++
++    if is_terminal_state(state)
++        return terminal_flow(state)
++    end
++
++    applicable_actions = get_applicable_actions(state, model.all_actions)
++    isempty(applicable_actions) && return 0.0
++
++    push!(seen, state)
++    total_flow = 0.0
++    for action in model.all_actions
++        action in applicable_actions || continue
++        child = apply_action(action, state)
++
++        # P_B(state | child) over A(child) -- the super-source included when child is a
++        # start, unreachable parents excluded. This is the only difference from the
++        # flows.jl recursion, and it is the whole fix.
++        back_prob = backward_probability_union(model, model.parameters, child, state)
++        total_flow += back_prob * _union_flow(model, child, seen)
++    end
++    # Pop on the way out: `seen` tracks the current PATH, not every state ever visited.
++    # A state reachable by two different paths is not a cycle.
++    delete!(seen, state)
++    return total_flow
++end
++
++# No memoized variant: the grids in use are small, and memoizing a recursion that
++# reads the union cache would need a second invalidation site. Correctness first.
+ flow(model::MultiStartGFlowNetModel, state::AbstractState)::Float64 =
+     compute_recursive_flow(model, state)
+ 
+@@ -447,12 +685,11 @@
+ end
+ 
+ function backward_transition_probability(model::MultiStartGFlowNetModel, target_state, source_state)
+-    if isnothing(model.backward_policy) || !haskey(model.parameters, :backward)
+-        parents = backward_parent_states(target_state, model.all_actions)
+-        return isempty(parents) ? 1.0 : 1.0 / length(parents)
+-    end
+-    return compute_backward_probability(
+-        model.backward_policy, target_state, source_state,
+-        model.parameters.backward, model.states.backward, model.all_actions
+-    )
+-end
+\ No newline at end of file
++    # Union-DAG normalisation: the denominator is A(target), not the global parent set.
++    # The previous version normalised over the GLOBAL parents when no backward policy
++    # existed and delegated to compute_backward_probability (also global) otherwise, so
++    # every consumer of this method outside the losses -- the balance-condition
++    # validators -- reported transition sums below 1 for any start that was not the
++    # source of its DAG. `source_state` may be SUPER_SOURCE to ask for the start edge.
++    backward_probability_union(model, model.parameters, target_state, source_state)
++end
+diff -ruN baseline/src/training/configuration.jl scratch_ms/src/training/configuration.jl
+--- baseline/src/training/configuration.jl	2026-12-07 00:26:39
++++ scratch_ms/src/training/configuration.jl	2026-12-07 00:54:10
+@@ -570,6 +570,30 @@
+         end
+     end
+ 
++    # A single-start model whose initial state is NOT the root of the domain's reachable
++    # DAG trains against a P_B normalised over parents the initial state cannot reach.
++    # sum_tau P_B(tau | x) then lands below 1 at the terminals and the sampled law is
++    # biased -- MEASURED on the 3x3 grid, initial state (2,2), Right/Up/Terminate, 1000
++    # iterations at batch 32, seed 7, TRAJECTORY_BALANCE: learned Z = 8.00 against a
++    # true 15.0 over the reachable cells and TV(sampled, R/Z) = 0.0585, while the same
++    # run from the root (1,1) learns Z = 19.0 and matches R/Z. This method sees only
++    # GFlowNetModel, so the check is single-start by construction; the multi-start model
++    # is the sanctioned alternative because its backward policy is normalised over the
++    # union of the start cones, which excludes unreachable parents. A budget-exceeded or
++    # not-applicable verdict is INCONCLUSIVE, not a refusal -- the run proceeds.
++    let leak = check_root_initial_state(model)
++        if !isnothing(leak) && !get(leak, :budget_exceeded, false) &&
++           !get(leak, :not_applicable, false)
++            throw(ArgumentError(
++                "initial state $(leak.state) is not the root of this domain's reachable " *
++                "DAG: its parent $(leak.parent) is not reachable from it, so the training " *
++                "objective normalises P_B over parents no trajectory from this initial " *
++                "state can visit and the sampled terminal law is biased. Use " *
++                "create_multi_start_gflownet, whose backward policy is normalised over " *
++                "reachable parents only."))
++        end
++    end
++
+     # MULTI_OBJECTIVE_TB is refused per MODEL rather than per objective: MOGFN is real, but
+     # its loss dereferences a preference encoder and a Z network that a plain GFlowNetModel
+     # leaves as `nothing`, so on one it threw every iteration and the loop recorded NaN.
+diff -ruN baseline/src/training/multi_start_training.jl scratch_ms/src/training/multi_start_training.jl
+--- baseline/src/training/multi_start_training.jl	2026-12-07 00:26:39
++++ scratch_ms/src/training/multi_start_training.jl	2026-12-07 01:20:28
+@@ -1,17 +1,18 @@
+ # Training integration for Multi-Start GFlowNets
+-# Handles loss computation with per-initial-state partition functions
++# Losses for the union DAG: the union U of the start cones plus a super-source ⊥ with
++# one edge ⊥ -> s₀ⁱ per start. See the union-DAG comment in core/multi_start.jl.
+ 
+ using Zygote
+ using Statistics
+ using Optimisers
+ using ..GFlowNet: TrainingConfig, TrainingHistory, TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING
+ using ..GFlowNet: compute_gradient_norm, any_invalid, clear_flow_cache!
+-using ..GFlowNet: forward_transition_probability, backward_transition_probability
+-# Needed for the P_B term in both the TB and DB losses below. backward_parent_states is
+-# the uniform-over-parents fallback used when no backward policy exists.
+-using ..GFlowNet: compute_backward_probability, backward_parent_states
++# Needed for the P_B terms below. log_backward_probability_union normalises over A(c) --
++# the parents of c inside the union, plus the super-source for a start.
++using ..GFlowNet: log_backward_probability_union, SUPER_SOURCE, union_parent_set
+ using ..GFlowNet: flow, flow_estimate, forward_action_probabilities
+ using ..GFlowNet: get_applicable_actions, is_valid_trajectory, is_terminal_state
++using ..GFlowNet: apply_action, reward
+ 
+ # =============================================================================
+ # Loss Computation for Multi-Start Models
+@@ -35,24 +36,24 @@
+         valid_data = ChainRulesCore.@ignore_derivatives begin
+             [(traj, idx) for (traj, idx) in trajectories_with_idx if is_valid_trajectory(traj)]
+         end
+-        
++
+         if isempty(valid_data)
+             return 0.0
+         end
+-        
++
+         # Compute losses with correct log Z for each trajectory
+-        losses = [compute_single_trajectory_loss_multi_start(model, traj, idx, params) 
++        losses = [compute_single_trajectory_loss_multi_start(model, traj, idx, params)
+                  for (traj, idx) in valid_data]
+-        
++
+         # Filter out infinite losses
+         finite_losses = filter(!isinf, losses)
+-        
++
+         if isempty(finite_losses)
+             return Inf
+         end
+-        
++
+         return mean(finite_losses)
+-        
++
+     elseif config.objective == DETAILED_BALANCE
+         # WHICH state pairs appear is structural -- it depends on the sampled trajectories,
+         # not on the parameters -- so the collection must be built outside the gradient.
+@@ -70,21 +71,32 @@
+             pairs
+         end
+ 
+-        if isempty(state_pairs)
++        # The DISTINCT starts visited in the batch, for the start-edge residuals.
++        starts_visited = ChainRulesCore.@ignore_derivatives begin
++            sts = Int[]
++            for (traj, idx) in trajectories_with_idx
++                is_valid_trajectory(traj) || continue
++                idx in sts || push!(sts, idx)
++            end
++            sts
++        end
++
++        if isempty(state_pairs) && isempty(starts_visited)
+             return 0.0
+         end
+-        
+-        # Detailed balance loss doesn't depend on initial state
+-        return compute_detailed_balance_loss_batch(model, state_pairs, params)
+-        
++
++        return compute_detailed_balance_loss_batch(model, state_pairs, starts_visited, params)
++
+     elseif config.objective == FLOW_MATCHING
+         # Same reason as the DETAILED_BALANCE branch: the state SET is structural.
++        # Terminal states are INCLUDED: F(x) = R(x) is where the reward enters the
++        # objective, exactly as in the single-start FM loss (losses.jl).
+         states = ChainRulesCore.@ignore_derivatives begin
+             acc = AbstractState[]
+             for (traj, _) in trajectories_with_idx
+                 is_valid_trajectory(traj) || continue
+-                for state in traj.states[1:end-1]
+-                    is_terminal_state(state) || push!(acc, state)
++                for state in traj.states
++                    push!(acc, state)
+                 end
+             end
+             unique(acc)
+@@ -93,10 +105,9 @@
+         if isempty(states)
+             return 0.0
+         end
+-        
+-        # Flow matching loss doesn't depend on initial state
++
+         return compute_flow_matching_loss_batch(model, states, params)
+-        
++
+     else
+         throw(ArgumentError("Unsupported objective: $(config.objective)"))
+     end
+@@ -105,7 +116,28 @@
+ """
+     compute_single_trajectory_loss_multi_start(model, trajectory, initial_idx, params)
+ 
+-Compute trajectory balance loss using the correct log Z for the initial state.
++Trajectory balance on the union DAG, for a trajectory that started at s₀^initial_idx:
++
++    (log_Z[i] + Σₖ log P_F(s_{k+1}|s_k) - log R(x)
++     - Σₖ log P_B(s_k | s_{k+1}))²
++
++where the backward sum runs over k = 0, ..., T-1 and its k = 0 term is
++log P_B(⊥ | s₀ⁱ), the START EDGE. This term did not exist in the previous version, and
++the per-edge P_B was normalised over the parents INSIDE THE CONE OF THE TRAJECTORY'S OWN
++START (`reachable_parent_count`, since retired). Each start therefore solved its own
++trajectory-balance problem with no start-edge term, and the mixture sampled
++proportional to k(x) R(x), k(x) = the number of starts that reach x -- MEASURED on the
++3x3 grid, starts (1,2) and (2,1), Right/Up/Terminate, 1000 iterations at batch 32:
++TV(sampled, R/Z over the union) = 0.0899/0.0988/0.0932 on seeds 7/11/20260827 while
++TV(sampled, k(x)R) = 0.0092/0.0243/0.0203, i.e. the sampler tracked the k-weighted
++law. With the union normalisation and the start-edge term below, the same runs give
++TV(sampled, R/Z) = 0.0126/0.0096/0.0133 and TV(sampled, k(x)R) = 0.0945/0.0884/0.0916
++(same seeds, same budget).
++
++Both P_B terms go through `log_backward_probability_union`: uniform -log|A(node)| over
++the union parent set when there is no backward network -- so -log P_B = log|A(node)| at
++EVERY node on the trajectory including its first -- and a log-softmax of the backward
++network otherwise.
+ """
+ function compute_single_trajectory_loss_multi_start(
+     model::MultiStartGFlowNetModel,
+@@ -116,68 +148,61 @@
+     # Compute log probability of trajectory
+     log_prob_sum = 0.0
+     log_backward_sum = 0.0
+-    
++
++    # START EDGE k = 0: log P_B(⊥ | s₀ⁱ). This is what couples log_Z[i] to the flow the
++    # start edge carries; without it log_Z[i] is unidentifiable from the loss and each
++    # start optimises a private problem.
++    first_state = trajectory.states[1]
++    log_pb_start = log_backward_probability_union(model, params, first_state, SUPER_SOURCE)
++    isfinite(log_pb_start) || return Inf
++    log_backward_sum += log_pb_start
++
+     for i in 1:(length(trajectory.states)-1)
+         state = trajectory.states[i]
+         action = trajectory.actions[i]
+-        
++
+         # Get state features
+         features = state_to_features(state)
+-        
++
+         # Compute forward logits
+         logits_vec, _ = model.forward_policy.model(features, params.forward, model.states.forward)
+-        
++
+         # Get applicable actions
+         applicable_actions = ChainRulesCore.@ignore_derivatives get_applicable_actions(state, model.all_actions)
+-        
++
+         if isempty(applicable_actions)
+             return Inf
+         end
+-        
++
+         # Find indices
+         action_idx = ChainRulesCore.@ignore_derivatives findfirst(a -> a == action, model.all_actions)
+         applicable_indices = ChainRulesCore.@ignore_derivatives [i for (i, a) in enumerate(model.all_actions) if a in applicable_actions]
+-        
++
+         if isnothing(action_idx) || !(action_idx in applicable_indices)
+             return Inf
+         end
+-        
++
+         # Compute log probability
+         applicable_logits = logits_vec[applicable_indices]
+         log_probs = applicable_logits .- logsumexp(applicable_logits)
+-        
++
+         action_pos = ChainRulesCore.@ignore_derivatives findfirst(==(action_idx), applicable_indices)
+         if isnothing(action_pos)
+             return Inf
+         end
+-        
++
+         log_prob_sum += log_probs[action_pos]
+ 
+-        # P_B(s_i | s_{i+1}). Two corrections live here.
+-        #
+-        # (1) The term was ABSENT ENTIRELY -- not guarded, not conditional, simply not
+-        #     written -- so this loss was P_B == 1 unconditionally. That is a distribution
+-        #     only where every state has one parent, and the single-start version of the same
+-        #     omission made TB converge to sum_x n_paths(x) R(x) instead of sum_x R(x):
+-        #     measured 77.928 against a true 19.0 on the 3x3 grid. See losses.jl:535.
+-        #
+-        # (2) The first fix normalised over `backward_parent_states`, the GLOBAL parent set.
+-        #     Wrong for any start that is not the source: a child outside that start's cone
+-        #     contributes parents this DAG cannot reach, sum_tau P_B(tau|x) leaks below 1
+-        #     (measured 0.125), and Z collapses -- start (2,2) on a 4x4 landed on 10.25
+-        #     against a true 25.0, a 59% error, while the start-(1,1) control arm was exact.
+-        #     `reachable_parent_count` filters to the cone. See core/multi_start.jl.
++        # P_B(state | child) over A(child) -- the union parent set, super-source
++        # included when the child is itself a start (nested starts). The previous code
++        # normalised over the parents inside the trajectory's own start cone
++        # (`reachable_parent_count`), which is wrong twice: it excludes parents in the
++        # union that the trajectory's own start cannot reach but another start can, and
++        # it has no ⊥ term. See the union-DAG comment in core/multi_start.jl.
+         child = trajectory.states[i + 1]
+-        if !isnothing(model.backward_policy) && haskey(params, :backward)
+-            pb = compute_backward_probability(
+-                model.backward_policy, child, trajectory.states[i],
+-                params.backward, model.states.backward, model.all_actions
+-            )
+-            log_backward_sum += log(max(pb, 1e-8))
+-        else
+-            n_parents = ChainRulesCore.@ignore_derivatives reachable_parent_count(model, child, initial_idx)
+-            n_parents > 1 && (log_backward_sum += -log(n_parents))
+-        end
++        log_pb = log_backward_probability_union(model, params, child, state)
++        isfinite(log_pb) || return Inf
++        log_backward_sum += log_pb
+     end
+ 
+     # Get terminal reward
+@@ -193,7 +218,7 @@
+ 
+     # Trajectory balance: (log Z + log P_F(tau) - log R - log P_B(tau|x))^2
+     trajectory_balance_error = log_Z + log_prob_sum - log(terminal_reward) - log_backward_sum
+-    
++
+     return trajectory_balance_error^2
+ end
+ 
+@@ -204,7 +229,14 @@
+ """
+     train_gflownet(model::MultiStartGFlowNetModel, config::TrainingConfig; kwargs...)
+ 
+-Train multi-start GFlowNet with per-initial-state partition functions.
++Train multi-start GFlowNet on the union DAG of its start cones.
++
++The objective whitelist is TB, DB and FM. TRAJECTORY_BALANCE deliberately keeps
++training on a cyclic state graph: its partition function is a learned parameter, the
++cycles are absorbed into log_Z, and there is no analytic ground truth for the sampled
++law on such a graph -- none is claimed. DETAILED_BALANCE and FLOW_MATCHING are refused
++up front on a cyclic graph because their flows come from the conservation recursion,
++which has no solution on a cycle.
+ """
+ function train_gflownet(
+     model::MultiStartGFlowNetModel,
+@@ -212,19 +244,6 @@
+     verbose::Bool = false,
+     callback = nothing
+ )
+-    # DETAILED_BALANCE and FLOW_MATCHING are IMPLEMENTED for multi-start models now. They
+-    # used to throw MethodError on every iteration -- no `forward_transition_probability`
+-    # or `flow` method existed for this type -- and the loop below caught it and pushed
+-    # NaN, so a full-length history of NaN was returned instead of an error. Measured 0 of
+-    # 10 finite losses for both.
+-    #
+-    # The missing piece was a flow definition, and it turned out not to need one: F(s) is
+-    # START-INDEPENDENT. The recursion F(s) = sum_children F(c) P_B(s|c) with F(x) = R(x)
+-    # at terminals reads only the action set and the backward policy, never the initial
+-    # state. Only F(s_0^i) = Z_i is per-start, which the log_Z VECTOR already holds. See
+-    # core/multi_start.jl for the three methods, which delegate to the same policy-context
+-    # recursion flows.jl exposes, so there is no second copy to drift.
+-    #
+     # The objective whitelist stays as a guard against the failure MODE, not the objective:
+     # anything not handled by compute_trajectory_loss_multi_start must say so here rather
+     # than be discovered as NaN inside the loop.
+@@ -236,18 +255,18 @@
+             "entry and reports the run as complete."))
+     end
+ 
+-    # Reachability is a function of the initial state, the action set and the domain's
++    # Reachability is a function of the initial states, the action set and the domain's
+     # applicability rules -- never of parameters -- so it is computed once per run and reused
+     # across iterations. It is NOT safe across runs: grid world installs a global GRID_CONFIG
+     # at model construction, so a model built after another of a different size would inherit
+-    # a stale cone. Cleared here rather than never.
++    # a stale union. Cleared here rather than never.
+     GFlowNet.clear_reachability_cache!()
+ 
+     # DETAILED_BALANCE and FLOW_MATCHING need a finite F(s), which they get from the
+-    # conservation recursion -- and that recursion has no solution on a cyclic state graph:
+-    # the backward transfer matrix has spectral radius exactly 1, sigma_min(I - W') is
+-    # 1.5e-16, and the partial sums for sum_tau P_B(tau|x) diverge as 2.0/12.0/49.5/249.5
+-    # at horizons 10/50/200/1000 where the value must be 1.
++    # conservation recursion on the union DAG -- and that recursion has no solution on a
++    # cyclic state graph: the backward transfer matrix has spectral radius exactly 1,
++    # sigma_min(I - W') is 1.5e-16, and the partial sums for sum_tau P_B(tau|x) diverge as
++    # 2.0/12.0/49.5/249.5 at horizons 10/50/200/1000 where the value must be 1.
+     #
+     # `compute_recursive_flow` detects the cycle and throws. Probe it HERE, once, rather than
+     # letting it throw on iteration 1: the loop below catches everything and pushes NaN, so a
+@@ -256,7 +275,11 @@
+     #
+     # TRAJECTORY_BALANCE is deliberately NOT probed. It carries Z as a learned parameter, so
+     # cycles are absorbed into log_Z and it trains -- it simply has no analytic ground truth
+-    # there, which is documented at the allow_all_moves keyword rather than refused.
++    # there, which is documented at the docstring above rather than refused.
++    #
++    # The probe also warms the union cache: the BFS in reachable_union is the first thing
++    # the losses touch, and its max_states refusal must reach the CALLER as an
++    # ArgumentError, not dissolve into a history of NaN.
+     if config.objective in (DETAILED_BALANCE, FLOW_MATCHING)
+         try
+             compute_recursive_flow(model, model.initial_states[1])
+@@ -265,14 +288,18 @@
+             throw(ArgumentError(
+                 "$(config.objective) cannot be trained on this model: " * e.msg))
+         end
++    else
++        # TB: no flow recursion to probe, but the union itself must be enumerable -- say
++        # so here, where it is visible, not per-iteration inside the loss.
++        GFlowNet.reachable_union(model)
+     end
+ 
+     history = GFlowNet.TrainingHistory()
+-    
++
+     # Track per-initial-state statistics
+     initial_state_counts = zeros(Int, length(model.initial_states))
+     initial_state_rewards = [Float64[] for _ in 1:length(model.initial_states)]
+-    
++
+     if verbose
+         println("🚀 Starting Multi-Start GFlowNet training...")
+         println("   Configuration:")
+@@ -281,14 +308,14 @@
+         println("     - Iterations: $(config.n_iterations)")
+         println("     - Batch size: $(config.batch_size)")
+     end
+-    
++
+     for iteration in 1:config.n_iterations
+         start_time = time()
+-        
++
+         try
+             # Sample trajectories with initial state tracking
+             trajectories_with_idx = [sample_trajectory(model) for _ in 1:config.batch_size]
+-            
++
+             # Update statistics
+             for (traj, idx) in trajectories_with_idx
+                 initial_state_counts[idx] += 1
+@@ -297,21 +324,21 @@
+                     push!(initial_state_rewards[idx], terminal_reward)
+                 end
+             end
+-            
++
+             # Compute loss and gradients
+             loss_val, gradient_norm = train_step_multi_start!(model, trajectories_with_idx, config)
+-            
++
+             # Record metrics
+             push!(history.losses, loss_val)
+             push!(history.gradient_norms, gradient_norm)
+             push!(history.iteration_times, time() - start_time)
+-            
++
+             # Verbose output
+             if verbose && (iteration % config.validation_frequency == 0)
+                 println("\n   Iteration $iteration:")
+                 println("     - Loss: $(round(loss_val, digits=4))")
+                 println("     - Gradient norm: $(round(gradient_norm, digits=4))")
+-                
++
+                 # Show initial state distribution
+                 probs = get_initial_state_distribution(model)
+                 println("     - Initial state distribution:")
+@@ -321,28 +348,28 @@
+                     println("       State $i: P=$(round(p, digits=3)), Count=$count, Avg R=$(round(avg_reward, digits=3))")
+                 end
+             end
+-            
++
+             # Callback
+             if !isnothing(callback)
+                 callback(model, history, iteration)
+             end
+-            
++
+         catch e
+             push!(history.losses, NaN)
+             push!(history.gradient_norms, NaN)
+             push!(history.iteration_times, time() - start_time)
+-            
++
+             if verbose
+                 println("   ⚠️  Training error at iteration $iteration: $e")
+             end
+         end
+     end
+-    
++
+     if verbose
+         println("\n   ✅ Training completed!")
+         println("     - Final loss: $(round(history.losses[end], digits=4))")
+         println("     - Total time: $(round(sum(history.iteration_times), digits=1))s")
+-        
++
+         # Final initial state distribution
+         probs = get_initial_state_distribution(model)
+         println("     - Final initial state distribution:")
+@@ -350,7 +377,7 @@
+             println("       State $i: P=$(round(p, digits=3))")
+         end
+     end
+-    
++
+     return history
+ end
+ 
+@@ -369,30 +396,30 @@
+         ChainRulesCore.@ignore_derivatives clear_flow_cache!()
+         compute_trajectory_loss_multi_start(model, trajectories_with_idx, ps, config)
+     end
+-    
++
+     # Compute gradients
+     loss_val, grads = Zygote.withgradient(loss_function, model.parameters)
+-    
++
+     # Check for valid gradients
+     if grads[1] === nothing || any_invalid(grads[1])
+         return Inf, 0.0
+     end
+-    
++
+     # Compute gradient norm
+     gradient_norm = compute_gradient_norm(grads[1])
+-    
++
+     # Update parameters
+     optimizer_state, parameters = Optimisers.update(model.optimizer, model.parameters, grads[1])
+-    
++
+     # Update model
+     model.optimizer = optimizer_state
+     model.parameters = parameters
+-    
++
+     # Synchronize log partition functions
+     if haskey(parameters, :log_Z)
+         model.log_partition_functions = parameters.log_Z
+     end
+-    
++
+     return loss_val, gradient_norm
+ end
+ 
+@@ -403,123 +430,178 @@
+ # Use logsumexp from losses.jl
+ using ..GFlowNet: logsumexp
+ 
+-# Batch loss functions for multi-start models
+-function compute_detailed_balance_loss_batch(model::MultiStartGFlowNetModel, state_pairs, params)
+-    if isempty(state_pairs)
+-        return 0.0
++# Batch loss functions for multi-start models, on the pattern of the single-start
++# DETAILED_BALANCE and FLOW_MATCHING branches of losses.jl, with the parent sets taken
++# from the union DAG instead of the global parent set and one extra residual per start.
++
++function compute_detailed_balance_loss_batch(model::MultiStartGFlowNetModel, state_pairs,
++                                             starts_visited, params)
++    # Detailed balance on the union DAG, per visited edge (s -> t):
++    #
++    #     (log P_F(t|s) + log F(s) - log P_B(s|t) - log F(t))^2
++    #
++    # plus one START-EDGE residual per visited start i:
++    #
++    #     (log_Z[i] - log F(s₀ⁱ) - log P_B(⊥|s₀ⁱ))^2
++    #
++    # which is the detailed-balance condition on the edge ⊥ -> s₀ⁱ written in logs:
++    # the flow on that edge is F(⊥) P_F(s₀ⁱ|⊥) = Z softmax(log_Z)[i] = exp(log_Z[i])
++    # on the forward side and P_B(⊥|s₀ⁱ) F(s₀ⁱ) on the backward side.
++    #
++    # WHY IT IS STRUCTURED LIKE THIS. The previous version trained the policy toward
++    # the induced policy of FIXED recursive flows computed over the GLOBAL parent set
++    # (`flow(model, ...)` inside @ignore_derivatives), which is exact only for a start
++    # from which every global parent is reachable, and it had NO residual for the start
++    # edge, so log_Z never entered the loss at all. It also read P_F from
++    # `model.parameters` at one point in its history, which made the gradient exactly
++    # 0.0. Every term below is computed from `params`, the vector being
++    # differentiated; F comes from the flow network, which every multi-start model
++    # carries, with F(x) = R(x) at terminals (the boundary that ties F to the task).
++    isempty(state_pairs) && isempty(starts_visited) && return 0.0
++
++    has_flow_net = !isnothing(model.flow_estimator) && haskey(params, :flow)
++
++    # F differentiable through the flow network; F(x) = R(x) at terminals. A model with
++    # no flow estimator falls back to the union-DAG recursive flow, which is
++    # non-differentiable -- there is no flow network to train in that case, and the
++    # reward still enters through the terminal boundary.
++    flow_at(s) = if ChainRulesCore.@ignore_derivatives(is_terminal_state(s))
++        ChainRulesCore.@ignore_derivatives(max(reward(s), 1e-8))
++    elseif has_flow_net
++        flow_estimate(model.flow_estimator, s, params.flow, model.states.flow)
++    else
++        ChainRulesCore.@ignore_derivatives(max(flow(model, s), 1e-8))
+     end
+-    
+-    total_loss = 0.0
+-    valid_pairs = 0
+-    
+-    for (source, target) in state_pairs
+-        # Check if transition is valid
+-        applicable_actions = get_applicable_actions(source, model.all_actions)
+-        can_transition = false
+-        for action in applicable_actions
+-            if apply_action(action, source) == target
+-                can_transition = true
+-                break
++
++    edge_losses = [
++        begin
++            source, target = pair
++
++            # P_F(t | s): sum over every applicable action that lands on the target,
++            # as the single-start DB loss does -- two distinct actions can produce the
++            # same child, and each carries part of the probability mass.
++            valid_actions = ChainRulesCore.@ignore_derivatives begin
++                [action for action in get_applicable_actions(source, model.all_actions)
++                 if apply_action(action, source) == target]
+             end
++            if isempty(valid_actions)
++                Inf
++            else
++                probs = forward_action_probabilities(model.forward_policy, source,
++                                                    model.all_actions, params.forward,
++                                                    model.states.forward)
++                forward_prob = 0.0
++                for (i, action) in enumerate(model.all_actions)
++                    action in valid_actions || continue
++                    forward_prob += probs[i]
++                end
++
++                # P_B(s | t) over A(t): uniform over the union parent set when there is
++                # no backward policy -- NOT 1.0, and NOT the global parent count.
++                log_pb = log_backward_probability_union(model, params, target, source)
++                if isfinite(log_pb)
++                    left_side = log(max(forward_prob, 1e-8)) + log(max(flow_at(source), 1e-8))
++                    right_side = max(log_pb, log(1e-8)) + log(max(flow_at(target), 1e-8))
++                    (left_side - right_side)^2
++                else
++                    Inf
++                end
++            end
+         end
+-        
+-        if !can_transition || is_terminal_state(source)
+-            continue
+-        end
+-        
+-        # P_F and P_B MUST be computed from `params` -- the vector being differentiated --
+-        # not from `model.parameters`. The convenience wrappers
+-        # forward_transition_probability / backward_transition_probability read the model's
+-        # STORED parameters, so using them here made the loss independent of `params` and
+-        # the gradient exactly 0.0: the objective could not train at all. Same defect the
+-        # single-start DB path carried until its flows were made differentiable
+-        # (see src/training/losses.jl:151).
+-        probs = forward_action_probabilities(model.forward_policy, source,
+-                                            model.all_actions, params.forward,
+-                                            model.states.forward)
+-        applicable = ChainRulesCore.@ignore_derivatives get_applicable_actions(source, model.all_actions)
+-        idx = ChainRulesCore.@ignore_derivatives findfirst(a -> a in applicable && apply_action(a, source) == target,
+-                                       model.all_actions)
+-        isnothing(idx) && continue
+-        forward_prob = probs[idx]
++        for pair in state_pairs
++    ]
+ 
+-        # P_B: uniform over parents when there is no backward policy. NOT 1.0 -- that is a
+-        # distribution only where every state has a unique parent, and this path is
+-        # reachable by default since create_multi_start_gflownet defaults
+-        # include_backward = false (multi_start.jl:257) and multi-start training does not go
+-        # through validate_training_config (MultiStartGFlowNetModel is not a GFlowNetModel).
+-        backward_prob = if isnothing(model.backward_policy) || !haskey(params, :backward)
+-            parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target, model.all_actions)
+-            isempty(parents) ? 1.0 : 1.0 / length(parents)
+-        else
+-            compute_backward_probability(model.backward_policy, target, source,
+-                                         params.backward, model.states.backward,
+-                                         model.all_actions)
++    start_losses = [
++        begin
++            s0 = model.initial_states[i]
++            log_F = log(max(flow_at(s0), 1e-12))
++            log_pb = max(log_backward_probability_union(model, params, s0, SUPER_SOURCE),
++                         log(1e-8))
++            (params.log_Z[i] - log_F - log_pb)^2
+         end
+-        
+-        # Compute flows
+-        source_flow = ChainRulesCore.@ignore_derivatives flow(model, source)
+-        target_flow = ChainRulesCore.@ignore_derivatives flow(model, target)
+-        
+-        # Detailed balance loss
+-        left_side = log(max(forward_prob, 1e-8)) + log(max(source_flow, 1e-8))
+-        right_side = log(max(backward_prob, 1e-8)) + log(max(target_flow, 1e-8))
+-        
+-        loss = (left_side - right_side)^2
+-        total_loss += loss
+-        valid_pairs += 1
+-    end
+-    
+-    return valid_pairs > 0 ? total_loss / valid_pairs : 0.0
++        for i in starts_visited
++    ]
++
++    losses = vcat(edge_losses, start_losses)
++    finite_losses = filter(!isinf, losses)
++    isempty(finite_losses) ? Inf : mean(finite_losses)
+ end
+ 
+ function compute_flow_matching_loss_batch(model::MultiStartGFlowNetModel, states, params)
+-    if isempty(states)
+-        return 0.0
++    # Flow conservation on the union DAG, in log space, per visited state s with a
++    # non-empty A(s):
++    #
++    #     (logsumexp over p in A(s) of [log F(p) + log P_F(s|p)] - log F(s))^2
++    #
++    # with the single-start code's terminal boundary F(x) = R(x) and its handling of
++    # states without parents (A(s) empty: conservation is vacuous, contribute 0.0).
++    # The ⊥ term for a start s₀ⁱ is log_Z[i] itself: it is the log of
++    # F(⊥) P_F(s₀ⁱ|⊥) = Z softmax(log_Z)[i] = exp(log_Z[i]), differentiable through
++    # log_Z -- this is the only place FLOW_MATCHING trains the start distribution.
++    #
++    # WHY IT IS REWRITTEN. The previous version was the old defective single-start form:
++    # the difference taken in RAW flow space, so the loss scaled as O(R^2), and the
++    # expected-flow side -- policy included -- wrapped in @ignore_derivatives, so the
++    # forward parameters received no gradient at all and the objective trained nothing
++    # but the flow network toward a frozen expectation. It also summed over CHILDREN
++    # with in-flows absent, so no reward entered. None of its numbers ever obeyed a
++    # law; the union-DAG form below does, and its optimum has the sampled terminal law
++    # = R(x)/Z over the union, same as TB and DB.
++    isempty(states) && return 0.0
++
++    fm_has_flow_net = !isnothing(model.flow_estimator) && haskey(params, :flow)
++
++    # log F(s), applying the terminal boundary.
++    log_flow_of(s) = if ChainRulesCore.@ignore_derivatives(is_terminal_state(s))
++        log(max(ChainRulesCore.@ignore_derivatives(reward(s)), 1e-8))
++    elseif fm_has_flow_net
++        log(max(flow_estimate(model.flow_estimator, s, params.flow, model.states.flow), 1e-12))
++    else
++        log(max(ChainRulesCore.@ignore_derivatives(flow(model, s)), 1e-12))
+     end
+-    
+-    total_loss = 0.0
+-    valid_states = 0
+-    
+-    for state in states
+-        if is_terminal_state(state)
+-            continue
+-        end
+-        
+-        # Get flow estimate from neural network
+-        estimated_flow = flow_estimate(
+-            model.flow_estimator, state,
+-            params.flow, model.states.flow
+-        )
+-        
+-        # Compute expected flow
+-        expected_flow = ChainRulesCore.@ignore_derivatives begin
+-            applicable_actions = get_applicable_actions(state, model.all_actions)
+-            if isempty(applicable_actions)
++
++    losses = [
++        begin
++            A = ChainRulesCore.@ignore_derivatives union_parent_set(model, state)
++            if isempty(A)
++                # No parent enumeration on this domain; conservation is vacuous here.
+                 0.0
+             else
+-                action_probs = forward_action_probabilities(
+-                    model.forward_policy, state, model.all_actions,
+-                    params.forward, model.states.forward
+-                )
+-                
+-                flow_sum = 0.0
+-                for (idx, action) in enumerate(model.all_actions)
+-                    if action in applicable_actions
+-                        next_state = apply_action(action, state)
+-                        next_flow = flow(model, next_state)
+-                        flow_sum += action_probs[idx] * next_flow
++                log_terms = map(A) do p
++                    if p === SUPER_SOURCE
++                        # start edge: F(⊥) P_F(s₀ⁱ|⊥) = exp(log_Z[i])
++                        i = ChainRulesCore.@ignore_derivatives begin
++                            findfirst(s -> s == state, model.initial_states)
++                        end
++                        params.log_Z[i]
++                    else
++                        idx = ChainRulesCore.@ignore_derivatives begin
++                            applicable = get_applicable_actions(p, model.all_actions)
++                            findfirst(a -> a in applicable && apply_action(a, p) == state,
++                                      model.all_actions)
++                        end
++                        if idx === nothing
++                            -Inf
++                        else
++                            probs = forward_action_probabilities(
++                                model.forward_policy, p, model.all_actions,
++                                params.forward, model.states.forward
++                            )
++                            log_flow_of(p) + log(max(probs[idx], 1e-12))
++                        end
+                     end
+                 end
+-                flow_sum
++                finite_terms = filter(!isinf, log_terms)
++                if isempty(finite_terms)
++                    0.0
++                else
++                    (logsumexp(finite_terms) - log_flow_of(state))^2
++                end
+             end
+         end
+-        
+-        # Flow matching loss
+-        loss = (estimated_flow - expected_flow)^2
+-        total_loss += loss
+-        valid_states += 1
+-    end
+-    
+-    return valid_states > 0 ? total_loss / valid_states : 0.0
+-end
+\ No newline at end of file
++        for state in states
++    ]
++
++    finite_losses = filter(!isinf, losses)
++    isempty(finite_losses) ? Inf : mean(finite_losses)
++end
+diff -ruN baseline/test/core/multi_start/test_multi_start_union.jl scratch_ms/test/core/multi_start/test_multi_start_union.jl
+--- baseline/test/core/multi_start/test_multi_start_union.jl	1969-12-31 19:00:00
++++ scratch_ms/test/core/multi_start/test_multi_start_union.jl	2026-12-07 01:50:54
+@@ -0,0 +1,274 @@
++# Union-DAG structure for multi-start GFlowNets, and the root check for single-start
++# models.
++#
++# FAST file: structural identities and one short training run, no convergence. The
++# sampled-law checks live in test/theory/test_multistart_law.jl.
++#
++# Every test here fails on the baseline copy -- MEASURED: run against the baseline
++# package this file scores 0 pass / 6 fail / 10 error. The errors are UndefVarError: the
++# baseline has no union_parent_set / backward_measure / log_partition_function /
++# check_root_initial_state. The fails are the TB-residual testset (the baseline loss has
++# no start-edge term and normalises over the trajectory's own start cone, so its
++# residuals differ from the hand values by log 2 per overlap edge) and the refusal
++# testset (baseline train_gflownet happily trains the non-root (2,2) model that
++# MEASURED-wise learns Z = 8.00 against a true 15.0).
++
++using Test
++using GFlowNet
++using Random
++using Statistics
++using ComponentArrays
++
++using GFlowNet: GridState, MoveRight, MoveUp, Terminate
++using GFlowNet: MultiStartGFlowNetModel, union_parent_set, SUPER_SOURCE, backward_measure
++using GFlowNet: log_backward_probability_union, reachable_union, check_root_initial_state
++using GFlowNet: forward_action_probabilities
++
++const ACTIONS = AbstractAction[MoveRight(), MoveUp(), Terminate()]
++
++# A minimal domain that does NOT implement `find_parent_for_action`, so
++# `backward_parent_states` is empty everywhere: P_B is 1 on every edge and the root
++# check reports not_applicable. Names are prefixed to stay unique across the session.
++struct UnionTestOpaqueState <: GFlowNet.AbstractState
++    x::Int
++end
++struct UnionTestOpaqueAction <: GFlowNet.AbstractAction end
++GFlowNet.state_to_features(s::UnionTestOpaqueState) = Float32[s.x]
++GFlowNet.is_terminal_state(s::UnionTestOpaqueState) = s.x >= 3
++GFlowNet.reward(s::UnionTestOpaqueState) = s.x >= 3 ? 1.0 : 0.1
++GFlowNet.is_applicable(::UnionTestOpaqueAction, s::UnionTestOpaqueState) =
++    !GFlowNet.is_terminal_state(s)
++GFlowNet.apply_action(::UnionTestOpaqueAction, s::UnionTestOpaqueState) =
++    UnionTestOpaqueState(s.x + 1)
++
++@testset "Multi-start union DAG" begin
++    Random.seed!(20260827)
++    GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
++
++    @testset "A(c) excludes unreachable parents" begin
++        # Single start (2,1): the global parents of (2,3) are (1,3) and (2,2), but (1,3)
++        # is not reachable from (2,1) with Right/Up. Normalising over both -- as the
++        # baseline did -- sends half the backward mass of (2,3) to a state no trajectory
++        # can visit.
++        model = create_multi_start_gflownet([GridState(2, 1, false)], ACTIONS;
++                                            state_dim = 3, hidden_dim = 16)
++        A = union_parent_set(model, GridState(2, 3, false))
++        @test A == [GridState(2, 2, false)]
++        @test !(SUPER_SOURCE in A)
++
++        # Same cell, but the union of D = [(1,2),(2,1)]: (1,3) IS in the union (reachable
++        # from (1,2)), so A((2,3)) grows to both regular parents. The parent set follows
++        # the UNION, not the trajectory's own start.
++        model_d = create_multi_start_gflownet([GridState(1, 2, false), GridState(2, 1, false)],
++                                              ACTIONS; state_dim = 3, hidden_dim = 16)
++        A_d = union_parent_set(model_d, GridState(2, 3, false))
++        @test Set(A_d) == Set([GridState(1, 3, false), GridState(2, 2, false)])
++
++        # A start cell of D that is not reachable from itself upward: (1,2) has one
++        # global parent (1,1), which is in NEITHER cone, so its union set is exactly the
++        # super-source.
++        A_start = union_parent_set(model_d, GridState(1, 2, false))
++        @test A_start == [SUPER_SOURCE]
++    end
++
++    @testset "a nested start has the super-source in its parent set" begin
++        # N = [(1,1),(2,2)]: the inner start (2,2) is reachable from (1,1), so it has
++        # regular parents in the union AND the super-source. A((2,2)) = [(1,2),(2,1),⊥].
++        model_n = create_multi_start_gflownet([GridState(1, 1, false), GridState(2, 2, false)],
++                                              ACTIONS; state_dim = 3, hidden_dim = 16)
++        A = union_parent_set(model_n, GridState(2, 2, false))
++        @test SUPER_SOURCE in A
++        @test Set(A) == Set([GridState(1, 2, false), GridState(2, 1, false), SUPER_SOURCE])
++        # |A| drives the uniform backward probability: -log 3 for every parent.
++        for p in A
++            @test log_backward_probability_union(model_n, model_n.parameters,
++                                                 GridState(2, 2, false), p) ≈ -log(3.0)
++        end
++    end
++
++    @testset "backward measure is 1 at every terminal (D and N)" begin
++        # m(c) = sum over A(c) of P_B(p|c) m(p), m(⊥) = 1, under the uniform A-set
++        # policy. Computed twice: through the library function, and through an
++        # independent recursion written here from union_parent_set only.
++        function independent_measure(model, c)
++            A = union_parent_set(model, c)
++            isempty(A) && return 1.0
++            total = 0.0
++            for p in A
++                mp = p === SUPER_SOURCE ? 1.0 : independent_measure(model, p)
++                total += mp / length(A)
++            end
++            return total
++        end
++
++        for (name, starts) in [("D", [GridState(1, 2, false), GridState(2, 1, false)]),
++                               ("N", [GridState(1, 1, false), GridState(2, 2, false)])]
++            model = create_multi_start_gflownet(starts, ACTIONS; state_dim = 3, hidden_dim = 16)
++            u = reachable_union(model)
++            terminals = [s for s in u if GFlowNet.is_terminal_state(s)]
++            @test !isempty(terminals)
++            lib = [backward_measure(model, s) for s in terminals]
++            ind = [independent_measure(model, s) for s in terminals]
++            @test maximum(abs.(lib .- 1.0)) < 1e-10
++            @test maximum(abs.(ind .- 1.0)) < 1e-10
++            @test maximum(abs.(lib .- ind)) < 1e-10
++            println("$name: min m over terminals = $(minimum(lib)), max = $(maximum(lib))")
++        end
++    end
++
++    @testset "log_partition_function is the logsumexp" begin
++        model = create_multi_start_gflownet([GridState(1, 2, false), GridState(2, 1, false)],
++                                            ACTIONS; state_dim = 3, hidden_dim = 16)
++        model.log_partition_functions = [0.0, 2.0]
++        @test GFlowNet.log_partition_function(model) ≈ log(exp(0.0) + exp(2.0)) atol = 1e-12
++        model.log_partition_functions = [1.5]
++        model2 = create_multi_start_gflownet([GridState(2, 1, false)], ACTIONS;
++                                             state_dim = 3, hidden_dim = 16)
++        model2.log_partition_functions = [1.5]
++        @test GFlowNet.log_partition_function(model2) ≈ 1.5 atol = 1e-12
++    end
++
++    @testset "TB residual of a hand-built trajectory (uniform case)" begin
++        # For a trajectory the residual is
++        #   log_Z[i] + sum log P_F - log R - sum log P_B
++        # where the backward sum now INCLUDES the start edge log P_B(⊥ | s0) and every
++        # term is -log|A(node)| under the uniform policy. Hand computations:
++        #
++        # Model D = [(1,2),(2,1)], trajectory from start (1,2) through the OVERLAP cell
++        # (2,2): its global parents are (1,2) and (2,1), both in the union, so the union
++        # normalisation is -log 2 while the RETIRED per-cone formula saw only the one
++        # parent inside the trajectory's own cone and normalised to 1. This edge is
++        # exactly the leak the repair is about.
++        #   traj A: (1,2)->(2,2)->(2,2,true), idx 1
++        #     start edge: A((1,2,false)) = [⊥]                    -> 0
++        #     edge 1:     A((2,2,false)) = [(1,2),(2,1)]          -> -log 2
++        #     edge 2:     A((2,2,true))  = [(2,2,false)]          -> 0
++        #   traj B: (1,2)->(2,2)->(3,2)->(3,2,true), idx 1
++        #     edge 2:     A((3,2,false)) = [(2,2),(3,1)]          -> -log 2
++        #     edge 3:     A((3,2,true))  = [(3,2,false)]          -> 0
++        model = create_multi_start_gflownet([GridState(1, 2, false), GridState(2, 1, false)],
++                                            ACTIONS; state_dim = 3, hidden_dim = 16)
++
++        log_pf(state_from, action) = begin
++            probs = forward_action_probabilities(model.forward_policy, state_from,
++                                                 model.all_actions, model.parameters.forward,
++                                                 model.states.forward)
++            idx = findfirst(a -> a == action, model.all_actions)
++            return log(probs[idx])
++        end
++
++        trajA = Trajectory([GridState(1, 2, false), GridState(2, 2, false), GridState(2, 2, true)],
++                           AbstractAction[MoveRight(), Terminate()])
++        expectedA = model.parameters.log_Z[1] +
++                    log_pf(GridState(1, 2, false), MoveRight()) +
++                    log_pf(GridState(2, 2, false), Terminate()) -
++                    log(GFlowNet.reward(GridState(2, 2, true))) +
++                    (0.0 + log(2.0) + 0.0)
++        lossA = GFlowNet.compute_single_trajectory_loss_multi_start(model, trajA, 1,
++                                                                    model.parameters)
++        @test lossA ≈ expectedA^2 atol = 1e-10
++        # The retired formula scored edge 1 with the ONE parent inside start (1,2)'s
++        # cone, so its residual is smaller by exactly log 2.
++        retiredA = model.parameters.log_Z[1] +
++                   log_pf(GridState(1, 2, false), MoveRight()) +
++                   log_pf(GridState(2, 2, false), Terminate()) -
++                   log(GFlowNet.reward(GridState(2, 2, true)))
++        @test abs(sqrt(lossA) - abs(retiredA)) ≈ log(2.0) atol = 1e-10
++
++        trajB = Trajectory([GridState(1, 2, false), GridState(2, 2, false),
++                            GridState(3, 2, false), GridState(3, 2, true)],
++                           AbstractAction[MoveRight(), MoveRight(), Terminate()])
++        expectedB = model.parameters.log_Z[1] +
++                    log_pf(GridState(1, 2, false), MoveRight()) +
++                    log_pf(GridState(2, 2, false), MoveRight()) +
++                    log_pf(GridState(3, 2, false), Terminate()) -
++                    log(GFlowNet.reward(GridState(3, 2, true))) +
++                    (0.0 + log(2.0) + log(2.0) + 0.0)
++        lossB = GFlowNet.compute_single_trajectory_loss_multi_start(model, trajB, 1,
++                                                                    model.parameters)
++        @test lossB ≈ expectedB^2 atol = 1e-10
++
++        # A trajectory whose FIRST state is a nested start with regular union parents:
++        # model N = [(1,1),(2,2)], idx 2, (2,2)->(3,2)->(3,2,true). The start edge and
++        # the regular parents now share one normalisation: A((2,2,false)) =
++        # [(1,2),(2,1),⊥] -> -log 3 on the start edge. A trajectory that does NOT begin
++        # at the model's own start must be refused as -Inf, not silently scored:
++        # (2,2) is not an initial state of D, so its A-set has no ⊥.
++        model_n = create_multi_start_gflownet([GridState(1, 1, false), GridState(2, 2, false)],
++                                              ACTIONS; state_dim = 3, hidden_dim = 16)
++        log_pf_n(state_from, action) = begin
++            probs = forward_action_probabilities(model_n.forward_policy, state_from,
++                                                 model_n.all_actions,
++                                                 model_n.parameters.forward,
++                                                 model_n.states.forward)
++            idx = findfirst(a -> a == action, model_n.all_actions)
++            return log(probs[idx])
++        end
++        trajN = Trajectory([GridState(2, 2, false), GridState(3, 2, false), GridState(3, 2, true)],
++                           AbstractAction[MoveRight(), Terminate()])
++        expectedN = model_n.parameters.log_Z[2] +
++                    log_pf_n(GridState(2, 2, false), MoveRight()) +
++                    log_pf_n(GridState(3, 2, false), Terminate()) -
++                    log(GFlowNet.reward(GridState(3, 2, true))) +
++                    (log(3.0) + log(2.0) + 0.0)
++        lossN = GFlowNet.compute_single_trajectory_loss_multi_start(model_n, trajN, 2,
++                                                                    model_n.parameters)
++        @test lossN ≈ expectedN^2 atol = 1e-10
++
++        loss_not_a_start = GFlowNet.compute_single_trajectory_loss_multi_start(
++            model, trajN, 2, model.parameters)
++        @test isinf(loss_not_a_start)
++    end
++
++    @testset "single-start training refuses a non-root initial state" begin
++        # create_gflownet accepts any initial state. From (2,2) with Right/Up the cell
++        # (2,3) has global parents (1,3) and (2,2) and only (2,2) is reachable, so the
++        # generic TB loss normalises P_B over a parent no trajectory can visit --
++        # MEASURED on the baseline: learned Z = 8.00 against a true 15.0,
++        # TV(sampled, R/Z) = 0.0585. validate_training_config now refuses it, naming the
++        # state and the leaking parent, and points at the multi-start constructor.
++        model222 = create_gflownet(GridState(2, 2, false), ACTIONS;
++                                   state_dim = 3, hidden_dim = 16, learning_rate = 0.005,
++                                   partition_function_method = GFlowNet.LEARNABLE_ESTIMATION)
++        config = TrainingConfig(objective = TRAJECTORY_BALANCE, n_iterations = 2,
++                                batch_size = 8, learning_rate = 0.005)
++        err = try
++            train_gflownet(model222, config; verbose = false)
++            nothing
++        catch e
++            e
++        end
++        @test err isa ArgumentError
++        @test occursin("GridState(2, 2, false)", err.msg)
++        @test occursin("GridState(1, 2, false)", err.msg)
++        @test occursin("create_multi_start_gflownet", err.msg)
++
++        # The same check directly: nothing for the root, the leaking pair for (2,2),
++        # budget_exceeded is NOT a refusal, and a domain with no parent enumeration is
++        # not applicable.
++        model11 = create_gflownet(GridState(1, 1, false), ACTIONS;
++                                  state_dim = 3, hidden_dim = 16,
++                                  partition_function_method = GFlowNet.LEARNABLE_ESTIMATION)
++        @test isnothing(check_root_initial_state(model11))
++        leak = check_root_initial_state(model222)
++        @test leak.state == GridState(2, 2, false)
++        @test leak.parent == GridState(1, 2, false)
++        @test !haskey(leak, :budget_exceeded)
++
++        tiny = check_root_initial_state(model222; max_action_calls = 5)
++        @test tiny.budget_exceeded
++
++        # not_applicable: a domain whose parent hook is the default (returns nothing).
++        # P_B is 1 on every edge and there is nothing to leak.
++        opaque_model = create_gflownet(UnionTestOpaqueState(1), [UnionTestOpaqueAction()];
++                                       state_dim = 1, hidden_dim = 4)
++        na = check_root_initial_state(opaque_model)
++        @test na.not_applicable
++
++        # The origin (1,1) still trains, and the checker passed it.
++        history = train_gflownet(model11, config; verbose = false)
++        @test all(isfinite, history.losses)
++    end
++end
++
++println("\n✅ Multi-start union DAG tests passed!")
+diff -ruN baseline/test/theory/test_multistart_law.jl scratch_ms/test/theory/test_multistart_law.jl
+--- baseline/test/theory/test_multistart_law.jl	1969-12-31 19:00:00
++++ scratch_ms/test/theory/test_multistart_law.jl	2026-12-07 01:56:03
+@@ -0,0 +1,191 @@
++"""
++Does a MULTI-START GFlowNet sample proportional to reward over the union of its start cones?
++
++This is the multi-start analogue of test_samples_proportional_to_reward.jl, and it is the
++check the multi-start code never had: nothing in the suite compared a multi-start sampler
++with ANY law before this file existed. The question is not whether the losses fall --
++every multi-start objective trained, with finite losses and live gradients, while the
++sampler tracked the WRONG law. MEASURED on the baseline, starts (1,2) and (2,1) on the
++3x3 grid, TRAJECTORY_BALANCE, 1000 iterations, seeds 7/11/20260827: the sampled terminal
++law sat 0.0899/0.0988/0.0932 away from R/Z over the union while matching the k(x)-weighted
++law k(x)R(x)/sum to 0.0092/0.0243/0.0203 -- each start solved a private trajectory-balance
++problem and the mixture over-counted every cell reachable from several starts. That is a
++wrong fixed point wearing healthy training curves, and only a law comparison catches it.
++
++THE LAW TESTED. The union DAG: U = union of the start cones, plus a super-source ⊥ with
++one edge per start, P_B a distribution over A(c) = {parents of c in U} ∪ ({⊥} if c is a
++start) at every node. Its optimum is "sampled terminal law = R(x)/Z over the terminals of
++U", with Z = sum_i exp(log_Z[i]). The start sets:
++  D = [(1,2),(2,1)] -- overlapping cones with a boundary ((1,1) in neither cone);
++  N = [(1,1),(2,2)] -- nested starts, the shape every existing test and example uses.
++The two are not interchangeable: D has cells reachable from both starts (k(x) = 2), where
++the old code doubled the mass; N has a start reachable from the other start.
++
++MEASURED WHEN WRITTEN, at the constants below (1000 iterations, batch 32, learning rate
++0.005, hidden_dim 32, 4000 samples, include_backward = false), TV(sampled, R/Z over the
++union), per seed 7/11/20260827:
++
++  start set  TRAJECTORY_BALANCE      DETAILED_BALANCE      FLOW_MATCHING
++  D          0.0135/0.0061/0.0098    0.0160/0.0117/0.0102  0.0369/0.0347/0.0187
++  N          0.0152/0.0254/0.0147    0.0147/0.0176/0.0213  0.0100/0.0252/0.0297
++
++Worst cell across all eighteen runs: 0.0369 (D, FLOW_MATCHING, seed 7) -- inside the
++tolerance with room for sampling noise, on every seed, with no budget increase. With
++include_backward = true (seed 7): TV = 0.0203 (D) and 0.0162 (N).
++
++TV AGAINST ITERATIONS, seed 7, D, include_backward = false, 8000-sample TVs at
++300/600/1000/2000 (ms/after_matrix.log, "TV vs iterations" block):
++TRAJECTORY_BALANCE 0.0186/0.0159/0.0132/0.0036, DETAILED_BALANCE
++0.0257/0.0107/0.0137/0.0061, FLOW_MATCHING 0.1958/0.0949/0.0202/0.0079. FLOW_MATCHING is
++the binding constraint: 600 iterations leaves it at 0.0949 on this seed, 1000 is the
++smallest budget of the sweep at which all three objectives are under tolerance, and the
++constant TRAIN_ITERS = 1000 below is that measurement, not a round number.
++
++TWO CELLS OF THIS FILE DO NOT DISCRIMINATE ON THE BASELINE, recorded rather than hidden.
++Run against the baseline, the file scores 47 pass / 15 fail: every TRAJECTORY_BALANCE and
++FLOW_MATCHING cell fails on all three seeds, every N cell fails, but D DETAILED_BALANCE
++passes 9/9 (baseline TVs 0.0066-0.0173: its frozen 50/50 start split happens to match D's
++equal cone masses, and D's global parent set coincides with the union at every node, so
++the old fixed flows are the right ones there) and the include_backward = true TB pair
++passes at seed 7 (baseline N lands at 0.0481, just inside 0.05). The discriminating cells
++are the other fifteen.
++
++For contrast, the baseline under TRAJECTORY_BALANCE measured 0.0899/0.0988/0.0932 (D) and
++0.0924/0.0863/0.0899 (N) on the same budget with 8000 samples. Baseline DETAILED_BALANCE
++left log_Z untouched on every seed (it had no start-edge term, so the start distribution
++never trained; its D-set TVs of 0.009-0.019 are an accident of D's symmetric geometry
++plus a frozen 50/50 start split) and measured 0.102-0.104 on N. Baseline FLOW_MATCHING
++trained nothing but the flow network: 0.22-0.50 on both sets. Both were law-blind by
++construction.
++
++INTERPRETING THE THRESHOLD. With 4000 samples the sampling noise on total variation is of
++order 1/sqrt(N) = 0.016. TARGET_TV_TOL = 0.05 sits above that noise floor and far below
++the ~0.09 the wrong fixed point produced, so a failure here is a finding, not the RNG.
++
++COST. 20 runs x 1000 iterations of real training is minutes, not seconds -- the same
++reason test_samples_proportional_to_reward.jl is its own CI group.
++"""
++
++using Test
++using GFlowNet
++using Random
++using Statistics
++
++GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
++
++const ACTIONS = AbstractAction[MoveRight(), MoveUp(), Terminate()]
++const TARGET_TV_TOL = 0.05
++const N_SAMPLES = 4000
++const TRAIN_ITERS = 1000
++const BATCH = 32
++const LR = 0.005
++const SEEDS = [7, 11, 20260827]
++
++const START_SETS = [
++    ("D", [GridState(1, 2, false), GridState(2, 1, false)]),
++    ("N", [GridState(1, 1, false), GridState(2, 2, false)]),
++]
++
++tv(p, q) = sum(abs(get(p, k, 0.0) - get(q, k, 0.0)) for k in union(keys(p), keys(q))) / 2
++
++"Union of the cones of all starts, by BFS over the grid rules."
++function union_states(starts)
++    seen = Set{Any}()
++    frontier = collect(starts)
++    while !isempty(frontier)
++        s = pop!(frontier)
++        s in seen && continue
++        push!(seen, s)
++        for a in GFlowNet.get_applicable_actions(s, ACTIONS)
++            push!(frontier, GFlowNet.apply_action(a, s))
++        end
++    end
++    return seen
++end
++
++"""Target law R/Z over the terminals of the union."""
++function target_law(starts)
++    law = Dict{Tuple{Int,Int},Float64}()
++    for s in union_states(starts)
++        GFlowNet.is_terminal_state(s) || continue
++        r = GFlowNet.reward(s)
++        r > 0 && (law[(s.x, s.y)] = r)
++    end
++    Z = sum(values(law))
++    return Dict(k => v / Z for (k, v) in law), Z
++end
++
++function sampled_law(model; n = N_SAMPLES)
++    counts = Dict{Tuple{Int,Int},Int}()
++    for _ in 1:n
++        traj, _idx = sample_trajectory(model)
++        s = traj.states[end]
++        GFlowNet.is_terminal_state(s) || continue
++        counts[(s.x, s.y)] = get(counts, (s.x, s.y), 0) + 1
++    end
++    total = sum(values(counts))
++    return Dict(k => v / total for (k, v) in counts)
++end
++
++function train_and_measure(starts, objective; include_backward::Bool, seed::Int)
++    Random.seed!(seed)
++    GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
++    model = create_multi_start_gflownet(starts, ACTIONS; state_dim = 3, hidden_dim = 32,
++                                        learning_rate = LR, include_backward = include_backward)
++    config = TrainingConfig(objective = objective, n_iterations = TRAIN_ITERS,
++                            batch_size = BATCH, learning_rate = LR, entropy_weight = 0.0)
++    history = train_gflownet(model, config; verbose = false)
++    target, Z_true = target_law(starts)
++    law = sampled_law(model)
++    return tv(law, target), Z_true, sum(exp.(model.log_partition_functions)),
++           count(isfinite, history.losses), length(history.losses)
++end
++
++@testset "Multi-start samplers are proportional to reward over the union" begin
++    # Ground truth first.
++    target_d, Z_d = target_law(START_SETS[1][2])
++    @test Z_d ≈ 19.0 atol = 1e-12
++    @test sum(values(target_d)) ≈ 1.0
++
++    specs = [
++        # (objective, include_backward) -- include_backward = true exercises the
++        # softmax-over-A backward network, ⊥ scored as the all-zero feature vector,
++        # for TB at one seed per instance.
++        (GFlowNet.TRAJECTORY_BALANCE, false),
++        (GFlowNet.DETAILED_BALANCE, false),
++        (GFlowNet.FLOW_MATCHING, false),
++    ]
++
++    for (setname, starts) in START_SETS, (objective, include_backward) in specs
++        @testset "$setname $objective" begin
++            for seed in SEEDS
++                tv_val, Z_true, Z_learned, n_finite, n_iters =
++                    train_and_measure(starts, objective; include_backward = include_backward,
++                                      seed = seed)
++                @test n_finite == n_iters
++                @test isfinite(tv_val)
++                # THE DEFINING PROPERTY: the mixture over starts samples x proportional
++                # to R(x) over the union, not to k(x)R(x).
++                @test tv_val < TARGET_TV_TOL
++                @info "multi-start sampling accuracy" setname objective include_backward seed tv_val Z_learned Z_true
++            end
++        end
++    end
++
++    # The backward network variant, one seed per instance: P_B is a softmax over A(c)
++    # with ⊥ scored as the all-zero feature vector. If the softmax normalisation leaked
++    # the way the global parent set does, TV would sit near the baseline's 0.09.
++    @testset "TB with a learned backward policy" begin
++        for (setname, starts) in START_SETS
++            tv_val, Z_true, Z_learned, n_finite, n_iters =
++                train_and_measure(starts, GFlowNet.TRAJECTORY_BALANCE;
++                                  include_backward = true, seed = 7)
++            @test n_finite == n_iters
++            @test isfinite(tv_val)
++            @test tv_val < TARGET_TV_TOL
++            @info "multi-start sampling accuracy" setname objective = "TB" include_backward = true seed = 7 tv_val Z_learned Z_true
++        end
++    end
++end
++
++println("\n✅ Multi-start law tests passed!")

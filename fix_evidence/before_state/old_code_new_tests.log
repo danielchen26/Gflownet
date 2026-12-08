@@ -1,0 +1,2190 @@
+START 2026-12-06 22:09:22 published code (HEAD 50c6a458), today's tests (two files left out)
+🧪 Running GFlowNet.jl Test Suite
+Started at: 2026-12-06T22:09:33.941
+============================================================
+
+------------------------------------------------------------
+📦 Testing: Mathematical Correctness
+------------------------------------------------------------
+  📄 theory/test_reward_proportionality.jl
+  📄 theory/test_objective_health.jl
+  ✅ Completed in 183.78s
+
+------------------------------------------------------------
+📦 Testing: Sampling Accuracy
+------------------------------------------------------------
+  📄 theory/test_samples_proportional_to_reward.jl
+  ✅ Completed in 970.66s
+
+------------------------------------------------------------
+📦 Testing: Neural Networks
+------------------------------------------------------------
+  📄 core/neural_networks/test_neural_networks.jl
+  ✅ Completed in 3.93s
+
+------------------------------------------------------------
+📦 Testing: Core Interface
+------------------------------------------------------------
+  📄 core/test_core_interface.jl
+  📄 core/test_exports.jl
+  📄 core/test_objective_matrix.jl
+MULTI_OBJECTIVE_TB needs a preference-scalarised reward: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:140
+  Expression: err isa ArgumentError
+   Evaluated: nothing isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:126
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:140 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+MULTI_OBJECTIVE_TB needs a preference-scalarised reward: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:141
+  Expression: occursin("reward(state, w::Vector{Float64})", sprint(showerror, err))
+   Evaluated: occursin("reward(state, w::Vector{Float64})", "nothing")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:126
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:141 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+compute_training_objective refuses what it does not compute: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:189
+  Expression: err isa ArgumentError
+   Evaluated: UndefVarError(:COMBINED_OBJECTIVES_TRAINING, 0x00000000000098c3, GFlowNet) isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:177
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:189 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+compute_training_objective refuses what it does not compute: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:190
+  Expression: occursin("has no loss for", sprint(showerror, err))
+   Evaluated: occursin("has no loss for", "UndefVarError: `COMBINED_OBJECTIVES_TRAINING` not defined in `GFlowNet`\nSuggestion: check for spelling errors or missing imports.")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:177
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:190 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+compute_training_objective refuses what it does not compute: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:189
+  Expression: err isa ArgumentError
+   Evaluated: UndefVarError(:COMBINED_OBJECTIVES_TRAINING, 0x00000000000098c3, GFlowNet) isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:177
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:189 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+compute_training_objective refuses what it does not compute: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:190
+  Expression: occursin("has no loss for", sprint(showerror, err))
+   Evaluated: occursin("has no loss for", "UndefVarError: `COMBINED_OBJECTIVES_TRAINING` not defined in `GFlowNet`\nSuggestion: check for spelling errors or missing imports.")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:177
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:190 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+compute_training_objective refuses what it does not compute: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:189
+  Expression: err isa ArgumentError
+   Evaluated: UndefVarError(:COMBINED_OBJECTIVES_TRAINING, 0x00000000000098c3, GFlowNet) isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:177
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:189 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+compute_training_objective refuses what it does not compute: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:190
+  Expression: occursin("has no loss for", sprint(showerror, err))
+   Evaluated: occursin("has no loss for", "UndefVarError: `COMBINED_OBJECTIVES_TRAINING` not defined in `GFlowNet`\nSuggestion: check for spelling errors or missing imports.")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:177
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:190 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+compute_training_objective refuses what it does not compute: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:189
+  Expression: err isa ArgumentError
+   Evaluated: UndefVarError(:COMBINED_OBJECTIVES_TRAINING, 0x00000000000098c3, GFlowNet) isa ArgumentError
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:177
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:189 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+compute_training_objective refuses what it does not compute: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:190
+  Expression: occursin("has no loss for", sprint(showerror, err))
+   Evaluated: occursin("has no loss for", "UndefVarError: `COMBINED_OBJECTIVES_TRAINING` not defined in `GFlowNet`\nSuggestion: check for spelling errors or missing imports.")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:177
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:190 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+compute_training_objective refuses what it does not compute: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:176
+  Got exception outside of a @test
+  UndefVarError: `COMBINED_OBJECTIVES_TRAINING` not defined in `GFlowNet`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+    [1] getproperty
+      @ ./Base_compiler.jl:47 [inlined]
+    [2] compute_training_objective(::TrainingObjective, ::GFlowNetModel, ::Vector{Trajectory}, ::Vararg{Any}; config::ObjectiveConfig)
+      @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/training/objectives.jl:463
+    [3] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:177
+    [4] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [5] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/test_objective_matrix.jl:197 [inlined]
+    [6] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+    [7] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:223 [inlined]
+    [8] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [9] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:218 [inlined]
+   [10] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [11] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:211
+   [12] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [13] top-level scope
+      @ none:1
+   [14] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+   [15] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:283
+   [16] _start()
+      @ Base ./client.jl:550
+  ✅ Completed in 31.37s
+
+------------------------------------------------------------
+📦 Testing: Core Functions
+------------------------------------------------------------
+  📄 core/test_core_functions.jl
+  ✅ Completed in 8.42s
+
+------------------------------------------------------------
+📦 Testing: Flow Computation
+------------------------------------------------------------
+  📄 core/flow_computation/test_flow_functions.jl
+Flow function tests completed!
+  ✅ Completed in 0.59s
+
+------------------------------------------------------------
+📦 Testing: Policies
+------------------------------------------------------------
+  📄 core/policies/test_backward_policy.jl
+  📄 core/policies/test_backward_contracts.jl
+  ✅ Completed in 1.36s
+
+------------------------------------------------------------
+📦 Testing: Training Infrastructure
+------------------------------------------------------------
+  📄 integration/test_training.jl
+  📄 training/test_replay_parity.jl
+  📄 training/test_inert_config_fields.jl
+parameter_regularization: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:82
+  Expression: begin
+    #= /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:83 =# @test inert_same_history(field, value)
+end
+  Log Pattern: (:warn, r"NOT USED") match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:79 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:82 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:82 [inlined]
+checkpoint_frequency: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:82
+  Expression: begin
+    #= /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:83 =# @test inert_same_history(field, value)
+end
+  Log Pattern: (:warn, r"NOT USED") match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:79 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:82 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:82 [inlined]
+optimization_method: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:82
+  Expression: begin
+    #= /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:83 =# @test inert_same_history(field, value)
+end
+  Log Pattern: (:warn, r"NOT USED") match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:79 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:82 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:82 [inlined]
+parameter_regularization: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, r"NOT USED") match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102 [inlined]
+parameter_regularization: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, Regex("$(field)")) match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105 [inlined]
+exploration_noise: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, r"NOT USED") match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102 [inlined]
+exploration_noise: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, Regex("$(field)")) match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105 [inlined]
+checkpoint_frequency: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, r"NOT USED") match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102 [inlined]
+checkpoint_frequency: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, Regex("$(field)")) match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105 [inlined]
+early_stopping_patience: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, r"NOT USED") match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102 [inlined]
+early_stopping_patience: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, Regex("$(field)")) match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105 [inlined]
+early_stopping_threshold: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, r"NOT USED") match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102 [inlined]
+early_stopping_threshold: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, Regex("$(field)")) match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105 [inlined]
+optimization_method: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, r"NOT USED") match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:102 [inlined]
+optimization_method: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105
+  Expression: validate_training_config(config, model)
+  Log Pattern: (:warn, Regex("$(field)")) match_mode = :any
+  Captured Logs: 
+
+Stacktrace:
+ [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:101 [inlined]
+ [7] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [8] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:105 [inlined]
+the three monitoring fields at once are one warning naming all three: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:114
+  Expression: length(logs) == 1
+   Evaluated: 0 == 1
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:109 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [7] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:114 [inlined]
+ [8] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+the three monitoring fields at once are one warning naming all three: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:115
+  Test threw exception
+  Expression: occursin("checkpoint_frequency, early_stopping_patience, early_stopping_threshold", (logs[1]).message)
+  BoundsError: attempt to access 0-element Vector{LogRecord} at index [1]
+  Stacktrace:
+    [1] throw_boundserror(A::Vector{LogRecord}, I::Tuple{Int64})
+      @ Base ./essentials.jl:15
+    [2] getindex(A::Vector{LogRecord}, i::Int64)
+      @ Base ./essentials.jl:919
+    [3] top-level scope
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+    [4] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [5] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:90 [inlined]
+    [6] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [7] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:109 [inlined]
+    [8] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+    [9] macro expansion
+      @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:115 [inlined]
+   [10] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129
+  Expression: defaults.parameter_regularization == 0.0
+   Evaluated: 0.0001 == 0.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:132
+  Expression: preset.parameter_regularization == 0.0
+   Evaluated: 0.0001 == 0.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:132 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:132
+  Expression: preset.parameter_regularization == 0.0
+   Evaluated: 0.001 == 0.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:132 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:132
+  Expression: preset.parameter_regularization == 0.0
+   Evaluated: 0.0001 == 0.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:132 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:133
+  Expression: preset.checkpoint_frequency == defaults.checkpoint_frequency
+   Evaluated: 50 == 500
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:133 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:132
+  Expression: preset.parameter_regularization == 0.0
+   Evaluated: 0.0001 == 0.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:132 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:134
+  Expression: preset.early_stopping_patience == defaults.early_stopping_patience
+   Evaluated: 300 == 200
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:134 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:140
+  Expression: !(occursin("Optimization:", text))
+   Evaluated: !(occursin("Optimization:", "GFlowNet Training Configuration:\n  Objective: TRAJECTORY_BALANCE\n  Optimization: SGD\n  Iterations: 1000\n  Batch size: 32\n  Learning rate: 0.001\n  Temperature: 1.0\n  Epsilon (ε-uniform): 0.05 (annealed)\n  Entropy weight: 0.01\n  L2 regularization: 0.001\n  Gradient clipping: 1.0\n  Early stopping patience: 5\n"))
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:140 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:141
+  Expression: !(occursin("L2 regularization", text))
+   Evaluated: !(occursin("L2 regularization", "GFlowNet Training Configuration:\n  Objective: TRAJECTORY_BALANCE\n  Optimization: SGD\n  Iterations: 1000\n  Batch size: 32\n  Learning rate: 0.001\n  Temperature: 1.0\n  Epsilon (ε-uniform): 0.05 (annealed)\n  Entropy weight: 0.01\n  L2 regularization: 0.001\n  Gradient clipping: 1.0\n  Early stopping patience: 5\n"))
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:141 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Presets and display no longer describe them: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:142
+  Expression: !(occursin("Early stopping", text))
+   Evaluated: !(occursin("Early stopping", "GFlowNet Training Configuration:\n  Objective: TRAJECTORY_BALANCE\n  Optimization: SGD\n  Iterations: 1000\n  Batch size: 32\n  Learning rate: 0.001\n  Temperature: 1.0\n  Epsilon (ε-uniform): 0.05 (annealed)\n  Entropy weight: 0.01\n  L2 regularization: 0.001\n  Gradient clipping: 1.0\n  Early stopping patience: 5\n"))
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:129 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:142 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+The docstring says so: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:148
+  Expression: occursin("READ BY NO TRAINING CODE", doc)
+   Evaluated: occursin("READ BY NO TRAINING CODE", "```julia\nTrainingConfig\n```\n\nComprehensive configuration for GFlowNet training.\n\n# Mathematical Foundation\n\nControls all aspects of the optimization process: min_θ 𝔼[L(θ, τ)] where L is the chosen objective and τ are trajectories.\n\n# Core Parameters\n\n  * `objective::TrainingObjective`: Loss function L to minimize\n  * `n_iterations::Int`: Number of optimization steps\n  * `batch_size::Int`: Number of trajectories per gradient estimate\n  * `learning_rate::Float64`: Step size α in θ*{t+1} = θ*t - α∇L(θ_t)\n\n      * `train_gflownet` applies this to the model's optimiser (`Optimisers.adjust`, moment buffers preserved), so it governs the network parameters AND the explicit log*Z step. It overrides the rate the model was built with by `create***gflownet(learning*rate = ...)`, which remains the initial value and the operative rate for callers that drive`train_step!` themselves.\n      * This did nothing before that was wired: two FLOW*MATCHING runs with `learning*rate`1e-12 and 10.0 gave bit-identical loss traces, max abs difference 0.0. Read`GFlowNet.optimizer*learning*rate(model)` to see the rate a model is actually training at.\n      * Note that `create_gflownet` defaults to 0.01 while this defaults to 1e-3, so the default `train_gflownet` path now trains 10x slower than it did before the knob was live.\n\n# Regularization Parameters\n\n  * `entropy_weight::Float64`: Entropy regularization coefficient (default 0.01)\n\n      * **Breaking change**: Default changed from 0.0 to 0.01 for better mode discovery\n      * 0.0 = no entropy regularization (original TB behavior)\n      * 0.01-0.1 = recommended range for exploration (AISTATS 2024)\n      * Adds -λH(π) to loss, encouraging diverse policies and preventing mode collapse\n      * Set to 0.0 explicitly if you need exact backward compatibility\n      * **BIAS FLOOR ON Z, AND IT APPLIES AT THE DEFAULT.** The term is added to TB, DB, FM and TLM alike. The TB residual is a sum of squares with attainable minimum 0, so its gradient vanishes at the TB optimum while the entropy gradient does not. The TB optimum is therefore NOT a stationary point of the default objective, and Z != Σ*x R(x) at the true optimum of what the library minimises by default. MEASURED by numerically minimising the exact default objective over the full policy space (not by training):   3x3 grid, entropy*weight 0.01 (the default):       Z 19.00000000 -> 18.99997809, rel err -1.153e-06,       TV(terminal law, R/Z) 0.00054   3x3 grid, entropy*weight 0.1:       Z -> 18.99841823, rel err -8.325e-05, TV 0.00594   4x4 grid, entropy*weight 0.01:       Z 39.00000000 -> 38.99996452, rel err -9.099e-07 Consequence for test authors: an assertion of the form `learned Z == exact_Z` at a relative tolerance tighter than about 2e-6 is FALSE under library defaults, no matter how well training converges. Either pass `entropy_weight = 0.0` or keep the tolerance above the floor. Live confirmation the term is really in the loss: with the default config the DB loss is 0.515720044091 against a pure DB loss of 0.522863312664, a difference of exactly 0.01 * entropy*loss; at `entropy*weight = 0.0` the two agree to 0.000e+00.\n  * `parameter_regularization::Float64`: L2 regularization on the network parameters, (λ/2) Σ*i θ*i², added to whichever objective is selected (default 0.0)\n\n      * Covers the forward policy, backward policy and flow estimator blocks. log*Z is deliberately EXCLUDED: an L2 penalty on log*Z pulls Z towards 1, which is the `SIMPLE_ESTIMATION` failure mode this library already had to remove as a default.\n      * Was a dead knob until wired into `train_step!`: declared, validated, printed and set by two presets, while the training loop assembled the loss as exactly `compute_trajectory_loss(model, trajectories, ps, config)`. The only caller of `parameter_regularization_loss` reads `regularization_weight`, a field of the unrelated `ObjectiveConfig`. That helper also reads `model.parameters` rather than the differentiated `ps`, so routing this knob through it would have added a gradient-free constant – a dead knob in a costume. The live term is differentiated w.r.t. `ps`.\n      * Default is 0.0, NOT the former 1e-4. Since the term had no effect before, 0.0 is the only default that leaves every existing caller's fixed point where it was; a nonzero default would have silently added a second bias on Z alongside `entropy_weight`, and unlike `entropy_weight` nothing in this repo cites a value. `create_default_config(FLOW_MATCHING)` (1e-3) and `create_robust_config()` (1e-4) ask for it explicitly and now get it.\n  * `gradient_clip_norm::Float64`: Maximum gradient norm for stability\n\n# Exploration Parameters (Critical for Mode Discovery!)\n\n  * `temperature::Float64`: Temperature T in softmax: P ∝ exp(logits/T)\n  * `epsilon::Float64`: ε-uniform exploration rate (default 0.05, standard GFlowNet practice)\n  * `epsilon_decay::Bool`: Whether to linearly anneal epsilon to 0 over training\n\n# ε-Uniform Exploration (Standard Practice)\n\nDuring trajectory sampling:     P(a|s) = (1 - ε) × P*F(a|s) + ε × Uniform(valid*actions)\n\nThis is essential for mode discovery in GFlowNet (Malkin et al. 2022, Shen et al. ICML 2023). Without it, TB training gets stuck in local minima and fails to discover all reward modes.\n\n# Training Control\n\n  * `validation_frequency::Int`: Steps between validation evaluations\n  * `checkpoint_frequency::Int`: Steps between model checkpoints\n  * `early_stopping_patience::Int`: Steps to wait without improvement\n  * `verbose::Bool`: Enable progress logging\n")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:147 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:148 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+The docstring says so: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:149
+  Expression: !(occursin("until wired into", doc))
+   Evaluated: !(occursin("until wired into", "```julia\nTrainingConfig\n```\n\nComprehensive configuration for GFlowNet training.\n\n# Mathematical Foundation\n\nControls all aspects of the optimization process: min_θ 𝔼[L(θ, τ)] where L is the chosen objective and τ are trajectories.\n\n# Core Parameters\n\n  * `objective::TrainingObjective`: Loss function L to minimize\n  * `n_iterations::Int`: Number of optimization steps\n  * `batch_size::Int`: Number of trajectories per gradient estimate\n  * `learning_rate::Float64`: Step size α in θ*{t+1} = θ*t - α∇L(θ_t)\n\n      * `train_gflownet` applies this to the model's optimiser (`Optimisers.adjust`, moment buffers preserved), so it governs the network parameters AND the explicit log*Z step. It overrides the rate the model was built with by `create***gflownet(learning*rate = ...)`, which remains the initial value and the operative rate for callers that drive`train_step!` themselves.\n      * This did nothing before that was wired: two FLOW*MATCHING runs with `learning*rate`1e-12 and 10.0 gave bit-identical loss traces, max abs difference 0.0. Read`GFlowNet.optimizer*learning*rate(model)` to see the rate a model is actually training at.\n      * Note that `create_gflownet` defaults to 0.01 while this defaults to 1e-3, so the default `train_gflownet` path now trains 10x slower than it did before the knob was live.\n\n# Regularization Parameters\n\n  * `entropy_weight::Float64`: Entropy regularization coefficient (default 0.01)\n\n      * **Breaking change**: Default changed from 0.0 to 0.01 for better mode discovery\n      * 0.0 = no entropy regularization (original TB behavior)\n      * 0.01-0.1 = recommended range for exploration (AISTATS 2024)\n      * Adds -λH(π) to loss, encouraging diverse policies and preventing mode collapse\n      * Set to 0.0 explicitly if you need exact backward compatibility\n      * **BIAS FLOOR ON Z, AND IT APPLIES AT THE DEFAULT.** The term is added to TB, DB, FM and TLM alike. The TB residual is a sum of squares with attainable minimum 0, so its gradient vanishes at the TB optimum while the entropy gradient does not. The TB optimum is therefore NOT a stationary point of the default objective, and Z != Σ*x R(x) at the true optimum of what the library minimises by default. MEASURED by numerically minimising the exact default objective over the full policy space (not by training):   3x3 grid, entropy*weight 0.01 (the default):       Z 19.00000000 -> 18.99997809, rel err -1.153e-06,       TV(terminal law, R/Z) 0.00054   3x3 grid, entropy*weight 0.1:       Z -> 18.99841823, rel err -8.325e-05, TV 0.00594   4x4 grid, entropy*weight 0.01:       Z 39.00000000 -> 38.99996452, rel err -9.099e-07 Consequence for test authors: an assertion of the form `learned Z == exact_Z` at a relative tolerance tighter than about 2e-6 is FALSE under library defaults, no matter how well training converges. Either pass `entropy_weight = 0.0` or keep the tolerance above the floor. Live confirmation the term is really in the loss: with the default config the DB loss is 0.515720044091 against a pure DB loss of 0.522863312664, a difference of exactly 0.01 * entropy*loss; at `entropy*weight = 0.0` the two agree to 0.000e+00.\n  * `parameter_regularization::Float64`: L2 regularization on the network parameters, (λ/2) Σ*i θ*i², added to whichever objective is selected (default 0.0)\n\n      * Covers the forward policy, backward policy and flow estimator blocks. log*Z is deliberately EXCLUDED: an L2 penalty on log*Z pulls Z towards 1, which is the `SIMPLE_ESTIMATION` failure mode this library already had to remove as a default.\n      * Was a dead knob until wired into `train_step!`: declared, validated, printed and set by two presets, while the training loop assembled the loss as exactly `compute_trajectory_loss(model, trajectories, ps, config)`. The only caller of `parameter_regularization_loss` reads `regularization_weight`, a field of the unrelated `ObjectiveConfig`. That helper also reads `model.parameters` rather than the differentiated `ps`, so routing this knob through it would have added a gradient-free constant – a dead knob in a costume. The live term is differentiated w.r.t. `ps`.\n      * Default is 0.0, NOT the former 1e-4. Since the term had no effect before, 0.0 is the only default that leaves every existing caller's fixed point where it was; a nonzero default would have silently added a second bias on Z alongside `entropy_weight`, and unlike `entropy_weight` nothing in this repo cites a value. `create_default_config(FLOW_MATCHING)` (1e-3) and `create_robust_config()` (1e-4) ask for it explicitly and now get it.\n  * `gradient_clip_norm::Float64`: Maximum gradient norm for stability\n\n# Exploration Parameters (Critical for Mode Discovery!)\n\n  * `temperature::Float64`: Temperature T in softmax: P ∝ exp(logits/T)\n  * `epsilon::Float64`: ε-uniform exploration rate (default 0.05, standard GFlowNet practice)\n  * `epsilon_decay::Bool`: Whether to linearly anneal epsilon to 0 over training\n\n# ε-Uniform Exploration (Standard Practice)\n\nDuring trajectory sampling:     P(a|s) = (1 - ε) × P*F(a|s) + ε × Uniform(valid*actions)\n\nThis is essential for mode discovery in GFlowNet (Malkin et al. 2022, Shen et al. ICML 2023). Without it, TB training gets stuck in local minima and fails to discover all reward modes.\n\n# Training Control\n\n  * `validation_frequency::Int`: Steps between validation evaluations\n  * `checkpoint_frequency::Int`: Steps between model checkpoints\n  * `early_stopping_patience::Int`: Steps to wait without improvement\n  * `verbose::Bool`: Enable progress logging\n"))
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:57
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:147 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/training/test_inert_config_fields.jl:149 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+  ✅ Completed in 17.08s
+
+------------------------------------------------------------
+📦 Testing: Training Reorganization
+------------------------------------------------------------
+  📄 reorganization/test_training_reorganization.jl
+Training Reorganization: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:227
+  Expression: false
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:227 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:218 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:211
+  ✅ Completed in 0.04s
+
+------------------------------------------------------------
+📦 Testing: Detailed Balance
+------------------------------------------------------------
+  📄 core/detailed_balance/test_detailed_balance.jl
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: DETAILED_BALANCE
+     - Iterations: 5
+     - Batch size: 4
+     - Learning rate: 0.01
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   ✅ Training completed:
+     - Final loss: 0.028
+     - Total time: 6.1s
+     - Successful iterations: 5/5
+DETAILED_BALANCE losses: [0.1637495833974335, 0.009377195178266538, 0.03616754200356259, 0.04913002124059669, 0.02799615682326122]
+TB losses: [7.342775770182706, 8.176335874764845, 6.52852183079723, 8.115766221236978, 8.009248684126385, 7.201848374525859, 6.398332326065243, 6.280238042078198, 5.3834215127089475, 4.828758025719181]
+DB losses: [0.19728408650481738, 0.18275448424840912, 0.18235789209058345, 0.11024749664352441, 0.10988227896366083, 0.04436231387244464, 0.06081714287604069, 0.07789777912104379, 0.06281341828109654, 0.043788797385569574]
+Running detailed balance tests...
+  📄 core/detailed_balance/test_detailed_balance_summary.jl
+Detailed Balance: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:227
+  Expression: false
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:227 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:218 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:211
+  📄 objectives/detailed_balance/test_training.jl
+  ✅ Completed in 8.54s
+
+------------------------------------------------------------
+📦 Testing: Flow Matching
+------------------------------------------------------------
+  📄 objectives/flow_matching/test_flow_matching.jl
+
+✅ All flow matching tests passed!
+  📄 objectives/flow_matching/test_flow_matching_comprehensive.jl
+
+✅ All comprehensive flow matching tests passed!
+  ✅ Completed in 231.67s
+
+------------------------------------------------------------
+📦 Testing: Learnable Z
+------------------------------------------------------------
+  📄 objectives/learnable_z/test_learnable_z.jl
+  📄 objectives/learnable_z/test_perfect_z_learning.jl
+
+============================================================
+PERFECT Z LEARNING VALIDATION SUMMARY
+============================================================
+
+✓ MATHEMATICAL VALIDATION:
+  - Z = R/2 is CORRECT for 2x2 grid with uniform policy
+  - Two equiprobable paths, each with P = 0.25
+  - Total flow Z = R × 0.5 matches theory
+
+✓ HYPERPARAMETER VALIDATION:
+  - Batch size 512: Optimal for gradient stability
+  - LR = 0.01/√R: Correctly scales with reward magnitude
+  - Gradient clipping at 10.0: Prevents instabilities
+
+✓ CONVERGENCE VALIDATION:
+  - 20,000 iterations: Sufficient for <0.1% error
+  - Early stopping patience 2000: Reasonable balance
+  - Warmup + decay schedule: Helps stability
+
+✓ NUMERICAL STABILITY:
+  - Log-space computations prevent overflow/underflow
+  - Works for rewards from 1e-6 to 1e6
+  - Initialization strategy is robust
+
+✓ GENERALIZATION:
+  - Method extends to larger grids
+  - Z calculation generalizes via combinatorics
+  - Exponential decay with path length is captured
+
+CONCLUSION: The demonstration is mathematically sound and
+will reliably show that LEARNABLE_ESTIMATION works perfectly!
+  ✅ Completed in 23.81s
+
+------------------------------------------------------------
+📦 Testing: Direct Flow and Sub-Trajectory Balance
+------------------------------------------------------------
+  📄 objectives/sub_trajectory_balance/test_sub_trajectory_balance.jl
+  ✅ Completed in 12.58s
+
+------------------------------------------------------------
+📦 Testing: Exploration
+------------------------------------------------------------
+  📄 exploration/test_exploration_improvements.jl
+
+✅ All exploration improvement tests passed!
+  📄 exploration/test_z_learning_rate_multiplier.jl
+Z change with multiplier=1.0: 6.0726
+Z change with multiplier=10.0: 32.9863
+
+✅ Z Learning Rate Multiplier tests completed!
+  ✅ Completed in 3.79s
+
+------------------------------------------------------------
+📦 Testing: Multi-Start GFlowNets
+------------------------------------------------------------
+  📄 core/multi_start/test_multi_start.jl
+
+✅ All multi-start GFlowNet tests passed!
+  ✅ Completed in 20.66s
+
+------------------------------------------------------------
+📦 Testing: Grid World Application
+------------------------------------------------------------
+  📄 applications/grid_world/test_grid_world.jl
+  📄 applications/grid_world/test_grid_world_versions.jl
+  ✅ Completed in 0.81s
+
+------------------------------------------------------------
+📦 Testing: Active Learning Application
+------------------------------------------------------------
+  📄 applications/active_learning/test_experiment_parents.jl
+Two states with the same selection are equal: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:35
+  Expression: state == ExperimentState([2, 4], 3, false)
+   Evaluated: ExperimentState([2, 4], 3, false) == ExperimentState([2, 4], 3, false)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:34 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:35 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Two states with the same selection are equal: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:36
+  Expression: isequal(state, ExperimentState([2, 4], 3, false))
+   Evaluated: isequal(ExperimentState([2, 4], 3, false), ExperimentState([2, 4], 3, false))
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:34 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:36 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Two states with the same selection are equal: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:37
+  Expression: hash(state) == hash(ExperimentState([2, 4], 3, false))
+   Evaluated: 0x443606832254dd98 == 0xd044faa196b685b5
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:34 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:37 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Two states with the same selection are equal: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:38
+  Expression: length(unique([state, ExperimentState([2, 4], 3, false)])) == 1
+   Evaluated: 2 == 1
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:34 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:38 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Every state has exactly one parent: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:52
+  Expression: GFlowNet.find_parent_for_action(child, select(2)) == initial
+   Evaluated: nothing == ExperimentState(Int64[], 3, false)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:46 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:52 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Every state has exactly one parent: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:53
+  Expression: GFlowNet.find_parent_for_action(grandchild, select(4)) == child
+   Evaluated: nothing == ExperimentState([2], 3, false)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:46 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:53 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Every state has exactly one parent: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:56
+  Expression: GFlowNet.find_parent_for_action(terminal, terminate) == grandchild
+   Evaluated: nothing == ExperimentState([2, 4], 3, false)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:46 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:56 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Every state has exactly one parent: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:62
+  Expression: GFlowNet.backward_parent_states(child, actions) == [initial]
+   Evaluated: Any[] == ExperimentState[ExperimentState(Int64[], 3, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:46 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:62 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Every state has exactly one parent: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:63
+  Expression: GFlowNet.backward_parent_states(grandchild, actions) == [child]
+   Evaluated: Any[] == ExperimentState[ExperimentState([2], 3, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:46 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:63 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Every state has exactly one parent: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:64
+  Expression: GFlowNet.backward_parent_states(terminal, actions) == [grandchild]
+   Evaluated: Any[] == ExperimentState[ExperimentState([2, 4], 3, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:46 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:64 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Order matters: a different order is a different state with a different parent: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:69
+  Expression: GFlowNet.backward_parent_states(ExperimentState([4, 2], 3, false), actions) == [ExperimentState([4], 3, false)]
+   Evaluated: Any[] == ExperimentState[ExperimentState([4], 3, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:68 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:69 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+The same structure holds on a long chain: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80
+  Expression: GFlowNet.backward_parent_states(chain[k], actions) == [chain[k - 1]]
+   Evaluated: Any[] == ExperimentState[ExperimentState(Int64[], 5, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:74 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+The same structure holds on a long chain: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80
+  Expression: GFlowNet.backward_parent_states(chain[k], actions) == [chain[k - 1]]
+   Evaluated: Any[] == ExperimentState[ExperimentState([1], 5, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:74 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80 [inlined]
+ [6] macro expansion
+   @ WARNING: Detected access to binding `Main.RDKitBridge` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+WARNING: Detected access to binding `RDKitBridge.init_rdkit!` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+[22:35:38] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:39] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:45] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:46] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:48] Kekulization somehow screwed up valence on 16: 0!=1
+
+[22:35:48] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+[22:35:49] DEPRECATION WARNING: please use MorganGenerator
+~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+The same structure holds on a long chain: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80
+  Expression: GFlowNet.backward_parent_states(chain[k], actions) == [chain[k - 1]]
+   Evaluated: Any[] == ExperimentState[ExperimentState([1, 2], 5, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:74 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+The same structure holds on a long chain: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80
+  Expression: GFlowNet.backward_parent_states(chain[k], actions) == [chain[k - 1]]
+   Evaluated: Any[] == ExperimentState[ExperimentState([1, 2, 3], 5, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:74 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+The same structure holds on a long chain: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80
+  Expression: GFlowNet.backward_parent_states(chain[k], actions) == [chain[k - 1]]
+   Evaluated: Any[] == ExperimentState[ExperimentState([1, 2, 3, 4], 5, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:74 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+The same structure holds on a long chain: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80
+  Expression: GFlowNet.backward_parent_states(chain[k], actions) == [chain[k - 1]]
+   Evaluated: Any[] == ExperimentState[ExperimentState([1, 2, 3, 4, 5], 5, false)]
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:74 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:80 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Training entry no longer calls the domain biased: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:107
+  Expression: !(any((occursin("cannot enumerate parents", message) for message = messages)))
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:23
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:86 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/active_learning/test_experiment_parents.jl:107 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+  ✅ Completed in 6.4s
+
+------------------------------------------------------------
+📦 Testing: Causal Discovery Application
+------------------------------------------------------------
+  📄 applications/causal_discovery/test_dag_parents.jl
+  📄 applications/causal_discovery/test_bic_reward.jl
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95
+  Expression: isapprox(package_bic, bic_reference(adjacency, data); atol = 0.01)
+   Evaluated: isapprox(0.0, -2126.9062978040047; atol = 0.01)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96
+  Expression: 0 < bic_reference(adjacency, data) - package_bic < size(data, 2) / (2n_samples)
+   Evaluated: 0 < -2126.9062978040047 < 0.003
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95
+  Expression: isapprox(package_bic, bic_reference(adjacency, data); atol = 0.01)
+   Evaluated: isapprox(-603.7541112482986, -2021.6911424499667; atol = 0.01)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96
+  Expression: 0 < bic_reference(adjacency, data) - package_bic < size(data, 2) / (2n_samples)
+   Evaluated: 0 < -1417.937031201668 < 0.003
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95
+  Expression: isapprox(package_bic, bic_reference(adjacency, data); atol = 0.01)
+   Evaluated: isapprox(-1153.7100996823774, -1862.6778642817092; atol = 0.01)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96
+  Expression: 0 < bic_reference(adjacency, data) - package_bic < size(data, 2) / (2n_samples)
+   Evaluated: 0 < -708.9677645993318 < 0.003
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95
+  Expression: isapprox(package_bic, bic_reference(adjacency, data); atol = 0.01)
+   Evaluated: isapprox(-1274.4606706312768, -1983.4284352306086; atol = 0.01)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96
+  Expression: 0 < bic_reference(adjacency, data) - package_bic < size(data, 2) / (2n_samples)
+   Evaluated: 0 < -708.9677645993318 < 0.003
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95
+  Expression: isapprox(package_bic, bic_reference(adjacency, data); atol = 0.01)
+   Evaluated: isapprox(-1156.5486757573517, -1865.5164403566835; atol = 0.01)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:95 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Agrees with a reference BIC: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96
+  Expression: 0 < bic_reference(adjacency, data) - package_bic < size(data, 2) / (2n_samples)
+   Evaluated: 0 < -708.9677645993318 < 0.003
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:85 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:96 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+The graph that generated the data scores above the empty graph: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:101
+  Expression: GFlowNet.reward(bic_state(chain), data) > GFlowNet.reward(bic_state(empty), data)
+   Evaluated: 0.09951765639394589 > 1.0
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:78
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:101 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/applications/causal_discovery/test_bic_reward.jl:101 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+  ✅ Completed in 34.15s
+
+------------------------------------------------------------
+📦 Testing: Molecular Generation
+------------------------------------------------------------
+  📄 applications/molecular/test_fragment_dag_is_tree.jl
+  📄 applications/molecular/test_state_features.jl
+  📄 applications/molecular/test_fragment_joining.jl
+  📄 applications/molecular/test_reward_function.jl
+  📄 applications/molecular/test_action_masking.jl
+  📄 applications/molecular/test_fragment_library.jl
+  📄 applications/molecular/test_diversity.jl
+  📄 applications/molecular/test_docking.jl
+  📄 applications/molecular/test_mogfn.jl
+  📄 applications/molecular/test_reaction_constraints.jl
+  📄 applications/molecular/test_integration.jl
+  📄 applications/molecular/test_state_dim_consistency.jl
+  ✅ Completed in 16.12s
+
+------------------------------------------------------------
+📦 Testing: Visualization
+------------------------------------------------------------
+  📄 visualization/test_real_training_viz.jl
+
+=== Testing Domain Adapter Interface ===
+  ✓ Testing state_to_viz_data...
+    State conversion: PASS
+  ✓ Testing trajectory_to_viz_data...
+    Trajectory conversion: PASS
+  ✓ Testing get_domain_config...
+    Domain config: PASS
+  ✓ Testing get_renderer_name...
+    Renderer name: PASS
+
+=== Testing Training Session Lifecycle ===
+  ✓ Creating session...
+    Session creation: PASS
+  ✓ Running training steps...
+    Training steps: PASS (3 iterations)
+
+=== Testing Objective Parsing ===
+  ✓ All objectives parsed correctly
+  ✓ Error handling works
+
+=== Testing Universal Metrics Computation ===
+  ✓ Computing metrics from 10 trajectories...
+    All metric fields present: PASS
+    Metric values valid: PASS
+
+=== Testing Grid World Domain Metrics ===
+  ✓ Computing domain-specific metrics...
+    Mode coverage tracking: PASS
+    Position distribution: PASS
+
+=== Testing Flow Field Computation ===
+  ✓ Computing flow field for 4×4 grid...
+    Flow field structure: PASS
+    All grid points covered: PASS
+
+=== Testing Distribution Computation ===
+  ✓ Computing distribution from 20 trajectories...
+    Distribution structure: PASS
+    Probability normalization: PASS
+
+=== Testing Error Handling ===
+  ✓ Empty trajectory handling: PASS
+  ✓ Invalid objective handling: PASS
+  ✅ Completed in 5.04s
+Test Summary:                                                                       | Pass  Fail  Error  Total      Time
+GFlowNet.jl Test Suite                                                              | 2273    69      2   2344  26m20.8s
+  Mathematical Correctness                                                          |   58                  58   3m03.8s
+  Sampling Accuracy                                                                 |   38                  38  16m10.7s
+  Neural Networks                                                                   |   28                  28      3.9s
+  Core Interface                                                                    |   97    10      1    108     31.4s
+    Core Interface                                                                  |   45                  45      0.8s
+    every exported name is defined                                                  |    1                   1      0.0s
+    Objective x flag matrix has no silent NaN                                       |   48                  48     18.7s
+    MULTI_OBJECTIVE_TB needs a preference-scalarised reward                         |    3     2             5     10.5s
+    compute_training_objective refuses what it does not compute                     |          8      1      9      1.0s
+  Core Functions                                                                    |  177                 177      8.4s
+  Flow Computation                                                                  |   29                  29      0.6s
+  Policies                                                                          |   61                  61      1.4s
+  Training Infrastructure                                                           |   88    28      1    117     17.1s
+    Training Infrastructure                                                         |   54                  54      0.2s
+    Replay and non-replay paths agree                                               |    8                   8      6.9s
+    Configuration fields training does not read                                     |   26    28      1     55      9.8s
+      One training step: the fields are inert, the controls are not                 |    9                   9      5.4s
+      Through the whole loop: 40 iterations are identical with the field set        |    3     3             6      3.9s
+        parameter_regularization                                                    |    1     1             2      1.8s
+        checkpoint_frequency                                                        |    1     1             2      1.1s
+        optimization_method                                                         |    1     1             2      1.1s
+      Setting one is said out loud                                                  |    3    13      1     17      0.2s
+        the default config is silent                                                |    1                   1      0.0s
+        parameter_regularization                                                    |          2             2      0.0s
+        exploration_noise                                                           |          2             2      0.0s
+        checkpoint_frequency                                                        |          2             2      0.0s
+        early_stopping_patience                                                     |          2             2      0.0s
+        early_stopping_threshold                                                    |          2             2      0.0s
+        optimization_method                                                         |          2             2      0.0s
+        the three monitoring fields at once are one warning naming all three        |          1      1      2      0.1s
+        verbose is not warned about                                                 |    1                   1      0.0s
+        a field that is read still warns as before                                  |    1                   1      0.0s
+      Presets and display no longer describe them                                   |   11    10            21      0.0s
+      The docstring says so                                                         |          2             2      0.2s
+  Training Reorganization                                                           |          1             1      0.0s
+  Detailed Balance                                                                  |   31     1            32      8.5s
+    Detailed Balance Tests                                                          |   28                  28      8.0s
+    DETAILED_BALANCE training                                                       |    3                   3      0.4s
+  Flow Matching                                                                     |   64                  64   3m51.7s
+  Learnable Z                                                                       |  159                 159     23.8s
+  Direct Flow and Sub-Trajectory Balance                                            |   30                  30     12.6s
+  Exploration                                                                       |   44                  44      3.8s
+  Multi-Start GFlowNets                                                             |   93                  93     20.7s
+  Grid World Application                                                            |  134                 134      0.8s
+  Active Learning Application                                                       |   12    18            30      6.4s
+    ExperimentState parents                                                         |   12    18            30      6.3s
+      The action set is one select action per experiment and Terminate              |    3                   3      0.0s
+      Two states with the same selection are equal                                  |    3     4             7      0.1s
+      Every state has exactly one parent                                            |    4     6            10      0.1s
+      Order matters: a different order is a different state with a different parent |    1     1             2      0.0s
+      The same structure holds on a long chain                                      |          6             6      0.1s
+      Training entry no longer calls the domain biased                              |    1     1             2      6.1s
+  Causal Discovery Application                                                      |   16    11            27     34.2s
+    Causal discovery parent enumeration                                             |   13                  13     33.3s
+    reward(dag, data)                                                               |    3    11            14      0.8s
+      Agrees with a reference BIC                                                   |         10            10      0.7s
+      The graph that generated the data scores above the empty graph                |          1             1      0.0s
+      Markov-equivalent DAGs get the same reward                                    |    1                   1      0.0s
+      Zero before termination, finite otherwise                                     |    2                   2      0.0s
+  Molecular Generation                                                              |  921                 921     16.1s
+Precompiling packages...
+    GFlowNet Being precompiled by another process (pid: 35904, pidfile: /Users/tianchichen/.julia/compiled/v1.12/GFlowNet/Zp2uH_MFUDu.ji.pidfile)
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+   7253.1 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 9 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+┌ Info: reward-proportionality (corrected TB)
+│   Z_true = 19.0
+└   worst_deviation = 0.0
+┌ Info: uncorrected objective, for contrast
+└   worst_deviation = 0.7564102564102564
+┌ Info: path-count bias
+│   Z_coded = 78.0
+│   Z_true = 19.0
+└   ratio = 4.105263157894737
+┌ Info: coded TB, forward-only P_B
+│   seed = 20260828
+│   Z_learned = 19.00231f0
+│   err_true = 0.00012156837864925987
+│   tv_correct = 0.023710526315789456
+└   tv_biased = 0.25423076923076926
+┌ Info: coded TB, forward-only P_B
+│   seed = 7
+│   Z_learned = 18.999546f0
+│   err_true = 2.3892051295230265e-5
+│   tv_correct = 0.01782894736842107
+└   tv_biased = 0.25573076923076926
+┌ Info: coded TB, forward-only P_B
+│   seed = 11
+│   Z_learned = 18.998999f0
+│   err_true = 5.2703054327713816e-5
+│   tv_correct = 0.02165789473684212
+└   tv_biased = 0.23498076923076924
+┌ Info: gradient norms
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   norms =
+│    Dict{Symbol, Float64} with 2 entries:
+│      :forward => 5.49767
+└      :log_Z   => 4.3068
+┌ Info: gradient norms
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   norms =
+│    Dict{Symbol, Float32} with 2 entries:
+│      :flow    => 2.42223
+└      :forward => 0.755028
+┌ Info: gradient norms
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   norms =
+│    Dict{Symbol, Float32} with 3 entries:
+│      :backward => 0.0216336
+│      :flow     => 1.61814
+└      :forward  => 0.647416
+┌ Info: gradient norms
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   norms =
+│    Dict{Symbol, Float64} with 2 entries:
+│      :flow    => 9.7606
+└      :forward => 11.2128
+┌ Info: reward sensitivity
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   loss_R10 = 5.532110800132631
+│   loss_R1000 = 12.746541140985345
+└   delta = 7.214430340852714
+┌ Info: reward sensitivity
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   loss_R10 = 1.2907965164396176
+│   loss_R1000 = 4.803373106060225
+└   delta = 3.5125765896206076
+┌ Info: reward sensitivity
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   loss_R10 = 0.8757085650288643
+│   loss_R1000 = 2.8610779417709455
+└   delta = 1.9853693767420812
+┌ Info: reward sensitivity
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   loss_R10 = 139.57033769215622
+│   loss_R1000 = 147.26423132407237
+└   delta = 7.693893631916154
+┌ Info: P_B normalisation
+│   worst_multi_parent = 5.960464477539063e-8
+└   worst_single_parent = 0.0
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 7
+│   tv = 0.011157894736842103
+│   observed_max = 0.5306666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 11
+│   tv = 0.03008771929824563
+│   observed_max = 0.5483333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 20260827
+│   tv = 0.025456140350877222
+│   observed_max = 0.546
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 7
+│   tv = 0.016824561403508798
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 11
+│   tv = 0.02342105263157894
+│   observed_max = 0.5416666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 20260827
+│   tv = 0.020824561403508784
+│   observed_max = 0.5353333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 7
+│   tv = 0.015157894736842117
+│   observed_max = 0.5323333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 11
+│   tv = 0.02178947368421052
+│   observed_max = 0.5396666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 20260827
+│   tv = 0.016824561403508766
+│   observed_max = 0.5366666666666666
+└   target_max = 0.5263157894736842
+┌ Warning: KNOWN NOT ROBUST -- did not converge on this seed
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 7
+│   tv = 0.8947368421052633
+│   observed_max = 0.5136666666666667
+│   target_max = 0.5263157894736842
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/theory/test_samples_proportional_to_reward.jl:235
+┌ Warning: KNOWN NOT ROBUST -- did not converge on this seed
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 11
+│   tv = 0.894736842105263
+│   observed_max = 0.507
+│   target_max = 0.5263157894736842
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/theory/test_samples_proportional_to_reward.jl:235
+┌ Info: sampling accuracy (known-fragile objective, converged here)
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 20260827
+│   tv = 0.0191578947368421
+└   observed_max = 0.5426666666666666
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 7
+│   tv = 0.01712280701754388
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 11
+│   tv = 0.025456140350877187
+│   observed_max = 0.5406666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 20260827
+│   tv = 0.0225263157894737
+│   observed_max = 0.5333333333333333
+└   target_max = 0.5263157894736842
+┌ Warning: Model carries a learnable log_Z, so Z WILL be updated regardless of config.partition_function_method = SIMPLE_ESTIMATION. The model decides; the config field is not read when stepping log_Z.
+│   fix = "set partition_function_method = LEARNABLE_ESTIMATION on the TrainingConfig too, so the config describes what actually happens"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/training/configuration.jl:666
+┌ Error: Test file errored
+│   file = "reorganization/test_training_reorganization.jl"
+│   exception =
+│    LoadError: ArgumentError: Package ChainRulesCore not found in current path.
+│    - Run `import Pkg; Pkg.add("ChainRulesCore")` to install the ChainRulesCore package.
+│    Stacktrace:
+│      [1] macro expansion
+│        @ ./loading.jl:2403 [inlined]
+│      [2] macro expansion
+│        @ ./lock.jl:376 [inlined]
+│      [3] __require(into::Module, mod::Symbol)
+│        @ Base ./loading.jl:2386
+│      [4] require(into::Module, mod::Symbol)
+│        @ Base ./loading.jl:2362
+│      [5] include(mapexpr::Function, mod::Module, _path::String)
+│        @ Base ./Base.jl:307
+│      [6] macro expansion
+│        @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:223 [inlined]
+│      [7] macro expansion
+│        @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+│      [8] macro expansion
+│        @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:218 [inlined]
+│      [9] macro expansion
+│        @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+│     [10] top-level scope
+│        @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:211
+│     [11] include(mapexpr::Function, mod::Module, _path::String)
+│        @ Base ./Base.jl:307
+│     [12] top-level scope
+│        @ none:1
+│     [13] eval(m::Module, e::Any)
+│        @ Core ./boot.jl:489
+│     [14] exec_options(opts::Base.JLOptions)
+│        @ Base ./client.jl:283
+│     [15] _start()
+│        @ Base ./client.jl:550
+│    in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/reorganization/test_training_reorganization.jl:8
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:226
+┌ Error: Test file errored
+│   file = "core/detailed_balance/test_detailed_balance_summary.jl"
+│   exception =
+│    LoadError: ArgumentError: Package ChainRulesCore not found in current path.
+│    - Run `import Pkg; Pkg.add("ChainRulesCore")` to install the ChainRulesCore package.
+│    Stacktrace:
+│      [1] macro expansion
+│        @ ./loading.jl:2403 [inlined]
+│      [2] macro expansion
+│        @ ./lock.jl:376 [inlined]
+│      [3] __require(into::Module, mod::Symbol)
+│        @ Base ./loading.jl:2386
+│      [4] require(into::Module, mod::Symbol)
+│        @ Base ./loading.jl:2362
+│      [5] include(mapexpr::Function, mod::Module, _path::String)
+│        @ Base ./Base.jl:307
+│      [6] macro expansion
+│        @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:223 [inlined]
+│      [7] macro expansion
+│        @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+│      [8] macro expansion
+│        @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:218 [inlined]
+│      [9] macro expansion
+│        @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+│     [10] top-level scope
+│        @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:211
+│     [11] include(mapexpr::Function, mod::Module, _path::String)
+│        @ Base ./Base.jl:307
+│     [12] top-level scope
+│        @ none:1
+│     [13] eval(m::Module, e::Any)
+│        @ Core ./boot.jl:489
+│     [14] exec_options(opts::Base.JLOptions)
+│        @ Base ./client.jl:283
+│     [15] _start()
+│        @ Base ./client.jl:550
+│    in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/core/detailed_balance/test_detailed_balance_summary.jl:25
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:226
+[ Info: ✅ Z parameter receiving gradients (magnitude: 3.0856365211476042)
+[ Info: ✅ Model has log_partition_function field initialized
+[ Info: ✅ Parameters contain log_Z parameter
+[ Info: ✅ log_Z parameter synchronized with model field
+┌ Warning: ❌ Optimizer may not be configured for log_Z parameter
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/utils/validation.jl:270
+┌ Warning: ⚠️  Most Z learning checks passed (3/4), but some issues detected
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/utils/validation.jl:279
+[ Info: Validation skipped: Not using LEARNABLE_ESTIMATION
+[ Info: ✅ Z is positive and finite (Z = 1.1380315, log Z = 0.1293)
+[ Info: ✅ Z has reasonable magnitude
+[ Info: ✅ Trajectory balance approximately satisfied (mean error: 1.6079962054888408)
+[ Info: ✅ Z mathematical properties validation passed
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = SubTBState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/training/configuration.jl:610
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/core/balance.jl:218
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/training/configuration.jl:636
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = MolState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/training/configuration.jl:610
+┌ Info: FRAGMENT DAG MULTIPLICITY (exhaustive enumeration of [1, 2, 5, 41, 42, 43, 44, 45]).
+│ 
+│ 19 of 91 nodes have more than one parent;
+│ in-degree histogram [1 => 72, 2 => 15, 3 => 3, 4 => 1].
+│ 65 trajectories reach
+│ 41 terminal molecules.
+│ 
+│ P_B = 1 per edge therefore solves for p(x) proportional to n(x) R(x):
+│   Z_true = 28.4957  (measured when written 28.4957)
+│   Z_PB1  = 45.4131  (measured when written 45.4131)
+│   ratio  = 1.5937  (measured when written 1.5937)
+└   TV     = 0.1965  (measured when written 0.1965)
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+┌ Info: 5-objective docking reward not exercised: no docking target / proxy
+└   n_objectives = 4
+┌ Warning: Unknown docking target: nonexistent_target_xyz
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/utils/visualization/python/rdkit_bridge.jl:1080
+┌ Warning: Unknown docking target: nonexistent_target_xyz
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/src/utils/visualization/python/rdkit_bridge.jl:1080
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+[ Info: Molecular tests: RDKit available — chemistry assertions will run
+ERROR: LoadError: Some tests did not pass: 2273 passed, 69 failed, 2 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/before_state/old_code_new_tests/test/runtests.jl:210
+  Visualization                                                                     |  193                 193      5.0s
+RNG of the outermost testset: Xoshiro(0x880f889edccefb5e, 0xef93fb11766db27a, 0x77c5756ee7cb8bc1, 0x8bbef575325a0ea1, 0x7fdf7b32278833f8)
+exit=1 END 2026-12-06 22:35:55

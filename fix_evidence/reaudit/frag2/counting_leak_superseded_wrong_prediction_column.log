@@ -1,0 +1,158 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+julia 1.12.4, started 2026-12-07 13:15:01
+
+reached from CountState(0, false): 50 states, 40 non-terminal, 10 terminal
+non-terminal counts: 0-39
+terminal counts:     40, 41, 42, 43, 44, 45, 46, 47, 48, 49
+sum of rewards: 7.146
+
+exact law R / Z over the reached terminals:
+  count 40: 5.1%
+  count 41: 6.2%
+  count 42: 7.4%
+  count 43: 8.6%
+  count 44: 9.8%
+  count 45: 10.9%
+  count 46: 11.9%
+  count 47: 12.8%
+  count 48: 13.4%
+  count 49: 13.9%
+
+================ none ================
+reached again under this definition: 50 states
+  CountState(40, true): named parents 4, reachable 4, B = 34.0, law B R / sum 0.1%
+  CountState(41, true): named parents 3, reachable 3, B = 201.0, law B R / sum 0.4%
+  CountState(42, true): named parents 2, reachable 2, B = 908.0, law B R / sum 2.3%
+  CountState(43, true): named parents 2, reachable 2, B = 3332.0, law B R / sum 9.9%
+  CountState(44, true): named parents 2, reachable 2, B = 10886.0, law B R / sum 36.9%
+  CountState(45, true): named parents 1, reachable 1, B = 21.0, law B R / sum 0.1%
+  CountState(46, true): named parents 1, reachable 1, B = 130.0, law B R / sum 0.5%
+  CountState(47, true): named parents 1, reachable 1, B = 604.0, law B R / sum 2.7%
+  CountState(48, true): named parents 1, reachable 1, B = 2272.0, law B R / sum 10.6%
+  CountState(49, true): named parents 1, reachable 1, B = 7576.0, law B R / sum 36.4%
+TV(prediction, R / Z) = 0.5108
+check_root_initial_state: (not_applicable = true, reason = "the domain enumerates no parents (first non-self-loop child has an empty parent set), so P_B is 1 on every edge and there is nothing to leak")
+    none P_B uniform seed 7: finite 600/600, last loss 0.3214, learned log Z 21.7688 (true log Z 1.9666), TV(law, R / Z) = 0.2825, TV(law, fixed-P_B prediction) = 0.4825, 99.5 s
+    none P_B uniform seed 11: finite 600/600, last loss 0.3522, learned log Z 21.8157 (true log Z 1.9666), TV(law, R / Z) = 0.3553, TV(law, fixed-P_B prediction) = 0.5166, 75.8 s
+    none P_B uniform seed 13: finite 600/600, last loss 0.248, learned log Z 21.7939 (true log Z 1.9666), TV(law, R / Z) = 0.1781, TV(law, fixed-P_B prediction) = 0.4789, 76.5 s
+    none P_B learned seed 7: finite 600/600, last loss 0.3214, learned log Z 21.7688 (true log Z 1.9666), TV(law, R / Z) = 0.2825, TV(law, fixed-P_B prediction) = 0.4825, 94.3 s
+    none P_B learned seed 11: finite 600/600, last loss 0.3522, learned log Z 21.8157 (true log Z 1.9666), TV(law, R / Z) = 0.3553, TV(law, fixed-P_B prediction) = 0.5166, 89.0 s
+    none P_B learned seed 13: finite 600/600, last loss 0.248, learned log Z 21.7939 (true log Z 1.9666), TV(law, R / Z) = 0.1781, TV(law, fixed-P_B prediction) = 0.4789, 91.3 s
+
+================ band ================
+reached again under this definition: 50 states
+  CountState(40, true): named parents 4, reachable 4, B = 0.02002, law B R / sum 1.8%
+  CountState(41, true): named parents 4, reachable 3, B = 0.041219, law B R / sum 4.5%
+  CountState(42, true): named parents 4, reachable 2, B = 0.07684, law B R / sum 9.9%
+  CountState(43, true): named parents 4, reachable 2, B = 0.11365, law B R / sum 17.0%
+  CountState(44, true): named parents 4, reachable 2, B = 0.15587, law B R / sum 26.6%
+  CountState(45, true): named parents 4, reachable 1, B = 0.0076497, law B R / sum 1.5%
+  CountState(46, true): named parents 4, reachable 1, B = 0.016588, law B R / sum 3.5%
+  CountState(47, true): named parents 4, reachable 1, B = 0.032036, law B R / sum 7.2%
+  CountState(48, true): named parents 4, reachable 1, B = 0.048839, law B R / sum 11.5%
+  CountState(49, true): named parents 4, reachable 1, B = 0.068625, law B R / sum 16.6%
+TV(prediction, R / Z) = 0.3059
+check_root_initial_state: (state = CountState(41, true), parent = CountState(40, false), states_visited = 50, action_calls_used = 160, reason = "parent is not reachable from the initial state, so the training objective normalises P_B over a set no trajectory from this initial state can visit")
+    band P_B uniform seed 7: finite 600/600, last loss 0.1367, learned log Z 0.9296 (true log Z 1.9666), TV(law, R / Z) = 0.2557, TV(law, fixed-P_B prediction) = 0.3589, 31.8 s
+    band P_B uniform seed 11: finite 600/600, last loss 0.2248, learned log Z 0.9345 (true log Z 1.9666), TV(law, R / Z) = 0.3147, TV(law, fixed-P_B prediction) = 0.3814, 31.4 s
+    band P_B uniform seed 13: finite 600/600, last loss 0.0966, learned log Z 0.9512 (true log Z 1.9666), TV(law, R / Z) = 0.2503, TV(law, fixed-P_B prediction) = 0.3578, 31.7 s
+    band P_B learned seed 7: finite 600/600, last loss 0.0625, learned log Z -0.2401 (true log Z 1.9666), TV(law, R / Z) = 0.6021, TV(law, fixed-P_B prediction) = 0.65, 277.4 s
+
+[73713] signal 15: Terminated: 15
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_counting_leak.jl:192
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+subtype at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/subtype.c:1547
+exists_subtype at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/subtype.c:1791 [inlined]
+forall_exists_subtype at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/subtype.c:1820 [inlined]
+ijl_subtype_env at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/subtype.c:2279
+jl_tuple1_isa at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/subtype.c:2417
+jl_typemap_entry_assoc_exact at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/typemap.c:1152
+jl_typemap_assoc_exact at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia_internal.h:1816 [inlined]
+jl_typemap_level_assoc_exact at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/typemap.c:1240
+jl_typemap_assoc_exact at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia_internal.h:1820 [inlined]
+jl_typemap_level_assoc_exact at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/typemap.c:1196
+jl_typemap_assoc_exact at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia_internal.h:1820 [inlined]
+jl_lookup_generic_ at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/gf.c:4143 [inlined]
+ijl_apply_generic at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/gf.c:4206
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:110
+getproperty_adjoint at /Users/tianchichen/.julia/packages/ComponentArrays/dB3Ra/src/compat/chainrulescore.jl:8 [inlined]
+#85 at /Users/tianchichen/.julia/packages/ComponentArrays/dB3Ra/src/compat/chainrulescore.jl:2 [inlined]
+ZBack at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/chainrules.jl:212 [inlined]
+Dense at /Users/tianchichen/.julia/packages/Lux/FMMvw/src/layers/basic.jl:366 [inlined]
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+back at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/lib.jl:110 [inlined]
+#243 at /Users/tianchichen/.julia/packages/ZygoteRules/CkVIK/src/adjoint.jl:72 [inlined]
+back at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/lib.jl:146 [inlined]
+applychain at /Users/tianchichen/.julia/packages/Lux/FMMvw/src/layers/containers.jl (unknown line) [inlined]
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:110
+unknown function (ip: 0x165f78a3b) at (unknown file)
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:110
+#compute_backward_probability##10 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/core/policies.jl:548 [inlined]
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#∇map##7 at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:202 [inlined]
+#Generator##0 at ./generator.jl:37 [inlined]
+iterate at ./generator.jl:48 [inlined]
+collect_to! at ./array.jl:848
+collect_to_with_first! at ./array.jl:826
+unknown function (ip: 0x1661c00d3) at (unknown file)
+collect at ./array.jl:800
+map at ./abstractarray.jl:3526 [inlined]
+map_back at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:202
+#890 at /Users/tianchichen/.julia/packages/ZygoteRules/CkVIK/src/adjoint.jl:72
+unknown function (ip: 0x165d58163) at (unknown file)
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:110
+unknown function (ip: 0x164d5e5f7) at (unknown file)
+compute_single_trajectory_loss at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/losses.jl:645 [inlined]
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#377 at ./none (unknown line) [inlined]
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#∇map##7 at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:202 [inlined]
+#Generator##0 at ./generator.jl:37 [inlined]
+iterate at ./generator.jl:48 [inlined]
+collect_to! at ./array.jl:848
+collect_to_with_first! at ./array.jl:826
+unknown function (ip: 0x164dd40d3) at (unknown file)
+collect at ./array.jl:800
+map at ./abstractarray.jl:3526 [inlined]
+map_back at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:202
+collect_pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/lib/array.jl:236
+unknown function (ip: 0x164cfc1cf) at (unknown file)
+#compute_trajectory_loss#337 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/losses.jl:497 [inlined]
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+unknown function (ip: 0x164cc91eb) at (unknown file)
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:110
+#539 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:420 [inlined]
+Pullback at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface2.jl:0
+#pullback##0 at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:91
+unknown function (ip: 0x164ca04bf) at (unknown file)
+withgradient at /Users/tianchichen/.julia/packages/Zygote/zowwZ/src/compiler/interface.jl:0
+unknown function (ip: 0x164b009cf) at (unknown file)
+#train_step!#536 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:424
+train_step! at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/training.jl:413 [inlined]
+train! at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_counting_leak.jl:172
+unknown function (ip: 0x11adc423f) at (unknown file)
+macro expansion at ./timing.jl:461 [inlined]
+top-level scope at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rea_counting_leak.jl:214
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1024
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1047 [inlined]
+ijl_toplevel_eval_in at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+eval at ./boot.jl:489
+include_string at ./loading.jl:2870
+_include at ./loading.jl:2930
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_70416.1 at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia.h:2391 [inlined]
+true_main at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 6984308725 (Pool: 6984301514; Big: 7211); GC: 11508
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+Precompiling packages...
+   4153.9 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 422 already precompiled.

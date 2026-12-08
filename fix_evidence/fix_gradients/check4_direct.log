@@ -1,0 +1,13 @@
+## compute_gradients against the gradient taken directly
+default compute_gradients(tb) == direct                     true   sum|g| = 53.49189956260482
+default compute_gradients(training loss) == train_step! pathtrue
+  model untouched: parameters sum 61.83431  log Z field 0.0
+full compute_gradients(tb) == direct                        true   sum|g| = 104.83015192395501
+full compute_gradients(training loss) == train_step! path   true
+full compute_gradients(db), (fm): finite                    true true   db sum|g| = 3.3277035  fm sum|g| = 236.26349
+  model untouched: parameters sum 185.95569  log Z field 0.0
+simple compute_gradients(tb) == direct                      true   sum|g| = 48.208492
+simple compute_gradients(training loss) == train_step! path true
+  model untouched: parameters sum 61.83431  log Z field nothing
+done
+exit=0

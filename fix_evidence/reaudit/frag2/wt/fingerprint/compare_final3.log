@@ -1,0 +1,17 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+keys: 55 and 55
+  DIFFERS  conservation_sum                            116.71222414196544  ->  0.0   relative 1.0
+  DIFFERS  grad_stb_abs                                302.20613781321396  ->  50.70353706173228   relative 0.8322220143223205
+  DIFFERS  grad_stb_batch_abs                          302.20613781321396  ->  50.70353706173228   relative 0.8322220143223205
+  DIFFERS  grad_stb_batch_sum                          37.78194979250463  ->  0.027262670259996735   relative 0.999278420769449
+  DIFFERS  grad_stb_sum                                37.78194979250463  ->  0.027262670259996735   relative 0.999278420769449
+  DIFFERS  mogfn_counts                                575.0  ->  510.0   relative 0.11304347826086956
+  DIFFERS  mogfn_train                                 83.61965622206182  ->  89.70152488253528   relative 0.06780117359696734
+  DIFFERS  multistart_train                            87.01899280778345  ->  52.72317709710208   relative 0.3941187389566495
+  DIFFERS  params_sub_trajectory_balance               441.3093451206805  ->  441.05595143628307   relative 0.0005741860832975529
+  DIFFERS  path_loss_sub_trajectory_balance            87.65411108889009  ->  2.3160239805387732   relative 0.9735776913168386
+  DIFFERS  stb_batch                                   87.65411108889009  ->  2.3160239805387732   relative 0.9735776913168386
+  DIFFERS  stb_loss_sum                                1402.4657774222414  ->  37.05638368862037   relative 0.9735776913168386
+  DIFFERS  train_sub_trajectory_balance                64.50883869801494  ->  39.825272320842075   relative 0.382638517067777
+identical: 42

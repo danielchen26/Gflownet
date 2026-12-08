@@ -1,0 +1,31 @@
+server ready: true
+=== 1. routes ===
+   GET /api/v2/health -> HTTP 200: error = — | status = ok
+   GET /api/v2/domains -> HTTP 200: ids = ["grid_world", "molecule", "reaction_molecule"]
+   GET /api/v2/training/state (no session) -> HTTP 200: has_session = false
+=== 2. molecule + one oracle, default objective, replay buffer on (the dashboard's default form) ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any["This session's model is preference-conditioned, so it is trained with MULTI_OBJECTIVE_TB. The request asked for TRAJECTORY_BALANCE, which cannot train this model.", "use_replay_buffer was requested but is off for this session: the replay buffer does not store the preference a trajectory was sampled under, so a replayed batch would be scored under the wrong one."] | session_id = fe66a420-3878-4b47-a802-318e078350a5
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any["This session's model is preference-conditioned, so it is trained with MULTI_OBJECTIVE_TB. The request asked for TRAJECTORY_BALANCE, which cannot train this model.", "use_replay_buffer was requested but is off for this session: the replay buffer does not store the preference a trajectory was sampled under, so a replayed batch would be scored under the wrong one."] | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [183.7311, 94.5895, 133.5838, 157.8869, 145.5207, 66.4874]
+   GET /api/v2/trajectories -> HTTP 200
+=== 3. molecule + objective MULTI_OBJECTIVE_TB ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any[] | session_id = 918dcc33-a690-49bf-aa4e-e27b18b76456
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = MULTI_OBJECTIVE_TB | use_replay_buffer = false | preference_conditioned = true | notices = Any[] | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [84.07, 83.7605, 113.8407, 71.6612, 70.8707, 82.3092]
+   GET /api/v2/trajectories -> HTTP 200
+=== 4. control: molecule + TRAJECTORY_BALANCE, no oracles ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = TRAJECTORY_BALANCE | use_replay_buffer = false | preference_conditioned = false | notices = Any[] | session_id = 02427b34-4f92-4807-9ccb-4be82fdfd021
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = TRAJECTORY_BALANCE | use_replay_buffer = false | preference_conditioned = false | notices = Any[] | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = [113.3035, 100.6588, 142.5386, 132.2373, 36.1136, 38.3201]
+   GET /api/v2/trajectories -> HTTP 200
+=== 5. refused at creation: grid_world + MULTI_OBJECTIVE_TB (a plain model) ===
+   POST /api/v2/training/start -> HTTP 400: error = Failed to initialize model: ArgumentError: objective MULTI_OBJECTIVE_TB needs a preference-conditioned model, and domain "grid_world" builds a plain one. The molecule domain builds one when oracles are configured. | status = —
+=== 6. refused at the first step: grid_world + DIRECT_FLOW_OBJECTIVE (the library refuses that loss) ===
+   POST /api/v2/training/start -> HTTP 500: error = The first training step failed: ArgumentError: DIRECT_FLOW_OBJECTIVE is not implemented correctly and is disabled. Its loss was constant with respect to the model parameters, so training under it silently did nothing. Use TRAJECTORY_BALANCE. | status = — | session_id = 2c4503fa-58a3-4833-af85-0f813f0cca52
+=== 7. reaction domain ===
+=== 7. reaction_molecule ===
+   POST /api/v2/training/start -> HTTP 200: error = — | status = started | objective = TRAJECTORY_BALANCE | use_replay_buffer = false | preference_conditioned = false | notices = Any[] | session_id = a9fdd9e7-8ddf-4284-b2ed-a72898e504ab
+   GET /api/v2/training/state -> HTTP 200: has_session = true | is_training = false | current_iteration = 6 | objective = TRAJECTORY_BALANCE | use_replay_buffer = false | preference_conditioned = false | notices = Any[] | last_error = nothing | error_count = 0
+   GET /api/v2/training/history -> HTTP 200: losses = Float64[]
+   GET /api/v2/trajectories -> HTTP 500
+DONE

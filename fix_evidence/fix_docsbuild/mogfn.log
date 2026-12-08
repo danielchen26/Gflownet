@@ -1,0 +1,18 @@
+#### grid domain, model from create_mogfn_gflownet
+sampling with sample_mogfn_trajectory(model, w)            -> 3
+reward(terminal_state, w) on a grid state                  -> MethodError: no method matching reward(::GridState, ::Vector{Float64})
+The function `reward` exists, but no method is defined for this combination of argument types.
+
+Closest candidates are:
+  reward(::GridState)
+   @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/applications/grid_world.jl:1
+compute_training_objective on preference-sampled trajectories -> UndefVarError: `COMBINED_OBJECTIVES_TRAINING` not defined in `GFlowNet`
+Suggestion: check for spelling errors or missing imports.
+train_gflownet: finite losses                              -> (0, 5)
+#### molecular domain, model from create_mogfn_molecular_gflownet
+create_mogfn_molecular_gflownet                            -> UndefVarError: `MersenneTwister` not defined in `Main`
+Suggestion: check for spelling errors or missing imports.
+Hint: a global variable of this name also exists in Random.
+train 3 iterations                                         -> UndefVarError: `MersenneTwister` not defined in `Main`
+Suggestion: check for spelling errors or missing imports.
+Hint: a global variable of this name also exists in Random.

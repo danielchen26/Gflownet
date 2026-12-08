@@ -1,0 +1,15 @@
+--- clone
+cloned: 57e75c2e ci: run the two documented commands on every push, and add the checks the audit used | files: 466 | branch: fix/reaudit-2026-12
+--- instantiate
+START 2026-12-07 21:45:04  tree: e2ea2a0a5037da86a705f5fb381bac45 project.toml
+  1 dependency successfully precompiled in 6 seconds. 402 already precompiled.
+exit=0 END 2026-12-07 21:45:16
+--- test
+START 2026-12-07 21:45:16
+exit=0 END 2026-12-07 23:07:50
+--- Test Summary
+1552:Test Summary:          | Pass  Broken  Total      Time
+1553-GFlowNet.jl Test Suite | 3918      38   3956  82m23.4s
+1554-
+--- failure lines: 0
+END 2026-12-07 23:07:50

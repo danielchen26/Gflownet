@@ -1,0 +1,59 @@
+################ 1b74ee4a  perf: drop a redundant RDKit-heavy validity check; make the projection cache survive training
+     src/core/policies.jl                          | 29 +++++++++++++++++++--------
+     src/utils/visualization/api/unified_server.jl | 28 ++++++++++++++++++++++----
+     2 files changed, 45 insertions(+), 12 deletions(-)
+---- message ----
+perf: drop a redundant RDKit-heavy validity check; make the projection cache survive training
+
+1. compute_backward_probability called is_valid_backward_transition before
+   enumerating parents. That check is REDUNDANT -- backward_parent_states
+   validates every candidate with exactly the same predicate, so membership in
+   `parents` already implies a valid transition, and the findfirst below rejects a
+   non-parent. It was also the single most expensive thing in the molecular loss:
+   it calls apply_action for every applicable action, which in the molecular domain
+   is an RDKit fragment-join round-trip per action across a 51-action space.
+
+   Measured, molecular domain, batch_size 16, 79 transitions:
+     compute_backward_probability   11.8 ms  ->  0.000 ms
+     loss forward (no gradient)     2854 ms  ->    24 ms   (119x)
+     server iteration rate          3.53 s   ->   1.43 s   (2.5x)
+
+   Endpoint latencies during molecular training, median of 3:
+     /api/v2/trajectories?limit=20        4.70 s -> 0.74 s   (6.4x)
+     /api/v2/analysis/flow                1.71 s -> 0.35 s   (4.9x)
+     /api/v2/molecular/molecules?limit=50 3.07 s -> 1.06 s   (2.9x)
+     /api/v2/training/state               0.91 s -> 0.62 s
+     /api/v2/domain/info                  0.70 s -> 0.53 s
+
+   Correctness unchanged where it is checkable: on the 3x3 grid, where parents ARE
+   enumerable, sum over parents of P_B is still exactly 1 (max deviation 0.000e+00),
+   and the oracle suite is 44/44.
+
+   Also changed the empty-parent-set return from 0.0 to 1.0. A domain that does not
+   implement find_parent_for_action yields no parents; returning 0.0 injected a
+   constant log(1e-8) = -18.4 into every transition, whereas 1.0 makes log P_B
+   contribute 0 so the backward term vanishes -- exactly the fixed-uniform-P_B
+   objective, which is a valid GFlowNet. This matches compute_recursive_flow and
+   both flow validators, which already treat an unknown parent set as a unique
+   parent.
+
+2. The projection cache keyed on the EXACT molecule count, which was wrong: during
+   training the count grows every iteration, so the key never repeated and the
+   cache missed on every request. Measured, it made the endpoint WORSE under load
+   (0.56 s -> 4.71 s), since each miss is a full UMAP refit and molecules now
+   arrive 2.5x faster. It only hit while training was stopped -- precisely when
+   nobody is watching.
+
+   Now serves the memo unless the method changed or the set grew by BOTH 20% and at
+   least 250 molecules. A UMAP scatter of N points does not visibly change when 5%
+   more are added, and this bounds total refits over a run to about log(N)/log(1.2).
+   The absolute floor matters because early on 20% of a few hundred molecules is
+   reached within one 10-second poll interval.
+
+   Hit rate over 8 polls at 9 s intervals during live molecular training: 6/8,
+   cached responses 0.19-1.11 s. The residual is queueing behind the 1.43 s
+   training step, not endpoint cost.
+
+   The response now reports projected_count and current_count so a stale scatter is
+   visible rather than silent.
+

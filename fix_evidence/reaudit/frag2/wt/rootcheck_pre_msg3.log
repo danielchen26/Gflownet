@@ -1,0 +1,72 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree`
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/BTt3T/src/impl/matmul.jl:190
+ERROR: Some tests did not pass: 57 passed, 3 failed, 0 errored, 0 broken.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/src/GFlowNet.jl
+D: min m over terminals = 1.0, max = 1.0
+N: min m over terminals = 1.0, max = 1.0
+a parent outside the reachable DAG is refused, and the message names the initial state: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:386
+  Expression: occursin("RootLeakCountState(0, false)", err.msg)
+   Evaluated: occursin("RootLeakCountState(0, false)", "initial state RootLeakCountState(41, true) is not the root of this domain's reachable DAG: its parent RootLeakCountState(40, false) is not reachable from it, so the training objective normalises P_B over parents no trajectory from this initial state can visit and the sampled terminal law is biased. Use create_multi_start_gflownet, whose backward policy is normalised over reachable parents only.")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:101
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:369 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:386 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+a parent outside the reachable DAG is refused, and the message names the initial state: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:389
+  Expression: occursin("find_parent_for_action", err.msg)
+   Evaluated: occursin("find_parent_for_action", "initial state RootLeakCountState(41, true) is not the root of this domain's reachable DAG: its parent RootLeakCountState(40, false) is not reachable from it, so the training objective normalises P_B over parents no trajectory from this initial state can visit and the sampled terminal law is biased. Use create_multi_start_gflownet, whose backward policy is normalised over reachable parents only.")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:101
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:369 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:389 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+a parent outside the reachable DAG is refused, and the message names the initial state: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:401
+  Expression: occursin("reachable from the initial state GridState(2, 2, false)", err222.msg)
+   Evaluated: occursin("reachable from the initial state GridState(2, 2, false)", "initial state GridState(2, 2, false) is not the root of this domain's reachable DAG: its parent GridState(1, 2, false) is not reachable from it, so the training objective normalises P_B over parents no trajectory from this initial state can visit and the sampled terminal law is biased. Use create_multi_start_gflownet, whose backward policy is normalised over reachable parents only.")
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:101
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:369 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/frag2/pre_msg_tree/test/core/multi_start/test_multi_start_union.jl:401 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+
+✅ Multi-start union DAG tests passed!
+Test Summary:                                                                              | Pass  Fail  Total   Time
+outer                                                                                      |   57     3     60  29.2s
+  Multi-start union DAG                                                                    |   57     3     60  28.9s
+    A(c) excludes unreachable parents                                                      |    4            4   1.3s
+    a nested start has the super-source in its parent set                                  |    5            5   0.1s
+    backward measure is 1 at every terminal (D and N)                                      |    8            8   0.3s
+    log_partition_function is the logsumexp                                                |    2            2   0.0s
+    TB residual of a hand-built trajectory (uniform case)                                  |    5            5   1.6s
+    single-start training refuses a non-root initial state                                 |   23           23  19.5s
+    a parent outside the reachable DAG is refused, and the message names the initial state |   10     3     13   6.1s
+RNG of the outermost testset: Xoshiro(0x533408c80ada892c, 0x5bfbf8f6ae2f11c1, 0x09b1c1f7f83d1c53, 0xd37e4ca7ad05c2bb, 0x6014d619a9c19f2b)

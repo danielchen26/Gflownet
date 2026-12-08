@@ -1,0 +1,43 @@
+################ 93bbd037  fix: real validators, apply gradient clipping, wire correctness tests into CI
+     src/core/balance.jl      | 78 ++++++++++++++++++++++++++++++++++++++++++++----
+     src/core/flows.jl        | 52 ++++++++++++++++++++++++++++----
+     src/training/training.jl | 21 ++++++++++++-
+     test/runtests.jl         | 14 +++++++++
+     4 files changed, 152 insertions(+), 13 deletions(-)
+---- message ----
+fix: real validators, apply gradient clipping, wire correctness tests into CI
+
+Three stubs that reported success without measuring anything, plus a config
+option that did nothing.
+
+validate_flow_consistency
+  Returned a hardcoded 1.0 behind a @warn, so every caller was told flow
+  conservation held perfectly regardless of the model. Note that comparing
+  compute_recursive_flow against its own defining recursion would be a
+  tautology returning 1.0 for any model -- no better than the hardcode. It now
+  asks the falsifiable question: does the LEARNED flow network agree with the
+  flow implied by the policy? Verified to discriminate: 0.0 untrained, 1.0
+  after 400 DB iterations. That also independently confirms the DB gradient fix,
+  since DB training now drives the flow network to the true flows.
+
+validate_balance_conditions
+  detailed_balance and flow_matching both returned `nothing` behind TODOs, so
+  no caller could ever detect a violation of either condition. Both now return
+  mean and max log-space residuals over sampled transitions.
+
+gradient clipping
+  clip_gradients! was defined and exported, gradient_clip_norm was validated by
+  the constructor and printed in the config summary, and nothing ever called it.
+  Now applied in train_step!. Measured honestly, and the measurement is recorded
+  in the code: with Adam the effect is nearly nil, because Adam divides by the
+  gradient's own second moment and a global-norm clip is a single uniform
+  rescale, which cancels exactly on a fresh step. Over 40 steps, clip_norm 1e6
+  vs 1e-6 gave parameter movement 1.2488 vs 1.2518, a 0.25% difference. It is
+  wired because the config promises it, not because it confers stability here.
+
+CI
+  test/theory/ is now the FIRST group in runtests.jl, ahead of all plumbing
+  tests. 44 assertions, all passing, run through the real suite entry point.
+  Every one of them failed before this repair, and every failure was silent:
+  training ran, losses fell, and the sampled distribution was wrong.
+

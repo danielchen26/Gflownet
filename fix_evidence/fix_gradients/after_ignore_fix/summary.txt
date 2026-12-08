@@ -1,0 +1,12 @@
+tree:  14 files changed, 385 insertions(+), 213 deletions(-) ; 2026-12-06 20:00:23
+U1 exit=139  (no result line)
+U2 exit=139  (no result line)
+U3 exit=1  ERROR: LoadError: Mutating arrays is not supported -- called push!(Vector{Any}, ...)
+U4 exit=1  ERROR: LoadError: Mutating arrays is not supported -- called push!(Vector{Any}, ...)
+U5 exit=1  ERROR: LoadError: Mutating arrays is not supported -- called push!(Vector{Any}, ...)
+U7 exit=1  ERROR: LoadError: Compiling Tuple{typeof(GFlowNet.detailed_balance_loss_batch), GFlowNetModel, Vector{Tuple{GridState, GridState}}}: BoundsError: attempt to access 5-elem
+U8 exit=1  ERROR: LoadError: BoundsError: attempt to access Tuple{} at index [1]
+U9 exit=1  ERROR: LoadError: Compiling Tuple{typeof(GFlowNet.detailed_balance_loss_batch), GFlowNetModel, Vector{Tuple{GridState, GridState}}}: BoundsError: attempt to access 5-elem
+U10 exit=0  U10       OK   abs sum = 187.14378
+U11 exit=139  (no result line)
+U13 exit=1  ERROR: LoadError: Mutating arrays is not supported -- called push!(Vector{Any}, ...)

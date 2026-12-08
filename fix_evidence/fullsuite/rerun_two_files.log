@@ -1,0 +1,9 @@
+Started at: 2026-12-06T17:09:25.747
+  including core/test_core_functions.jl
+  including integration/test_training.jl
+┌ Warning: Model carries a learnable log_Z, so Z WILL be updated regardless of config.partition_function_method = SIMPLE_ESTIMATION. The model decides; the config field is not read when stepping log_Z.
+│   fix = "set partition_function_method = LEARNABLE_ESTIMATION on the TrainingConfig too, so the config describes what actually happens"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:674
+Test Summary: | Pass  Total   Time
+together      |  263    263  30.8s
+TOGETHER RESULT  failures recorded at the top level: 0, errors: 0  EXIT 0

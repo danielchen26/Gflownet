@@ -1,0 +1,35 @@
+blocks: forward 1:131  log_Z: true  backward length 137  flow length 113  total 382
+h = 0.01: f(θ) = 52.77328593995915
+   forward   coordinates 131   max|AD| = 6.3744   max|FD| = 6.3746   max|AD-FD| = 0.0005058
+   log_Z     coordinates 1   max|AD| = 0.0   max|FD| = 1.9047   max|AD-FD| = 1.905
+   backward  coordinates 137   max|AD| = 0.21744   max|FD| = 11.143   max|AD-FD| = 11.14
+   flow      coordinates 113   max|AD| = 7.1211   max|FD| = 7.1212   max|AD-FD| = 8.774e-5
+      coordinate 266 backward  AD = 0.0          FD = -11.143
+      coordinate 187 backward  AD = 0.0          FD = -4.068
+      coordinate 180 backward  AD = 0.0          FD = 3.2782
+      coordinate 163 backward  AD = 0.0          FD = -2.9043
+      coordinate 264 backward  AD = 0.0          FD = -2.8418
+      coordinate 261 backward  AD = 0.0          FD = 2.6865
+h = 0.001: f(θ) = 52.77328593995915
+   forward   coordinates 131   max|AD| = 6.3744   max|FD| = 6.3735   max|AD-FD| = 0.00403
+   log_Z     coordinates 1   max|AD| = 0.0   max|FD| = 1.9059   max|AD-FD| = 1.906
+   backward  coordinates 137   max|AD| = 0.21744   max|FD| = 11.14   max|AD-FD| = 11.14
+   flow      coordinates 113   max|AD| = 7.1211   max|FD| = 7.1211   max|AD-FD| = 0.0001262
+      coordinate 266 backward  AD = 0.0          FD = -11.14
+      coordinate 187 backward  AD = 0.0          FD = -4.069
+      coordinate 180 backward  AD = 0.0          FD = 3.2785
+      coordinate 163 backward  AD = 0.0          FD = -2.9023
+      coordinate 264 backward  AD = 0.0          FD = -2.8433
+      coordinate 261 backward  AD = 0.0          FD = 2.6876
+h = 0.0001: f(θ) = 52.77328593995915
+   forward   coordinates 131   max|AD| = 6.3744   max|FD| = 6.3612   max|AD-FD| = 0.04571
+   log_Z     coordinates 1   max|AD| = 0.0   max|FD| = 1.8952   max|AD-FD| = 1.895
+   backward  coordinates 137   max|AD| = 0.21744   max|FD| = 11.148   max|AD-FD| = 11.15
+   flow      coordinates 113   max|AD| = 7.1211   max|FD| = 7.121   max|AD-FD| = 0.00146
+      coordinate 266 backward  AD = 0.0          FD = -11.148
+      coordinate 187 backward  AD = 0.0          FD = -4.0709
+      coordinate 180 backward  AD = 0.0          FD = 3.2833
+      coordinate 163 backward  AD = 0.0          FD = -2.8988
+      coordinate 264 backward  AD = 0.0          FD = -2.8562
+      coordinate 261 backward  AD = 0.0          FD = 2.7103
+exit=0

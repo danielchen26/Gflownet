@@ -1,0 +1,57 @@
+┌ Warning: parameter_regularization = 0.001 is NOT USED: no L2 term is added to any loss, at any value.
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:720
+┌ Warning: checkpoint_frequency is NOT USED: train_gflownet writes no checkpoints and never stops early. save_checkpoint is a separate call.
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:735
+┌ Warning: optimization_method = SGD is NOT USED. Training steps the optimiser the model was built with, which is Adam from every create_* factory, at config.learning_rate. create_optimizer can build the optimiser named here, and no training code calls it.
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:714
+
+== A. defaults and presets
+default parameter_regularization = 0.0
+create_default_config()                parameter_regularization=0.0 checkpoint_frequency=500 early_stopping_patience=200 validation_frequency=100
+create_default_config(FLOW_MATCHING)   parameter_regularization=0.0 checkpoint_frequency=500 early_stopping_patience=200 validation_frequency=100
+create_fast_config()                   parameter_regularization=0.0 checkpoint_frequency=500 early_stopping_patience=200 validation_frequency=20
+create_robust_config()                 parameter_regularization=0.0 checkpoint_frequency=500 early_stopping_patience=200 validation_frequency=50
+
+== B. inert fields: one train_step!, same model, same trajectories
+parameter_regularization   set to 5.0      loss identical   parameters identical
+exploration_noise          set to 0.5      loss identical   parameters identical
+checkpoint_frequency       set to 7        loss identical   parameters identical
+early_stopping_patience    set to 1        loss identical   parameters identical
+early_stopping_threshold   set to 0.9      loss identical   parameters identical
+optimization_method        set to SGD      loss identical   parameters identical
+verbose                    set to false    loss identical   parameters identical
+controls (read by training; must differ):
+entropy_weight             set to 0.0      loss DIFFER   parameters DIFFER
+gradient_clip_norm         set to 1.0e-6   loss identical   parameters DIFFER
+
+== C. validator warnings
+default config: no warning
+set parameter_regularization: warns NOT USED
+set exploration_noise: warns NOT USED
+set checkpoint_frequency: warns NOT USED
+set early_stopping_patience: warns NOT USED
+set early_stopping_threshold: warns NOT USED
+set optimization_method: warns NOT USED
+three monitoring fields at once: one warning -> checkpoint_frequency, early_stopping_patience, early_stopping_threshold are NOT USED: train_gflownet writes no checkpoints and never stops early. save_checkpoint is a separate call.
+verbose = false: no warning
+
+== D. full train_gflownet: inert field set vs not
+parameter_regularization   set to 0.001    40-iteration history identical   final parameters identical
+checkpoint_frequency       set to 7        40-iteration history identical   final parameters identical
+optimization_method        set to SGD      40-iteration history identical   final parameters identical
+
+== E. show
+GFlowNet Training Configuration:
+  Objective: TRAJECTORY_BALANCE
+  Iterations: 1000
+  Batch size: 32
+  Learning rate: 0.001
+  Temperature: 1.0
+  Epsilon (ε-uniform): 0.05 (annealed)
+  Entropy weight: 0.01
+  Gradient clipping: 1.0
+
+== F. docstring
+docstrings carry no false paragraph, keyword or return field
+
+DONE

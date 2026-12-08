@@ -1,0 +1,22 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+instance: fragment ids [1, 2, 5, 41, 42, 43, 44, 45]: 107 states, 130 edges, 0 rejected (state, action) pairs, 41 terminal molecules
+parents: recorded as trajectories are sampled; training epsilon = 0.05
+stage of 100 iterations at lr 0.001 (entropy weight 0.01): finite losses 100/100; Z = 17.2556
+  exact laws: TV(L_loss, R/Z) = 0.08113  TV(L_sampler, R/Z) = 0.08113  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.01): finite losses 100/100; Z = 26.3583
+  exact laws: TV(L_loss, R/Z) = 0.02656  TV(L_sampler, R/Z) = 0.02656  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.01): finite losses 100/100; Z = 28.166
+  exact laws: TV(L_loss, R/Z) = 0.00697  TV(L_sampler, R/Z) = 0.00697  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.01): finite losses 100/100; Z = 28.4495
+  exact laws: TV(L_loss, R/Z) = 0.00452  TV(L_sampler, R/Z) = 0.00452  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.01): finite losses 100/100; Z = 28.4788
+  exact laws: TV(L_loss, R/Z) = 0.0018  TV(L_sampler, R/Z) = 0.0018  recorded edges = 130 / 130
+stage of 100 iterations at lr 0.001 (entropy weight 0.01): finite losses 100/100; Z = 28.4908
+  exact laws: TV(L_loss, R/Z) = 0.00152  TV(L_sampler, R/Z) = 0.00152  recorded edges = 130 / 130
+training took 112.2 s
+  exact laws: TV(L_loss, R/Z) = 0.00152  TV(L_sampler, R/Z) = 0.00152  recorded edges = 130 / 130
+TV(L_sample, R/Z) = 0.0535   (2000 trajectories; noise floor about 0.0564)
+TV(L_sample, L_loss) = 0.0531
+DONE
+exit=0

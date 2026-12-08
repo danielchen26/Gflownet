@@ -1,0 +1,7 @@
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = ExperimentState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:610
+RESULT	seed=9 iters=1000 b=32 lr=0.003 h=128 replay=0 f32=1	finite=1000/1000	wall=1114s	Zhat=2.07281e+08 Z=2.14147e+08 zerr=3.2066%	len=0.000/0.000/0.000/0.000/1.000 exact=0.000/0.000/0.000/0.021/0.979	tv_len=0.0209	p_best=0.1155 exact=0.1208 uniform=0.0996 sigma=0.0033	tv_max=0.0258 uniform_tv=0.0657 noise_floor=0.0194	meanR=0.8422 exact=0.8426 uniform=0.8240	empty=0	n=10000
+MAXDIST	top8 empirical=0.050 0.056 0.065 0.067 0.087 0.107 0.110 0.116	exact=0.050 0.056 0.062 0.068 0.084 0.101 0.111 0.121
+DONE

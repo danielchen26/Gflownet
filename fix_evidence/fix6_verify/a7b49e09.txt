@@ -1,0 +1,67 @@
+################ a7b49e09  docs: remove the Z = 4R claim from six files; reject the two unimplemented Z methods
+     docs/src/guide/LEARNABLE_ESTIMATION_SUMMARY.md     |  22 +++-
+     docs/src/guide/learnable_partition_function.md     |  20 +++-
+     docs/src/theory/partition_function.md              |  62 +++++------
+     examples/causal_discovery/causal_discovery.jl      |   9 +-
+     examples/comprehensive_training_example.jl         | 113 ++++++++++++++-----
+     examples/convergence_assertions.jl                 |   8 +-
+     .../IMPLEMENTATION_SUMMARY.md                      |  17 ++-
+     .../learnable_partition_function/README.md         |  32 ++++--
+     .../learnable_z_comprehensive_demo.jl              | 121 +++++++++++++++------
+     .../domain_agnostic_stb_demo.jl                    |  14 ++-
+     examples/feature_acquisition/main.jl               |  16 ++-
+     11 files changed, 308 insertions(+), 126 deletions(-)
+---- message ----
+docs: remove the Z = 4R claim from six files; reject the two unimplemented Z methods
+
+The docs recorded the contradiction and shrugged. partition_function.md carried, verbatim:
+
+    Wait, this seems wrong. Let me recalculate...
+    But LEARNABLE_ESTIMATION learns Z = 4R. This suggests the implementation might be
+    counting something differently.
+
+It was. The implementation was dropping the backward term (fixed in the previous commit),
+and the doc's own definition of Z was wrong too -- Z = sum_tau P_F(tau) R(s_T), which
+substitutes P_F for P_B(tau|x). Both are corrected, and the puzzle is replaced by its
+resolution rather than left standing.
+
+Z = sum_x R(x) over states that can TERMINATE. Grid world forbids terminating at the start
+state (grid_world.jl:107), so (1,1) is excluded: 1.0 + 1.0 + R on the 2x2, i.e. 12.0 at
+R = 10 and 3.0 at R = 1; 19.0 on the 3x3. Measured 12.000 forward-only, 18.955 / 19.008 on
+the 3x3. The old 22.0 was the path-count-biased optimum, now named as such.
+
+The demo's Z target went through four versions and the file records all four, because the
+history is the useful part: 4R (dropped every terminal state but one), sum over ALL cells
+(included one that cannot terminate -- a mistake enumerate.jl warns about in the docstring
+of the helper that exists to prevent it), sum n_paths(x) R(x) (fit the observed value, with
+three operating points and a control arm agreeing to 0.8%, and wrong because those
+measurements were reproducing the bug), and finally the enumerated sum over terminable
+states. Its assertion bar went 0.35 -> 0.05: 0.35 admitted a run sitting 34% away.
+z_learning_rate_multiplier reverted from 30.0 to the default, since 30.0 existed only to
+close the gap to the dead 40.0 target and the default reaches 12.000 exactly.
+
+SAMPLING_ESTIMATION AND ADAPTIVE_ESTIMATION ARE NOW REFUSED
+
+Both are exported enum values documented "Not implemented". Only LEARNABLE_ESTIMATION
+allocates log_Z (interface.jl:89, 114, 135, 154, 173) and only it updates log_Z
+(training.jl:63), so selecting either silently pinned Z = 1 -- the caller believes they
+chose Monte-Carlo estimation or adaptive switching and gets the unsatisfiable fixed-Z
+regime instead. validate_training_config throws now.
+
+Three live callers were doing exactly this:
+  feature_acquisition/main.jl paired ADAPTIVE with SUB_TRAJECTORY_BALANCE, i.e. the
+    configuration measured to collapse onto one terminal state at TV 0.9474
+  causal_discovery.jl selected SAMPLING with the comment "Complex graph spaces need
+    sampling", claiming a benefit from a no-op
+  comprehensive_training_example.jl trained all four methods and reported four sets of
+    numbers, three of which were the same fixed-Z run under different labels
+All three now use LEARNABLE. The comprehensive example demonstrates the two real methods
+and then demonstrates the other two being REFUSED, which is the useful thing to show about
+them.
+
+comprehensive_training_example.jl also stopped hand-maintaining a table of which components
+each objective needs -- it derives them from get_objective_requirements now, so the demo
+doubles as proof that the reported requirements are sufficient to actually train. Its SubTB
+block had only a flow estimator, so every iteration threw and the recorded loss was NaN.
+Same fix in domain_agnostic_stb_demo.jl.
+

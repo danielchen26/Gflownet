@@ -1,0 +1,38 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features
+============================================================
+TLM Quick Implementation Test
+============================================================
+
+1. Testing TLM model creation with backward policy...
+   ✅ Backward policy created
+
+2. Testing TLM training configuration...
+   ✅ TLM config created
+
+3. Testing TLM training (100 iterations)...
+   ✅ Training completed
+   Final loss: 0.0939
+   Mean loss: 0.6488
+
+4. Testing sampling after TLM training...
+   Peak(3,3): 28, Peak(1,3): 41
+   ✅ Sampling completed
+
+============================================================
+TLM QUICK TEST COMPLETED
+============================================================
+
+Summary:
+  • TLM objective: IMPLEMENTED
+  • Backward policy: CREATED
+  • TLM loss: COMPUTED
+  • Training: WORKING
+
+For the extreme 70:1 mode collapse case, the proven solution
+is REWARD SHAPING (boosting minority mode reward by 70x).
+
+TLM provides a theoretical framework for learning path counts,
+but full benefit requires backward trajectory augmentation which
+is most effective when the backward policy is well-trained.
+

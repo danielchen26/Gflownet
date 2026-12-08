@@ -1,0 +1,129 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/objective_comparison`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/objective_comparison
+============================================================
+GFlowNet Training Objectives Comparison
+TRAJECTORY_BALANCE vs DETAILED_BALANCE
+============================================================
+
+1. Creating models...
+✓ Models created
+  - Grid size: 6×6
+  - Hidden dimension: 64
+  - Learning rate: 0.01
+
+2. Training models...
+
+Training with TRAJECTORY_BALANCE:
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 120
+     - Batch size: 16
+     - Learning rate: 0.01
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 50:
+     - Loss: 0.2476
+     - Avg Loss (5): 0.3396
+     - Gradient norm: 5.037
+     - Time: 0.055s
+     - Trajectories: 16
+   Iteration 100:
+     - Loss: 0.2301
+     - Avg Loss (5): 0.199
+     - Gradient norm: 2.127
+     - Time: 0.05s
+     - Trajectories: 16
+   ✅ Training completed:
+     - Final loss: 0.4626
+     - Total time: 26.4s
+     - Successful iterations: 120/120
+
+Training with DETAILED_BALANCE:
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: DETAILED_BALANCE
+     - Iterations: 120
+     - Batch size: 16
+     - Learning rate: 0.01
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 50:
+     - Loss: 0.0315
+     - Avg Loss (5): 0.0389
+     - Gradient norm: 0.134
+     - Time: 0.119s
+     - Trajectories: 16
+   Iteration 100:
+     - Loss: 0.0279
+     - Avg Loss (5): 0.0274
+     - Gradient norm: 0.2885
+     - Time: 0.124s
+     - Trajectories: 16
+   ✅ Training completed:
+     - Final loss: 0.0325
+     - Total time: 24.0s
+     - Successful iterations: 120/120
+   ✓ [TRAJECTORY_BALANCE] all 120 iterations produced a finite loss
+   ✓ [DETAILED_BALANCE] all 120 iterations produced a finite loss
+   ✓ [DETAILED_BALANCE] loss fell 1.4422 → 0.0314 over the run (ratio 0.0218 <= 0.25)
+
+3. Evaluating models...
+   ✓ [TB sampler] mean reward 1.41 (untrained) → 2.717 (trained) = 1.927x >= 1.2x
+   ✓ [DB sampler] mean reward 1.41 (untrained) → 2.703 (trained) = 1.917x >= 1.2x
+
+TRAJECTORY_BALANCE Results:
+  - Mean reward: 2.717 ± 2.36
+  - Unique terminals found: 35
+  - Total states visited: 71
+
+DETAILED_BALANCE Results:
+  - Mean reward: 2.703 ± 2.298
+  - Unique terminals found: 35
+  - Total states visited: 71
+
+4. Creating visualizations...
+
+5. Trajectory Analysis:
+
+TRAJECTORY_BALANCE:
+  - Mean trajectory length: 7.33
+  - Min/Max length: 3/12
+
+DETAILED_BALANCE:
+  - Mean trajectory length: 7.46
+  - Min/Max length: 3/12
+
+6. Backward Policy Analysis (DB only):
+  Testing backward transitions from state (3,3)...
+  Found 2 possible previous states:
+    From (2,3): P = 0.522
+    From (3,2): P = 0.478
+
+============================================================
+KEY INSIGHTS:
+============================================================
+
+1. CONVERGENCE SPEED:
+   TB final loss: 0.2567
+   DB final loss: 0.0354
+
+2. EXPLORATION:
+   TB explores 197.2% of state space
+   DB explores 197.2% of state space
+
+3. CREDIT ASSIGNMENT:
+   TB: Uses full trajectory signal
+   DB: Uses local balance constraints + backward policy
+
+4. WHEN TO USE EACH:
+   - Use TB: Simple problems, no backward info needed
+   - Use DB: Complex credit assignment, local constraints important
+
+✓ Analysis complete! Results saved to results/
+  - objective_comparison.png: Visualizations
+  - objective_comparison_metrics.csv: Detailed metrics

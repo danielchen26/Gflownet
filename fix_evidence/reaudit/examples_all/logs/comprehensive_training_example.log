@@ -1,0 +1,164 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+Precompiling packages...
+   4201.4 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 422 already precompiled.
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:718
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:718
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:718
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+🚀 GFlowNet.jl Comprehensive Training Demonstration
+============================================================
+Domain: 4x4 acyclic grid world (moves: right, up, terminate)
+Reward modes: Dict((4, 1) => 5.0, (1, 4) => 5.0, (4, 4) => 10.0)
+Schedule: 15 iterations x batch 8 per run
+
+🎯 Demonstrating All Implemented Training Objectives
+============================================================
+
+📈 Trajectory Balance
+   Declared requirements: forward_policy, learnable_log_Z
+   Model built with: include_backward=false, include_flow_estimator=false, partition_function_method=LEARNABLE_ESTIMATION
+  ✅ Trajectory Balance: final loss 0.0872 (15/15 successful iterations)
+     mean sampled reward: 2.85
+
+📈 Detailed Balance
+   Declared requirements: forward_policy, backward_policy
+   Model built with: include_backward=true, include_flow_estimator=false, partition_function_method=SIMPLE_ESTIMATION
+  ✅ Detailed Balance: final loss 0.0423 (15/15 successful iterations)
+     mean sampled reward: 4.53
+
+📈 Flow Matching
+   Declared requirements: forward_policy, flow_estimator
+   Model built with: include_backward=false, include_flow_estimator=true, partition_function_method=SIMPLE_ESTIMATION
+  ✅ Flow Matching: final loss 0.0865 (15/15 successful iterations)
+     mean sampled reward: 3.4
+
+📈 Sub-Trajectory Balance
+   Declared requirements: forward_policy, backward_policy, flow_estimator, learnable_log_Z
+   Model built with: include_backward=true, include_flow_estimator=true, partition_function_method=LEARNABLE_ESTIMATION
+  ✅ Sub-Trajectory Balance: final loss 1.1135 (15/15 successful iterations)
+     mean sampled reward: 1.57
+
+📈 Trajectory Likelihood Maximization (TLM)
+   Declared requirements: forward_policy, backward_policy, learnable_log_Z
+   Model built with: include_backward=true, include_flow_estimator=false, partition_function_method=LEARNABLE_ESTIMATION
+  ✅ Trajectory Likelihood Maximization (TLM): final loss 0.3823 (15/15 successful iterations)
+     mean sampled reward: 2.2
+
+ℹ️  Objectives declared but not trainable through train_gflownet:
+   • DIRECT_FLOW_OBJECTIVE — disabled in src: its loss was constant
+     w.r.t. the parameters, so training under it was a silent no-op.
+   • COMBINED_OBJECTIVES — no loss branch implemented.
+   • MULTI_OBJECTIVE_TB — needs a preference encoder and Z(w) network;
+     build it with create_mogfn_gflownet, not create_grid_world_gflownet.
+
+🔢 Demonstrating Partition Function Methods
+============================================================
+
+🧮 Simple Estimation (Z fixed at 1)
+  ✅ Simple Estimation (Z fixed at 1): final loss 10.3108 (15/15 successful iterations)
+
+🧮 Learnable Z (gradient descent on log Z)
+  ✅ Learnable Z (gradient descent on log Z): final loss 0.0935 (15/15 successful iterations)
+     learned Z = 10.0684 (sum of rewards = 20.0)
+
+🚫 Methods that are refused rather than silently pinning Z = 1
+   SAMPLING_ESTIMATION -> refused: partition_function_method = SAMPLING_ESTIMATION is NOT IMPLEMENTED
+   ADAPTIVE_ESTIMATION -> refused: partition_function_method = ADAPTIVE_ESTIMATION is NOT IMPLEMENTED
+
+⚙️  Demonstrating Advanced Configurations
+============================================================
+
+🔍 ε-uniform exploration + temperature + entropy regularization
+  ✅ Exploration: final loss 0.4085 (15/15 successful iterations)
+
+🧺 Experience replay (off-policy, reward-prioritized)
+  ✅ Replay buffer: final loss 12.0178 (15/15 successful iterations)
+
+🪜 Sub-trajectory balance with a short sub-path window
+  ✅ Short sub-trajectories: final loss 1.6637 (15/15 successful iterations)
+
+📊 Performance Comparison
+============================================================
+
+🔬 TB + fixed Z
+  ✅ TB + fixed Z: final loss 5.9095 (15/15 successful iterations)
+     mean of last 5 losses: 8.0861
+Grid World Results Analysis:
+  Valid trajectories: 60/60
+  Mean reward: 5.63
+  Max reward: 10.0
+  Unique end positions: 6
+  Top positions:
+    (4, 1): 23 trajectories (38.3%) [reward: 5.0]
+    (4, 4): 19 trajectories (31.7%) [reward: 10.0]
+    (4, 3): 8 trajectories (13.3%) [reward: 2.0]
+    (4, 2): 7 trajectories (11.7%) [reward: 2.0]
+    (2, 2): 2 trajectories (3.3%) [reward: 1.0]
+
+🔬 TB + learnable Z
+  ✅ TB + learnable Z: final loss 0.2205 (15/15 successful iterations)
+     mean of last 5 losses: 0.3401
+Grid World Results Analysis:
+  Valid trajectories: 60/60
+  Mean reward: 2.47
+  Max reward: 10.0
+  Unique end positions: 14
+  Top positions:
+    (4, 3): 8 trajectories (13.3%) [reward: 2.0]
+    (2, 3): 8 trajectories (13.3%) [reward: 2.0]
+    (2, 1): 6 trajectories (10.0%) [reward: 1.0]
+    (2, 4): 6 trajectories (10.0%) [reward: 2.0]
+    (3, 4): 5 trajectories (8.3%) [reward: 2.0]
+
+🔬 Sub-TB + learnable Z
+  ✅ Sub-TB + learnable Z: final loss 0.844 (15/15 successful iterations)
+     mean of last 5 losses: 1.1314
+Grid World Results Analysis:
+  Valid trajectories: 60/60
+  Mean reward: 4.2
+  Max reward: 10.0
+  Unique end positions: 12
+  Top positions:
+    (4, 1): 14 trajectories (23.3%) [reward: 5.0]
+    (4, 4): 10 trajectories (16.7%) [reward: 10.0]
+    (1, 4): 7 trajectories (11.7%) [reward: 5.0]
+    (2, 4): 7 trajectories (11.7%) [reward: 2.0]
+    (2, 1): 6 trajectories (10.0%) [reward: 1.0]
+
+🔬 DB + fixed Z
+  ✅ DB + fixed Z: final loss 0.0711 (15/15 successful iterations)
+     mean of last 5 losses: 0.104
+Grid World Results Analysis:
+  Valid trajectories: 60/60
+  Mean reward: 4.07
+  Max reward: 10.0
+  Unique end positions: 12
+  Top positions:
+    (3, 4): 14 trajectories (23.3%) [reward: 2.0]
+    (4, 4): 12 trajectories (20.0%) [reward: 10.0]
+    (1, 4): 7 trajectories (11.7%) [reward: 5.0]
+    (2, 3): 7 trajectories (11.7%) [reward: 2.0]
+    (4, 2): 5 trajectories (8.3%) [reward: 2.0]
+
+📈 Creating Performance Plots
+------------------------------
+  ✅ Saved comparison figure to /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/gflownet_training_comparison.png
+  ✅ Saved DB + fixed Z progress plot to /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/gflownet_training_comparison_progress.png
+
+🎉 Demonstration Complete!
+==============================
+Exercised:
+  • 5 training objectives
+  • 2 partition function methods
+  • 3 advanced configurations
+  • 4 head-to-head comparisons

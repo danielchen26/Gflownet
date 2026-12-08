@@ -1,0 +1,10 @@
+┌ Warning: This domain cannot enumerate parents, so P_B is taken as 1 and the sampled terminal law is biased toward states reachable by more action orders. The bias is n(x), the number of distinct paths to x.
+│   domain = DirectFlowState
+│   fix = "implement GFlowNet.find_parent_for_action for this state type; measured on the molecular fragment DAG the bias is 1.59x in partition-function terms (45.41 against a true 28.50)"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:618
+Started at: 2026-12-06T15:55:18.439
+Test Summary:                                           | Pass  Total   Time
+objectives/direct_flow/test_direct_flow.jl [standalone] |   18     18  31.0s
+Finished at: 2026-12-06T15:55:49.671
+STANDALONE RESULT  objectives/direct_flow/test_direct_flow.jl  pass=0 fail=0 error=0 broken=0  EXIT 0
+exit=0

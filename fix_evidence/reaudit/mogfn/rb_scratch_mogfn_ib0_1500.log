@@ -1,0 +1,30 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_mogfn
+iterations 1500, include_backward false
+seed 7: trained 1500 iterations in 96.0 s; finite losses 1500 / 1500; first 12.0267; mean of the last 100 0.01352
+   w = [1.0, 0.0]  Z(w) = 17.0  Z with path counts = 72.0  Z from the network = 15.4003
+      TV(sampled, R/Z) = 0.0307   TV(sampled, n(x)R / sum) = 0.249
+   w = [0.0, 1.0]  Z(w) = 17.0  Z with path counts = 27.0  Z from the network = 17.1661
+      TV(sampled, R/Z) = 0.0371   TV(sampled, n(x)R / sum) = 0.2683
+   w = [0.5, 0.5]  Z(w) = 17.0  Z with path counts = 49.5  Z from the network = 16.4315
+      TV(sampled, R/Z) = 0.0269   TV(sampled, n(x)R / sum) = 0.3651
+   w = [0.8, 0.2]  Z(w) = 17.0  Z with path counts = 63.0  Z from the network = 16.2711
+      TV(sampled, R/Z) = 0.0215   TV(sampled, n(x)R / sum) = 0.31
+seed 11: trained 1500 iterations in 49.0 s; finite losses 1500 / 1500; first 6.3154; mean of the last 100 0.006333
+   w = [1.0, 0.0]  Z(w) = 17.0  Z with path counts = 72.0  Z from the network = 16.2692
+      TV(sampled, R/Z) = 0.0384   TV(sampled, n(x)R / sum) = 0.2835
+   w = [0.0, 1.0]  Z(w) = 17.0  Z with path counts = 27.0  Z from the network = 17.7401
+      TV(sampled, R/Z) = 0.0374   TV(sampled, n(x)R / sum) = 0.255
+   w = [0.5, 0.5]  Z(w) = 17.0  Z with path counts = 49.5  Z from the network = 17.4089
+      TV(sampled, R/Z) = 0.0176   TV(sampled, n(x)R / sum) = 0.3589
+   w = [0.8, 0.2]  Z(w) = 17.0  Z with path counts = 63.0  Z from the network = 17.2089
+      TV(sampled, R/Z) = 0.0165   TV(sampled, n(x)R / sum) = 0.3097
+seed 20260827: trained 1500 iterations in 45.7 s; finite losses 1500 / 1500; first 0.3234; mean of the last 100 0.008251
+   w = [1.0, 0.0]  Z(w) = 17.0  Z with path counts = 72.0  Z from the network = 16.5485
+      TV(sampled, R/Z) = 0.0301   TV(sampled, n(x)R / sum) = 0.2556
+   w = [0.0, 1.0]  Z(w) = 17.0  Z with path counts = 27.0  Z from the network = 17.7134
+      TV(sampled, R/Z) = 0.0462   TV(sampled, n(x)R / sum) = 0.3231
+   w = [0.5, 0.5]  Z(w) = 17.0  Z with path counts = 49.5  Z from the network = 17.2254
+      TV(sampled, R/Z) = 0.0298   TV(sampled, n(x)R / sum) = 0.3611
+   w = [0.8, 0.2]  Z(w) = 17.0  Z with path counts = 63.0  Z from the network = 16.6647
+      TV(sampled, R/Z) = 0.0194   TV(sampled, n(x)R / sum) = 0.308
+DONE

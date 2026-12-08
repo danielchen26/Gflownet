@@ -1,0 +1,6 @@
+tb_replay_b32_it2000 seed=1 lr=0.01 iters=2000 batch=32 replay=1
+tb_replay_b32_it2000 seed=2 lr=0.01 iters=2000 batch=32 replay=1
+tb_replay_b32_it2000 seed=3 lr=0.01 iters=2000 batch=32 replay=1
+tb_replay_b32_it2000 seed=6 lr=0.01 iters=2000 batch=32 replay=1
+tb_replay_b32_it2000 seed=11 lr=0.01 iters=2000 batch=32 replay=1
+tb_replay_b32_it2000 seed=42 lr=0.01 iters=2000 batch=32 replay=1

@@ -1,0 +1,329 @@
+START 2026-12-07 22:38:21  command: julia --startup-file=no --project=. examples/feature_acquisition/archive/development_files/visualization.jl  (from the root of the copy)
+  Activating new project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files`
+   Resolving package versions...
+    Updating `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files/Project.toml`
+  [336ed68f] + CSV v1.3.0
+  [5ae59095] + Colors v0.13.4
+  [a93c6f00] + DataFrames v1.8.3
+  [91a5bcdd] + Plots v1.41.10
+  [f3b207a7] + StatsPlots v0.15.8
+  [de0858da] + Printf v1.11.0
+    Updating `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files/Manifest.toml`
+  [621f4979] + AbstractFFTs v1.5.0
+  [1520ce14] + AbstractTrees v0.4.5
+  [7d9f7c33] + Accessors v0.1.46
+  [79e6a3ab] + Adapt v4.8.1
+  [66dad0bd] + AliasTables v1.1.3
+  [7d9fca2a] + Arpack v0.5.4
+  [13072b0f] + AxisAlgorithms v1.1.0
+  [336ed68f] + CSV v1.3.0
+  [d360d2e6] + ChainRulesCore v1.26.10
+  [aaaa29a8] + Clustering v0.15.8
+  [944b1d66] + CodecZlib v0.7.9
+  [35d6a980] + ColorSchemes v3.32.0
+  [3da002f7] + ColorTypes v0.12.5
+  [c3611d14] + ColorVectorSpace v0.11.3
+  [5ae59095] + Colors v0.13.4
+  [38540f10] + CommonSolve v0.2.14
+  [34da2185] + Compat v4.18.1
+  [a33af91c] + CompositionsBase v0.1.2
+  [187b0558] + ConstructionBase v1.6.1
+  [d38c429a] + Contour v0.6.3
+  [a8cc5b0e] + Crayons v4.2.0
+  [9a962f9c] + DataAPI v1.16.0
+  [a93c6f00] + DataFrames v1.8.3
+  [48204bd6] + DataStrings v1.1.0
+  [864edb3b] + DataStructures v0.19.7
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [8bb1440f] + DelimitedFiles v1.9.1
+  [b4f34e82] + Distances v0.10.12
+  [31c24e10] + Distributions v0.25.136
+  [ffbed154] + DocStringExtensions v0.10.2
+  [41ac09f5] + Durations v1.4.1
+  [c87230d0] + FFMPEG v0.4.6
+  [b86e33f2] + FFTA v0.3.3
+  [1a297f60] + FillArrays v1.19.0
+⌃ [53c48c17] + FixedPointNumbers v0.8.6
+  [1fa38f19] + Format v1.3.7
+  [28b8d3ca] + GR v0.73.27
+  [a0844989] + Gamma v1.2.1
+  [34004b35] + HypergeometricFunctions v0.3.31
+  [842dd82b] + InlineStrings v2.0.1
+  [18e54dd8] + IntegerMathUtils v0.1.4
+  [a98d9a8b] + Interpolations v0.16.3
+  [3587e190] + InverseFunctions v0.1.18
+  [41ab1584] + InvertedIndices v1.3.1
+  [92d709cd] + IrrationalConstants v0.2.7
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [1019f520] + JLFzf v0.1.11
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.13.4
+  [5ab0869b] + KernelDensity v0.6.13
+  [b964fa9f] + LaTeXStrings v1.4.1
+  [23fbe1c1] + Latexify v0.16.18
+  [21706172] + LazyJLLWrappers v1.2.7
+  [2ab3a3ac] + LogExpFunctions v1.0.6
+  [1914dd2f] + MacroTools v0.5.17
+  [442fdcdd] + Measures v0.3.3
+  [e1d29d7a] + Missings v1.2.1
+  [46d2c3a1] + MuladdMacro v0.2.7
+  [6f286f6a] + MultivariateStats v0.10.5
+  [77ba4419] + NaNMath v1.1.5
+  [b8a86587] + NearestNeighbors v0.4.29
+  [510215fc] + Observables v0.5.5
+  [6fe1bfb0] + OffsetArrays v1.18.0
+  [bac558e1] + OrderedCollections v2.0.3
+  [90014a1f] + PDMats v0.11.41
+  [69de0a69] + Parsers v3.0.6
+  [ccf2f8ad] + PlotThemes v3.3.0
+  [995b91a9] + PlotUtils v1.5.1
+  [91a5bcdd] + Plots v1.41.10
+  [2dfb63ee] + PooledArrays v1.4.3
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [08abe8d2] + PrettyTables v3.5.1
+  [27ebfcd6] + Primes v0.5.7
+  [43287f4e] + PtrArrays v1.4.0
+  [1fd47b50] + QuadGK v2.11.3
+  [c84ed2f1] + Ratios v0.4.5
+  [3cdcf5f2] + RecipesBase v1.4.0
+  [01d81517] + RecipesPipeline v0.6.12
+  [189a3867] + Reexport v1.2.2
+  [05181044] + RelocatableFolders v1.0.1
+  [ae029012] + Requires v1.3.1
+  [79098fc4] + Rmath v0.9.0
+  [f2b01f46] + Roots v3.0.16
+  [6c6a2e73] + Scratch v1.3.0
+  [91c51154] + SentinelArrays v1.4.11
+  [992d4aef] + Showoff v1.1.1
+  [a2af1166] + SortingAlgorithms v1.2.3
+  [276daf66] + SpecialFunctions v2.9.2
+  [90137ffa] + StaticArrays v1.9.26
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [10745b16] + Statistics v1.11.5
+  [82ae8749] + StatsAPI v1.8.0
+  [2913bbd2] + StatsBase v0.34.14
+  [4c63d2b9] + StatsFuns v2.3.1
+  [f3b207a7] + StatsPlots v0.15.8
+  [892a3eda] + StringManipulation v0.6.1
+  [ec057cc2] + StructUtils v2.12.1
+  [ab02a1b2] + TableOperations v1.3.0
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.14.0
+  [62fd8b95] + TensorCore v0.1.1
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [1cfade01] + UnicodeFun v0.4.1
+  [41fe7b60] + Unzip v0.2.0
+  [cc8bc4a8] + Widgets v0.6.8
+  [efce3f68] + WoodburyMatrices v1.1.0
+⌅ [68821587] + Arpack_jll v3.5.2+0
+  [6e34b625] + Bzip2_jll v1.0.10
+  [83423d85] + Cairo_jll v1.18.8+1
+  [ee1fde0b] + Dbus_jll v1.16.2+0
+  [2702e6a9] + EpollShim_jll v0.0.20230411+1
+  [2e619515] + Expat_jll v2.11.0+0
+  [b22a6f82] + FFMPEG_jll v9.1.0+0
+  [a3f928ae] + Fontconfig_jll v2.18.4+0
+  [d7e528f0] + FreeType2_jll v2.15.0+0
+  [559328eb] + FriBidi_jll v1.0.19+0
+  [0656b61e] + GLFW_jll v3.5.1+0
+  [d2c73de3] + GR_jll v0.73.27+0
+⌅ [b0724c58] + GettextRuntime_jll v0.22.4+0
+  [61579ee1] + Ghostscript_jll v10.8.0+0
+  [7746bdde] + Glib_jll v2.90.2+0
+  [3b182d85] + Graphite2_jll v1.3.16+0
+  [2e76f6c2] + HarfBuzz_jll v100.15002.0+0
+  [aacddb02] + JpegTurbo_jll v3.2.1+0
+  [c1c5ebd0] + LAME_jll v3.100.3+0
+  [88015f11] + LERC_jll v4.3.0+0
+  [1d63c593] + LLVMOpenMP_jll v23.1.1+0
+⌅ [e9f186c6] + Libffi_jll v3.4.7+0
+  [7e76a0d4] + Libglvnd_jll v1.7.1+1
+  [94ce4f54] + Libiconv_jll v1.18.1
+  [4b2f31a3] + Libmount_jll v2.42.4+0
+  [89763e89] + Libtiff_jll v4.7.3+0
+  [38a345b3] + Libuuid_jll v2.42.4+0
+  [e7412a2a] + Ogg_jll v1.3.6+0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [91d4177d] + Opus_jll v1.6.1+0
+  [36c8627f] + Pango_jll v1.58.2+0
+  [30392449] + Pixman_jll v0.46.4+0
+  [c0090381] + Qt6Base_jll v6.10.2+2
+  [629bc702] + Qt6Declarative_jll v6.10.2+2
+  [ce943373] + Qt6ShaderTools_jll v6.10.2+1
+  [6de9746b] + Qt6Svg_jll v6.10.2+0
+  [e99dba38] + Qt6Wayland_jll v6.10.2+1
+  [f50d1b31] + Rmath_jll v0.5.2+0
+  [a44049a8] + Vulkan_Loader_jll v1.3.243+0
+  [a2964d1f] + Wayland_jll v1.24.0+0
+  [ffd25f8a] + XZ_jll v5.8.5+0
+  [f67eecfb] + Xorg_libICE_jll v1.1.2+0
+  [c834827a] + Xorg_libSM_jll v1.2.6+0
+  [4f6342f7] + Xorg_libX11_jll v1.8.14+1
+  [0c0b7dd1] + Xorg_libXau_jll v1.0.13+0
+  [935fb764] + Xorg_libXcursor_jll v1.2.4+0
+  [a3789734] + Xorg_libXdmcp_jll v1.1.6+0
+  [1082639a] + Xorg_libXext_jll v1.3.8+0
+  [d091e8ba] + Xorg_libXfixes_jll v6.0.2+0
+  [a51aa0fd] + Xorg_libXi_jll v1.8.5+0
+  [d1454406] + Xorg_libXinerama_jll v1.1.7+0
+  [ec84b674] + Xorg_libXrandr_jll v1.5.6+0
+  [ea2f1a96] + Xorg_libXrender_jll v0.9.13+0
+  [a65dc6b1] + Xorg_libpciaccess_jll v0.19.0+0
+  [c7cfdc94] + Xorg_libxcb_jll v1.17.1+0
+  [cc61e674] + Xorg_libxkbfile_jll v1.2.0+0
+  [e920d4aa] + Xorg_xcb_util_cursor_jll v0.1.6+0
+  [12413925] + Xorg_xcb_util_image_jll v0.4.1+0
+  [2def613f] + Xorg_xcb_util_jll v0.4.1+0
+  [975044d2] + Xorg_xcb_util_keysyms_jll v0.4.1+0
+  [0d47668e] + Xorg_xcb_util_renderutil_jll v0.3.10+0
+  [c22f9ab0] + Xorg_xcb_util_wm_jll v0.4.2+0
+  [35661453] + Xorg_xkbcomp_jll v1.5.0+0
+  [33bec58e] + Xorg_xkeyboard_config_jll v2.48.0+0
+  [c5fb5394] + Xorg_xtrans_jll v1.6.0+0
+  [3161d3a3] + Zstd_jll v1.6.0+1
+  [35ca27e7] + eudev_jll v3.2.14+0
+⌅ [214eeab7] + fzf_jll v0.61.1+0
+  [a4ae2306] + libaom_jll v3.15.3+0
+  [0ac62f75] + libass_jll v0.17.5+0
+  [1183f4f0] + libdecor_jll v0.2.2+0
+  [8e53e030] + libdrm_jll v2.4.134+0
+  [2db6ffa8] + libevdev_jll v1.13.4+0
+  [f638f0a6] + libfdk_aac_jll v3.0.0+0
+  [36db933b] + libinput_jll v1.30.4+0
+  [b53b4c65] + libpng_jll v1.6.59+1
+  [9a156e7d] + libva_jll v2.24.1+0
+  [f27f6e37] + libvorbis_jll v1.3.8+0
+  [009596ad] + mtdev_jll v1.1.7+0
+  [1270edf5] + x264_jll v10165.0.0+0
+  [dfaa095f] + x265_jll v4.2.0+0
+  [d8fb68d0] + xkbcommon_jll v1.13.0+0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [b27032c2] + LibCURL v0.6.4
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.12.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [a63ad114] + Mmap v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.12.1
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [1a1011a3] + SharedArrays v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.12.0
+  [f489334b] + StyledStrings v1.11.0
+  [4607b0f0] + SuiteSparse
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.3.0+1
+  [deac9b47] + LibCURL_jll v8.15.0+0
+  [e37daf67] + LibGit2_jll v1.9.0+0
+  [29816b5a] + LibSSH2_jll v1.11.3+1
+  [14a3606d] + MozillaCACerts_jll v2025.11.4
+  [4536629a] + OpenBLAS_jll v0.3.29+0
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [458c3c95] + OpenSSL_jll v3.5.4+0
+  [efcefdf7] + PCRE2_jll v10.44.0+1
+  [bea87d4a] + SuiteSparse_jll v7.8.3+2
+  [83775a58] + Zlib_jll v1.3.1+2
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+  [8e850ede] + nghttp2_jll v1.64.0+1
+  [3f19e933] + p7zip_jll v17.7.0+0
+        Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`
+Precompiling packages...
+    335.9 ms  ✓ DataStrings
+    425.2 ms  ✓ InlineStrings
+    602.9 ms  ✓ DocStringExtensions
+    528.1 ms  ✓ Durations
+    223.9 ms  ✓ InlineStrings → SerializationExt
+    821.0 ms  ✓ OrderedCollections
+    313.1 ms  ✓ LogExpFunctions
+    485.2 ms  ✓ FFTA
+    245.1 ms  ✓ LogExpFunctions → LogExpFunctionsInverseFunctionsExt
+   1221.8 ms  ✓ ColorTypes
+    488.2 ms  ✓ Gamma
+    299.1 ms  ✓ ColorTypes → StyledStringsExt
+    732.3 ms  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+   1202.2 ms  ✓ DataStructures
+   1211.3 ms  ✓ Tables
+    719.7 ms  ✓ HypergeometricFunctions
+   1349.8 ms  ✓ SpecialFunctions
+    289.0 ms  ✓ StructUtils → StructUtilsTablesExt
+    324.8 ms  ✓ SortingAlgorithms
+    393.4 ms  ✓ TableOperations
+   1466.1 ms  ✓ ColorVectorSpace
+   2030.8 ms  ✓ Latexify
+    331.2 ms  ✓ ColorVectorSpace → SpecialFunctionsExt
+   1107.5 ms  ✓ QuadGK
+    916.6 ms  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+    474.6 ms  ✓ Latexify → SparseArraysExt
+   1192.3 ms  ✓ StatsFuns
+   2220.9 ms  ✓ Colors
+    285.3 ms  ✓ StatsFuns → InverseFunctionsExt
+    433.4 ms  ✓ Widgets
+    676.2 ms  ✓ StatsFuns → ChainRulesCoreExt
+   1866.2 ms  ✓ StatsBase
+    373.0 ms  ✓ PDMats → StatsBaseExt
+    921.0 ms  ✓ Clustering
+   2517.0 ms  ✓ ColorSchemes
+   7446.7 ms  ✓ Parsers
+   3008.3 ms  ✓ Distributions
+    285.0 ms  ✓ InlineStrings → ParsersExt
+    805.1 ms  ✓ Distributions → DistributionsTestExt
+   1002.9 ms  ✓ MultivariateStats
+   1175.4 ms  ✓ Distributions → DistributionsChainRulesCoreExt
+   3691.6 ms  ✓ PlotUtils
+    959.1 ms  ✓ KernelDensity
+   1355.8 ms  ✓ PlotThemes
+   1858.8 ms  ✓ RecipesPipeline
+  10095.6 ms  ✓ PrettyTables
+   5821.6 ms  ✓ JSON
+    277.1 ms  ✓ JSON → JSONSerializationExt
+  13173.0 ms  ✓ CSV
+    379.4 ms  ✓ CSV → CSVInlineStringsExt
+  16877.7 ms  ✓ DataFrames
+    692.9 ms  ✓ StructUtils → StructUtilsDataFramesExt
+    706.6 ms  ✓ Latexify → DataFramesExt
+  22088.8 ms  ✓ Plots
+   2770.6 ms  ✓ StatsPlots
+  55 dependencies successfully precompiled in 39 seconds. 219 already precompiled.
+ERROR: LoadError: ArgumentError: Package StatsBase not found in current path.
+- Run `import Pkg; Pkg.add("StatsBase")` to install the StatsBase package.
+Stacktrace:
+ [1] macro expansion
+   @ ./loading.jl:2403 [inlined]
+ [2] macro expansion
+   @ ./lock.jl:376 [inlined]
+ [3] __require(into::Module, mod::Symbol)
+   @ Base ./loading.jl:2386
+ [4] require(into::Module, mod::Symbol)
+   @ Base ./loading.jl:2362
+ [5] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [6] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [7] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files/visualization.jl:25
+Starting Enhanced Feature Acquisition Visualization...
+Working directory: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy
+Activated project at: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files
+Adding necessary packages...
+exit=1 END 2026-12-07 22:39:06

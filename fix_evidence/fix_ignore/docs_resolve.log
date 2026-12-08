@@ -1,0 +1,32 @@
+     Project No packages added to or removed from `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/docs/Project.toml`
+    Manifest No packages added to or removed from `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/docs/Manifest.toml`
+Precompiling packages...
+   4165.9 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 413 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  WARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+│  WARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+│  ┌ Info: GFlowNet Web Visualization System
+│  │ ================================
+│  │ Visualization is handled by a modern web stack with REAL GFlowNet training:
+│  │ - React + TypeScript for the UI
+│  │ - Three.js (React Three Fiber) for 3D visualizations
+│  │ - Real-time polling for training updates
+│  │ - Oxygen.jl API with actual GFlowNet training integration
+│  │ 
+│  │ To start the visualization dashboard:
+│  │ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+│  │ 
+│  │ Or manually:
+│  │ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+│  │ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+│  └ 3. Open http://localhost:5173
+│  WARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+│  WARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+│  WARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+│  WARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+└  
+resolve returned
+precompile returned
+exit=0

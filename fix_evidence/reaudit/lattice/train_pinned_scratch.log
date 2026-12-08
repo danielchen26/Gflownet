@@ -1,0 +1,17 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_lattice
+SEED 11: iterations = 300, wall = 153.0 s
+  losses all finite = true (300/300)
+  final loss = 0.262667, mean(last50) = 0.303476
+  training-entry 'cannot enumerate parents' warning present = false
+  other captured messages = 0
+SEED 22: iterations = 300, wall = 133.1 s
+  losses all finite = true (300/300)
+  final loss = 0.406918, mean(last50) = 0.345062
+  training-entry 'cannot enumerate parents' warning present = false
+  other captured messages = 0
+SEED 33: iterations = 300, wall = 133.6 s
+  losses all finite = true (300/300)
+  final loss = 0.320321, mean(last50) = 0.290732
+  training-entry 'cannot enumerate parents' warning present = false
+  other captured messages = 0
+TRAIN_PINNED_DONE

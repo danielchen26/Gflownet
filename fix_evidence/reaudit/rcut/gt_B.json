@@ -1,0 +1,7069 @@
+{
+ "fragment_ids": [
+  45,
+  41,
+  31,
+  33,
+  34,
+  36,
+  16
+ ],
+ "max_fragments": 4,
+ "n_canonical_nodes": 418,
+ "n_terminal_canonical": 195,
+ "n_nonterminal_canonical": 223,
+ "n_walk_calls": 303,
+ "defect_edges": 0,
+ "canonical": {
+  "[\"*c1ccccc1*\", false]": {
+   "parents": [
+    "[\"\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ]
+  },
+  "[\"*c1ccccc1O\", false]": {
+   "parents": [
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"Oc1ccccc1O\", false, [], []]"
+   ]
+  },
+  "[\"Oc1ccccc1O\", true]": {
+   "parents": [
+    "[\"Oc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"OCc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false]",
+    "[\"*c1ccccc1CO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"OCc1ccccc1O\", false, [], []]"
+   ]
+  },
+  "[\"OCc1ccccc1O\", true]": {
+   "parents": [
+    "[\"OCc1ccccc1O\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"OCc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*CCc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"CCc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*CCc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*COCc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"COCc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*COCc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*CNCc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"CNCc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*CNCc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(Cc2ccccc2O)c1\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(Cc2ccccc2O):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1ccccc1Cc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(Cc2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1ccccc1Cc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"Cc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*COc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"OCOc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false]",
+    "[\"*c1ccccc1OCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"OCOc1ccccc1O\", false, [], []]"
+   ]
+  },
+  "[\"OCOc1ccccc1O\", true]": {
+   "parents": [
+    "[\"OCOc1ccccc1O\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"OCOc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*CCOc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"CCOc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*CCOc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCOc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*COCOc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"COCOc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*COCOc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCOc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"CNCOc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCOc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(COc2ccccc2O)c1\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(COc2ccccc2O):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1ccccc1OCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(COc2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1ccccc1OCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"COc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"OCNc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false]",
+    "[\"*c1ccccc1NCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"OCNc1ccccc1O\", false, [], []]"
+   ]
+  },
+  "[\"OCNc1ccccc1O\", true]": {
+   "parents": [
+    "[\"OCNc1ccccc1O\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"OCNc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*CCNc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"CCNc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*CCNc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCNc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*COCNc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCNc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"COCNc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*COCNc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCNc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNc1ccccc1O\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNc1ccccc1O\", false, [0], []]"
+   ]
+  },
+  "[\"CNCNc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCNc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CNc2ccccc2O)c1\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CNc2ccccc2O):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1ccccc1NCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CNc2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1ccccc1NCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"CNc1ccccc1O\", true]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1ccccc1O\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccc2O)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2ccccc2O):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1cccc(-c2ccccc2O)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2O)c1\", false]",
+    "[\"*c1ccccc1-c1cccc(O)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"Oc1cccc(-c2ccccc2O)c1\", false, [], []]"
+   ]
+  },
+  "[\"Oc1cccc(-c2ccccc2O)c1\", true]": {
+   "parents": [
+    "[\"Oc1cccc(-c2ccccc2O)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"Oc1cccc(-c2ccccc2O)c1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1cccc(-c2ccccc2O)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1cccc(-c2ccccc2O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"Cc1cccc(-c2ccccc2O)c1\", true]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1cccc(-c2ccccc2O)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COc1cccc(-c2ccccc2O)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1cccc(-c2ccccc2O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"COc1cccc(-c2ccccc2O)c1\", true]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1cccc(-c2ccccc2O)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1cccc(-c2ccccc2O)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1cccc(-c2ccccc2O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"CNc1cccc(-c2ccccc2O)c1\", true]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1cccc(-c2ccccc2O)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2cccc(-c3ccccc3O)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3O)c2):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1ccccc1-c1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(-c3ccccc3O)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1ccccc1-c1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"Oc1ccccc1-c1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1ccccc1-c1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"Oc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1ccccc1*\", false, [0, 8], []]"
+   ]
+  },
+  "[\"*c1ccccc1CO\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1CO\", false, [0], []]"
+   ]
+  },
+  "[\"*Cc1ccccc1CO\", false]": {
+   "parents": [
+    "[\"*c1ccccc1CO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1ccccc1CO\", false, [0], []]"
+   ]
+  },
+  "[\"Cc1ccccc1CO\", true]": {
+   "parents": [
+    "[\"*Cc1ccccc1CO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1ccccc1CO\", true, [], []]"
+   ]
+  },
+  "[\"*COc1ccccc1CO\", false]": {
+   "parents": [
+    "[\"*c1ccccc1CO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1ccccc1CO\", false, [0], []]"
+   ]
+  },
+  "[\"COc1ccccc1CO\", true]": {
+   "parents": [
+    "[\"*COc1ccccc1CO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1ccccc1CO\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1ccccc1CO\", false]": {
+   "parents": [
+    "[\"*c1ccccc1CO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1ccccc1CO\", false, [0], []]"
+   ]
+  },
+  "[\"CNc1ccccc1CO\", true]": {
+   "parents": [
+    "[\"*CNc1ccccc1CO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1ccccc1CO\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccc2CO)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1CO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2ccccc2CO):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"OCc1ccccc1-c1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2CO)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCc1ccccc1-c1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"OCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CO)c1\", false]",
+    "[\"*c1ccccc1CO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"OCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCc1ccccc1*\", false, [0, 9], []]"
+   ]
+  },
+  "[\"*c1ccccc1CCO\", false]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1CCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CCO)c1\", false]",
+    "[\"*c1ccccc1CCO\", false]"
+   ],
+   "npaths": 5,
+   "n_trajectories_ending": 5,
+   "reps": [
+    "[\"OCCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCCc1ccccc1*\", false, [0, 10], []]"
+   ]
+  },
+  "[\"CCCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCCc1cccc(*)c1\", false]",
+    "[\"*CCCc1ccccc1*\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"CCCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCCc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"COCCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCCc1cccc(*)c1\", false]",
+    "[\"*COCCc1ccccc1*\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"COCCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCCc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"CNCCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCCc1cccc(*)c1\", false]",
+    "[\"*CNCCc1ccccc1*\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"CNCCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CCc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CCc2ccccc2*):C:1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"c1ccc(CCc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CCc2cccc(*)c2)c1\", false]",
+    "[\"*c1cccc(CCc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"c1ccc(CCc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"CCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCc1cccc(*)c1\", false]",
+    "[\"*CCc1ccccc1*\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"CCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCc1ccccc1*\", false, [0, 10], []]"
+   ]
+  },
+  "[\"*c1ccccc1COCO\", false]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1COCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCOCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(COCO)c1\", false]",
+    "[\"*c1ccccc1COCO\", false]"
+   ],
+   "npaths": 5,
+   "n_trajectories_ending": 5,
+   "reps": [
+    "[\"OCOCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCOCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOCc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"CCOCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCOCc1cccc(*)c1\", false]",
+    "[\"*CCOCc1ccccc1*\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"CCOCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCOCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOCc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"COCOCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCOCc1cccc(*)c1\", false]",
+    "[\"*COCOCc1ccccc1*\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"COCOCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOCc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"CNCOCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCOCc1cccc(*)c1\", false]",
+    "[\"*CNCOCc1ccccc1*\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"CNCOCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(COCc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(COCc2ccccc2*):C:1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"c1ccc(COCc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(COCc2cccc(*)c2)c1\", false]",
+    "[\"*c1cccc(COCc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"c1ccc(COCc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"COCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCc1cccc(*)c1\", false]",
+    "[\"*COCc1ccccc1*\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"COCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCc1ccccc1*\", false, [0, 10], []]"
+   ]
+  },
+  "[\"*c1ccccc1CNCO\", false]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1CNCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCNCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CNCO)c1\", false]",
+    "[\"*c1ccccc1CNCO\", false]"
+   ],
+   "npaths": 5,
+   "n_trajectories_ending": 5,
+   "reps": [
+    "[\"OCNCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCNCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNCc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"CCNCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCNCc1cccc(*)c1\", false]",
+    "[\"*CCNCc1ccccc1*\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"CCNCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCNCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCNCc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"COCNCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCNCc1cccc(*)c1\", false]",
+    "[\"*COCNCc1ccccc1*\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"COCNCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNCc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNCc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"CNCNCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCNCc1cccc(*)c1\", false]",
+    "[\"*CNCNCc1ccccc1*\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 4,
+   "reps": [
+    "[\"CNCNCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CNCc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CNCc2ccccc2*):C:1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"c1ccc(CNCc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CNCc2cccc(*)c2)c1\", false]",
+    "[\"*c1cccc(CNCc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"c1ccc(CNCc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"CNCc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCc1cccc(*)c1\", false]",
+    "[\"*CNCc1ccccc1*\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"CNCc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(Cc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(Cc2ccccc2*):C:1\", false, [0, 13], []]"
+   ]
+  },
+  "[\"*c1ccccc1Cc1cccc(O)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1Cc1cccc(O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1cccc(Cc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*c1cccc(Cc2cccc(O)c2)c1\", false]",
+    "[\"*c1ccccc1Cc1cccc(O)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"Oc1cccc(Cc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1cccc(Cc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1cccc(Cc2ccccc2*)c1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"Cc1cccc(Cc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*Cc1cccc(Cc2cccc(*)c2)c1\", false]",
+    "[\"*Cc1cccc(Cc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"Cc1cccc(Cc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COc1cccc(Cc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1cccc(Cc2ccccc2*)c1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"COc1cccc(Cc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*COc1cccc(Cc2cccc(*)c2)c1\", false]",
+    "[\"*COc1cccc(Cc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"COc1cccc(Cc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1cccc(Cc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1cccc(Cc2ccccc2*)c1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"CNc1cccc(Cc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CNc1cccc(Cc2cccc(*)c2)c1\", false]",
+    "[\"*CNc1cccc(Cc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CNc1cccc(Cc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2cccc(Cc3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2cccc(Cc3ccccc3*)c2):C:1\", false, [0, 18], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2cccc(-c3ccccc3)c2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(Cc3ccccc3*)c2)c1\", false]",
+    "[\"*c1cccc(Cc2cccc(-c3cccc(*)c3)c2)c1\", false]",
+    "[\"*c1cccc(Cc2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"c1ccc(Cc2cccc(-c3ccccc3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(Cc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(Cc2cccc(*)c2)c1\", false]",
+    "[\"*c1cccc(Cc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"c1ccc(Cc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"Cc1ccccc1\", true]": {
+   "parents": [
+    "[\"*Cc1cccc(*)c1\", false]",
+    "[\"*Cc1ccccc1*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"Cc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1ccccc1*\", false, [0, 9], []]"
+   ]
+  },
+  "[\"*c1ccccc1OCO\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1OCO\", false, [0], []]"
+   ]
+  },
+  "[\"*Cc1ccccc1OCO\", false]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1ccccc1OCO\", false, [0], []]"
+   ]
+  },
+  "[\"Cc1ccccc1OCO\", true]": {
+   "parents": [
+    "[\"*Cc1ccccc1OCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1ccccc1OCO\", true, [], []]"
+   ]
+  },
+  "[\"*COc1ccccc1OCO\", false]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1ccccc1OCO\", false, [0], []]"
+   ]
+  },
+  "[\"COc1ccccc1OCO\", true]": {
+   "parents": [
+    "[\"*COc1ccccc1OCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1ccccc1OCO\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1ccccc1OCO\", false]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1ccccc1OCO\", false, [0], []]"
+   ]
+  },
+  "[\"CNc1ccccc1OCO\", true]": {
+   "parents": [
+    "[\"*CNc1ccccc1OCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1ccccc1OCO\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccc2OCO)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2ccccc2OCO):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"OCOc1ccccc1-c1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2OCO)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCOc1ccccc1-c1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"OCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOc1ccccc1*\", false, [0, 10], []]"
+   ]
+  },
+  "[\"*c1ccccc1OCCO\", false]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1OCCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1OCCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCCOc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"CCCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCCOc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"COCCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCCOc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"CNCCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CCOc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CCOc2ccccc2*):C:1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"c1ccc(CCOc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CCOc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(CCOc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"CCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"*c1ccccc1OCOCO\", false]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1OCOCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCOCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1OCOCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCOCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCOCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOCOc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"CCOCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCOCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCOCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCOCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOCOc1ccccc1*\", false, [0, 13], []]"
+   ]
+  },
+  "[\"COCOCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCOCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCOCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOCOc1ccccc1*\", false, [0, 13], []]"
+   ]
+  },
+  "[\"CNCOCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCOCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCOCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(COCOc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(COCOc2ccccc2*):C:1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"c1ccc(COCOc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(COCOc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(COCOc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"COCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"*c1ccccc1OCNCO\", false]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1OCNCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCNCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1OCNCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCNCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCNCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNCOc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"CCNCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCNCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCNCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCNCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCNCOc1ccccc1*\", false, [0, 13], []]"
+   ]
+  },
+  "[\"COCNCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCNCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCNCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNCOc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNCOc1ccccc1*\", false, [0, 13], []]"
+   ]
+  },
+  "[\"CNCNCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCNCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCNCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CNCOc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CNCOc2ccccc2*):C:1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"c1ccc(CNCOc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CNCOc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(CNCOc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"CNCOc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCOc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(COc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(COc2ccccc2*):C:1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"*c1ccccc1OCc1cccc(O)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(COc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1OCc1cccc(O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1cccc(COc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1OCc1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1cccc(COc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1cccc(COc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(COc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1cccc(COc2ccccc2*)c1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"Cc1cccc(COc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*Cc1cccc(COc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1cccc(COc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COc1cccc(COc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(COc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1cccc(COc2ccccc2*)c1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"COc1cccc(COc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*COc1cccc(COc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1cccc(COc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1cccc(COc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(COc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1cccc(COc2ccccc2*)c1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"CNc1cccc(COc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CNc1cccc(COc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1cccc(COc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2cccc(COc3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(COc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2cccc(COc3ccccc3*)c2):C:1\", false, [0, 19], []]"
+   ]
+  },
+  "[\"c1ccc(OCc2cccc(-c3ccccc3)c2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(COc3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(OCc2cccc(-c3ccccc3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(COc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(COc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(COc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"COc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1ccccc1*\", false, [0, 9], []]"
+   ]
+  },
+  "[\"*c1ccccc1NCO\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1NCO\", false, [0], []]"
+   ]
+  },
+  "[\"*Cc1ccccc1NCO\", false]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1ccccc1NCO\", false, [0], []]"
+   ]
+  },
+  "[\"Cc1ccccc1NCO\", true]": {
+   "parents": [
+    "[\"*Cc1ccccc1NCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1ccccc1NCO\", true, [], []]"
+   ]
+  },
+  "[\"*COc1ccccc1NCO\", false]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1ccccc1NCO\", false, [0], []]"
+   ]
+  },
+  "[\"COc1ccccc1NCO\", true]": {
+   "parents": [
+    "[\"*COc1ccccc1NCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1ccccc1NCO\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1ccccc1NCO\", false]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1ccccc1NCO\", false, [0], []]"
+   ]
+  },
+  "[\"CNc1ccccc1NCO\", true]": {
+   "parents": [
+    "[\"*CNc1ccccc1NCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1ccccc1NCO\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccc2NCO)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2ccccc2NCO):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"OCNc1ccccc1-c1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2NCO)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCNc1ccccc1-c1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"OCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNc1ccccc1*\", false, [0, 10], []]"
+   ]
+  },
+  "[\"*c1ccccc1NCCO\", false]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1NCCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1NCCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCCNc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"CCCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCCNc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"COCCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCCNc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"CNCCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CCNc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CCNc2ccccc2*):C:1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"c1ccc(CCNc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CCNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(CCNc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"CCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCNc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"*c1ccccc1NCOCO\", false]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1NCOCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCOCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1NCOCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCOCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCOCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOCNc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"CCOCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCOCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCOCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCOCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOCNc1ccccc1*\", false, [0, 13], []]"
+   ]
+  },
+  "[\"COCOCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCOCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCOCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOCNc1ccccc1*\", false, [0, 13], []]"
+   ]
+  },
+  "[\"CNCOCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCOCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCOCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(COCNc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(COCNc2ccccc2*):C:1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"c1ccc(COCNc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(COCNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(COCNc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"COCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNc1ccccc1*\", false, [0, 11], []]"
+   ]
+  },
+  "[\"*c1ccccc1NCNCO\", false]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1NCNCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCNCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1NCNCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCNCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CCNCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNCNc1ccccc1*\", false, [0, 12], []]"
+   ]
+  },
+  "[\"CCNCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CCNCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCNCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*COCNCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCNCNc1ccccc1*\", false, [0, 13], []]"
+   ]
+  },
+  "[\"COCNCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*COCNCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCNCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNCNc1ccccc1*\", false]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNCNc1ccccc1*\", false, [0, 13], []]"
+   ]
+  },
+  "[\"CNCNCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCNCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCNCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CNCNc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CNCNc2ccccc2*):C:1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"c1ccc(CNCNc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CNCNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(CNCNc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"CNCNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CNc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CNc2ccccc2*):C:1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"*c1ccccc1NCc1cccc(O)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1NCc1cccc(O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1cccc(CNc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1NCc1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1cccc(CNc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1cccc(CNc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1cccc(CNc2ccccc2*)c1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"Cc1cccc(CNc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*Cc1cccc(CNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1cccc(CNc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COc1cccc(CNc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1cccc(CNc2ccccc2*)c1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"COc1cccc(CNc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*COc1cccc(CNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1cccc(CNc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1cccc(CNc2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1cccc(CNc2ccccc2*)c1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"CNc1cccc(CNc2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CNc1cccc(CNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1cccc(CNc2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2cccc(CNc3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2cccc(CNc3ccccc3*)c2):C:1\", false, [0, 19], []]"
+   ]
+  },
+  "[\"c1ccc(NCc2cccc(-c3ccccc3)c2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(CNc3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(NCc2cccc(-c3ccccc3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(CNc2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CNc2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(CNc2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"CNc1ccccc1\", true]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2ccccc2*):C:1\", false, [0, 12], []]"
+   ]
+  },
+  "[\"*c1ccccc1-c1cccc(O)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"*Cc1ccccc1-c1cccc(O)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"Cc1ccccc1-c1cccc(O)c1\", true]": {
+   "parents": [
+    "[\"*Cc1ccccc1-c1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1ccccc1-c1cccc(O)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COc1ccccc1-c1cccc(O)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"COc1ccccc1-c1cccc(O)c1\", true]": {
+   "parents": [
+    "[\"*COc1ccccc1-c1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1ccccc1-c1cccc(O)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1ccccc1-c1cccc(O)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ]
+  },
+  "[\"CNc1ccccc1-c1cccc(O)c1\", true]": {
+   "parents": [
+    "[\"*CNc1ccccc1-c1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1ccccc1-c1cccc(O)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2ccccc2-c2cccc(O)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2ccccc2-c2cccc(O)c2):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1cccc(-c2ccccc2-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2-c2cccc(O)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1cccc(-c2ccccc2-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"Oc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false, [0, 13], []]"
+   ]
+  },
+  "[\"*c1ccccc1-c1cccc(CO)c1\", false]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1-c1cccc(CO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"OCc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(CO)c2)c1\", false]",
+    "[\"*c1ccccc1-c1cccc(CO)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"OCc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CCc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"CCc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CCc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COCc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"COCc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*COCc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"CNCc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CNCc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(Cc2cccc(-c3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(Cc2cccc(-c3ccccc3*)c2):C:1\", false, [0, 18], []]"
+   ]
+  },
+  "[\"Cc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"*c1ccccc1-c1cccc(OCO)c1\", false]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1-c1cccc(OCO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"OCOc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(OCO)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCOc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CCOc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"CCOc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CCOc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCOc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COCOc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"COCOc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*COCOc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCOc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"CNCOc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CNCOc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCOc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(COc2cccc(-c3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(COc2cccc(-c3ccccc3*)c2):C:1\", false, [0, 19], []]"
+   ]
+  },
+  "[\"c1ccc(COc2cccc(-c3ccccc3)c2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(COc2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(COc2cccc(-c3ccccc3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"COc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"*c1ccccc1-c1cccc(NCO)c1\", false]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1-c1cccc(NCO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"OCNc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(NCO)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCNc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CCNc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]"
+   ]
+  },
+  "[\"CCNc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CCNc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCNc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COCNc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCNc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"COCNc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*COCNc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCNc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNc1cccc(-c2ccccc2*)c1\", false]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]"
+   ]
+  },
+  "[\"CNCNc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CNCNc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCNc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CNc2cccc(-c3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CNc2cccc(-c3ccccc3*)c2):C:1\", false, [0, 19], []]"
+   ]
+  },
+  "[\"c1ccc(CNc2cccc(-c3ccccc3)c2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(CNc2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(CNc2cccc(-c3ccccc3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"CNc1cccc(-c2ccccc2)c1\", true]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1cccc(-c2ccccc2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3*)c2):C:1\", false, [0, 17], []]"
+   ]
+  },
+  "[\"*c1ccccc1-c1cccc(-c2cccc(O)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1ccccc1-c1cccc(-c2cccc(O)c2)c1\", false, [0], []]"
+   ]
+  },
+  "[\"Oc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(-c2cccc(O)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Oc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false, [0, 18], []]"
+   ]
+  },
+  "[\"Cc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"Cc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false, [0, 19], []]"
+   ]
+  },
+  "[\"COc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true]": {
+   "parents": [
+    "[\"*COc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false, [0, 19], []]"
+   ]
+  },
+  "[\"CNc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2cccc(-c3cccc(-c4ccccc4*)c3)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3cccc(-c4ccccc4*)c3)c2):C:1\", false, [0, 22], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3cccc(-c4ccccc4)c3)c2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(-c3cccc(-c4ccccc4*)c3)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3cccc(-c4ccccc4)c3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccc(-c2ccccc2)cc1\", true]": {
+   "parents": [
+    "[\"*c1cccc(-c2ccccc2*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccc(-c2ccccc2)cc1\", true, [], []]"
+   ]
+  },
+  "[\"c1ccccc1\", true]": {
+   "parents": [
+    "[\"*c1ccccc1*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"c1ccccc1\", true, [], []]"
+   ]
+  },
+  "[\"*C*\", false]": {
+   "parents": [
+    "[\"\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C*\", false, [0, 2], []]"
+   ]
+  },
+  "[\"*CO\", false]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CO\", false, [0], []]"
+   ]
+  },
+  "[\"OCO\", false]": {
+   "parents": [
+    "[\"*CO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"OCO\", false, [], []]"
+   ]
+  },
+  "[\"OCO\", true]": {
+   "parents": [
+    "[\"OCO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"OCO\", true, [], []]"
+   ]
+  },
+  "[\"*CCO\", false]": {
+   "parents": [
+    "[\"*CC*\", false]",
+    "[\"*CO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCCO\", false]": {
+   "parents": [
+    "[\"*CCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"OCCO\", false, [], []]"
+   ]
+  },
+  "[\"OCCO\", true]": {
+   "parents": [
+    "[\"OCCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"OCCO\", true, [], []]"
+   ]
+  },
+  "[\"*CCCO\", false]": {
+   "parents": [
+    "[\"*CCC*\", false]",
+    "[\"*CCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCCO\", false, [0], []]"
+   ]
+  },
+  "[\"CCCO\", true]": {
+   "parents": [
+    "[\"*CCCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"CCCO\", true, [], []]"
+   ]
+  },
+  "[\"*COCCO\", false]": {
+   "parents": [
+    "[\"*CCO\", false]",
+    "[\"*CCOC*\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCCO\", false, [0], []]"
+   ]
+  },
+  "[\"COCCO\", true]": {
+   "parents": [
+    "[\"*COCCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"COCCO\", true, [], []]"
+   ]
+  },
+  "[\"*CNCCO\", false]": {
+   "parents": [
+    "[\"*CCNC*\", false]",
+    "[\"*CCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCCO\", false, [0], []]"
+   ]
+  },
+  "[\"CNCCO\", true]": {
+   "parents": [
+    "[\"*CNCCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"CNCCO\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CCO)c1\", false]": {
+   "parents": [
+    "[\"*CCO\", false]",
+    "[\"*CCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CCO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CCO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"CCO\", true]": {
+   "parents": [
+    "[\"*CCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CCO\", true, [], []]"
+   ]
+  },
+  "[\"*COCO\", false]": {
+   "parents": [
+    "[\"*CO\", false]",
+    "[\"*COC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCOCO\", false]": {
+   "parents": [
+    "[\"*COCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"OCOCO\", false, [], []]"
+   ]
+  },
+  "[\"OCOCO\", true]": {
+   "parents": [
+    "[\"OCOCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"OCOCO\", true, [], []]"
+   ]
+  },
+  "[\"*CCOCO\", false]": {
+   "parents": [
+    "[\"*CCOC*\", false]",
+    "[\"*COCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOCO\", false, [0], []]"
+   ]
+  },
+  "[\"CCOCO\", true]": {
+   "parents": [
+    "[\"*CCOCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"CCOCO\", true, [], []]"
+   ]
+  },
+  "[\"*COCOCO\", false]": {
+   "parents": [
+    "[\"*COCO\", false]",
+    "[\"*COCOC*\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOCO\", false, [0], []]"
+   ]
+  },
+  "[\"COCOCO\", true]": {
+   "parents": [
+    "[\"*COCOCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"COCOCO\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOCO\", false]": {
+   "parents": [
+    "[\"*CNCOC*\", false]",
+    "[\"*COCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOCO\", false, [0], []]"
+   ]
+  },
+  "[\"CNCOCO\", true]": {
+   "parents": [
+    "[\"*CNCOCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"CNCOCO\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(COCO)c1\", false]": {
+   "parents": [
+    "[\"*COCO\", false]",
+    "[\"*COCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(COCO):C:1\", false, [0], []]",
+    "[\"*c1cccc(COCO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"COCO\", true]": {
+   "parents": [
+    "[\"*COCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"COCO\", true, [], []]"
+   ]
+  },
+  "[\"*CNCO\", false]": {
+   "parents": [
+    "[\"*CNC*\", false]",
+    "[\"*CO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCO\", false, [0], []]"
+   ]
+  },
+  "[\"OCNCO\", false]": {
+   "parents": [
+    "[\"*CNCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"OCNCO\", false, [], []]"
+   ]
+  },
+  "[\"OCNCO\", true]": {
+   "parents": [
+    "[\"OCNCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"OCNCO\", true, [], []]"
+   ]
+  },
+  "[\"*CCNCO\", false]": {
+   "parents": [
+    "[\"*CCNC*\", false]",
+    "[\"*CNCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNCO\", false, [0], []]"
+   ]
+  },
+  "[\"CCNCO\", true]": {
+   "parents": [
+    "[\"*CCNCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"CCNCO\", true, [], []]"
+   ]
+  },
+  "[\"*COCNCO\", false]": {
+   "parents": [
+    "[\"*CNCO\", false]",
+    "[\"*CNCOC*\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCNCO\", false, [0], []]"
+   ]
+  },
+  "[\"COCNCO\", true]": {
+   "parents": [
+    "[\"*COCNCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"COCNCO\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNCO\", false]": {
+   "parents": [
+    "[\"*CNCNC*\", false]",
+    "[\"*CNCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNCO\", false, [0], []]"
+   ]
+  },
+  "[\"CNCNCO\", true]": {
+   "parents": [
+    "[\"*CNCNCO\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 3,
+   "reps": [
+    "[\"CNCNCO\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CNCO)c1\", false]": {
+   "parents": [
+    "[\"*CNCO\", false]",
+    "[\"*CNCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 4,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CNCO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CNCO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"CNCO\", true]": {
+   "parents": [
+    "[\"*CNCO\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CNCO\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(CO)c1\", false]": {
+   "parents": [
+    "[\"*CO\", false]",
+    "[\"*Cc1cccc(*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"OCc1cccc(O)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CO)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"OCc1cccc(O)c1\", false, [], []]"
+   ]
+  },
+  "[\"OCc1cccc(O)c1\", true]": {
+   "parents": [
+    "[\"OCc1cccc(O)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"OCc1cccc(O)c1\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1cccc(CO)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CO)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1cccc(CO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"Cc1cccc(CO)c1\", true]": {
+   "parents": [
+    "[\"*Cc1cccc(CO)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"Cc1cccc(CO)c1\", true, [], []]"
+   ]
+  },
+  "[\"*COc1cccc(CO)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CO)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1cccc(CO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"COc1cccc(CO)c1\", true]": {
+   "parents": [
+    "[\"*COc1cccc(CO)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"COc1cccc(CO)c1\", true, [], []]"
+   ]
+  },
+  "[\"*CNc1cccc(CO)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CO)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1cccc(CO)c1\", false, [0], []]"
+   ]
+  },
+  "[\"CNc1cccc(CO)c1\", true]": {
+   "parents": [
+    "[\"*CNc1cccc(CO)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CNc1cccc(CO)c1\", true, [], []]"
+   ]
+  },
+  "[\"*c1cccc(-c2cccc(CO)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(CO)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2cccc(CO)c2):C:1\", false, [0], []]"
+   ]
+  },
+  "[\"CO\", true]": {
+   "parents": [
+    "[\"*CO\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CO\", true, [], []]"
+   ]
+  },
+  "[\"*CC*\", false]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CC*\", false, [0, 3], []]"
+   ]
+  },
+  "[\"*CCC*\", false]": {
+   "parents": [
+    "[\"*CC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCC*\", false, [0, 4], []]"
+   ]
+  },
+  "[\"*CCCC*\", false]": {
+   "parents": [
+    "[\"*CCC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCCC*\", false, [0, 5], []]"
+   ]
+  },
+  "[\"CCCC\", true]": {
+   "parents": [
+    "[\"*CCCC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCCC\", true, [], []]"
+   ]
+  },
+  "[\"*CCCOC*\", false]": {
+   "parents": [
+    "[\"*CCC*\", false]",
+    "[\"*CCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCCOC*\", false, [0, 6], []]",
+    "[\"*COCCC*\", false, [0, 6], []]"
+   ]
+  },
+  "[\"CCCOC\", true]": {
+   "parents": [
+    "[\"*CCCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CCCOC\", true, [], []]"
+   ]
+  },
+  "[\"*CCCNC*\", false]": {
+   "parents": [
+    "[\"*CCC*\", false]",
+    "[\"*CCNC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCCNC*\", false, [0, 6], []]",
+    "[\"*CNCCC*\", false, [0, 6], []]"
+   ]
+  },
+  "[\"CCCNC\", true]": {
+   "parents": [
+    "[\"*CCCNC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CCCNC\", true, [], []]"
+   ]
+  },
+  "[\"*CCCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CCC*\", false]",
+    "[\"*CCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*CCCc1cccc(*)c1\", false, [0, 9], []]"
+   ]
+  },
+  "[\"CCC\", true]": {
+   "parents": [
+    "[\"*CCC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCC\", true, [], []]"
+   ]
+  },
+  "[\"*CCOC*\", false]": {
+   "parents": [
+    "[\"*CC*\", false]",
+    "[\"*COC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOC*\", false, [0, 5], []]",
+    "[\"*COCC*\", false, [0, 5], []]"
+   ]
+  },
+  "[\"*CCOCC*\", false]": {
+   "parents": [
+    "[\"*CCOC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOCC*\", false, [0, 6], []]"
+   ]
+  },
+  "[\"CCOCC\", true]": {
+   "parents": [
+    "[\"*CCOCC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCOCC\", true, [], []]"
+   ]
+  },
+  "[\"*CCOCOC*\", false]": {
+   "parents": [
+    "[\"*CCOC*\", false]",
+    "[\"*COCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOCOC*\", false, [0, 7], []]",
+    "[\"*COCOCC*\", false, [0, 7], []]"
+   ]
+  },
+  "[\"CCOCOC\", true]": {
+   "parents": [
+    "[\"*CCOCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CCOCOC\", true, [], []]"
+   ]
+  },
+  "[\"*CCOCNC*\", false]": {
+   "parents": [
+    "[\"*CCOC*\", false]",
+    "[\"*CNCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOCNC*\", false, [0, 7], []]",
+    "[\"*CNCOCC*\", false, [0, 7], []]"
+   ]
+  },
+  "[\"CCOCNC\", true]": {
+   "parents": [
+    "[\"*CCOCNC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CCOCNC\", true, [], []]"
+   ]
+  },
+  "[\"*CCOCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CCOC*\", false]",
+    "[\"*COCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCOCC1:C:C:C:C(*):C:1\", false, [0, 10], []]",
+    "[\"*CCOCc1cccc(*)c1\", false, [0, 10], []]"
+   ]
+  },
+  "[\"CCOC\", true]": {
+   "parents": [
+    "[\"*CCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CCOC\", true, [], []]"
+   ]
+  },
+  "[\"*CCNC*\", false]": {
+   "parents": [
+    "[\"*CC*\", false]",
+    "[\"*CNC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNC*\", false, [0, 5], []]",
+    "[\"*CNCC*\", false, [0, 5], []]"
+   ]
+  },
+  "[\"*CCNCC*\", false]": {
+   "parents": [
+    "[\"*CCNC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNCC*\", false, [0, 6], []]"
+   ]
+  },
+  "[\"CCNCC\", true]": {
+   "parents": [
+    "[\"*CCNCC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CCNCC\", true, [], []]"
+   ]
+  },
+  "[\"*CCNCOC*\", false]": {
+   "parents": [
+    "[\"*CCNC*\", false]",
+    "[\"*CNCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNCOC*\", false, [0, 7], []]",
+    "[\"*COCNCC*\", false, [0, 7], []]"
+   ]
+  },
+  "[\"CCNCOC\", true]": {
+   "parents": [
+    "[\"*CCNCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CCNCOC\", true, [], []]"
+   ]
+  },
+  "[\"*CCNCNC*\", false]": {
+   "parents": [
+    "[\"*CCNC*\", false]",
+    "[\"*CNCNC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNCNC*\", false, [0, 7], []]",
+    "[\"*CNCNCC*\", false, [0, 7], []]"
+   ]
+  },
+  "[\"CCNCNC\", true]": {
+   "parents": [
+    "[\"*CCNCNC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CCNCNC\", true, [], []]"
+   ]
+  },
+  "[\"*CCNCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CCNC*\", false]",
+    "[\"*CNCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCNCC1:C:C:C:C(*):C:1\", false, [0, 10], []]",
+    "[\"*CCNCc1cccc(*)c1\", false, [0, 10], []]"
+   ]
+  },
+  "[\"CCNC\", true]": {
+   "parents": [
+    "[\"*CCNC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CCNC\", true, [], []]"
+   ]
+  },
+  "[\"*CCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CC*\", false]",
+    "[\"*Cc1cccc(*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CCC1:C:C:C:C(*):C:1\", false, [0, 8], []]",
+    "[\"*CCc1cccc(*)c1\", false, [0, 8], []]"
+   ]
+  },
+  "[\"*COCCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CCOC*\", false]",
+    "[\"*CCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCCC1:C:C:C:C(*):C:1\", false, [0, 10], []]",
+    "[\"*COCCc1cccc(*)c1\", false, [0, 10], []]"
+   ]
+  },
+  "[\"*CNCCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CCNC*\", false]",
+    "[\"*CCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCCC1:C:C:C:C(*):C:1\", false, [0, 10], []]",
+    "[\"*CNCCc1cccc(*)c1\", false, [0, 10], []]"
+   ]
+  },
+  "[\"*c1cccc(CCc2cccc(*)c2)c1\", false]": {
+   "parents": [
+    "[\"*CCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CCc2cccc(*)c2):C:1\", false, [0, 13], []]"
+   ]
+  },
+  "[\"CC\", true]": {
+   "parents": [
+    "[\"*CC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CC\", true, [], []]"
+   ]
+  },
+  "[\"*COC*\", false]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COC*\", false, [0, 4], []]"
+   ]
+  },
+  "[\"*COCCOC*\", false]": {
+   "parents": [
+    "[\"*CCOC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCCOC*\", false, [0, 7], []]"
+   ]
+  },
+  "[\"COCCOC\", true]": {
+   "parents": [
+    "[\"*COCCOC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCCOC\", true, [], []]"
+   ]
+  },
+  "[\"*CNCCOC*\", false]": {
+   "parents": [
+    "[\"*CCNC*\", false]",
+    "[\"*CCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCCOC*\", false, [0, 7], []]",
+    "[\"*COCCNC*\", false, [0, 7], []]"
+   ]
+  },
+  "[\"CNCCOC\", true]": {
+   "parents": [
+    "[\"*CNCCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CNCCOC\", true, [], []]"
+   ]
+  },
+  "[\"*COCOC*\", false]": {
+   "parents": [
+    "[\"*COC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOC*\", false, [0, 6], []]"
+   ]
+  },
+  "[\"*COCOCOC*\", false]": {
+   "parents": [
+    "[\"*COCOC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOCOC*\", false, [0, 8], []]"
+   ]
+  },
+  "[\"COCOCOC\", true]": {
+   "parents": [
+    "[\"*COCOCOC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCOCOC\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOCOC*\", false]": {
+   "parents": [
+    "[\"*CNCOC*\", false]",
+    "[\"*COCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOCOC*\", false, [0, 8], []]",
+    "[\"*COCOCNC*\", false, [0, 8], []]"
+   ]
+  },
+  "[\"CNCOCOC\", true]": {
+   "parents": [
+    "[\"*CNCOCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CNCOCOC\", true, [], []]"
+   ]
+  },
+  "[\"*COCOCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*COCOC*\", false]",
+    "[\"*COCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCOCC1:C:C:C:C(*):C:1\", false, [0, 11], []]",
+    "[\"*COCOCc1cccc(*)c1\", false, [0, 11], []]"
+   ]
+  },
+  "[\"COCOC\", true]": {
+   "parents": [
+    "[\"*COCOC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCOC\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOC*\", false]": {
+   "parents": [
+    "[\"*CNC*\", false]",
+    "[\"*COC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOC*\", false, [0, 6], []]",
+    "[\"*COCNC*\", false, [0, 6], []]"
+   ]
+  },
+  "[\"*COCNCOC*\", false]": {
+   "parents": [
+    "[\"*CNCOC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCNCOC*\", false, [0, 8], []]"
+   ]
+  },
+  "[\"COCNCOC\", true]": {
+   "parents": [
+    "[\"*COCNCOC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COCNCOC\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNCOC*\", false]": {
+   "parents": [
+    "[\"*CNCNC*\", false]",
+    "[\"*CNCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNCOC*\", false, [0, 8], []]",
+    "[\"*COCNCNC*\", false, [0, 8], []]"
+   ]
+  },
+  "[\"CNCNCOC\", true]": {
+   "parents": [
+    "[\"*CNCNCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CNCNCOC\", true, [], []]"
+   ]
+  },
+  "[\"*COCNCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CNCOC*\", false]",
+    "[\"*CNCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCNCC1:C:C:C:C(*):C:1\", false, [0, 11], []]",
+    "[\"*COCNCc1cccc(*)c1\", false, [0, 11], []]"
+   ]
+  },
+  "[\"CNCOC\", true]": {
+   "parents": [
+    "[\"*CNCOC*\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 2,
+   "reps": [
+    "[\"CNCOC\", true, [], []]"
+   ]
+  },
+  "[\"*COCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*COC*\", false]",
+    "[\"*Cc1cccc(*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*COCc1cccc(*)c1\", false, [0, 9], []]"
+   ]
+  },
+  "[\"*CNCOCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CNCOC*\", false]",
+    "[\"*COCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOCC1:C:C:C:C(*):C:1\", false, [0, 11], []]",
+    "[\"*CNCOCc1cccc(*)c1\", false, [0, 11], []]"
+   ]
+  },
+  "[\"*c1cccc(COCc2cccc(*)c2)c1\", false]": {
+   "parents": [
+    "[\"*COCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(COCc2cccc(*)c2):C:1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"COC\", true]": {
+   "parents": [
+    "[\"*COC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"COC\", true, [], []]"
+   ]
+  },
+  "[\"*CNC*\", false]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNC*\", false, [0, 4], []]"
+   ]
+  },
+  "[\"*CNCCNC*\", false]": {
+   "parents": [
+    "[\"*CCNC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCCNC*\", false, [0, 7], []]"
+   ]
+  },
+  "[\"CNCCNC\", true]": {
+   "parents": [
+    "[\"*CNCCNC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCCNC\", true, [], []]"
+   ]
+  },
+  "[\"*CNCOCNC*\", false]": {
+   "parents": [
+    "[\"*CNCOC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCOCNC*\", false, [0, 8], []]"
+   ]
+  },
+  "[\"CNCOCNC\", true]": {
+   "parents": [
+    "[\"*CNCOCNC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCOCNC\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNC*\", false]": {
+   "parents": [
+    "[\"*CNC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNC*\", false, [0, 6], []]"
+   ]
+  },
+  "[\"*CNCNCNC*\", false]": {
+   "parents": [
+    "[\"*CNCNC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNCNC*\", false, [0, 8], []]"
+   ]
+  },
+  "[\"CNCNCNC\", true]": {
+   "parents": [
+    "[\"*CNCNCNC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCNCNC\", true, [], []]"
+   ]
+  },
+  "[\"*CNCNCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CNCNC*\", false]",
+    "[\"*CNCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 3,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCNCC1:C:C:C:C(*):C:1\", false, [0, 11], []]",
+    "[\"*CNCNCc1cccc(*)c1\", false, [0, 11], []]"
+   ]
+  },
+  "[\"CNCNC\", true]": {
+   "parents": [
+    "[\"*CNCNC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNCNC\", true, [], []]"
+   ]
+  },
+  "[\"*CNCc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*CNC*\", false]",
+    "[\"*Cc1cccc(*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*CNCc1cccc(*)c1\", false, [0, 9], []]"
+   ]
+  },
+  "[\"*c1cccc(CNCc2cccc(*)c2)c1\", false]": {
+   "parents": [
+    "[\"*CNCc1cccc(*)c1\", false]"
+   ],
+   "npaths": 2,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(CNCc2cccc(*)c2):C:1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"CNC\", true]": {
+   "parents": [
+    "[\"*CNC*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"CNC\", true, [], []]"
+   ]
+  },
+  "[\"*Cc1cccc(*)c1\", false]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CC1:C:C:C:C(*):C:1\", false, [0, 7], []]"
+   ]
+  },
+  "[\"*c1cccc(Cc2cccc(*)c2)c1\", false]": {
+   "parents": [
+    "[\"*Cc1cccc(*)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(Cc2cccc(*)c2):C:1\", false, [0, 12], []]"
+   ]
+  },
+  "[\"*c1cccc(Cc2cccc(O)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2cccc(*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*c1cccc(Cc2cccc(O)c2)c1\", false, [0], []]"
+   ]
+  },
+  "[\"*Cc1cccc(Cc2cccc(*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2cccc(*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*Cc1cccc(Cc2cccc(*)c2)c1\", false, [0, 13], []]"
+   ]
+  },
+  "[\"*COc1cccc(Cc2cccc(*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2cccc(*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*COc1cccc(Cc2cccc(*)c2)c1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"*CNc1cccc(Cc2cccc(*)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2cccc(*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*CNc1cccc(Cc2cccc(*)c2)c1\", false, [0, 14], []]"
+   ]
+  },
+  "[\"*c1cccc(Cc2cccc(-c3cccc(*)c3)c2)c1\", false]": {
+   "parents": [
+    "[\"*c1cccc(Cc2cccc(*)c2)c1\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 0,
+   "reps": [
+    "[\"*C1:C:C:C:C(c2cccc(Cc3cccc(*)c3)c2):C:1\", false, [0, 17], []]"
+   ]
+  },
+  "[\"C\", true]": {
+   "parents": [
+    "[\"*C*\", false]"
+   ],
+   "npaths": 1,
+   "n_trajectories_ending": 1,
+   "reps": [
+    "[\"C\", true, [], []]"
+   ]
+  }
+ },
+ "ident_a": {
+  "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"\", false, [], []]"
+   ],
+   "canonical": "[\"*c1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*c1ccccc1O\", false]"
+  },
+  "[\"Oc1ccccc1O\", false, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1ccccc1O\", false]"
+  },
+  "[\"Oc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"Oc1ccccc1O\", false, [], []]"
+   ],
+   "canonical": "[\"Oc1ccccc1O\", true]"
+  },
+  "[\"*Cc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*Cc1ccccc1O\", false]"
+  },
+  "[\"OCc1ccccc1O\", false, [], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false, [0], []]",
+    "[\"*c1ccccc1CO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCc1ccccc1O\", false]"
+  },
+  "[\"OCc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"OCc1ccccc1O\", false, [], []]"
+   ],
+   "canonical": "[\"OCc1ccccc1O\", true]"
+  },
+  "[\"*CCc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*CCc1ccccc1O\", false]"
+  },
+  "[\"CCc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*CCc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"CCc1ccccc1O\", true]"
+  },
+  "[\"*COCc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*COCc1ccccc1O\", false]"
+  },
+  "[\"COCc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*COCc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"COCc1ccccc1O\", true]"
+  },
+  "[\"*CNCc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNCc1ccccc1O\", false]"
+  },
+  "[\"CNCc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*CNCc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"CNCc1ccccc1O\", true]"
+  },
+  "[\"*C1:C:C:C:C(Cc2ccccc2O):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(Cc2ccccc2O)c1\", false]"
+  },
+  "[\"Oc1ccccc1Cc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2ccccc2O):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1ccccc1Cc1ccccc1\", true]"
+  },
+  "[\"Cc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1ccccc1O\", true]"
+  },
+  "[\"*COc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*COc1ccccc1O\", false]"
+  },
+  "[\"OCOc1ccccc1O\", false, [], []]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false, [0], []]",
+    "[\"*c1ccccc1OCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCOc1ccccc1O\", false]"
+  },
+  "[\"OCOc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"OCOc1ccccc1O\", false, [], []]"
+   ],
+   "canonical": "[\"OCOc1ccccc1O\", true]"
+  },
+  "[\"*CCOc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*CCOc1ccccc1O\", false]"
+  },
+  "[\"CCOc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*CCOc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"CCOc1ccccc1O\", true]"
+  },
+  "[\"*COCOc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*COCOc1ccccc1O\", false]"
+  },
+  "[\"COCOc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*COCOc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"COCOc1ccccc1O\", true]"
+  },
+  "[\"*CNCOc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNCOc1ccccc1O\", false]"
+  },
+  "[\"CNCOc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"CNCOc1ccccc1O\", true]"
+  },
+  "[\"*C1:C:C:C:C(COc2ccccc2O):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(COc2ccccc2O)c1\", false]"
+  },
+  "[\"Oc1ccccc1OCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COc2ccccc2O):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1ccccc1OCc1ccccc1\", true]"
+  },
+  "[\"COc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*COc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"COc1ccccc1O\", true]"
+  },
+  "[\"*CNc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNc1ccccc1O\", false]"
+  },
+  "[\"OCNc1ccccc1O\", false, [], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false, [0], []]",
+    "[\"*c1ccccc1NCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCNc1ccccc1O\", false]"
+  },
+  "[\"OCNc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"OCNc1ccccc1O\", false, [], []]"
+   ],
+   "canonical": "[\"OCNc1ccccc1O\", true]"
+  },
+  "[\"*CCNc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*CCNc1ccccc1O\", false]"
+  },
+  "[\"CCNc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*CCNc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"CCNc1ccccc1O\", true]"
+  },
+  "[\"*COCNc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*COCNc1ccccc1O\", false]"
+  },
+  "[\"COCNc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*COCNc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"COCNc1ccccc1O\", true]"
+  },
+  "[\"*CNCNc1ccccc1O\", false, [0], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNCNc1ccccc1O\", false]"
+  },
+  "[\"CNCNc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"CNCNc1ccccc1O\", true]"
+  },
+  "[\"*C1:C:C:C:C(CNc2ccccc2O):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(CNc2ccccc2O)c1\", false]"
+  },
+  "[\"Oc1ccccc1NCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNc2ccccc2O):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1ccccc1NCc1ccccc1\", true]"
+  },
+  "[\"CNc1ccccc1O\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"CNc1ccccc1O\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2ccccc2O):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccc2O)c1\", false]"
+  },
+  "[\"Oc1cccc(-c2ccccc2O)c1\", false, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2O):C:1\", false, [0], []]",
+    "[\"*c1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1cccc(-c2ccccc2O)c1\", false]"
+  },
+  "[\"Oc1cccc(-c2ccccc2O)c1\", true, [], []]": {
+   "parents": [
+    "[\"Oc1cccc(-c2ccccc2O)c1\", false, [], []]"
+   ],
+   "canonical": "[\"Oc1cccc(-c2ccccc2O)c1\", true]"
+  },
+  "[\"*Cc1cccc(-c2ccccc2O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2O):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"*Cc1cccc(-c2ccccc2O)c1\", false]"
+  },
+  "[\"Cc1cccc(-c2ccccc2O)c1\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1cccc(-c2ccccc2O)c1\", true]"
+  },
+  "[\"*COc1cccc(-c2ccccc2O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2O):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"*COc1cccc(-c2ccccc2O)c1\", false]"
+  },
+  "[\"COc1cccc(-c2ccccc2O)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"COc1cccc(-c2ccccc2O)c1\", true]"
+  },
+  "[\"*CNc1cccc(-c2ccccc2O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2O):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNc1cccc(-c2ccccc2O)c1\", false]"
+  },
+  "[\"CNc1cccc(-c2ccccc2O)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"CNc1cccc(-c2ccccc2O)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3O)c2):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2O):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2cccc(-c3ccccc3O)c2)c1\", false]"
+  },
+  "[\"Oc1ccccc1-c1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3O)c2):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1ccccc1-c1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"Oc1ccccc1-c1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2O):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1ccccc1-c1ccccc1\", true]"
+  },
+  "[\"Oc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1O\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1ccccc1\", true]"
+  },
+  "[\"*Cc1ccccc1*\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*Cc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1CO\", false, [0], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*c1ccccc1CO\", false]"
+  },
+  "[\"*Cc1ccccc1CO\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1CO\", false, [0], []]"
+   ],
+   "canonical": "[\"*Cc1ccccc1CO\", false]"
+  },
+  "[\"Cc1ccccc1CO\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1CO\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1ccccc1CO\", true]"
+  },
+  "[\"*COc1ccccc1CO\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1CO\", false, [0], []]"
+   ],
+   "canonical": "[\"*COc1ccccc1CO\", false]"
+  },
+  "[\"COc1ccccc1CO\", true, [], []]": {
+   "parents": [
+    "[\"*COc1ccccc1CO\", false, [0], []]"
+   ],
+   "canonical": "[\"COc1ccccc1CO\", true]"
+  },
+  "[\"*CNc1ccccc1CO\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1CO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNc1ccccc1CO\", false]"
+  },
+  "[\"CNc1ccccc1CO\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1CO\", false, [0], []]"
+   ],
+   "canonical": "[\"CNc1ccccc1CO\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2ccccc2CO):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1CO\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccc2CO)c1\", false]"
+  },
+  "[\"OCc1ccccc1-c1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2CO):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"OCc1ccccc1-c1ccccc1\", true]"
+  },
+  "[\"OCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CO)c1\", false, [0], []]",
+    "[\"*c1ccccc1CO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCc1ccccc1\", true]"
+  },
+  "[\"*CCc1ccccc1*\", false, [0, 9], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*CCc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1CCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1ccccc1CCO\", false]"
+  },
+  "[\"OCCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CCO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CCO)c1\", false, [0], []]",
+    "[\"*c1ccccc1CCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCCc1ccccc1\", true]"
+  },
+  "[\"*CCCc1ccccc1*\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CCCc1ccccc1*\", false]"
+  },
+  "[\"CCCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*CCCc1cccc(*)c1\", false, [0, 9], []]",
+    "[\"*CCCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"CCCc1ccccc1\", true]"
+  },
+  "[\"*COCCc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*COCCc1ccccc1*\", false]"
+  },
+  "[\"COCCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCCC1:C:C:C:C(*):C:1\", false, [0, 10], []]",
+    "[\"*COCCc1cccc(*)c1\", false, [0, 10], []]",
+    "[\"*COCCc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"COCCc1ccccc1\", true]"
+  },
+  "[\"*CNCCc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CNCCc1ccccc1*\", false]"
+  },
+  "[\"CNCCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCCC1:C:C:C:C(*):C:1\", false, [0, 10], []]",
+    "[\"*CNCCc1cccc(*)c1\", false, [0, 10], []]",
+    "[\"*CNCCc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"CNCCc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(CCc2ccccc2*):C:1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*CCc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1cccc(CCc2ccccc2*)c1\", false]"
+  },
+  "[\"c1ccc(CCc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CCc2cccc(*)c2):C:1\", false, [0, 13], []]",
+    "[\"*C1:C:C:C:C(CCc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"c1ccc(CCc2ccccc2)cc1\", true]"
+  },
+  "[\"CCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCC1:C:C:C:C(*):C:1\", false, [0, 8], []]",
+    "[\"*CCc1cccc(*)c1\", false, [0, 8], []]",
+    "[\"*CCc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"CCc1ccccc1\", true]"
+  },
+  "[\"*COCc1ccccc1*\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*COCc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1COCO\", false, [0], []]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*c1ccccc1COCO\", false]"
+  },
+  "[\"OCOCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COCO):C:1\", false, [0], []]",
+    "[\"*c1cccc(COCO)c1\", false, [0], []]",
+    "[\"*c1ccccc1COCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCOCc1ccccc1\", true]"
+  },
+  "[\"*CCOCc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*CCOCc1ccccc1*\", false]"
+  },
+  "[\"CCOCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCOCC1:C:C:C:C(*):C:1\", false, [0, 10], []]",
+    "[\"*CCOCc1cccc(*)c1\", false, [0, 10], []]",
+    "[\"*CCOCc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"CCOCc1ccccc1\", true]"
+  },
+  "[\"*COCOCc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*COCOCc1ccccc1*\", false]"
+  },
+  "[\"COCOCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCOCC1:C:C:C:C(*):C:1\", false, [0, 11], []]",
+    "[\"*COCOCc1cccc(*)c1\", false, [0, 11], []]",
+    "[\"*COCOCc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"COCOCc1ccccc1\", true]"
+  },
+  "[\"*CNCOCc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*CNCOCc1ccccc1*\", false]"
+  },
+  "[\"CNCOCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOCC1:C:C:C:C(*):C:1\", false, [0, 11], []]",
+    "[\"*CNCOCc1cccc(*)c1\", false, [0, 11], []]",
+    "[\"*CNCOCc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"CNCOCc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(COCc2ccccc2*):C:1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*COCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*c1cccc(COCc2ccccc2*)c1\", false]"
+  },
+  "[\"c1ccc(COCc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COCc2cccc(*)c2):C:1\", false, [0, 14], []]",
+    "[\"*C1:C:C:C:C(COCc2ccccc2*):C:1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"c1ccc(COCc2ccccc2)cc1\", true]"
+  },
+  "[\"COCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*COCc1cccc(*)c1\", false, [0, 9], []]",
+    "[\"*COCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"COCc1ccccc1\", true]"
+  },
+  "[\"*CNCc1ccccc1*\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*CNCc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1CNCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*c1ccccc1CNCO\", false]"
+  },
+  "[\"OCNCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNCO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CNCO)c1\", false, [0], []]",
+    "[\"*c1ccccc1CNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCNCc1ccccc1\", true]"
+  },
+  "[\"*CCNCc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*CCNCc1ccccc1*\", false]"
+  },
+  "[\"CCNCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCNCC1:C:C:C:C(*):C:1\", false, [0, 10], []]",
+    "[\"*CCNCc1cccc(*)c1\", false, [0, 10], []]",
+    "[\"*CCNCc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"CCNCc1ccccc1\", true]"
+  },
+  "[\"*COCNCc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*COCNCc1ccccc1*\", false]"
+  },
+  "[\"COCNCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCNCC1:C:C:C:C(*):C:1\", false, [0, 11], []]",
+    "[\"*COCNCc1cccc(*)c1\", false, [0, 11], []]",
+    "[\"*COCNCc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"COCNCc1ccccc1\", true]"
+  },
+  "[\"*CNCNCc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*CNCNCc1ccccc1*\", false]"
+  },
+  "[\"CNCNCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNCC1:C:C:C:C(*):C:1\", false, [0, 11], []]",
+    "[\"*CNCNCc1cccc(*)c1\", false, [0, 11], []]",
+    "[\"*CNCNCc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"CNCNCc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(CNCc2ccccc2*):C:1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*CNCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*c1cccc(CNCc2ccccc2*)c1\", false]"
+  },
+  "[\"c1ccc(CNCc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNCc2cccc(*)c2):C:1\", false, [0, 14], []]",
+    "[\"*C1:C:C:C:C(CNCc2ccccc2*):C:1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"c1ccc(CNCc2ccccc2)cc1\", true]"
+  },
+  "[\"CNCc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*CNCc1cccc(*)c1\", false, [0, 9], []]",
+    "[\"*CNCc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"CNCc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(Cc2ccccc2*):C:1\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*c1cccc(Cc2ccccc2*)c1\", false]"
+  },
+  "[\"*c1ccccc1Cc1cccc(O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2ccccc2*):C:1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*c1ccccc1Cc1cccc(O)c1\", false]"
+  },
+  "[\"Oc1cccc(Cc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*c1cccc(Cc2cccc(O)c2)c1\", false, [0], []]",
+    "[\"*c1ccccc1Cc1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1cccc(Cc2ccccc2)c1\", true]"
+  },
+  "[\"*Cc1cccc(Cc2ccccc2*)c1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2ccccc2*):C:1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*Cc1cccc(Cc2ccccc2*)c1\", false]"
+  },
+  "[\"Cc1cccc(Cc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1cccc(Cc2cccc(*)c2)c1\", false, [0, 13], []]",
+    "[\"*Cc1cccc(Cc2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"Cc1cccc(Cc2ccccc2)c1\", true]"
+  },
+  "[\"*COc1cccc(Cc2ccccc2*)c1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2ccccc2*):C:1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*COc1cccc(Cc2ccccc2*)c1\", false]"
+  },
+  "[\"COc1cccc(Cc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COc1cccc(Cc2cccc(*)c2)c1\", false, [0, 14], []]",
+    "[\"*COc1cccc(Cc2ccccc2*)c1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"COc1cccc(Cc2ccccc2)c1\", true]"
+  },
+  "[\"*CNc1cccc(Cc2ccccc2*)c1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2ccccc2*):C:1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*CNc1cccc(Cc2ccccc2*)c1\", false]"
+  },
+  "[\"CNc1cccc(Cc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1cccc(Cc2cccc(*)c2)c1\", false, [0, 14], []]",
+    "[\"*CNc1cccc(Cc2ccccc2*)c1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"CNc1cccc(Cc2ccccc2)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2cccc(Cc3ccccc3*)c2):C:1\", false, [0, 18], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2ccccc2*):C:1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2cccc(Cc3ccccc3*)c2)c1\", false]"
+  },
+  "[\"c1ccc(Cc2cccc(-c3ccccc3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2cccc(-c3ccccc3*)c2):C:1\", false, [0, 18], []]",
+    "[\"*C1:C:C:C:C(c2cccc(Cc3cccc(*)c3)c2):C:1\", false, [0, 17], []]",
+    "[\"*C1:C:C:C:C(c2cccc(Cc3ccccc3*)c2):C:1\", false, [0, 18], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2cccc(-c3ccccc3)c2)cc1\", true]"
+  },
+  "[\"c1ccc(Cc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2cccc(*)c2):C:1\", false, [0, 12], []]",
+    "[\"*C1:C:C:C:C(Cc2ccccc2*):C:1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"c1ccc(Cc2ccccc2)cc1\", true]"
+  },
+  "[\"Cc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C(*):C:1\", false, [0, 7], []]",
+    "[\"*Cc1ccccc1*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"Cc1ccccc1\", true]"
+  },
+  "[\"*COc1ccccc1*\", false, [0, 9], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*COc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1OCO\", false, [0], []]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1ccccc1OCO\", false]"
+  },
+  "[\"*Cc1ccccc1OCO\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*Cc1ccccc1OCO\", false]"
+  },
+  "[\"Cc1ccccc1OCO\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1OCO\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1ccccc1OCO\", true]"
+  },
+  "[\"*COc1ccccc1OCO\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*COc1ccccc1OCO\", false]"
+  },
+  "[\"COc1ccccc1OCO\", true, [], []]": {
+   "parents": [
+    "[\"*COc1ccccc1OCO\", false, [0], []]"
+   ],
+   "canonical": "[\"COc1ccccc1OCO\", true]"
+  },
+  "[\"*CNc1ccccc1OCO\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNc1ccccc1OCO\", false]"
+  },
+  "[\"CNc1ccccc1OCO\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1OCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CNc1ccccc1OCO\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2ccccc2OCO):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccc2OCO)c1\", false]"
+  },
+  "[\"OCOc1ccccc1-c1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2OCO):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"OCOc1ccccc1-c1ccccc1\", true]"
+  },
+  "[\"OCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1OCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCOc1ccccc1\", true]"
+  },
+  "[\"*CCOc1ccccc1*\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CCOc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1OCCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*c1ccccc1OCCO\", false]"
+  },
+  "[\"OCCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1OCCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCCOc1ccccc1\", true]"
+  },
+  "[\"*CCCOc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*CCCOc1ccccc1*\", false]"
+  },
+  "[\"CCCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"CCCOc1ccccc1\", true]"
+  },
+  "[\"*COCCOc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*COCCOc1ccccc1*\", false]"
+  },
+  "[\"COCCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCCOc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"COCCOc1ccccc1\", true]"
+  },
+  "[\"*CNCCOc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*CNCCOc1ccccc1*\", false]"
+  },
+  "[\"CNCCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCCOc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"CNCCOc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(CCOc2ccccc2*):C:1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*c1cccc(CCOc2ccccc2*)c1\", false]"
+  },
+  "[\"c1ccc(CCOc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CCOc2ccccc2*):C:1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"c1ccc(CCOc2ccccc2)cc1\", true]"
+  },
+  "[\"CCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCOc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"CCOc1ccccc1\", true]"
+  },
+  "[\"*COCOc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*COCOc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1OCOCO\", false, [0], []]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*c1ccccc1OCOCO\", false]"
+  },
+  "[\"OCOCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1OCOCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCOCOc1ccccc1\", true]"
+  },
+  "[\"*CCOCOc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*CCOCOc1ccccc1*\", false]"
+  },
+  "[\"CCOCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCOCOc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"CCOCOc1ccccc1\", true]"
+  },
+  "[\"*COCOCOc1ccccc1*\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*COCOCOc1ccccc1*\", false]"
+  },
+  "[\"COCOCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCOCOc1ccccc1*\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"COCOCOc1ccccc1\", true]"
+  },
+  "[\"*CNCOCOc1ccccc1*\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*CNCOCOc1ccccc1*\", false]"
+  },
+  "[\"CNCOCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOCOc1ccccc1*\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"CNCOCOc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(COCOc2ccccc2*):C:1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*c1cccc(COCOc2ccccc2*)c1\", false]"
+  },
+  "[\"c1ccc(COCOc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COCOc2ccccc2*):C:1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"c1ccc(COCOc2ccccc2)cc1\", true]"
+  },
+  "[\"COCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"COCOc1ccccc1\", true]"
+  },
+  "[\"*CNCOc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CNCOc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1OCNCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*c1ccccc1OCNCO\", false]"
+  },
+  "[\"OCNCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1OCNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCNCOc1ccccc1\", true]"
+  },
+  "[\"*CCNCOc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*CCNCOc1ccccc1*\", false]"
+  },
+  "[\"CCNCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCNCOc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"CCNCOc1ccccc1\", true]"
+  },
+  "[\"*COCNCOc1ccccc1*\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*COCNCOc1ccccc1*\", false]"
+  },
+  "[\"COCNCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCNCOc1ccccc1*\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"COCNCOc1ccccc1\", true]"
+  },
+  "[\"*CNCNCOc1ccccc1*\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*CNCNCOc1ccccc1*\", false]"
+  },
+  "[\"CNCNCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNCOc1ccccc1*\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"CNCNCOc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(CNCOc2ccccc2*):C:1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*c1cccc(CNCOc2ccccc2*)c1\", false]"
+  },
+  "[\"c1ccc(CNCOc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNCOc2ccccc2*):C:1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"c1ccc(CNCOc2ccccc2)cc1\", true]"
+  },
+  "[\"CNCOc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"CNCOc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(COc2ccccc2*):C:1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1cccc(COc2ccccc2*)c1\", false]"
+  },
+  "[\"*c1ccccc1OCc1cccc(O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*c1ccccc1OCc1cccc(O)c1\", false]"
+  },
+  "[\"Oc1cccc(COc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1OCc1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1cccc(COc2ccccc2)c1\", true]"
+  },
+  "[\"*Cc1cccc(COc2ccccc2*)c1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*Cc1cccc(COc2ccccc2*)c1\", false]"
+  },
+  "[\"Cc1cccc(COc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1cccc(COc2ccccc2*)c1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"Cc1cccc(COc2ccccc2)c1\", true]"
+  },
+  "[\"*COc1cccc(COc2ccccc2*)c1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*COc1cccc(COc2ccccc2*)c1\", false]"
+  },
+  "[\"COc1cccc(COc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COc1cccc(COc2ccccc2*)c1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"COc1cccc(COc2ccccc2)c1\", true]"
+  },
+  "[\"*CNc1cccc(COc2ccccc2*)c1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*CNc1cccc(COc2ccccc2*)c1\", false]"
+  },
+  "[\"CNc1cccc(COc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1cccc(COc2ccccc2*)c1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"CNc1cccc(COc2ccccc2)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2cccc(COc3ccccc3*)c2):C:1\", false, [0, 19], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2cccc(COc3ccccc3*)c2)c1\", false]"
+  },
+  "[\"c1ccc(OCc2cccc(-c3ccccc3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(COc3ccccc3*)c2):C:1\", false, [0, 19], []]"
+   ],
+   "canonical": "[\"c1ccc(OCc2cccc(-c3ccccc3)c2)cc1\", true]"
+  },
+  "[\"c1ccc(COc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"c1ccc(COc2ccccc2)cc1\", true]"
+  },
+  "[\"COc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"COc1ccccc1\", true]"
+  },
+  "[\"*CNc1ccccc1*\", false, [0, 9], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*CNc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1NCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1ccccc1NCO\", false]"
+  },
+  "[\"*Cc1ccccc1NCO\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*Cc1ccccc1NCO\", false]"
+  },
+  "[\"Cc1ccccc1NCO\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1NCO\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1ccccc1NCO\", true]"
+  },
+  "[\"*COc1ccccc1NCO\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*COc1ccccc1NCO\", false]"
+  },
+  "[\"COc1ccccc1NCO\", true, [], []]": {
+   "parents": [
+    "[\"*COc1ccccc1NCO\", false, [0], []]"
+   ],
+   "canonical": "[\"COc1ccccc1NCO\", true]"
+  },
+  "[\"*CNc1ccccc1NCO\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNc1ccccc1NCO\", false]"
+  },
+  "[\"CNc1ccccc1NCO\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1NCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CNc1ccccc1NCO\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2ccccc2NCO):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccc2NCO)c1\", false]"
+  },
+  "[\"OCNc1ccccc1-c1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2NCO):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"OCNc1ccccc1-c1ccccc1\", true]"
+  },
+  "[\"OCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1NCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCNc1ccccc1\", true]"
+  },
+  "[\"*CCNc1ccccc1*\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CCNc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1NCCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*c1ccccc1NCCO\", false]"
+  },
+  "[\"OCCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1NCCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCCNc1ccccc1\", true]"
+  },
+  "[\"*CCCNc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*CCCNc1ccccc1*\", false]"
+  },
+  "[\"CCCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"CCCNc1ccccc1\", true]"
+  },
+  "[\"*COCCNc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*COCCNc1ccccc1*\", false]"
+  },
+  "[\"COCCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCCNc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"COCCNc1ccccc1\", true]"
+  },
+  "[\"*CNCCNc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*CNCCNc1ccccc1*\", false]"
+  },
+  "[\"CNCCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCCNc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"CNCCNc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(CCNc2ccccc2*):C:1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"*c1cccc(CCNc2ccccc2*)c1\", false]"
+  },
+  "[\"c1ccc(CCNc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CCNc2ccccc2*):C:1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"c1ccc(CCNc2ccccc2)cc1\", true]"
+  },
+  "[\"CCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCNc1ccccc1*\", false, [0, 10], []]"
+   ],
+   "canonical": "[\"CCNc1ccccc1\", true]"
+  },
+  "[\"*COCNc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*COCNc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1NCOCO\", false, [0], []]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*c1ccccc1NCOCO\", false]"
+  },
+  "[\"OCOCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1NCOCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCOCNc1ccccc1\", true]"
+  },
+  "[\"*CCOCNc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*CCOCNc1ccccc1*\", false]"
+  },
+  "[\"CCOCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCOCNc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"CCOCNc1ccccc1\", true]"
+  },
+  "[\"*COCOCNc1ccccc1*\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*COCOCNc1ccccc1*\", false]"
+  },
+  "[\"COCOCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCOCNc1ccccc1*\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"COCOCNc1ccccc1\", true]"
+  },
+  "[\"*CNCOCNc1ccccc1*\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*CNCOCNc1ccccc1*\", false]"
+  },
+  "[\"CNCOCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOCNc1ccccc1*\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"CNCOCNc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(COCNc2ccccc2*):C:1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*c1cccc(COCNc2ccccc2*)c1\", false]"
+  },
+  "[\"c1ccc(COCNc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COCNc2ccccc2*):C:1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"c1ccc(COCNc2ccccc2)cc1\", true]"
+  },
+  "[\"COCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"COCNc1ccccc1\", true]"
+  },
+  "[\"*CNCNc1ccccc1*\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CNCNc1ccccc1*\", false]"
+  },
+  "[\"*c1ccccc1NCNCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*c1ccccc1NCNCO\", false]"
+  },
+  "[\"OCNCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1NCNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCNCNc1ccccc1\", true]"
+  },
+  "[\"*CCNCNc1ccccc1*\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*CCNCNc1ccccc1*\", false]"
+  },
+  "[\"CCNCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CCNCNc1ccccc1*\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"CCNCNc1ccccc1\", true]"
+  },
+  "[\"*COCNCNc1ccccc1*\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*COCNCNc1ccccc1*\", false]"
+  },
+  "[\"COCNCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*COCNCNc1ccccc1*\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"COCNCNc1ccccc1\", true]"
+  },
+  "[\"*CNCNCNc1ccccc1*\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*CNCNCNc1ccccc1*\", false]"
+  },
+  "[\"CNCNCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNCNc1ccccc1*\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"CNCNCNc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(CNCNc2ccccc2*):C:1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"*c1cccc(CNCNc2ccccc2*)c1\", false]"
+  },
+  "[\"c1ccc(CNCNc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNCNc2ccccc2*):C:1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"c1ccc(CNCNc2ccccc2)cc1\", true]"
+  },
+  "[\"CNCNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNc1ccccc1*\", false, [0, 11], []]"
+   ],
+   "canonical": "[\"CNCNc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(CNc2ccccc2*):C:1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1cccc(CNc2ccccc2*)c1\", false]"
+  },
+  "[\"*c1ccccc1NCc1cccc(O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*c1ccccc1NCc1cccc(O)c1\", false]"
+  },
+  "[\"Oc1cccc(CNc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1NCc1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1cccc(CNc2ccccc2)c1\", true]"
+  },
+  "[\"*Cc1cccc(CNc2ccccc2*)c1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*Cc1cccc(CNc2ccccc2*)c1\", false]"
+  },
+  "[\"Cc1cccc(CNc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1cccc(CNc2ccccc2*)c1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"Cc1cccc(CNc2ccccc2)c1\", true]"
+  },
+  "[\"*COc1cccc(CNc2ccccc2*)c1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*COc1cccc(CNc2ccccc2*)c1\", false]"
+  },
+  "[\"COc1cccc(CNc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COc1cccc(CNc2ccccc2*)c1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"COc1cccc(CNc2ccccc2)c1\", true]"
+  },
+  "[\"*CNc1cccc(CNc2ccccc2*)c1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*CNc1cccc(CNc2ccccc2*)c1\", false]"
+  },
+  "[\"CNc1cccc(CNc2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1cccc(CNc2ccccc2*)c1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"CNc1cccc(CNc2ccccc2)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2cccc(CNc3ccccc3*)c2):C:1\", false, [0, 19], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2cccc(CNc3ccccc3*)c2)c1\", false]"
+  },
+  "[\"c1ccc(NCc2cccc(-c3ccccc3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(CNc3ccccc3*)c2):C:1\", false, [0, 19], []]"
+   ],
+   "canonical": "[\"c1ccc(NCc2cccc(-c3ccccc3)c2)cc1\", true]"
+  },
+  "[\"c1ccc(CNc2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNc2ccccc2*):C:1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"c1ccc(CNc2ccccc2)cc1\", true]"
+  },
+  "[\"CNc1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1*\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"CNc1ccccc1\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2ccccc2*):C:1\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"*c1ccccc1-c1cccc(O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2*):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*c1ccccc1-c1cccc(O)c1\", false]"
+  },
+  "[\"*Cc1ccccc1-c1cccc(O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"*Cc1ccccc1-c1cccc(O)c1\", false]"
+  },
+  "[\"Cc1ccccc1-c1cccc(O)c1\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1ccccc1-c1cccc(O)c1\", true]"
+  },
+  "[\"*COc1ccccc1-c1cccc(O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"*COc1ccccc1-c1cccc(O)c1\", false]"
+  },
+  "[\"COc1ccccc1-c1cccc(O)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COc1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"COc1ccccc1-c1cccc(O)c1\", true]"
+  },
+  "[\"*CNc1ccccc1-c1cccc(O)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNc1ccccc1-c1cccc(O)c1\", false]"
+  },
+  "[\"CNc1ccccc1-c1cccc(O)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"CNc1ccccc1-c1cccc(O)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2ccccc2-c2cccc(O)c2):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2ccccc2-c2cccc(O)c2)c1\", false]"
+  },
+  "[\"Oc1cccc(-c2ccccc2-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2-c2cccc(O)c2):C:1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1cccc(-c2ccccc2-c2ccccc2)c1\", true]"
+  },
+  "[\"Oc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(O)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*Cc1cccc(-c2ccccc2*)c1\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2*):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*Cc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"*c1ccccc1-c1cccc(CO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*c1ccccc1-c1cccc(CO)c1\", false]"
+  },
+  "[\"OCc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(CO)c2):C:1\", false, [0], []]",
+    "[\"*c1ccccc1-c1cccc(CO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"OCc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*CCc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*CCc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"CCc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CCc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"CCc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*COCc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*COCc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"COCc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COCc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"COCc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*CNCc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*CNCc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"CNCc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"CNCc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(Cc2cccc(-c3ccccc3*)c2):C:1\", false, [0, 18], []]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"*c1cccc(Cc2cccc(-c3ccccc3*)c2)c1\", false]"
+  },
+  "[\"Cc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2ccccc2*)c1\", false, [0, 13], []]"
+   ],
+   "canonical": "[\"Cc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*COc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2*):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*COc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"*c1ccccc1-c1cccc(OCO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*c1ccccc1-c1cccc(OCO)c1\", false]"
+  },
+  "[\"OCOc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(OCO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"OCOc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*CCOc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*CCOc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"CCOc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CCOc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"CCOc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*COCOc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*COCOc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"COCOc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COCOc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"COCOc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*CNCOc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*CNCOc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"CNCOc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"CNCOc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(COc2cccc(-c3ccccc3*)c2):C:1\", false, [0, 19], []]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*c1cccc(COc2cccc(-c3ccccc3*)c2)c1\", false]"
+  },
+  "[\"c1ccc(COc2cccc(-c3ccccc3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(COc2cccc(-c3ccccc3*)c2):C:1\", false, [0, 19], []]"
+   ],
+   "canonical": "[\"c1ccc(COc2cccc(-c3ccccc3)c2)cc1\", true]"
+  },
+  "[\"COc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"COc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*CNc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2*):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*CNc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"*c1ccccc1-c1cccc(NCO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*c1ccccc1-c1cccc(NCO)c1\", false]"
+  },
+  "[\"OCNc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(NCO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"OCNc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*CCNc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*CCNc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"CCNc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CCNc1cccc(-c2ccccc2*)c1\", false, [0, 15], []]"
+   ],
+   "canonical": "[\"CCNc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*COCNc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*COCNc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"COCNc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COCNc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"COCNc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*CNCNc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*CNCNc1cccc(-c2ccccc2*)c1\", false]"
+  },
+  "[\"CNCNc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNc1cccc(-c2ccccc2*)c1\", false, [0, 16], []]"
+   ],
+   "canonical": "[\"CNCNc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(CNc2cccc(-c3ccccc3*)c2):C:1\", false, [0, 19], []]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"*c1cccc(CNc2cccc(-c3ccccc3*)c2)c1\", false]"
+  },
+  "[\"c1ccc(CNc2cccc(-c3ccccc3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CNc2cccc(-c3ccccc3*)c2):C:1\", false, [0, 19], []]"
+   ],
+   "canonical": "[\"c1ccc(CNc2cccc(-c3ccccc3)c2)cc1\", true]"
+  },
+  "[\"CNc1cccc(-c2ccccc2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2ccccc2*)c1\", false, [0, 14], []]"
+   ],
+   "canonical": "[\"CNc1cccc(-c2ccccc2)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3*)c2):C:1\", false, [0, 17], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2*):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+  },
+  "[\"*c1ccccc1-c1cccc(-c2cccc(O)c2)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3*)c2):C:1\", false, [0, 17], []]"
+   ],
+   "canonical": "[\"*c1ccccc1-c1cccc(-c2cccc(O)c2)c1\", false]"
+  },
+  "[\"Oc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*c1ccccc1-c1cccc(-c2cccc(O)c2)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"Oc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true]"
+  },
+  "[\"*Cc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false, [0, 18], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3*)c2):C:1\", false, [0, 17], []]"
+   ],
+   "canonical": "[\"*Cc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+  },
+  "[\"Cc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false, [0, 18], []]"
+   ],
+   "canonical": "[\"Cc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true]"
+  },
+  "[\"*COc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false, [0, 19], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3*)c2):C:1\", false, [0, 17], []]"
+   ],
+   "canonical": "[\"*COc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+  },
+  "[\"COc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false, [0, 19], []]"
+   ],
+   "canonical": "[\"COc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true]"
+  },
+  "[\"*CNc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false, [0, 19], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3*)c2):C:1\", false, [0, 17], []]"
+   ],
+   "canonical": "[\"*CNc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false]"
+  },
+  "[\"CNc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1cccc(-c2cccc(-c3ccccc3*)c2)c1\", false, [0, 19], []]"
+   ],
+   "canonical": "[\"CNc1cccc(-c2cccc(-c3ccccc3)c2)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2cccc(-c3cccc(-c4ccccc4*)c3)c2):C:1\", false, [0, 22], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3*)c2):C:1\", false, [0, 17], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2cccc(-c3cccc(-c4ccccc4*)c3)c2)c1\", false]"
+  },
+  "[\"c1ccc(-c2cccc(-c3cccc(-c4ccccc4)c3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3cccc(-c4ccccc4*)c3)c2):C:1\", false, [0, 22], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3cccc(-c4ccccc4)c3)c2)cc1\", true]"
+  },
+  "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2cccc(-c3ccccc3*)c2):C:1\", false, [0, 17], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2cccc(-c3ccccc3)c2)cc1\", true]"
+  },
+  "[\"c1ccc(-c2ccccc2)cc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(c2ccccc2*):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"c1ccc(-c2ccccc2)cc1\", true]"
+  },
+  "[\"c1ccccc1\", true, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C:C:1*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"c1ccccc1\", true]"
+  },
+  "[\"*C*\", false, [0, 2], []]": {
+   "parents": [
+    "[\"\", false, [], []]"
+   ],
+   "canonical": "[\"*C*\", false]"
+  },
+  "[\"*CO\", false, [0], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"*CO\", false]"
+  },
+  "[\"OCO\", false, [], []]": {
+   "parents": [
+    "[\"*CO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCO\", false]"
+  },
+  "[\"OCO\", true, [], []]": {
+   "parents": [
+    "[\"OCO\", false, [], []]"
+   ],
+   "canonical": "[\"OCO\", true]"
+  },
+  "[\"*CCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CC*\", false, [0, 3], []]",
+    "[\"*CO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CCO\", false]"
+  },
+  "[\"OCCO\", false, [], []]": {
+   "parents": [
+    "[\"*CCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCCO\", false]"
+  },
+  "[\"OCCO\", true, [], []]": {
+   "parents": [
+    "[\"OCCO\", false, [], []]"
+   ],
+   "canonical": "[\"OCCO\", true]"
+  },
+  "[\"*CCCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CCC*\", false, [0, 4], []]",
+    "[\"*CCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CCCO\", false]"
+  },
+  "[\"CCCO\", true, [], []]": {
+   "parents": [
+    "[\"*CCCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CCCO\", true]"
+  },
+  "[\"*COCCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CCO\", false, [0], []]",
+    "[\"*CCOC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*COCCO\", false]"
+  },
+  "[\"COCCO\", true, [], []]": {
+   "parents": [
+    "[\"*COCCO\", false, [0], []]"
+   ],
+   "canonical": "[\"COCCO\", true]"
+  },
+  "[\"*CNCCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CCNC*\", false, [0, 5], []]",
+    "[\"*CCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNCCO\", false]"
+  },
+  "[\"CNCCO\", true, [], []]": {
+   "parents": [
+    "[\"*CNCCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CNCCO\", true]"
+  },
+  "[\"*C1:C:C:C:C(CCO):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*CCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(CCO)c1\", false]"
+  },
+  "[\"CCO\", true, [], []]": {
+   "parents": [
+    "[\"*CCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CCO\", true]"
+  },
+  "[\"*COCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CO\", false, [0], []]",
+    "[\"*COC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*COCO\", false]"
+  },
+  "[\"OCOCO\", false, [], []]": {
+   "parents": [
+    "[\"*COCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCOCO\", false]"
+  },
+  "[\"OCOCO\", true, [], []]": {
+   "parents": [
+    "[\"OCOCO\", false, [], []]"
+   ],
+   "canonical": "[\"OCOCO\", true]"
+  },
+  "[\"*CCOCO\", false, [0], []]": {
+   "parents": [
+    "[\"*COCC*\", false, [0, 5], []]",
+    "[\"*COCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CCOCO\", false]"
+  },
+  "[\"CCOCO\", true, [], []]": {
+   "parents": [
+    "[\"*CCOCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CCOCO\", true]"
+  },
+  "[\"*COCOCO\", false, [0], []]": {
+   "parents": [
+    "[\"*COCO\", false, [0], []]",
+    "[\"*COCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*COCOCO\", false]"
+  },
+  "[\"COCOCO\", true, [], []]": {
+   "parents": [
+    "[\"*COCOCO\", false, [0], []]"
+   ],
+   "canonical": "[\"COCOCO\", true]"
+  },
+  "[\"*CNCOCO\", false, [0], []]": {
+   "parents": [
+    "[\"*COCNC*\", false, [0, 6], []]",
+    "[\"*COCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNCOCO\", false]"
+  },
+  "[\"CNCOCO\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CNCOCO\", true]"
+  },
+  "[\"*C1:C:C:C:C(COCO):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*COCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(COCO)c1\", false]"
+  },
+  "[\"COCO\", true, [], []]": {
+   "parents": [
+    "[\"*COCO\", false, [0], []]"
+   ],
+   "canonical": "[\"COCO\", true]"
+  },
+  "[\"*CNCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CNC*\", false, [0, 4], []]",
+    "[\"*CO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNCO\", false]"
+  },
+  "[\"OCNCO\", false, [], []]": {
+   "parents": [
+    "[\"*CNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"OCNCO\", false]"
+  },
+  "[\"OCNCO\", true, [], []]": {
+   "parents": [
+    "[\"OCNCO\", false, [], []]"
+   ],
+   "canonical": "[\"OCNCO\", true]"
+  },
+  "[\"*CCNCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CNCC*\", false, [0, 5], []]",
+    "[\"*CNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CCNCO\", false]"
+  },
+  "[\"CCNCO\", true, [], []]": {
+   "parents": [
+    "[\"*CCNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CCNCO\", true]"
+  },
+  "[\"*COCNCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CNCO\", false, [0], []]",
+    "[\"*CNCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*COCNCO\", false]"
+  },
+  "[\"COCNCO\", true, [], []]": {
+   "parents": [
+    "[\"*COCNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"COCNCO\", true]"
+  },
+  "[\"*CNCNCO\", false, [0], []]": {
+   "parents": [
+    "[\"*CNCNC*\", false, [0, 6], []]",
+    "[\"*CNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNCNCO\", false]"
+  },
+  "[\"CNCNCO\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CNCNCO\", true]"
+  },
+  "[\"*C1:C:C:C:C(CNCO):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*CNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(CNCO)c1\", false]"
+  },
+  "[\"CNCO\", true, [], []]": {
+   "parents": [
+    "[\"*CNCO\", false, [0], []]"
+   ],
+   "canonical": "[\"CNCO\", true]"
+  },
+  "[\"*C1:C:C:C:C(CO):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*CO\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(CO)c1\", false]"
+  },
+  "[\"OCc1cccc(O)c1\", false, [], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"OCc1cccc(O)c1\", false]"
+  },
+  "[\"OCc1cccc(O)c1\", true, [], []]": {
+   "parents": [
+    "[\"OCc1cccc(O)c1\", false, [], []]"
+   ],
+   "canonical": "[\"OCc1cccc(O)c1\", true]"
+  },
+  "[\"*Cc1cccc(CO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"*Cc1cccc(CO)c1\", false]"
+  },
+  "[\"Cc1cccc(CO)c1\", true, [], []]": {
+   "parents": [
+    "[\"*Cc1cccc(CO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"Cc1cccc(CO)c1\", true]"
+  },
+  "[\"*COc1cccc(CO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"*COc1cccc(CO)c1\", false]"
+  },
+  "[\"COc1cccc(CO)c1\", true, [], []]": {
+   "parents": [
+    "[\"*COc1cccc(CO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"COc1cccc(CO)c1\", true]"
+  },
+  "[\"*CNc1cccc(CO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"*CNc1cccc(CO)c1\", false]"
+  },
+  "[\"CNc1cccc(CO)c1\", true, [], []]": {
+   "parents": [
+    "[\"*CNc1cccc(CO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"CNc1cccc(CO)c1\", true]"
+  },
+  "[\"*C1:C:C:C:C(c2cccc(CO)c2):C:1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(CO):C:1\", false, [0], []]",
+    "[\"*c1cccc(CO)c1\", false, [0], []]"
+   ],
+   "canonical": "[\"*c1cccc(-c2cccc(CO)c2)c1\", false]"
+  },
+  "[\"CO\", true, [], []]": {
+   "parents": [
+    "[\"*CO\", false, [0], []]"
+   ],
+   "canonical": "[\"CO\", true]"
+  },
+  "[\"*CC*\", false, [0, 3], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"*CC*\", false]"
+  },
+  "[\"*CCC*\", false, [0, 4], []]": {
+   "parents": [
+    "[\"*CC*\", false, [0, 3], []]"
+   ],
+   "canonical": "[\"*CCC*\", false]"
+  },
+  "[\"*CCCC*\", false, [0, 5], []]": {
+   "parents": [
+    "[\"*CCC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CCCC*\", false]"
+  },
+  "[\"CCCC\", true, [], []]": {
+   "parents": [
+    "[\"*CCCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"CCCC\", true]"
+  },
+  "[\"*COCCC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*CCC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CCCOC*\", false]"
+  },
+  "[\"CCCOC\", true, [], []]": {
+   "parents": [
+    "[\"*CCCOC*\", false, [0, 6], []]",
+    "[\"*COCCC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"CCCOC\", true]"
+  },
+  "[\"*CNCCC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*CCC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CCCNC*\", false]"
+  },
+  "[\"CCCNC\", true, [], []]": {
+   "parents": [
+    "[\"*CCCNC*\", false, [0, 6], []]",
+    "[\"*CNCCC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"CCCNC\", true]"
+  },
+  "[\"*CCCC1:C:C:C:C(*):C:1\", false, [0, 9], []]": {
+   "parents": [
+    "[\"*CCC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CCCc1cccc(*)c1\", false]"
+  },
+  "[\"CCC\", true, [], []]": {
+   "parents": [
+    "[\"*CCC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"CCC\", true]"
+  },
+  "[\"*COCC*\", false, [0, 5], []]": {
+   "parents": [
+    "[\"*CC*\", false, [0, 3], []]"
+   ],
+   "canonical": "[\"*CCOC*\", false]"
+  },
+  "[\"*CCOCC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*COCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCOCC*\", false]"
+  },
+  "[\"CCOCC\", true, [], []]": {
+   "parents": [
+    "[\"*CCOCC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"CCOCC\", true]"
+  },
+  "[\"*COCOCC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*COCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCOCOC*\", false]"
+  },
+  "[\"CCOCOC\", true, [], []]": {
+   "parents": [
+    "[\"*CCOCOC*\", false, [0, 7], []]",
+    "[\"*COCOCC*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"CCOCOC\", true]"
+  },
+  "[\"*CNCOCC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*COCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCOCNC*\", false]"
+  },
+  "[\"CCOCNC\", true, [], []]": {
+   "parents": [
+    "[\"*CCOCNC*\", false, [0, 7], []]",
+    "[\"*CNCOCC*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"CCOCNC\", true]"
+  },
+  "[\"*CCOCC1:C:C:C:C(*):C:1\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*COCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCOCc1cccc(*)c1\", false]"
+  },
+  "[\"CCOC\", true, [], []]": {
+   "parents": [
+    "[\"*CCOC*\", false, [0, 5], []]",
+    "[\"*COCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"CCOC\", true]"
+  },
+  "[\"*CNCC*\", false, [0, 5], []]": {
+   "parents": [
+    "[\"*CC*\", false, [0, 3], []]"
+   ],
+   "canonical": "[\"*CCNC*\", false]"
+  },
+  "[\"*CCNCC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*CNCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCNCC*\", false]"
+  },
+  "[\"CCNCC\", true, [], []]": {
+   "parents": [
+    "[\"*CCNCC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"CCNCC\", true]"
+  },
+  "[\"*COCNCC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*CNCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCNCOC*\", false]"
+  },
+  "[\"CCNCOC\", true, [], []]": {
+   "parents": [
+    "[\"*CCNCOC*\", false, [0, 7], []]",
+    "[\"*COCNCC*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"CCNCOC\", true]"
+  },
+  "[\"*CNCNCC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*CNCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCNCNC*\", false]"
+  },
+  "[\"CCNCNC\", true, [], []]": {
+   "parents": [
+    "[\"*CCNCNC*\", false, [0, 7], []]",
+    "[\"*CNCNCC*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"CCNCNC\", true]"
+  },
+  "[\"*CCNCC1:C:C:C:C(*):C:1\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*CNCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCNCc1cccc(*)c1\", false]"
+  },
+  "[\"CCNC\", true, [], []]": {
+   "parents": [
+    "[\"*CCNC*\", false, [0, 5], []]",
+    "[\"*CNCC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"CCNC\", true]"
+  },
+  "[\"*CCC1:C:C:C:C(*):C:1\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*CC*\", false, [0, 3], []]"
+   ],
+   "canonical": "[\"*CCc1cccc(*)c1\", false]"
+  },
+  "[\"*c1cccc(CCO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*CCC1:C:C:C:C(*):C:1\", false, [0, 8], []]",
+    "[\"*CCc1cccc(*)c1\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*c1cccc(CCO)c1\", false]"
+  },
+  "[\"*CCCc1cccc(*)c1\", false, [0, 9], []]": {
+   "parents": [
+    "[\"*CCC1:C:C:C:C(*):C:1\", false, [0, 8], []]",
+    "[\"*CCc1cccc(*)c1\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*CCCc1cccc(*)c1\", false]"
+  },
+  "[\"*COCCc1cccc(*)c1\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*CCC1:C:C:C:C(*):C:1\", false, [0, 8], []]",
+    "[\"*CCc1cccc(*)c1\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*COCCc1cccc(*)c1\", false]"
+  },
+  "[\"*CNCCc1cccc(*)c1\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*CCC1:C:C:C:C(*):C:1\", false, [0, 8], []]",
+    "[\"*CCc1cccc(*)c1\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*CNCCc1cccc(*)c1\", false]"
+  },
+  "[\"*C1:C:C:C:C(CCc2cccc(*)c2):C:1\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*CCC1:C:C:C:C(*):C:1\", false, [0, 8], []]",
+    "[\"*CCc1cccc(*)c1\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"*c1cccc(CCc2cccc(*)c2)c1\", false]"
+  },
+  "[\"CC\", true, [], []]": {
+   "parents": [
+    "[\"*CC*\", false, [0, 3], []]"
+   ],
+   "canonical": "[\"CC\", true]"
+  },
+  "[\"*COC*\", false, [0, 4], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"*COC*\", false]"
+  },
+  "[\"*CCOC*\", false, [0, 5], []]": {
+   "parents": [
+    "[\"*COC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CCOC*\", false]"
+  },
+  "[\"*CCCOC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*CCOC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCCOC*\", false]"
+  },
+  "[\"*COCCOC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*CCOC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*COCCOC*\", false]"
+  },
+  "[\"COCCOC\", true, [], []]": {
+   "parents": [
+    "[\"*COCCOC*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"COCCOC\", true]"
+  },
+  "[\"*CNCCOC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*CCOC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CNCCOC*\", false]"
+  },
+  "[\"CNCCOC\", true, [], []]": {
+   "parents": [
+    "[\"*CNCCOC*\", false, [0, 7], []]",
+    "[\"*COCCNC*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"CNCCOC\", true]"
+  },
+  "[\"*COCCC1:C:C:C:C(*):C:1\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*CCOC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*COCCc1cccc(*)c1\", false]"
+  },
+  "[\"*COCOC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*COC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*COCOC*\", false]"
+  },
+  "[\"*CCOCOC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*COCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CCOCOC*\", false]"
+  },
+  "[\"*COCOCOC*\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*COCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*COCOCOC*\", false]"
+  },
+  "[\"COCOCOC\", true, [], []]": {
+   "parents": [
+    "[\"*COCOCOC*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"COCOCOC\", true]"
+  },
+  "[\"*CNCOCOC*\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*COCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CNCOCOC*\", false]"
+  },
+  "[\"CNCOCOC\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOCOC*\", false, [0, 8], []]",
+    "[\"*COCOCNC*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"CNCOCOC\", true]"
+  },
+  "[\"*COCOCC1:C:C:C:C(*):C:1\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*COCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*COCOCc1cccc(*)c1\", false]"
+  },
+  "[\"COCOC\", true, [], []]": {
+   "parents": [
+    "[\"*COCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"COCOC\", true]"
+  },
+  "[\"*CNCOC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*COC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CNCOC*\", false]"
+  },
+  "[\"*CCNCOC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*CNCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CCNCOC*\", false]"
+  },
+  "[\"*COCNCOC*\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*CNCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*COCNCOC*\", false]"
+  },
+  "[\"COCNCOC\", true, [], []]": {
+   "parents": [
+    "[\"*COCNCOC*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"COCNCOC\", true]"
+  },
+  "[\"*CNCNCOC*\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*CNCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CNCNCOC*\", false]"
+  },
+  "[\"CNCNCOC\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNCOC*\", false, [0, 8], []]",
+    "[\"*COCNCNC*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"CNCNCOC\", true]"
+  },
+  "[\"*COCNCC1:C:C:C:C(*):C:1\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CNCOC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*COCNCc1cccc(*)c1\", false]"
+  },
+  "[\"CNCOC\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOC*\", false, [0, 6], []]",
+    "[\"*COCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"CNCOC\", true]"
+  },
+  "[\"*COCC1:C:C:C:C(*):C:1\", false, [0, 9], []]": {
+   "parents": [
+    "[\"*COC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*COCc1cccc(*)c1\", false]"
+  },
+  "[\"*c1cccc(COCO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*COCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*COCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1cccc(COCO)c1\", false]"
+  },
+  "[\"*CCOCc1cccc(*)c1\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*COCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*COCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CCOCc1cccc(*)c1\", false]"
+  },
+  "[\"*COCOCc1cccc(*)c1\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*COCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*COCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*COCOCc1cccc(*)c1\", false]"
+  },
+  "[\"*CNCOCc1cccc(*)c1\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*COCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*COCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CNCOCc1cccc(*)c1\", false]"
+  },
+  "[\"*C1:C:C:C:C(COCc2cccc(*)c2):C:1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*COCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*COCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1cccc(COCc2cccc(*)c2)c1\", false]"
+  },
+  "[\"COC\", true, [], []]": {
+   "parents": [
+    "[\"*COC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"COC\", true]"
+  },
+  "[\"*CNC*\", false, [0, 4], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"*CNC*\", false]"
+  },
+  "[\"*CCNC*\", false, [0, 5], []]": {
+   "parents": [
+    "[\"*CNC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CCNC*\", false]"
+  },
+  "[\"*CCCNC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*CCNC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CCCNC*\", false]"
+  },
+  "[\"*COCCNC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*CCNC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CNCCOC*\", false]"
+  },
+  "[\"*CNCCNC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*CCNC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CNCCNC*\", false]"
+  },
+  "[\"CNCCNC\", true, [], []]": {
+   "parents": [
+    "[\"*CNCCNC*\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"CNCCNC\", true]"
+  },
+  "[\"*CNCCC1:C:C:C:C(*):C:1\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*CCNC*\", false, [0, 5], []]"
+   ],
+   "canonical": "[\"*CNCCc1cccc(*)c1\", false]"
+  },
+  "[\"*COCNC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*CNC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CNCOC*\", false]"
+  },
+  "[\"*CCOCNC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*COCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CCOCNC*\", false]"
+  },
+  "[\"*COCOCNC*\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*COCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CNCOCOC*\", false]"
+  },
+  "[\"*CNCOCNC*\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*COCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CNCOCNC*\", false]"
+  },
+  "[\"CNCOCNC\", true, [], []]": {
+   "parents": [
+    "[\"*CNCOCNC*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"CNCOCNC\", true]"
+  },
+  "[\"*CNCOCC1:C:C:C:C(*):C:1\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*COCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CNCOCc1cccc(*)c1\", false]"
+  },
+  "[\"*CNCNC*\", false, [0, 6], []]": {
+   "parents": [
+    "[\"*CNC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CNCNC*\", false]"
+  },
+  "[\"*CCNCNC*\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*CNCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CCNCNC*\", false]"
+  },
+  "[\"*COCNCNC*\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*CNCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CNCNCOC*\", false]"
+  },
+  "[\"*CNCNCNC*\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*CNCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CNCNCNC*\", false]"
+  },
+  "[\"CNCNCNC\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNCNC*\", false, [0, 8], []]"
+   ],
+   "canonical": "[\"CNCNCNC\", true]"
+  },
+  "[\"*CNCNCC1:C:C:C:C(*):C:1\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CNCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"*CNCNCc1cccc(*)c1\", false]"
+  },
+  "[\"CNCNC\", true, [], []]": {
+   "parents": [
+    "[\"*CNCNC*\", false, [0, 6], []]"
+   ],
+   "canonical": "[\"CNCNC\", true]"
+  },
+  "[\"*CNCC1:C:C:C:C(*):C:1\", false, [0, 9], []]": {
+   "parents": [
+    "[\"*CNC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"*CNCc1cccc(*)c1\", false]"
+  },
+  "[\"*c1cccc(CNCO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*CNCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*CNCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1cccc(CNCO)c1\", false]"
+  },
+  "[\"*CCNCc1cccc(*)c1\", false, [0, 10], []]": {
+   "parents": [
+    "[\"*CNCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*CNCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CCNCc1cccc(*)c1\", false]"
+  },
+  "[\"*COCNCc1cccc(*)c1\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CNCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*CNCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*COCNCc1cccc(*)c1\", false]"
+  },
+  "[\"*CNCNCc1cccc(*)c1\", false, [0, 11], []]": {
+   "parents": [
+    "[\"*CNCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*CNCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*CNCNCc1cccc(*)c1\", false]"
+  },
+  "[\"*C1:C:C:C:C(CNCc2cccc(*)c2):C:1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*CNCC1:C:C:C:C(*):C:1\", false, [0, 9], []]",
+    "[\"*CNCc1cccc(*)c1\", false, [0, 9], []]"
+   ],
+   "canonical": "[\"*c1cccc(CNCc2cccc(*)c2)c1\", false]"
+  },
+  "[\"CNC\", true, [], []]": {
+   "parents": [
+    "[\"*CNC*\", false, [0, 4], []]"
+   ],
+   "canonical": "[\"CNC\", true]"
+  },
+  "[\"*CC1:C:C:C:C(*):C:1\", false, [0, 7], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"*Cc1cccc(*)c1\", false]"
+  },
+  "[\"*c1cccc(CO)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C(*):C:1\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*c1cccc(CO)c1\", false]"
+  },
+  "[\"*CCc1cccc(*)c1\", false, [0, 8], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C(*):C:1\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*CCc1cccc(*)c1\", false]"
+  },
+  "[\"*COCc1cccc(*)c1\", false, [0, 9], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C(*):C:1\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*COCc1cccc(*)c1\", false]"
+  },
+  "[\"*CNCc1cccc(*)c1\", false, [0, 9], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C(*):C:1\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*CNCc1cccc(*)c1\", false]"
+  },
+  "[\"*C1:C:C:C:C(Cc2cccc(*)c2):C:1\", false, [0, 12], []]": {
+   "parents": [
+    "[\"*CC1:C:C:C:C(*):C:1\", false, [0, 7], []]"
+   ],
+   "canonical": "[\"*c1cccc(Cc2cccc(*)c2)c1\", false]"
+  },
+  "[\"*c1cccc(Cc2cccc(O)c2)c1\", false, [0], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2cccc(*)c2):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*c1cccc(Cc2cccc(O)c2)c1\", false]"
+  },
+  "[\"*Cc1cccc(Cc2cccc(*)c2)c1\", false, [0, 13], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2cccc(*)c2):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*Cc1cccc(Cc2cccc(*)c2)c1\", false]"
+  },
+  "[\"*COc1cccc(Cc2cccc(*)c2)c1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2cccc(*)c2):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*COc1cccc(Cc2cccc(*)c2)c1\", false]"
+  },
+  "[\"*CNc1cccc(Cc2cccc(*)c2)c1\", false, [0, 14], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2cccc(*)c2):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*CNc1cccc(Cc2cccc(*)c2)c1\", false]"
+  },
+  "[\"*C1:C:C:C:C(c2cccc(Cc3cccc(*)c3)c2):C:1\", false, [0, 17], []]": {
+   "parents": [
+    "[\"*C1:C:C:C:C(Cc2cccc(*)c2):C:1\", false, [0, 12], []]"
+   ],
+   "canonical": "[\"*c1cccc(Cc2cccc(-c3cccc(*)c3)c2)c1\", false]"
+  },
+  "[\"C\", true, [], []]": {
+   "parents": [
+    "[\"*C*\", false, [0, 2], []]"
+   ],
+   "canonical": "[\"C\", true]"
+  }
+ }
+}

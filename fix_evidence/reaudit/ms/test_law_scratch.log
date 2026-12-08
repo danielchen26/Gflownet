@@ -1,0 +1,166 @@
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.013526315789473685
+│   Z_learned = 18.39487774571854
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.006078947368421045
+│   Z_learned = 18.392431393468765
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.009776315789473699
+│   Z_learned = 18.34642329415199
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.015960526315789467
+│   Z_learned = 18.379647953324103
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.011710526315789435
+│   Z_learned = 18.332909001553467
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.010157894736842144
+│   Z_learned = 18.373835397298258
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.03694736842105262
+│   Z_learned = 17.36583753992239
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.03471052631578947
+│   Z_learned = 17.34456370528141
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.01872368421052629
+│   Z_learned = 17.597978284461107
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.01517105263157896
+│   Z_learned = 18.362441260804527
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.025421052631578952
+│   Z_learned = 18.326306584338443
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.014710526315789459
+│   Z_learned = 18.314418312760086
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.014657894736842137
+│   Z_learned = 16.968220038420814
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.017552631578947365
+│   Z_learned = 17.101882121281
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.02134210526315788
+│   Z_learned = 16.79939579285702
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.009960526315789472
+│   Z_learned = 18.9886743651046
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.025197368421052628
+│   Z_learned = 18.626960996340365
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.02971052631578946
+│   Z_learned = 18.993612792564427
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = "TB"
+│   include_backward = true
+│   seed = 7
+│   tv_val = 0.020342105263157894
+│   Z_learned = 18.93358010032508
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = "TB"
+│   include_backward = true
+│   seed = 7
+│   tv_val = 0.016223684210526324
+│   Z_learned = 18.991211227319326
+└   Z_true = 19.0
+Test Summary:                                                  | Pass  Total      Time
+Multi-start samplers are proportional to reward over the union |   62     62  14m16.9s
+
+✅ Multi-start law tests passed!

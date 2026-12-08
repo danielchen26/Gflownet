@@ -1,0 +1,12 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+tree (lattice 2, no bonds): 61 states (30 terminal), 270 edges, 210 parallel, 0 states with two parents; library parent sets agree with the search on 61 states
+  after Trajectory Balance, 600 iterations: TV(exact law, uniform) = 0.0017; finite losses 600/600; 36.8 s
+  validate_balance_conditions (n = 32): DB residual mean 0.0012, max 0.0074 of 140; FM residual mean 0.0019, max 0.0074 of 43
+  validate_balance_conditions (n = 128): DB residual mean 0.0012, max 0.0074 of 544; FM residual mean 0.0018, max 0.0074 of 60
+bonds (lattice 2, one bond, 3 atoms): 197 states (98 terminal), 486 edges, 266 parallel, 24 states with two parents; library parent sets agree with the search on 197 states
+  after Trajectory Balance, 600 iterations: TV(exact law, uniform) = 0.0034; finite losses 600/600; 22.9 s
+  validate_balance_conditions (n = 32): DB residual mean 0.0028, max 0.035 of 152; FM residual mean 0.0048, max 0.0205 of 73
+  validate_balance_conditions (n = 128): DB residual mean 0.003, max 0.0387 of 597; FM residual mean 0.0052, max 0.0387 of 146
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+END

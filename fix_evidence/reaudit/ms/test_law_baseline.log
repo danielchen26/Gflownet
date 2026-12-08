@@ -1,0 +1,430 @@
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.08727631578947367
+│   Z_learned = 28.733020989161517
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.09967105263157897
+│   Z_learned = 28.77553623536586
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.09628947368421054
+│   Z_learned = 28.508139248985678
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.017342105263157857
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.0066447368421052935
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.009776315789473682
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.5020789473684211
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.39521052631578946
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.36457894736842106
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.09103947368421055
+│   Z_learned = 29.414617195333232
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.08752631578947369
+│   Z_learned = 29.329179950386248
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.09040789473684215
+│   Z_learned = 29.329538569631854
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.1020263157894737
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.10477631578947369
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.10202631578947371
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 7
+│   tv_val = 0.4467105263157894
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 11
+│   tv_val = 0.3640921052631579
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   include_backward = false
+│   seed = 20260827
+│   tv_val = 0.22232894736842107
+│   Z_learned = 2.0
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "D"
+│   objective = "TB"
+│   include_backward = true
+│   seed = 7
+│   tv_val = 0.020342105263157894
+│   Z_learned = 18.93358010032461
+└   Z_true = 19.0
+┌ Info: multi-start sampling accuracy
+│   setname = "N"
+│   objective = "TB"
+│   include_backward = true
+│   seed = 7
+│   tv_val = 0.048105263157894734
+│   Z_learned = 21.146787942451674
+└   Z_true = 19.0
+ERROR: LoadError: Some tests did not pass: 47 passed, 15 failed, 0 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:125
+D TRAJECTORY_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.08727631578947367 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+D TRAJECTORY_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.09967105263157897 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+D TRAJECTORY_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.09628947368421054 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+D FLOW_MATCHING: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.5020789473684211 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+D FLOW_MATCHING: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.39521052631578946 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+D FLOW_MATCHING: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.36457894736842106 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+N TRAJECTORY_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.09103947368421055 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+N TRAJECTORY_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.08752631578947369 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+N TRAJECTORY_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.09040789473684215 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+N DETAILED_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.1020263157894737 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+N DETAILED_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.10477631578947369 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+N DETAILED_BALANCE: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.10202631578947371 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+N FLOW_MATCHING: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.4467105263157894 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+N FLOW_MATCHING: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.3640921052631579 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+N FLOW_MATCHING: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150
+  Expression: tv_val < TARGET_TV_TOL
+   Evaluated: 0.22232894736842107 < 0.05
+
+Stacktrace:
+ [1] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:150 [inlined]
+ [3] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:142 [inlined]
+ [5] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [6] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms/test/theory/test_multistart_law.jl:127
+Test Summary:                                                  | Pass  Fail  Total     Time
+Multi-start samplers are proportional to reward over the union |   47    15     62  6m24.2s
+  D TRAJECTORY_BALANCE                                         |    6     3      9  1m07.4s
+  D DETAILED_BALANCE                                           |    9            9  1m35.2s
+  D FLOW_MATCHING                                              |    6     3      9     6.8s
+  N TRAJECTORY_BALANCE                                         |    6     3      9    49.9s
+  N DETAILED_BALANCE                                           |    6     3      9  1m39.5s
+  N FLOW_MATCHING                                              |    6     3      9     5.8s
+  TB with a learned backward policy                            |    6            6    59.1s
+RNG of the outermost testset: Xoshiro(0x4ba283708b4d7439, 0x7bba3475c8baf1c3, 0x62a781a9dfc96dee, 0xc75b31e9b4209cbd, 0x1f9506873151b853)
+julia --project=$RE/baseline   384.79s user 1.34s system 99% cpu 6:27.62 total

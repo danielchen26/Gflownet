@@ -1,0 +1,89 @@
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 7
+│   tv = 0.011157894736842103
+│   observed_max = 0.5306666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 11
+│   tv = 0.03008771929824563
+│   observed_max = 0.5483333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_BALANCE::TrainingObjective = 0
+│   seed = 20260827
+│   tv = 0.025456140350877222
+│   observed_max = 0.546
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 7
+│   tv = 0.016824561403508798
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 11
+│   tv = 0.02342105263157894
+│   observed_max = 0.5416666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = DETAILED_BALANCE::TrainingObjective = 1
+│   seed = 20260827
+│   tv = 0.020824561403508784
+│   observed_max = 0.5353333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 7
+│   tv = 0.015157894736842117
+│   observed_max = 0.5323333333333333
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 11
+│   tv = 0.02178947368421052
+│   observed_max = 0.5396666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = FLOW_MATCHING::TrainingObjective = 2
+│   seed = 20260827
+│   tv = 0.016824561403508766
+│   observed_max = 0.5366666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy (known-fragile objective, converged here)
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 7
+│   tv = 0.02712280701754385
+└   observed_max = 0.5416666666666666
+┌ Info: sampling accuracy (known-fragile objective, converged here)
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 11
+│   tv = 0.023052631578947356
+└   observed_max = 0.5416666666666666
+┌ Info: sampling accuracy (known-fragile objective, converged here)
+│   objective = SUB_TRAJECTORY_BALANCE::TrainingObjective = 3
+│   seed = 20260827
+│   tv = 0.018859649122807045
+└   observed_max = 0.532
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 7
+│   tv = 0.01712280701754388
+│   observed_max = 0.534
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 11
+│   tv = 0.025456140350877187
+│   observed_max = 0.5406666666666666
+└   target_max = 0.5263157894736842
+┌ Info: sampling accuracy
+│   objective = TRAJECTORY_LIKELIHOOD_MAXIMIZATION::TrainingObjective = 6
+│   seed = 20260827
+│   tv = 0.0225263157894737
+│   observed_max = 0.5333333333333333
+└   target_max = 0.5263157894736842
+Test Summary:                                    | Pass  Total      Time
+Every objective samples proportionally to reward |   38     38  41m54.1s

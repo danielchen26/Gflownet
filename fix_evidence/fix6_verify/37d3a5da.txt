@@ -1,0 +1,60 @@
+################ 37d3a5da  fix: multi-start TB had no backward term at all; DB and FM never ran a single step
+     src/applications/grid_world.jl            |  9 +++-
+     src/training/losses.jl                    | 10 +++-
+     src/training/multi_start_training.jl      | 90 ++++++++++++++++++++++++++++---
+     test/core/multi_start/test_multi_start.jl | 63 ++++++++++------------
+     4 files changed, 125 insertions(+), 47 deletions(-)
+---- message ----
+fix: multi-start TB had no backward term at all; DB and FM never ran a single step
+
+Found by auditing every remaining `isnothing(model.backward_policy)` branch in src after
+the single-start P_B repair. Multi-start training is a separate type with a separate
+`train_gflownet` method, so none of the guards added earlier reach it:
+`validate_training_config` is typed `model::GFlowNetModel` and MultiStartGFlowNetModel is
+not one.
+
+THREE DEFECTS, ALL VERIFIED BY MEASUREMENT
+
+1. Multi-start TRAJECTORY_BALANCE had NO `sum log P_B` term. Not a guarded branch, not a
+   fallback -- the term was simply absent:
+
+       trajectory_balance_error = log_Z + log_prob_sum - log(terminal_reward)
+
+   That is P_B == 1 unconditionally, so this loss carried the same path-multiplicity bias
+   the single-start version did before its repair (measured there: Z 77.928 against a true
+   19.0 on the 3x3, terminal law skewed toward states with more paths). Now subtracts
+   log P_B, uniform over parents when no backward policy exists.
+
+2. Multi-start DETAILED_BALANCE and FLOW_MATCHING have NEVER RUN. Both branches call
+   methods that do not exist for this type -- `forward_transition_probability(::MultiStart
+   GFlowNetModel, ...)` and `flow(::MultiStartGFlowNetModel, ...)` -- so every iteration
+   threw a MethodError, the training loop caught it and pushed NaN, and the run returned a
+   full-length history. Measured 0 of 10 finite losses for both, with and without a
+   backward policy.
+
+   test/core/multi_start/test_multi_start.jl asserted `length(history_db.losses) == 20`,
+   which twenty NaN satisfy, so the suite reported both as working.
+
+   They now refuse up front. The refusal is in `train_gflownet` BEFORE the loop, not in the
+   loss function, because the loop catches everything: a throw from inside is invisible,
+   which is how a MethodError on iteration 1 became a history of NaN. Implementing them is
+   a design decision rather than a patch -- DB's residual needs F(s), and with several
+   initial states the flow at a shared downstream state has to be defined first. The test
+   now asserts the refusal, and asserts `count(isfinite, losses) == 20` for TB, which is
+   the property the old length check could not see.
+
+3. `find_parent_for_action(::GridState, ::MoveLeft)` and `(::MoveDown)` read
+   `GRID_CONFIG[]` bare. Three other sites in that file guard with
+   `isassigned(GRID_CONFIG)`; these two did not, and `create_multi_start_gflownet` never
+   assigns the Ref, so any `backward_parent_states` call on a multi-start grid model threw
+   UndefRefError. Latent until fix 1 above made that call reachable -- my own patch turned
+   multi-start TB from 10/10 finite losses to 0/10, which is how it surfaced. Guarded now,
+   with the same default the other three sites use.
+
+Also fixed the DETAILED_BALANCE fallback in losses.jl (`1.0` -> uniform over parents).
+That branch is normally unreachable because validate_training_config requires a backward
+policy for DB, but `compute_trajectory_loss` is called directly from utils/validation.jl
+where the check has not run.
+
+Suite: 1874 passed, 0 failed, 0 errored.
+

@@ -1,0 +1,8 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Info: summarize_performance flow_consistency (TB-trained model)
+│   summary["flow_consistency"] = 0.9624610992571023
+│   F_theta = 0.7132391171391589
+└   F_rec = 19.000000080559232
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+Test Summary: | Pass  Total   Time
+outer         |   14     14  58.1s

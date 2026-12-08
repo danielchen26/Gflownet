@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+GFlowNet = "2d7ca041-c8ad-46e9-a25d-4e8f55c0c8f5"
+
+[sources]
+GFlowNet = {path = "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix_docsbuild/envtest/after_contrib"}
+
+[compat]
+julia = "1.11"

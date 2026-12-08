@@ -1,0 +1,37 @@
+START 2026-12-07 22:38:15  command: julia --startup-file=no --project=. examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl  (from the root of the copy)
+ERROR: LoadError: UndefVarError: `create_dag` not defined in `GFlowNet`
+Suggestion: check for spelling errors or missing imports.
+Stacktrace:
+ [1] getproperty
+   @ ./Base_compiler.jl:47 [inlined]
+ [2] setup_feature_acquisition_model(env::FeatureAcquisitionEnvironment)
+   @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl:252
+ [3] run_feature_acquisition_modern(; n_features::Int64, n_experiments::Int64, max_measurements::Int64, cost_per_measurement::Float64, n_iterations::Int64, batch_size::Int64, output_prefix::String)
+   @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl:324
+ [4] main()
+   @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl:536
+ [5] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl:552
+ [6] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [8] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_examples_archive_final13/copy/examples/feature_acquisition/archive/development_files/feature_acquisition_modern.jl:551
+🚀 Running Modern Feature Acquisition Example
+Using ADAPTIVE_SUB_TB + ADAPTIVE_ESTIMATION (recommended configuration)
+
+🔬 Feature Acquisition with Modern GFlowNet Training
+============================================================
+Configuration:
+  Features: 8
+  Experiments: 30
+  Max measurements: 4
+  Cost per measurement: 0.1
+  Training iterations: 200
+  Batch size: 16
+
+Setting up environment...
+Setting up GFlowNet model...
+exit=1 END 2026-12-07 22:38:20

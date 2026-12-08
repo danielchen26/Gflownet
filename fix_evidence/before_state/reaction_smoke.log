@@ -1,0 +1,13 @@
+START 2026-12-06 22:34:50 reaction factory smoke check on the final tree (typo in the script fixed)
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+GFlowNet path: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+initial state type: GridState; actions: 1 (Terminate); first-layer input width: 1049; state features of the initial state: 3
+OK      | sample_trajectory(model) | trajectory of 1 states
+OK      | train_gflownet, 3 iterations | losses [Inf, Inf, Inf]
+OK      | flow(model, initial_state) | 0.0
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Warning: TRAJECTORY_BALANCE is running with a FIXED partition function Z = 1
+│   reason = "TB balances log Z + sum log P_F against log R + sum log P_B. With Z pinned to 1 the residual cannot reach zero unless the rewards sum to 1, so the objective is unsatisfiable and training barely moves the sampler."
+│   fix = "partition_function_method = LEARNABLE_ESTIMATION"
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/training/configuration.jl:659
+exit=0 END 2026-12-06 22:35:07

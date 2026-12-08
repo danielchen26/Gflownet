@@ -1,0 +1,26 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+seed 7: exact H = 1.58425, KL = 1.0e-5, MI[1,2] = 0.06287)
+seed 7: TV(20,000 samples, exact law) = 0.0076
+seed 7: TV(3,000 samples, R/Z) = 0.0158
+seed 7: entropy estimate 1.54361, exact 1.58425, error -0.04065
+seed 7: KL estimate -0.00016, exact 1.0e-5, error -0.00017
+seed 7: MI[1,2] estimate 0.06268 (corrected 0.06248), exact 0.06287
+seed 11: exact H = 1.58804, KL = 0.0, MI[1,2] = 0.06264)
+seed 11: TV(20,000 samples, exact law) = 0.0058
+seed 11: TV(3,000 samples, R/Z) = 0.0139
+seed 11: entropy estimate 1.59455, exact 1.58804, error 0.00651
+seed 11: KL estimate 2.0e-5, exact 0.0, error 1.0e-5
+seed 11: MI[1,2] estimate 0.06362 (corrected 0.06342), exact 0.06264
+seed 20260827: exact H = 1.58871, KL = 1.0e-5, MI[1,2] = 0.06276)
+seed 20260827: TV(20,000 samples, exact law) = 0.0132
+seed 20260827: TV(3,000 samples, R/Z) = 0.0068
+seed 20260827: entropy estimate 1.61526, exact 1.58871, error 0.02655
+seed 20260827: KL estimate -6.0e-5, exact 1.0e-5, error -7.0e-5
+seed 20260827: MI[1,2] estimate 0.06545 (corrected 0.06525), exact 0.06276
+test_information.jl wall time: 118.0 s
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Warning: kl_divergence skipped 498 of 2000 samples whose terminal state has zero reward (-Inf log-probability)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/extensions/information.jl:235
+Test Summary: | Pass  Total     Time
+outer         |   36     36  2m00.7s

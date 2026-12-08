@@ -1,0 +1,114 @@
+health answered 200 after about 6 s at 22:22:10
+200  /health  -> {"status":"ok","server":"unified_server","real_training":true}
+200  /api/v2/health  -> {"status":"ok","server":"unified_server","real_training":true}
+200  /api/v2/domains  -> {"builtin_count":3,"count":3,"domains":[{"name":"Grid World","configSchema":{"properties":{"grid_size":{"minimum":4,"default":8,"type":"integer","description":"Size of the grid (NxN)","maximum":32},"obstacles":{"items":{"items":{"
+200  /api/v2/domain/info  -> {"message":"No active session. Start training to initialize.","has_session":false,"domains":[{"name":"Grid World","configSchema":{"properties":{"grid_size":{"minimum":4,"default":8,"type":"integer","description":"Size of the grid 
+200  /api/v2/sessions  -> {"sessions":[],"count":0}
+200  /api/v2/training/state  -> {"has_session":false}
+200  /api/v2/training/history  -> {"has_session":false}
+200  /api/v2/trajectories  -> {"domain":null,"trajectories":[]}
+200  /api/v2/analysis/flow  -> {"error":"No session","supported":false}
+200  /api/v2/analysis/distribution  -> {"error":"No session","supported":false}
+200  /api/v2/molecular/space  -> {"points":[]}
+200  /api/v2/molecular/fragments  -> {"available_libraries":[],"current_count":50}
+200  /api/v2/molecular/targets  -> {"active_target":"","docking_available":false,"targets":[],"proxy_available":false}
+200  /api/v2/molecular/reactions  -> {"n_reactions":0,"engine_available":false,"reactions":[]}
+200  /api/v2/oracles/available  -> {"loaded":[],"oracles":["drd2","gsk3b","jnk3","albuterol_similarity","amlodipine_mpo","celecoxib_rediscovery","deco_hop","fexofenadine_mpo","isomers_c7h8n2o2","isomers_c9h10n2o2pf2cl","median1","median2","mestranol_similarity","os
+200  /api/v2/oracles/status  -> {"active":false,"budget_total":0,"cache_size":0,"benchmark_mode":false,"budget_used":0,"configured":[]}
+200  /api/v2/molecules/all  -> {"total":0,"molecules":[]}
+200  /api/v2/molecular/diversity/training  -> {"error":"No active session"}
+200  /api/v2/molecular/pareto-front  -> {"points":[],"hypervolume":0.0,"objective_names":["qed","sa_norm","logp_score","mw_score"],"objective_ranges":{}}
+DONE 22:22:15
+=== grid world training through the API (20 iterations) 22:23:01
+{"session_id":"1e822659-2ad9-4364-87cf-e1657c1f5203","status":"started","domain":{"grid_size":[5,5],"domain_type":"grid_world","reward_peaks":[{"intensity":10.0,"name":"Peak at (5,5)","position":[5,5]},{"intensity":8.0,"name":"Peak at (5,1)","position":[5,1]},{"intensity":8.0,"name":"Peak at (1,5)","position":[1,5]}],"supports_distribution":true,"supports_flow_field":true,"coordinate_system":"cartesian_2d"},"renderer":"GridWorldRenderer","total_iterations":20}
+HTTP 200, 24.866594 s
+--- waited 2 s
+/api/v2/training/state:
+   metrics : {"min_reward": 1.0, "partition_function": 21.45728806848045, "reward_std": 114.55310418860454, "n_trajectories": 160, "mean_reward": 26.1625, "max_length": 9, "mean_length": 4.11875, "max_reward": 560.0, "mean_log_Z": 3.0660643577575684, "diversity_ratio": 0.1375, "unique_terminals": 22}
+   current_epsilon : 0.0
+   visitation_counts : {"3,2": 30, "5,4": 8, "5,1": 3, "4,1": 9, "1,3": 54, "2,2": 66, "3,1": 34, "2,1": 77, "1,2": 122, "2,3": 53, "3,4": 12, "4,5": 8, "3,5": 15, "5,2": 15, "4,4": 7, "2,4": 25, "1,5": 18, "5,5": 8, "4,2": 11, "2,5": 24, "1,4": 25, "3,3": 22, "4,3": 9, "1,1": 160, "5,3": 4}
+   entropy_weight : 0.02
+   current_iteration : 20
+   is_training : false
+   progress : 1.0
+   is_paused : false
+   coverage : 1.0
+   latest_loss : 0.43034048396557695
+   total_states_visited : 25
+   flow_statistics : {"mean_log_Z": 3.0660643577575684, "mean_trajectory_length": 0.0, "progress": 1.0, "mean_reward": 26.1625}
+   z_learning_rate_multiplier : 10.0
+   max_visits : 160
+   is_real_training : true
+   total_iterations : 20
+   last_error : null
+   domain_metrics : {"total_modes": 3, "mode_coverage": 0.6666666666666666, "top_positions": [{"percentage": 16.25, "count": 26, "position": [1, 2]}, {"percentage": 9.375, "count": 15, "position": [2, 3]}, {"percentage": 8.125, "count": 13, "position": [2, 1]}, {"percentage": 8.125, "count": 13, "position": [2, 2]}, {"percentage": 7.5, "count": 12, "position": [1, 3]}], "modes_discovered": 2, "unique_positions": 22}
+   error_count : 0
+   epsilon_decay : true
+   latest_gradient_norm : 2.329808716625499
+   has_session : true
+   latest_reward : 1.5
+/api/v2/training/history:
+   iteration_times : list of 20 all finite: True first [22.411213874816895, 0.13016915321350098, 0.0648200511932373] last [0.03960704803466797, 0.019263029098510742, 0.02680683135986328]
+   losses : list of 20 all finite: True first [21.298105735232404, 11.073701239760325, 4.948418580775085] last [6.758624437253202, 4.923666386029905, 0.43034048396557695]
+   rewards : list of 20 all finite: True first [71.375, 1.5, 1.375] last [72.5, 71.25, 1.5]
+   gradient_norms : list of 20 all finite: True first [15.194372690404585, 21.402723851664508, 7.1019713838893646] last [11.086183382560076, 9.752644403950152, 2.329808716625499]
+/api/v2/trajectories:
+{"domain":{"grid_size":[5,5],"domain_type":"grid_world","reward_peaks":[{"intensity":10.0,"name":"Peak at (5,5)","position":[5,5]},{"intensity":8.0,"name":"Peak at (5,1)","position":[5,1]},{"intensity":8.0,"name":"Peak at (1,5)","position":[1,5]}],"supports_distribution":true,"supports_flow_field":true,"coordinate_system":"cartesian_2d"},"count":160,"trajectories":[{"length":7,"actions":["right","right","up","right","up","up","terminate"],"id":"traj_1","rewards":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0]
+/api/v2/analysis/distribution:
+{"terminal_distribution":{"3,2":5,"5,4":2,"4,1":2,"1,3":12,"2,2":13,"3,1":8,"2,1":13,"1,2":26,"2,3":15,"3,4":3,"4,5":4,"3,5":6,"5,2":6,"4,4":2,"1,5":7,"2,4":7,"5,5":4,"2,5":10,"4,2":1,"1,4":7,"3,3":5,"4,3":2},"total_trajectories":160,"grid_size":5,"unique_endpoints":22,"supported":true,"reward_peaks":[{"intensity":10.0,"name":"Peak A","position":[5,5]},{"intensity":8.0,"name":"Peak B","position":[5,1]},{"intensity":8.0,"name":"Peak C","position":[1,5]}],"empirical":[[0.0,0.1625,0.075,0.04375,0.0
+/api/v2/analysis/flow:
+{"grid_size":5,"supported":true,"data":[{"reward":0.0,"flow_value":1167.0,"position":[1,1],"velocity":[0.5041778683662415,0.49582210183143616],"magnitude":0.7071314443686337},{"reward":0.0,"flow_value":583.5,"position":[1,2],"velocity":[0.290862113237381,0.578175961971283],"magnitude":0.6472157383116803},{"reward":0.0,"flow_value":575.9375,"position":[1,3],"velocity":[0.21215477585792542,0.6234481930732727],"magnitude":0.6585569818669113},{"reward":0.0,"flow_value":568.875,"position":[1,4],"velo
+=== grid 5x5, reward shaping ON (default), TB, 1000 iterations  start 22:25:18
+HTTP 200
+finished after about 114 s at 22:27:20
+=== grid 5x5, reward shaping OFF, TB, 1000 iterations (control)  start 22:27:20
+HTTP 200
+finished after about 120 s at 22:29:22
+=== grid 5x5, reward shaping ON (default), TB, 1000 iterations, second run for parsing  start 22:29:58
+HTTP 200
+finished after about 112 s at 22:31:52
+reward shaping ON (default)
+  grid 5x5; 200 trajectories in the distribution view; 10 distinct endpoints; iteration 1000/1000; last_error None
+      0.0000 0.0000 0.0100 0.0050 0.4950
+      0.0000 0.0050 0.0000 0.0000 0.0000
+      0.0000 0.0050 0.0050 0.0000 0.0000
+      0.0050 0.0050 0.0000 0.0000 0.0000
+      0.4550 0.0000 0.0000 0.0000 0.0100
+  learned Z (exp of log Z): 1167.843; max_reward 560.0; mean_reward 532.165
+  peaks (x,y): [([5, 5], 10.0), ([5, 1], 8.0), ([1, 5], 8.0)]
+  empirical at the peaks: {(5, 5): 0.01, (5, 1): 0.455, (1, 5): 0.495}
+  modes_discovered: 3 of 3
+reward shaping OFF (control)
+  grid 5x5; 200 trajectories in the distribution view; 24 distinct endpoints; iteration 1000/1000; last_error None
+      0.0000 0.0050 0.0200 0.0150 0.1450
+      0.0200 0.0150 0.0300 0.0500 0.0300
+      0.0300 0.0450 0.0400 0.0250 0.0300
+      0.0650 0.0350 0.0150 0.0300 0.0100
+      0.1200 0.0200 0.0400 0.0250 0.1400
+  learned Z (exp of log Z): 62.859; max_reward 10.0; mean_reward 4.620
+  peaks (x,y): [([5, 5], 10.0), ([5, 1], 8.0), ([1, 5], 8.0)]
+  empirical at the peaks: {(5, 5): 0.14, (5, 1): 0.12, (1, 5): 0.145}
+  modes_discovered: 3 of 3
+unshaped target (Z = 26 + 0.1 + 3 x 1.0 + 18 x 2.0 = 65.1): (5,5) 0.1536, (5,1) 0.1229, (1,5) 0.1229
+shaped target (Z = 1169.1): (5,5) 0.0086, (5,1) 0.4790, (1,5) 0.4790
+=== POST training/start {"domain_type":"molecule","n_episodes":5,"batch_size":4,"max_fragments":3,"objective":"TRAJECTORY_BALANCE"}  22:32:14
+{"session_id":"409b67cd-dba4-4b81-a0df-3eb76ba59715","status":"started","domain":{"domain_type":"molecule","n_fragment_actions":50,"max_fragments":3,"fragment_categories":{"starters":10,"rings":15,"functional_groups":15,"linkers":10}},"renderer":"MolecularRenderer","total_iterations":5}
+HTTP 200, 8.121399 s
+  iteration 5/5; is_training False; last_error: None
+  metrics: {'n_trajectories': 20, 'mean_reward': 0.7282819588924501, 'max_reward': 0.8411269217550134, 'unique_terminals': 20}
+  losses: 5 values, all finite: True, first 112.1837 last 200.3724
+{"total":20,"molecules":[{"fingerprint":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+=== POST training/start {"domain_type":"reaction_molecule","n_episodes":5,"batch_size":4,"objective":"TRAJECTORY_BALANCE"}  22:32:25
+{"session_id":"dddeccbb-2a44-479c-88d0-f67cbc21c0a0","status":"started","domain":{"max_steps":5,"domain_type":"reaction_molecule","n_reactions":0,"state_dim":1049,"reactions":[]},"renderer":"ReactionMolecularRenderer","total_iterations":5}
+HTTP 200, 2.509268 s
+  iteration 5/5; is_training False; last_error: None
+  metrics: {'n_trajectories': 20, 'mean_reward': 0.0, 'max_reward': 0.0, 'unique_terminals': 1}
+{"total":20,"molecules":[{"fingerprint":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+=== reaction_molecule session (current): history and state
+  losses: [None, None, None, None, None]
+  rewards: [0.0, 0.0, 0.0, 0.0, 0.0]
+  gradient_norms: [0.0, 0.0, 0.0, 0.0, 0.0]
+  iteration_times: [2.3909, 0.0004, 0.0004, 0.0004, 0.0004]
+  state: iteration 5/5 is_training False last_error None error_count 0 latest_loss None
+  domain_metrics: {'avg_steps': 0.0, 'avg_yield_estimate': 0.0, 'n_molecules': 0, 'unique_molecules': 0, 'validity_rate': 0.0}
+  trajectories returned: 0 ; first: None

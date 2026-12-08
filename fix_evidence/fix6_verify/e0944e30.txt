@@ -1,0 +1,46 @@
+################ e0944e30  fix: stale flow key and the implicit Main global in create_session
+     src/utils/visualization/core/training_session.jl | 20 ++++++++++++++++----
+     test/visualization/test_real_training_viz.jl     | 15 +++++++++++++--
+     2 files changed, 29 insertions(+), 6 deletions(-)
+---- message ----
+fix: stale flow key and the implicit Main global in create_session
+
+Two defects found in test/visualization/test_real_training_viz.jl, which is an
+orphaned file -- runtests.jl never references it, so nothing reported either.
+Both reproduce identically at the pre-repair baseline 31fae84a, so neither was
+caused by the core-math work; verified by building a worktree at that commit.
+
+1. Stale key, 16 failures per run. The test asserted haskey(point, "flow"), but
+   compute_flow_field emits "flow_value" (domains/grid_world.jl:187) and the
+   dashboard reads point.flow_value in four places. Producer and real consumer
+   already agreed; only the assertion was wrong. Also now asserts "reward",
+   which is emitted and was unchecked.
+
+2. create_session resolved `create_model_and_adapter` as a LATE-BOUND GLOBAL in
+   Main. That is an invisible requirement: any caller that did not happen to
+   define that exact name at top level died with UndefVarError from inside the
+   function. unified_server.jl satisfies it by accident of file layout, so the
+   app worked while every other caller was broken. Added an optional
+   `model_factory` keyword making the dependency explicit and injectable, with
+   the global retained as the default so no existing caller changes.
+
+training_session.jl is not part of the GFlowNet package (src/GFlowNet.jl does not
+include it) -- it is server scope, loaded through unified_server.jl's include
+chain -- so this cannot affect the package test suite. It IS on the app's hot
+path, so that was verified directly instead: POST /api/v2/training/start returned
+200 with a live session, and training progressed with
+
+    iter 23  loss 5.2271  log_Z 8.072
+    iter 47  loss 0.6111  log_Z 10.065
+
+log_Z travelling 2 nats in 24 iterations is the Task 6 repair visible in
+production; under the old scaled-gradient path it moved at exactly the base
+learning rate and the same distance took thousands of iterations.
+
+REMAINING, deliberately not forced: the file still cannot run standalone because
+it needs the server's Main environment (MolecularAdapter comes from
+domains/molecular.jl, which only unified_server.jl includes). It is a
+server-scope integration script, not a package test, which is why it was never
+wired into runtests.jl. Making it a real package test means replicating that
+include chain and is a separate piece of work.
+

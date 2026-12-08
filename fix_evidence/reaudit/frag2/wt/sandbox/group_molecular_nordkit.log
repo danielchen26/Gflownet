@@ -1,0 +1,110 @@
+  file applications/molecular/test_enumerated_parents_hook.jl
+  file applications/molecular/test_fragment_join_defects.jl
+  file applications/molecular/test_fragment_dag_is_tree.jl
+  file applications/molecular/test_state_features.jl
+  file applications/molecular/test_fragment_joining.jl
+  file applications/molecular/test_reward_function.jl
+  file applications/molecular/test_action_masking.jl
+  file applications/molecular/test_fragment_library.jl
+  file applications/molecular/test_diversity.jl
+  file applications/molecular/test_docking.jl
+  file applications/molecular/test_mogfn.jl
+  file applications/molecular/test_reaction_constraints.jl
+  file applications/molecular/test_integration.jl
+  file applications/molecular/test_state_dim_consistency.jl
+  file applications/molecular/test_reaction_factory.jl
+  file applications/molecular/test_oracles.jl
+  file applications/molecular/test_pmo.jl
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Fragment join defect tests NOT CHECKED -- no RDKit
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_fragment_join_defects.jl:102
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: P_B surfacing NOT CHECKED -- no RDKit
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_fragment_dag_is_tree.jl:246
+┌ Warning: Fragment DAG multiplicity NOT CHECKED -- no RDKit
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_fragment_dag_is_tree.jl:407
+┌ Warning: Exact parent table NOT CHECKED -- no RDKit
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_fragment_dag_is_tree.jl:538
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Fragment JOINING assertions SKIPPED (place_first_fragment, join_fragment, terminate, starter-fragment validity)
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_fragment_joining.jl:67
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: ENTIRE reward-function suite SKIPPED -- reward(::MolState) calls RDKitBridge.compute_mol_properties
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_reward_function.jl:15
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: ALL 10 diversity/scaffold testsets SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_diversity.jl:21
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: ALL 8 docking testsets SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_docking.jl:20
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: MOGFN trajectory-sampling and reward assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_mogfn.jl:185
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Reaction CHEMISTRY assertions SKIPPED: "state_to_features content", "reward function" (terminal branch), "reward monotonicity with steps", "apply_reaction with invalid reaction_id", "get_domain_config". Everything else in this file still runs.
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_reaction_constraints.jl:33
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Molecular trajectory-sampling assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_integration.jl:41
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Info: reaction factory on the padded grid
+│   learned_Z = 19.002672008173953
+│   tv_target = 0.06684210526315788
+└   tv_biased = 0.2536538461538462
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: Oracle assertions that need RDKit SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_oracles.jl:167
+┌ Warning: Molecular tests: RDKit assertions SKIPPED
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_setup.jl:37
+┌ Warning: PMO benchmark types SKIPPED -- pmo_benchmark.jl loads OracleBridge
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_pmo.jl:33
+┌ Warning: PMO runner suite SKIPPED -- sampling molecules needs RDKit
+│   reason = "GFLOWNET_TEST_RDKIT is not \"true\""
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/test/applications/molecular/test_pmo.jl:194
+Test Summary: | Pass  Broken  Total   Time
+group         |  683      37    720  29.6s

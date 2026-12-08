@@ -1,0 +1,8 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+atom types [:C, :O], lattice 1, max_atoms 4, max_bonds 0: 61 states (30 terminal), 60 edges, 0 parallel; states by number of parents: 0 -> 11 -> 60; backward_parent_states disagrees on 0 states
+atom types [:C, :O], lattice 2, max_atoms 4, max_bonds 0: 61 states (30 terminal), 270 edges, 210 parallel; states by number of parents: 0 -> 11 -> 60; backward_parent_states disagrees on 0 states
+atom types [:C, :O], lattice 1, max_atoms 4, max_bonds 1: 805 states (402 terminal), 972 edges, 0 parallel; states by number of parents: 0 -> 11 -> 6362 -> 168; backward_parent_states disagrees on 0 states
+atom types [:C, :O], lattice 1, max_atoms 4, max_bonds 2: 10309 states (5154 terminal), 11340 edges, 0 parallel; states by number of parents: 0 -> 11 -> 92762 -> 1032; backward_parent_states disagrees on 0 states
+END

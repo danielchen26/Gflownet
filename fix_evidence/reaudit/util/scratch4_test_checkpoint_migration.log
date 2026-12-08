@@ -1,0 +1,43 @@
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_2Yj6F6/plain.bin"
+│   version = 1
+└   state_dim = 3
+┌ Info: Migrating checkpoint
+│   from_dim = 3
+└   to_dim = 4
+[ Info: Migrated forward.layer_1.weight: (16, 3) → (16, 4)
+[ Info: Migrated backward.layer_1.weight: (16, 6) → (16, 8)
+[ Info: Migrated flow.layer_1.weight: (16, 3) → (16, 4)
+┌ Info: plain migration max |forward logit diff|
+└   worst_forward = 0.0
+┌ Info: plain migration max |backward logit diff|
+└   worst_backward = 0.0
+┌ Info: plain migration max |flow diff|
+└   worst_flow = 0.0
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_2Yj6F6/mogfn.bin"
+│   version = 1
+└   state_dim = 2
+┌ Info: Migrating checkpoint
+│   from_dim = 2
+└   to_dim = 3
+[ Info: Migrated forward.layer_1.weight: (16, 10) → (16, 11)
+[ Info: Migrated backward.layer_1.weight: (16, 12) → (16, 14)
+┌ Info: mogfn migration max |forward logit diff|
+└   worst_forward = 0.0
+┌ Info: mogfn migration max |backward logit diff|
+└   worst_backward = 0.0
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_2Yj6F6/truncate.bin"
+│   version = 1
+└   state_dim = 3
+┌ Warning: Checkpoint state_dim (3) > target (2). Truncating weights.
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/src/training/checkpoint.jl:132
+┌ Info: Migrating checkpoint
+│   from_dim = 3
+└   to_dim = 2
+[ Info: Migrated forward.layer_1.weight: (16, 3) → (16, 2)
+[ Info: Migrated backward.layer_1.weight: (16, 6) → (16, 4)
+[ Info: Migrated flow.layer_1.weight: (16, 3) → (16, 2)
+Test Summary:        | Pass  Total     Time
+checkpoint migration |   70     70  2m03.5s

@@ -1,0 +1,9 @@
+=== RUN baseline test_estimate_training_time : 01:10:41 ===
+exit=1 for test_estimate_training_time
+=== RUN baseline test_summarize_performance : 01:10:56 ===
+exit=1 for test_summarize_performance
+=== RUN baseline test_checkpoint_migration : 01:13:16 ===
+exit=1 for test_checkpoint_migration
+=== RUN baseline test_reaction_factory : 01:15:12 ===
+exit=1 for test_reaction_factory
+ALL RUNS DONE 01:16:20

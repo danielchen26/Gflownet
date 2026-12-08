@@ -1,0 +1,133 @@
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+   4949.9 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 6 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/src/core/balance.jl:571
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/src/core/balance.jl:571
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/src/core/balance.jl:571
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/src/core/balance.jl:571
+┌ Warning: Non-positive transition probability: 0.0 from GridState(2, 1, false) to GridState(2, 2, true)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/src/core/balance.jl:571
+┌ Warning: Flow conservation violation detected
+│   state = GridState(2, 2, false)
+│   left_side = 25.0
+│   right_side = 13.0
+│   relative_error = 0.48
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/src/core/flows.jl:602
+┌ Warning: Flow conservation violation detected
+│   state = GridState(2, 2, false)
+│   left_side = 25.0
+│   right_side = 13.0
+│   relative_error = 0.48
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/src/core/flows.jl:602
+ERROR: LoadError: Some tests did not pass: 206 passed, 3 failed, 0 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/run_test_file.jl:19
+Started at: 2026-12-06T16:11:26.852
+partition_function: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:368
+  Expression: ≈(z, z_exact, rtol = 1.0e-8)
+   Evaluated: 78.0 ≈ 19.0 (rtol=1.0e-8)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:315 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:355 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [7] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:368 [inlined]
+ [8] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+validate_flow_conservation: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:378
+  Expression: validate_flow_conservation(model, state)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:315 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:377 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [7] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:378 [inlined]
+ [8] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+validate_flow_conservation: Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:392
+  Expression: ≈(left_side, right_side, rtol = 1.0e-10)
+   Evaluated: 25.0 ≈ 13.0 (rtol=1.0e-10)
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:20
+ [2] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:315 [inlined]
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:377 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [7] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/mutation/mut2/test/core/test_core_functions.jl:392 [inlined]
+ [8] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                            | Pass  Fail  Total   Time
+core/test_core_functions.jl [standalone] |  206     3    209  45.4s
+  Core GFlowNet Functions                |  206     3    209  36.2s
+    Graph Operations                     |   71           71   0.9s
+    Policy Functions                     |   15           15   3.2s
+    Balance and Loss Functions           |   44           44   2.2s
+    Flow Functions                       |   22     3     25   1.0s
+      flow                               |    7            7   0.0s
+      compute_recursive_flow             |    5            5   0.0s
+      partition_function                 |    5     1      6   0.8s
+      validate_flow_conservation         |    5     2      7   0.2s
+    Validation Functions                 |   28           28   0.8s
+    Training Functions                   |    8            8  28.1s
+    Model Creation Functions             |   10           10   0.0s
+    Backward Policy Functions            |    8            8   0.0s
+RNG of the outermost testset: Xoshiro(0x889e87ab6c0508ef, 0x144772e2e688baee, 0x1f273355c71a454c, 0xcb07acdb31d8f104, 0xee6e9aff60112b51)
+exit=1

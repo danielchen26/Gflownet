@@ -1,0 +1,105 @@
+START 16:58:52
+✅ GFlowNet package loaded successfully
+Feature Acquisition: Benchmark of Selection Strategies
+=========================================================
+
+⚠️  This script trains no GFlowNet. It runs three hand-written selection strategies
+    on simulated data. The "GFlowNet (simulated)" row of its reports is computed from
+    a fixed formula, not from a model. See the docstring at the top of the file.
+
+🧪 Testing Integration with GFlowNet Core Package
+==================================================
+✓ TrainingObjective enums:
+   • TRAJECTORY_BALANCE: TRAJECTORY_BALANCE
+   • SUB_TRAJECTORY_BALANCE: SUB_TRAJECTORY_BALANCE
+   • FLOW_MATCHING: FLOW_MATCHING
+✓ PartitionFunctionMethod enums:
+   • SIMPLE_ESTIMATION: SIMPLE_ESTIMATION
+   • LEARNABLE_ESTIMATION: LEARNABLE_ESTIMATION
+✓ TrainingConfig creation successful
+✓ DAG operations successful
+   • Initial state created
+   • Valid actions: 25 available
+✓ Reward function working: initial reward = 0.0
+
+🎉 Package interface checks passed (enums exist, a TrainingConfig can be built)
+
+🚀 Starting Comprehensive Feature Acquisition Benchmark
+=================================================================
+📊 Generated synthetic data:
+   • 10 experiments with 6-dimensional feature vectors
+   • 8 measurable features per experiment
+   • Value range: [0.002, 0.2]
+   • Best experiment value: 0.2
+
+🔬 Running Baseline Strategy Benchmarks
+========================================
+Testing Random Strategy...
+   ✓ Random Strategy: 83.0% success, 0.002 avg reward
+Testing Greedy Strategy...
+   ✓ Greedy Strategy: 100.0% success, 0.0 avg reward
+Testing Entropy Strategy...
+   ✓ Entropy Strategy: 100.0% success, 0.0 avg reward
+
+🧠 GFlowNet Section: SIMULATED, No Model Is Trained
+==============================================
+   The numbers below come from a fixed formula and improve on every run.
+   They say nothing about GFlowNets.
+⚙️  Training configuration (built, never used):
+   • Objective: SUB_TRAJECTORY_BALANCE (sub-trajectory balance)
+   • Iterations: 2000
+   • Batch size: 32
+   • Learning rate: 0.001
+
+📈 Simulated curve (not a measurement):
+   • Iteration 400: Success 32.9%, Reward 0.298
+   • Iteration 800: Success 36.6%, Reward 0.32
+   • Iteration 1200: Success 45.0%, Reward 0.37
+   • Iteration 1600: Success 63.9%, Reward 0.483
+   • Iteration 2000: Success 71.7%, Reward 0.53
+End of the simulated curve. No GFlowNet was trained.
+
+📊 Comprehensive Performance Analysis
+=====================================
+Strategy Comparison:
+────────────────────────────────────────────────────────────────────────────────────────────────
+Method                  Success Rate   Mean Reward   Avg Measurements   Max Reward
+────────────────────────────────────────────────────────────────────────────────────────────────
+Greedy                    100.0%          0.0             5.0         0.0
+Random                     83.0%        0.002             4.9        0.14
+Entropy                   100.0%          0.0             5.0         0.0
+GFlowNet (simulated)       71.7%         0.53             3.5       0.777   <- from a formula, not measured
+────────────────────────────────────────────────────────────────────────────────────────────────
+Success: the run measured at least one feature of one of the three most valuable experiments.
+
+📊 Creating comprehensive benchmark visualizations...
+   • Saved strategy comparison: results/strategy_comparison.png
+   • Saved efficiency analysis: results/efficiency_analysis.png
+   • Saved the simulated GFlowNet curve: results/gflownet_training.png
+   • Saved ground truth analysis: results/ground_truth_comparison.png
+📊 Creating advanced V3-style visualizations...
+   • Saved strategy radar comparison: results/strategy_radar_comparison.png
+   • Saved feature selection heatmap: results/feature_selection_heatmap.png
+   • Saved strategy effectiveness ranking: results/strategy_effectiveness_ranking.png
+   • Saved ground truth comparison: results/ground_truth_vs_strategies.png
+   • Saved V3-style strategy metrics: results/strategy_metrics.csv
+💾 Saving comprehensive benchmark data...
+   • Saved strategy comparison: results/strategy_performance_data.csv
+   • Saved the simulated GFlowNet curve (no model was trained): results/gflownet_training_metrics.csv
+   • Saved Greedy detailed results: results/greedy_detailed_results.csv
+   • Saved Random detailed results: results/random_detailed_results.csv
+   • Saved Entropy detailed results: results/entropy_detailed_results.csv
+   • Saved experiment ground truth: results/experiment_ground_truth.csv
+📋 Generating detailed analysis report...
+   • Saved analysis report: results/ANALYSIS_REPORT.md
+📄 Generating V3-style HTML report...
+   • Saved V3-style HTML report: results/feature_acquisition_report.html
+🏆 Hybrid Multi-Experiment Benchmark Complete!
+   • Comprehensive results saved to: results/
+   • View feature_acquisition_report.html for V3-style analysis
+   • View ANALYSIS_REPORT.md for detailed findings
+   • V3-compatible strategy_metrics.csv generated
+   • Set NUM_EXPERIMENTS=1 and SINGLE_EXPERIMENT_MODE=true for V3 mode
+🏆 Success! Feature acquisition benchmark completed.
+   All results, plots, and data files saved to: results/
+exit=0 END 16:59:16

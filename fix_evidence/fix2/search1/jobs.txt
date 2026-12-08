@@ -1,0 +1,18 @@
+c1_lr0.003 seed=7 lr=0.003 iters=300 batch=16
+c1_lr0.003 seed=42 lr=0.003 iters=300 batch=16
+c1_lr0.003 seed=2026 lr=0.003 iters=300 batch=16
+c2_defaults seed=7 lr=0.001 iters=1000 batch=32
+c2_defaults seed=42 lr=0.001 iters=1000 batch=32
+c2_defaults seed=2026 lr=0.001 iters=1000 batch=32
+c3_eps0.3 seed=7 lr=0.01 iters=300 batch=16 eps=0.3
+c3_eps0.3 seed=42 lr=0.01 iters=300 batch=16 eps=0.3
+c3_eps0.3 seed=2026 lr=0.01 iters=300 batch=16 eps=0.3
+c4_epsnodecay seed=7 lr=0.01 iters=300 batch=16 eps_decay=0
+c4_epsnodecay seed=42 lr=0.01 iters=300 batch=16 eps_decay=0
+c4_epsnodecay seed=2026 lr=0.01 iters=300 batch=16 eps_decay=0
+c5_replay seed=7 lr=0.01 iters=300 batch=16 replay=1
+c5_replay seed=42 lr=0.01 iters=300 batch=16 replay=1
+c5_replay seed=2026 lr=0.01 iters=300 batch=16 replay=1
+c6_batch32 seed=7 lr=0.01 iters=300 batch=32
+c6_batch32 seed=42 lr=0.01 iters=300 batch=32
+c6_batch32 seed=2026 lr=0.01 iters=300 batch=32

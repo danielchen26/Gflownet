@@ -1,0 +1,47 @@
+################ c9d01faf  fix: four more broken examples -- stale type name, soft scope, missing estimator, self-contradicting exit
+     .../causal_discovery/causal_discovery_loss.png     | Bin 27948 -> 24986 bytes
+     examples/causal_discovery/causal_discovery_shd.png | Bin 14481 -> 14467 bytes
+     .../flow_matching/flow_matching_demo.jl            |  18 ++++++---
+     .../results/comprehensive_report.html              |  42 ++++++++++-----------
+     .../results/comprehensive_results.png              | Bin 139428 -> 151866 bytes
+     .../core_features/mode_collapse_verification.jl    |  22 ++++++++++-
+     .../objective_comparison/simple_comparison.jl      |   2 +-
+     .../sub_trajectory_balance_demo.jl                 |  33 +++++++++-------
+     examples/gflownet_training_comparison.png          | Bin 0 -> 47771 bytes
+     examples/gflownet_training_comparison_progress.png | Bin 0 -> 60811 bytes
+     10 files changed, 74 insertions(+), 43 deletions(-)
+---- message ----
+fix: four more broken examples -- stale type name, soft scope, missing estimator, self-contradicting exit
+
+flow_matching_demo.jl, simple_comparison.jl
+  Used `GridWorldState`, which exists NOWHERE in src -- the type is `GridState`.
+  Renamed at all 6 sites.
+
+flow_matching_demo.jl
+  Its comment said "Create model with flow estimator" but `include_flow_estimator`
+  was never passed and defaults to false, so FLOW_MATCHING had no F to train and the
+  script died with "type NamedTuple has no field flow". FM's entire content is the
+  flow conservation law, so the estimator is mandatory. Now exits 0 with final loss
+  0.0215.
+
+sub_trajectory_balance_demo.jl
+  `count = 0` at top level with `count += 1` inside a nested loop is an ambiguous
+  soft-scope assignment -- Julia treats the loop-body assignment as a fresh local, so
+  the read threw `UndefVarError: count not defined in local scope`. The name also
+  shadowed `Base.count`. Wrapped in a `let` with a non-shadowing name.
+
+mode_collapse_verification.jl
+  The script CONTRADICTED ITSELF: it printed
+      "✅ SUCCESS: Both methods discovered all modes!"
+  and then exited 1, because the criterion was a STRICT improvement,
+  `exit(modes_with > modes_no ? 0 : 1)`, and both methods found 2/2 modes, so 2 > 2
+  is false.
+
+  Worth stating why the strict test became unsatisfiable: it is a direct consequence
+  of repairing the core mathematics. With the corrected Trajectory Balance objective
+  the sampler converges to R(x)/Z, so the no-exploration BASELINE now discovers every
+  mode on its own and there is no headroom left for exploration to beat it. Demanding
+  a strict win amounts to demanding that the baseline be bad. The criterion is now a
+  regression check -- non-zero only if exploration finds FEWER modes -- and it prints
+  an explicit REGRESSION line if that ever happens.
+

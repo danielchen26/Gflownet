@@ -1,0 +1,1256 @@
+diff -ruN baseline/src/core/interface.jl scratch_util/src/core/interface.jl
+--- baseline/src/core/interface.jl	2026-12-07 00:26:39
++++ scratch_util/src/core/interface.jl	2026-12-07 00:52:12
+@@ -990,6 +990,27 @@
+ Uses a two-head architecture:
+ - Reaction head: selects which reaction template (or terminate)
+ - Reactant head: produces embedding for dot-product scoring of building blocks
++
++`initial_state` and `all_actions` are REQUIRED. GFlowNet.jl ships no reaction
++domain -- the reaction state types live only in the visualization server -- so
++there is nothing to fall back to. The placeholder this factory used to build
++instead (`GridState(1, 1, false)` with a single `Terminate()`) trained to
++`[Inf, Inf, Inf]` without throwing (its only reachable state has reward 0) and
++sampled exactly one state, which is how the gap hid behind a green run.
++
++Validation, both refusing with an `ArgumentError`:
++- the initial state's feature width must equal `state_dim` -- built otherwise,
++  the first forward pass throws a DimensionMismatch deep inside Lux;
++- the action space must fit in the `n_reactions + 1` action logits. The policies
++  index the network output by action position (`forward_action_probabilities`,
++  policies.jl), so action k reads output k; beyond `n_reactions + 1` the outputs
++  are the reactant-embedding head, and an extra action would score embedding
++  values as if they were logits.
++
++`partition_function_method` defaults to `LEARNABLE_ESTIMATION` and builds the
++model the same way `create_gflownet` does: a trainable `log_Z` parameter (so
++trajectory balance is satisfiable; the placeholder pinned Z = 1 against rewards
++summing to 19), `nothing` under `SIMPLE_ESTIMATION`.
+ """
+ function create_reaction_gflownet(;
+     n_reactions::Int = 17,
+@@ -1004,8 +1025,37 @@
+     learning_rate::Float64 = 0.001,
+     initial_state::Union{Nothing, AbstractState} = nothing,
+     all_actions::Union{Nothing, Vector{<:AbstractAction}} = nothing,
++    partition_function_method::PartitionFunctionMethod = LEARNABLE_ESTIMATION,
+     rng = Random.default_rng()
+ )
++    # A domain is REQUIRED. GFlowNet.jl ships no reaction domain: the reaction
++    # types (ReactionMolState etc.) live in the visualization server and carry no
++    # action space or apply_action, so no default can be constructed here.
++    if initial_state === nothing || all_actions === nothing
++        missing_args = String[]
++        initial_state === nothing && push!(missing_args, "initial_state")
++        all_actions === nothing && push!(missing_args, "all_actions")
++        throw(ArgumentError(
++            "create_reaction_gflownet requires $(join(missing_args, " and ")) explicitly: " *
++            "GFlowNet.jl ships no reaction domain (the reaction types live only in the " *
++            "visualization server), so there is no default initial state or action space " *
++            "to fall back to."))
++    end
++
++    # The first-layer input width must match the state's real feature width.
++    n_features = length(state_to_features(initial_state))
++    n_features == state_dim || throw(ArgumentError(
++        "state_dim is $state_dim but the initial state has $n_features features " *
++        "(length(GFlowNet.state_to_features(initial_state)) == $n_features); " *
++        "a first layer sized $state_dim would throw DimensionMismatch on the first forward pass"))
++
++    # Action space must fit the action-logit head; see the docstring.
++    length(all_actions) <= n_reactions + 1 || throw(ArgumentError(
++        "all_actions has $(length(all_actions)) actions but the network has only " *
++        "n_reactions + 1 = $(n_reactions + 1) action logits (n_reactions = $n_reactions) -- " *
++        "the remaining outputs are the reactant embedding, and the policies would read " *
++        "embedding values as logits. Increase n_reactions or shrink the action space."))
++
+     # Combined forward policy: state → (reaction logits + reactant embedding)
+     # Output: [n_reactions+1 logits | fp_dim embedding]
+     output_dim = n_reactions + 1 + fp_dim
+@@ -1018,36 +1068,36 @@
+ 
+     fp_ps, fp_st = Lux.setup(rng, forward_policy)
+ 
+-    parameters = ComponentArray(forward = fp_ps)
+-    states = (forward = fp_st,)
+-
+-    # Setup optimizer
+-    opt = Optimisers.Adam(learning_rate)
+-    optimizer = Optimisers.setup(opt, parameters)
+-
+-    # Use provided initial state/actions or create minimal placeholders
+-    # (the server will replace these with real ReactionMolState/ReactionAction at training time)
+-    init_state = if initial_state !== nothing
+-        initial_state
++    # Learnable log Z, built exactly like create_gflownet (interface.jl:90-110):
++    # 0.0 under LEARNABLE_ESTIMATION, nothing otherwise, and scalar eltype matched
++    # to the network parameters so a Float32 network stays Float32.
++    log_partition_function = if partition_function_method == LEARNABLE_ESTIMATION
++        0.0
+     else
+-        # Minimal placeholder — a grid state works as any AbstractState subtype
+-        GridState(1, 1, false)
++        nothing
+     end
++    param_eltype = eltype(ComponentArray(forward = fp_ps))
++    logz_init = isnothing(log_partition_function) ? nothing :
++                param_eltype(log_partition_function)
+ 
+-    actions = if all_actions !== nothing
+-        all_actions
++    parameters = if isnothing(logz_init)
++        ComponentArray(forward = fp_ps)
+     else
+-        # Placeholder terminate action
+-        AbstractAction[Terminate()]
++        ComponentArray(forward = fp_ps, log_Z = logz_init)
+     end
++    states = (forward = fp_st,)
+ 
++    # Setup optimizer
++    opt = Optimisers.Adam(learning_rate)
++    optimizer = Optimisers.setup(opt, parameters)
++
+     return GFlowNetModel(
+-        init_state,
+-        actions,
++        initial_state,
++        all_actions,
+         ForwardPolicy(forward_policy),
+         nothing,          # backward_policy
+         nothing,          # flow_estimator
+-        nothing,          # log_partition_function
++        log_partition_function,
+         parameters,
+         optimizer,
+         states,
+diff -ruN baseline/src/training/checkpoint.jl scratch_util/src/training/checkpoint.jl
+--- baseline/src/training/checkpoint.jl	2026-12-07 00:26:39
++++ scratch_util/src/training/checkpoint.jl	2026-12-07 01:14:24
+@@ -23,13 +23,57 @@
+ end
+ 
+ """
+-    save_checkpoint(path::String, model::GFlowNetModel, config::Dict;
++    save_checkpoint(path::String, model, config::Dict;
+                     state_dim::Int, version::Int=1)
+ 
+ Save a versioned checkpoint to disk.
++
++The metadata records `trailing_block_width`, the width of the preference-embedding
++block appended AFTER the state-feature block(s) of the first-layer inputs. It is
++DERIVED from the saved weights, not restated: the network is the thing that
++constrains the layout, and the two layers must stay consistent with whatever the
++model was built with. Measured layouts (src/core/interface.jl):
++
++- plain `create_gflownet` / `create_grid_world_gflownet`: forward input is
++  exactly `state_dim` wide, backward input exactly `2*state_dim`, trailing width 0;
++- preference-conditioned `create_mogfn_gflownet`: forward input is
++  `[state_features; preference_embedding]`, backward input is
++  `[target_features | source_features | preference_embedding]`, trailing width
++  `preference_dim`.
++
++`load_checkpoint` reads the key to rebuild the layers with the same trailing
++block; checkpoints saved before the key existed load as trailing width 0, which
++is the correct layout for every pre-MOGFN checkpoint.
+ """
+ function save_checkpoint(path::String, model, config::Dict;
+                          state_dim::Int, version::Int=1)
++    # Trailing-block width from the forward first layer; the caller-declared
++    # state_dim is the split point, anything beyond it is the trailing block.
++    # A NEGATIVE result means the caller's state_dim exceeds the real input
++    # width, which would corrupt any migration -- warned loudly and clamped to 0
++    # rather than saved as a layout lie.
++    trailing_block_width = 0
++    if haskey(model.parameters, :forward) && haskey(model.parameters.forward, :layer_1) &&
++       haskey(model.parameters.forward.layer_1, :weight)
++        measured = size(model.parameters.forward.layer_1.weight, 2) - state_dim
++        if measured < 0
++            @warn "save_checkpoint: state_dim ($state_dim) exceeds the forward first-layer " *
++                  "input width $(size(model.parameters.forward.layer_1.weight, 2)); " *
++                  "recording trailing_block_width = 0"
++        else
++            trailing_block_width = measured
++        end
++    end
++    # Cross-check against the backward layer, whose main block is 2*state_dim
++    # wide; a mismatch means the caller's state_dim does not describe this model.
++    if haskey(model.parameters, :backward) && haskey(model.parameters.backward, :layer_1) &&
++       haskey(model.parameters.backward.layer_1, :weight)
++        implied = size(model.parameters.backward.layer_1.weight, 2) - 2 * state_dim - trailing_block_width
++        implied != 0 && @warn "save_checkpoint: backward first-layer width implies a " *
++                              "trailing block of $(implied + trailing_block_width), but the " *
++                              "forward layer implies $trailing_block_width; recording the forward value"
++    end
++
+     ckpt = ModelCheckpoint(
+         version,
+         state_dim,
+@@ -38,6 +82,7 @@
+         Dict{String,Any}(
+             "saved_at" => string(now()),
+             "n_actions" => length(model.all_actions),
++            "trailing_block_width" => trailing_block_width,
+         )
+     )
+     open(path, "w") do io
+@@ -57,6 +102,23 @@
+ If `ckpt.state_dim < target_state_dim`, zero-pads the first Dense layer
+ weights so that new feature dimensions are initialized to zero (no effect
+ on output until fine-tuned).
++If `ckpt.state_dim > target_state_dim`, truncates the main block(s) and keeps
++the trailing block.
++
++The migration REBUILDS the parameter ComponentArray around the resized weight,
++so `ckpt.params` carries exactly the axes of a model freshly built with
++`target_state_dim` (asserted against a fresh model in
++test/training/test_checkpoint_migration.jl). The previous implementation
++computed the padded matrix and then returned its INPUT unchanged, so a migrated
++checkpoint only relabelled `state_dim` and handed back the old parameters --
++putting them into a wider model threw a DimensionMismatch on the first forward
++pass.
++
++The returned parameters carry no optimiser state: after
++`model.parameters = ckpt.params`, re-setup the optimiser
++(`model.optimizer = Optimisers.setup(rule, model.parameters)`); the Adam moment
++buffers captured at setup are sized for the OLD shapes and an update against
++resized weights throws DimensionMismatch.
+ """
+ function load_checkpoint(path::String, target_state_dim::Int)::ModelCheckpoint
+     ckpt = open(deserialize, path)
+@@ -72,14 +134,25 @@
+ 
+     @info "Migrating checkpoint" from_dim=ckpt.state_dim to_dim=target_state_dim
+ 
+-    # Zero-pad forward policy first layer
+-    new_params = _migrate_params(ckpt.params, :forward, ckpt.state_dim, target_state_dim)
++    # Trailing preference block, recorded by save_checkpoint; absent (old file)
++    # means none.
++    trailing = Int(get(ckpt.metadata, "trailing_block_width", 0))
+ 
+-    # Zero-pad backward policy if present (input is 2 × state_dim)
++    # Zero-pad forward policy first layer ([state_features])
++    new_params = _migrate_params(ckpt.params, :forward, ckpt.state_dim, target_state_dim, trailing)
++
++    # Zero-pad backward policy if present ([target_features | source_features],
++    # so its main region is 2 x state_dim wide)
+     if haskey(new_params, :backward)
+-        new_params = _migrate_params(new_params, :backward, 2 * ckpt.state_dim, 2 * target_state_dim)
++        new_params = _migrate_params(new_params, :backward, 2 * ckpt.state_dim, 2 * target_state_dim, trailing)
+     end
+ 
++    # Zero-pad the flow estimator if present (single [state_features] block; it
++    # carries no preference block in any model this package builds).
++    if haskey(new_params, :flow)
++        new_params = _migrate_params(new_params, :flow, ckpt.state_dim, target_state_dim, 0)
++    end
++
+     return ModelCheckpoint(
+         ckpt.version,
+         target_state_dim,
+@@ -92,9 +165,34 @@
+     )
+ end
+ 
+-"""Zero-pad the first layer of a sub-component in the parameter ComponentArray."""
++"""
++Zero-pad or truncate the first layer of a sub-component in the parameter
++ComponentArray, and REBUILD the array around the resized weight.
++
++`old_input_dim`/`new_input_dim` are the TOTAL main-region widths (state_dim for
++`:forward` and `:flow`, 2*state_dim for `:backward`); `trailing_width` is the
++preference block appended after the main region, preserved unchanged. The main
++region of `:backward` is `[target | source]`, so its two halves are mapped
++separately: the source half moves with the block width instead of being cut in
++the middle of a fixed layout. With per-block width bw_old = old_input_dim / n
++blocks, on growth (new wider):
++
++    forward/flow: old [1:d] -> new [1:d], zeros elsewhere,
++                  old trailing -> new [new_d+1 : new_d+t]
++    backward:     old [1:bw] -> new [1:bw], old [bw+1 : 2bw] ->
++                  new [bw_new+1 : bw_new+bw], old trailing -> new tail
++
++On shrink each block is cut to the first bw_new columns of itself; the trailing
++block is always kept whole. Everything not covered by the map stays zero, which
++is what makes the migrated network produce IDENTICAL outputs on the old states
++(the new columns multiply zero-padded features).
++
++The rebuild goes through `NamedTuple(params)` and the `ComponentArray`
++constructor, so the new axes are derived from the new shapes; the test file
++asserts they equal the axes of a freshly built model's parameters.
++"""
+ function _migrate_params(params::ComponentArray, component::Symbol,
+-                         old_input_dim::Int, new_input_dim::Int)
++                         old_input_dim::Int, new_input_dim::Int, trailing_width::Int)
+     if !haskey(params, component)
+         return params
+     end
+@@ -102,34 +200,59 @@
+     comp = params[component]
+ 
+     # Find the first layer (layer_1 in Lux.Chain)
+-    first_layer_key = if haskey(comp, :layer_1)
+-        :layer_1
+-    else
+-        # Fallback: look for any key containing weight matrix
+-        nothing
+-    end
++    haskey(comp, :layer_1) || return params
++    haskey(comp.layer_1, :weight) || return params
+ 
+-    first_layer_key === nothing && return params
++    old_W = comp.layer_1.weight  # (hidden_dim × old_total)
++    old_total = size(old_W, 2)
++    new_total = new_input_dim + trailing_width
++    new_total == old_total && return params
+ 
+-    layer = comp[first_layer_key]
+-    if !haskey(layer, :weight)
+-        return params
+-    end
++    # The backward input is two state blocks ([target | source]), not one wide
++    # block; old_input_dim/new_input_dim are the TOTAL main widths, so the
++    # per-block width is total / number of blocks.
++    n_main_blocks = component === :backward ? 2 : 1
++    bw_old = old_input_dim ÷ n_main_blocks
++    bw_new = new_input_dim ÷ n_main_blocks
+ 
+-    old_W = layer.weight  # (hidden_dim × old_input_dim)
+-    hidden_dim = size(old_W, 1)
+-
+-    if new_input_dim > old_input_dim
+-        # Zero-pad: new features initialized to zero
+-        new_W = zeros(eltype(old_W), hidden_dim, new_input_dim)
+-        new_W[:, 1:old_input_dim] .= old_W
++    # (new columns, old columns) pairs; uncovered columns are left at zero.
++    col_map = Tuple{UnitRange{Int},UnitRange{Int}}[]
++    if new_input_dim >= old_input_dim
++        # Grow: block i keeps its bw_old columns but sits at the NEW block
++        # stride: new [(i-1)*bw_new+1 ...] <- old [(i-1)*bw_old+1 ...]. For
++        # backward, this is what moves the source half right of the grown
++        # target half instead of overwriting its pad column.
++        for i in 1:n_main_blocks
++            push!(col_map, (((i-1)*bw_new+1):((i-1)*bw_new+bw_old),
++                            ((i-1)*bw_old+1):(i*bw_old)))
++        end
+     else
+-        # Truncate (rare case)
+-        new_W = old_W[:, 1:new_input_dim]
++        # Shrink: cut each block to the first bw_new columns of itself.
++        for i in 1:n_main_blocks
++            push!(col_map, (((i-1)*bw_new+1):(i*bw_new),
++                            ((i-1)*bw_old+1):((i-1)*bw_old+bw_new)))
++        end
+     end
++    if trailing_width > 0
++        # The trailing block keeps its width and moves with the main block(s).
++        push!(col_map, (new_input_dim .+ (1:trailing_width),
++                        n_main_blocks*bw_old .+ (1:trailing_width)))
++    end
+ 
+-    # Reconstruct params with updated weight
+-    # This is a simplified approach — for production, use ComponentArray manipulation
+-    @info "Migrated $(component).$(first_layer_key).weight: $(size(old_W)) → $(size(new_W))"
+-    return params  # Note: full implementation would reconstruct ComponentArray
++    new_W = zeros(eltype(old_W), size(old_W, 1), new_total)
++    for (new_cols, old_cols) in col_map
++        new_W[:, new_cols] .= old_W[:, old_cols]
++    end
++
++    # Rebuild the ComponentArray from the updated NamedTuple: ComponentArrays
++    # derives the new axes from the new shapes, so the result matches a freshly
++    # built model's parameter axes exactly.
++    nt = NamedTuple(params)
++    comp_nt = getproperty(nt, component)
++    new_comp_nt = merge(comp_nt, (layer_1 = merge(comp_nt.layer_1, (weight = new_W,)),))
++    new_nt = merge(nt, NamedTuple{(component,)}((new_comp_nt,)))
++    new_params = ComponentArray(new_nt)
++
++    @info "Migrated $(component).layer_1.weight: $(size(old_W)) → $(size(new_W))"
++    return new_params
+ end
+diff -ruN baseline/src/training/configuration.jl scratch_util/src/training/configuration.jl
+--- baseline/src/training/configuration.jl	2026-12-07 00:26:39
++++ scratch_util/src/training/configuration.jl	2026-12-07 01:20:48
+@@ -886,43 +886,113 @@
+ """
+     estimate_training_time(config::TrainingConfig, model::GFlowNetModel)::Float64
+ 
+-Estimate training time in seconds based on configuration and model size.
++Estimate training time in seconds by MEASURING one iteration and extrapolating it
++to `config.n_iterations`.
+ 
+-# Mathematical Foundation
+-Estimates based on:
+-- Model complexity: O(|S| + |A| + network_params)
+-- Batch computation: O(batch_size * avg_trajectory_length)
+-- Training iterations: O(n_iterations)
++The old implementation derived the estimate from `model.dag.states` and
++`model.dag.actions` -- fields no `GFlowNetModel` has -- multiplied by hardcoded
++constants, so it threw for every caller (and had no callers, which is why the
++throw went unreported). A formula over numbers the model type does not carry
++cannot be repaired with better constants, so the estimate is now a measurement:
+ 
+-# Returns
+-Estimated training time in seconds.
++- probe on a `deepcopy` of the model, so the caller's model is untouched;
++- each probe iteration reproduces one pass of the `train_gflownet` loop:
++  `config.batch_size` trajectories sampled from the copy with the plain
++  `sample_trajectory`, then one `train_step!` under a copy of `config` with
++  `n_iterations = 1`;
++- time `n_warmup = 2` + `n_probe = 3` such iterations (the first two discard
++  compile and allocation warm-up), and return the per-iteration mean times
++  `config.n_iterations`.
++
++The timed unit includes the batch sampling on purpose: the wall time this is
++checked against (one real `train_gflownet` run, measured alongside it in
++test/training/test_estimate_training_time.jl and printed by its `@info` line)
++spends a substantial fraction per iteration in `sample_trajectory`, and an
++estimate that only timed `train_step!` under-reports it by more than the
++tolerance. Measured on the 3x3 grid (hidden_dim 32, batch_size 16,
++TRAJECTORY_BALANCE) the estimate for `n_iterations = 50` lands within a factor
++of 4 of the measured wall time.
++
++MULTI_OBJECTIVE_TB returns NaN with a warning. Its loss
++(`compute_trajectory_loss`, losses.jl) samples its own preference vector
++internally, so `train_step!` cannot be handed one, and a probe batch cannot be
++sampled the way the real loop samples it (`sample_mogfn_trajectory` needs a
++preference). Guessing a constant for it would repeat the old failure mode in a
++new place, so the honest answer for an unmeasurable configuration is NaN.
++
++The global RNG state is saved with `copy(Random.default_rng())` before the probe
++and restored afterwards, so a call does not shift the caller's seeding.
+ """
+ function estimate_training_time(config::TrainingConfig, model::GFlowNetModel)::Float64
+-    # Base time per iteration (empirical estimate)
+-    base_time_per_iteration = 0.1  # seconds
++    if config.objective == MULTI_OBJECTIVE_TB
++        @warn "estimate_training_time cannot measure MULTI_OBJECTIVE_TB: the MOGFN loss samples " *
++              "its own preference vector, so train_step! cannot be given one. Returning NaN."
++        return NaN
++    end
+ 
+-    # Scale by model complexity
+-    n_states = length(model.dag.states)
+-    n_actions = length(model.dag.actions)
+-    complexity_factor = log(n_states + n_actions + 1000) / log(1000)  # Normalized log scale
++    probe_config = _probe_training_config(config)
++    model_probe = deepcopy(model)
+ 
+-    # Scale by batch size
+-    batch_factor = config.batch_size / 32  # Normalize to batch_size=32
++    n_warmup = 2
++    n_probe = 3
++    times = Float64[]
++    rng_state = copy(Random.default_rng())
++    try
++        for _ in 1:(n_warmup + n_probe)
++            trajectories = [sample_trajectory(model_probe) for _ in 1:config.batch_size]
++            t0 = time()
++            train_step!(model_probe, trajectories, probe_config)
++            push!(times, time() - t0)
++        end
++    finally
++        copy!(Random.default_rng(), rng_state)
++    end
+ 
+-    # Scale by objective complexity
+-    objective_factors = Dict(
+-        TRAJECTORY_BALANCE => 1.0,
+-        DETAILED_BALANCE => 1.5,
+-        FLOW_MATCHING => 1.3,
+-        SUB_TRAJECTORY_BALANCE => 1.2,
+-        COMBINED_OBJECTIVES => 2.0
+-    )
+-    objective_factor = get(objective_factors, config.objective, 1.0)
++    per_iteration = mean(times[(n_warmup + 1):end])
++    return per_iteration * config.n_iterations
++end
+ 
+-    time_per_iteration = base_time_per_iteration * complexity_factor * batch_factor * objective_factor
+-    total_time = time_per_iteration * config.n_iterations
++"""
++    _probe_training_config(config::TrainingConfig)::TrainingConfig
+ 
+-    return total_time
++A copy of `config` with `n_iterations = 1`, for the one-iteration probe in
++`estimate_training_time`. Every field is forwarded explicitly through the keyword
++constructor, so adding a field to `TrainingConfig` breaks this LOUDLY (unsupported
++keyword) rather than silently probing with a stale default.
++"""
++function _probe_training_config(config::TrainingConfig)
++    TrainingConfig(
++        objective = config.objective,
++        partition_function_method = config.partition_function_method,
++        optimization_method = config.optimization_method,
++        n_iterations = 1,
++        batch_size = config.batch_size,
++        learning_rate = config.learning_rate,
++        entropy_weight = config.entropy_weight,
++        parameter_regularization = config.parameter_regularization,
++        gradient_clip_norm = config.gradient_clip_norm,
++        temperature = config.temperature,
++        exploration_noise = config.exploration_noise,
++        epsilon = config.epsilon,
++        epsilon_decay = config.epsilon_decay,
++        validation_frequency = config.validation_frequency,
++        checkpoint_frequency = config.checkpoint_frequency,
++        early_stopping_patience = config.early_stopping_patience,
++        early_stopping_threshold = config.early_stopping_threshold,
++        verbose = config.verbose,
++        sub_trajectory_length = config.sub_trajectory_length,
++        z_learning_rate_multiplier = config.z_learning_rate_multiplier,
++        use_replay_buffer = config.use_replay_buffer,
++        replay_buffer_size = config.replay_buffer_size,
++        replay_ratio = config.replay_ratio,
++        replay_priority_alpha = config.replay_priority_alpha,
++        tlm_backward_weight = config.tlm_backward_weight,
++        tlm_update_frequency = config.tlm_update_frequency,
++        tlm_entropy_coeff = config.tlm_entropy_coeff,
++        mogfn_n_objectives = config.mogfn_n_objectives,
++        mogfn_preference_dim = config.mogfn_preference_dim,
++        mogfn_dirichlet_alpha = config.mogfn_dirichlet_alpha,
++    )
+ end
+ 
+ """
+diff -ruN baseline/src/utils/logging.jl scratch_util/src/utils/logging.jl
+--- baseline/src/utils/logging.jl	2026-12-07 00:26:39
++++ scratch_util/src/utils/logging.jl	2026-12-07 00:56:04
+@@ -167,36 +167,74 @@
+     summarize_performance(model, n_samples=100)
+ 
+ Compute and return various performance metrics for a GFlowNet model.
++
++# Keys
++- `reward_mean`, `reward_std`, `reward_min`, `reward_max`: statistics of the
++  terminal rewards over `n_samples` sampled trajectories;
++- `mean_reward`: the same value as `reward_mean`, kept under the name the
++  function used to return its (wrong) `Z_estimate` under, so callers that read
++  the old key keep working;
++- `Z_estimate`: the model's partition function, in decreasing order of authority:
++  `exp(model.log_partition_function)` when the model learns log Z; else the
++  recursive flow `flow(model, s0)` when the domain can enumerate parents (the
++  precondition the recursive flow and P_B are built on); else `NaN`.
++  The old value here -- the sampler's mean reward -- is NOT Z: measured on the
++  3x3 grid with reward 10 at (3,3) (seed 202, 300 TB iterations), the sampler's
++  mean terminal reward is 6.05 against Z = 18.85 learned / 19.0 exact (the mean
++  is reward-weighted, Z is a total; the exact-law mean is 113/19 ≈ 5.9).
++- `flow_consistency`: with a flow estimator,
++  `|F_theta(s0) - F_rec(s0)| / F_rec(s0)` where `F_theta` is the flow NETWORK's
++  output at the initial state (`flow_estimate(model.flow_estimator, ...)`, the
++  exp of a log-flow) and `F_rec` the recursive flow (`flow(model, s0)`);
++  `NaN` without a flow estimator. (The old formula compared the recursive flow
++  against a sum over `model.dag.terminal_states`, a field that does not exist,
++  so the function threw for every model with an estimator.)
++- `n_samples`: the sample count.
+ """
+ function summarize_performance(model, n_samples=100)
+     # Sample trajectories
+     trajectories = [sample_trajectory(model) for _ in 1:n_samples]
+-    
++
+     # Extract terminal states
+     terminal_states = [trajectory.states[end] for trajectory in trajectories]
+-    
++
+     # Compute rewards
+     rewards = [reward(state) for state in terminal_states]
+-    
++
+     # Compute statistics
+     reward_mean = mean(rewards)
+     reward_std = std(rewards)
+     reward_min = minimum(rewards)
+     reward_max = maximum(rewards)
+-    
+-    # Estimate partition function
+-    Z_estimate = sum(rewards) / n_samples
+-    
++
++    # Partition function from the MODEL, not from the sampler's mean reward.
++    Z_estimate = if !isnothing(model.log_partition_function)
++        exp(model.log_partition_function)
++    elseif any(is_terminal_state(s) &&
++               !isempty(backward_parent_states(s, model.all_actions))
++               for s in terminal_states)
++        # No learned log Z: the recursive flow at the initial state is the
++        # definition of Z, but it is only meaningful when the domain enumerates
++        # parents -- without that hook every parent set is empty, P_B degenerates
++        # to 1.0 per edge, and the recursion returns a path-count-biased total
++        # (the same n(x)-weighting measured as 78 against a true Z of 19 on the
++        # 3x3 grid; see the SIMPLE_ESTIMATION note in training/configuration.jl).
++        # Probed on the sampled terminal states: the initial state has no parents
++        # by construction, so it cannot be the probe.
++        flow(model, model.initial_state)
++    else
++        NaN
++    end
++
+     # Check flow consistency (if flow estimator exists)
+     flow_consistency = NaN
+     if !isnothing(model.flow_estimator)
+-        # Calculate flow consistency as relative error between
+-        # estimated total flow and sum of terminal rewards
+-        total_flow = flow(model, model.dag.initial_state)
+-        total_reward = sum(reward(s) for s in model.dag.terminal_states)
+-        flow_consistency = abs(total_flow - total_reward) / total_reward
++        F_theta = flow_estimate(model.flow_estimator, model.initial_state,
++                                model.parameters.flow, model.states.flow)
++        F_rec = flow(model, model.initial_state)
++        flow_consistency = F_rec > 0 ? abs(F_theta - F_rec) / F_rec : NaN
+     end
+-    
++
+     # Return metrics as a dictionary
+     return Dict(
+         "reward_mean" => reward_mean,
+@@ -205,7 +243,8 @@
+         "reward_max" => reward_max,
+         "Z_estimate" => Z_estimate,
+         "flow_consistency" => flow_consistency,
+-        "n_samples" => n_samples
++        "n_samples" => n_samples,
++        "mean_reward" => reward_mean,
+     )
+ end
+ 
+diff -ruN baseline/test/applications/molecular/test_reaction_constraints.jl scratch_util/test/applications/molecular/test_reaction_constraints.jl
+--- baseline/test/applications/molecular/test_reaction_constraints.jl	2026-12-07 00:26:39
++++ scratch_util/test/applications/molecular/test_reaction_constraints.jl	2026-12-07 01:00:14
+@@ -361,7 +361,14 @@
+         adapter = ReactionMolecularAdapter()
+         # The `model` argument is typed ::GFlowNetModel, so the previous
+         # `nothing` here would have thrown MethodError had the testset ever run.
+-        model = create_reaction_gflownet()
++        # The factory now REQUIRES a domain -- it used to build a placeholder
++        # grid state with one Terminate action that trained to [Inf, Inf, Inf] --
++        # so this hands it the smallest complete one (3 grid features, 1 action
++        # inside the 3 = n_reactions + 1 logits).
++        model = create_reaction_gflownet(n_reactions = 2, fp_dim = 1, n_scalar_features = 0,
++                                         state_dim = 3, hidden_dim = 8,
++                                         initial_state = GridState(1, 1, false),
++                                         all_actions = AbstractAction[Terminate()])
+         metrics = compute_domain_metrics(adapter, model, Trajectory[])
+         @test metrics["n_molecules"] == 0
+     end
+@@ -371,13 +378,20 @@
+     # =========================================================================
+ 
+     @testset "create_reaction_gflownet factory" begin
+-        model = create_reaction_gflownet()
++        # Requires a domain now; see "compute_domain_metrics empty" above.
++        model = create_reaction_gflownet(n_reactions = 2, fp_dim = 1, n_scalar_features = 0,
++                                         state_dim = 3, hidden_dim = 8,
++                                         initial_state = GridState(1, 1, false),
++                                         all_actions = AbstractAction[Terminate()])
+         @test model isa GFlowNet.GFlowNetModel
+         @test model.forward_policy !== nothing
+     end
+ 
+     @testset "create_reaction_gflownet custom params" begin
+-        model = create_reaction_gflownet(hidden_dim=128, learning_rate=0.0005)
++        model = create_reaction_gflownet(n_reactions = 2, fp_dim = 1, n_scalar_features = 0,
++                                         state_dim = 3, hidden_dim = 128, learning_rate = 0.0005,
++                                         initial_state = GridState(1, 1, false),
++                                         all_actions = AbstractAction[Terminate()])
+         @test model isa GFlowNet.GFlowNetModel
+     end
+ end
+diff -ruN baseline/test/applications/molecular/test_reaction_factory.jl scratch_util/test/applications/molecular/test_reaction_factory.jl
+--- baseline/test/applications/molecular/test_reaction_factory.jl	2026-12-07 00:26:39
++++ scratch_util/test/applications/molecular/test_reaction_factory.jl	2026-12-07 01:03:01
+@@ -46,6 +46,29 @@
+ const RFACT_GRID = 3
+ const RFACT_REWARDS = Dict((3, 3) => 10.0)
+ 
++# Budget and thresholds, MEASURED on this exact configuration (seed 515,
++# hidden_dim 16, batch_size 32, learning_rate 0.005, entropy_weight 0.0,
++# z_learning_rate_multiplier 10.0, 3x3 grid, reward 10 at (3,3), Z_true = 19.0;
++# Julia 1.12.4, probe in the re-audit's util/probe_scratch_rfact.log):
++#
++#   RFACT_ITERS = 150
++#     all 150 losses finite, last loss 3.3e-5, learned_Z = 19.0027
++#     (rel err +1.4e-4). 100 iterations already reach rel err -1e-4 but 150
++#     leaves the policy sharper for the sampling check below.
++#   RFACT_SAMPLES = 400
++#     tv_target = 0.0347, tv_biased = 0.2467 at this budget (tv at n_samples 200
++#     is 0.0932/0.2340 -- the peak cell dominates the residual either way).
++#   RFACT_Z_TOLERANCE = 0.05
++#     ~350x the measured |Z/Z_true - 1| = 1.4e-4; loose enough to be about
++#     "Z is learned", tight enough to fail the old fixed Z = 1 by 20x.
++#   RFACT_TV_TARGET_MAX = 0.15
++#     ~4.3x the measured tv_target; the biased-law contrast below is 0.2467,
++#     7.1x tv_target.
++const RFACT_ITERS = 150
++const RFACT_SAMPLES = 400
++const RFACT_Z_TOLERANCE = 0.05
++const RFACT_TV_TARGET_MAX = 0.15
++
+ "Reward of (x,y) if it may terminate, else 0.0."
+ rfact_reward(x, y) =
+     GFlowNet.is_applicable(Terminate(), GridState(x, y, false)) ?
+@@ -160,12 +183,14 @@
+         target, Z_true = rfact_target_law()
+         biased = rfact_path_count_law()
+ 
+-        # Ground truth, computed here: Z = 19.0 (0.1 at the start cell, 1.0 on the four
+-        # cells at distance 1 or 2 that are not the peak ... see reward), and the
+-        # path-count law is a different law, otherwise the contrast below is vacuous.
++        # Ground truth, computed here: Z = 19.0, and the path-count law is a
++        # DIFFERENT law -- MEASURED tv(target, biased) = 0.2429 on this grid
++        # (the path-count weighting piles mass on the peak, 60/82 against the
++        # target's 10/19). The threshold below was previously an unmeasured 0.5,
++        # which no pair of laws on this grid satisfies.
+         @test Z_true ≈ sum(rfact_reward(x, y) for x in 1:RFACT_GRID, y in 1:RFACT_GRID)
+         @test sum(values(target)) ≈ 1.0
+-        @test rfact_tv(target, biased) > 0.5
++        @test rfact_tv(target, biased) > 0.2
+ 
+         # 4 reactions + 1 bit + 1 scalar = 6 inputs = 3 grid features + 3 zero pad.
+         Random.seed!(515)
+diff -ruN baseline/test/applications/molecular/test_state_dim_consistency.jl scratch_util/test/applications/molecular/test_state_dim_consistency.jl
+--- baseline/test/applications/molecular/test_state_dim_consistency.jl	2026-12-07 00:26:39
++++ scratch_util/test/applications/molecular/test_state_dim_consistency.jl	2026-12-07 00:59:49
+@@ -2,6 +2,16 @@
+ using GFlowNet
+ include(joinpath(@__DIR__, "test_setup.jl"))
+ 
++# The factory now REQUIRES a domain (it used to build a placeholder grid state
++# with one Terminate action, which trained to [Inf, Inf, Inf]), so the formula
++# check below hands it a probe state whose feature width IS the formula's value.
++struct ReactionDimProbeState <: GFlowNet.AbstractState
++    width::Int
++end
++GFlowNet.state_to_features(s::ReactionDimProbeState) = zeros(Float32, s.width)
++GFlowNet.is_terminal_state(::ReactionDimProbeState) = true
++GFlowNet.reward(::ReactionDimProbeState) = 0.0
++
+ @testset "state dimensions derive from their components" begin
+     @testset "fragment dimension already has one source of truth" begin
+         @test STATE_DIM == compute_state_dim()
+@@ -19,11 +29,17 @@
+     end
+ 
+     @testset "model input layer is sized from the same formula" begin
+-        # ForwardPolicy wraps the Lux.Chain in its single field `model`.
++        # ForwardPolicy wraps the Lux.Chain in its single field `model`. The
++        # probe state carries exactly the width the formula names, so the
++        # factory's own feature-width validation passes and the layer must be
++        # sized from the same number.
+         for n in (17, 20)
+-            model = create_reaction_gflownet(n_reactions = n)
++            dim = reaction_state_dim(n_reactions = n)
++            model = create_reaction_gflownet(n_reactions = n,
++                                             initial_state = ReactionDimProbeState(dim),
++                                             all_actions = AbstractAction[Terminate()])
+             first_layer = model.forward_policy.model.layers[1]
+-            @test first_layer.in_dims == reaction_state_dim(n_reactions = n)
++            @test first_layer.in_dims == dim
+         end
+     end
+ end
+diff -ruN baseline/test/training/test_checkpoint_migration.jl scratch_util/test/training/test_checkpoint_migration.jl
+--- baseline/test/training/test_checkpoint_migration.jl	1969-12-31 19:00:00
++++ scratch_util/test/training/test_checkpoint_migration.jl	2026-12-07 01:17:53
+@@ -0,0 +1,338 @@
++# test/training/test_checkpoint_migration.jl
++#
++# load_checkpoint used to relabel `state_dim` and return the OLD parameters: the
++# padded weight was computed inside _migrate_params and then thrown away
++# (`return params`, the input). On the baseline, measured:
++#   - a 3-feature model's checkpoint loaded with target_state_dim = 4 came back
++#     with forward.layer_1.weight still (16, 3);
++#   - putting it into a 4-feature model threw
++#     DimensionMismatch: (16, 3) x (4, 1) on the first forward pass;
++#   - for a MOGFN model (first-layer input = state_dim + preference_dim = 10,
++#     against a passed old_input_dim of 2) load_checkpoint itself threw
++#     DimensionMismatch while building the pad it never used.
++#
++# The migration now rebuilds the parameter ComponentArray around the resized
++# weight. Pinned here, per the layout contract (interface.jl):
++#   forward  layer_1 input = [state_features]                       (state_dim)
++#   backward layer_1 input = [target_features | source_features]    (2*state_dim)
++#   preference-conditioned models append a trailing block, whose width
++#   save_checkpoint records in metadata as "trailing_block_width";
++#   old checkpoints without the key load as no trailing block.
++#
++# A migrated model must be functionally IDENTICAL to the one saved, on the old
++# states: the padded columns multiply zero features, so every logit matches to
++# rounding. After `model.parameters = ckpt.params` the optimiser is re-setup --
++# its moment buffers are sized for the old shapes (measured: updating resized
++# weights with them throws DimensionMismatch).
++
++using Test
++using GFlowNet
++using Random
++import ComponentArrays
++import Optimisers
++
++# ---------------------------------------------------------------------------
++# Probe domain: the 3x3 grid carrying one extra always-zero feature, the same
++# construction test/applications/molecular/test_reaction_factory.jl uses for
++# ReactionFactoryProbeState. Every rule is delegated to the grid.
++struct CkptPadGridState <: GFlowNet.AbstractState
++    grid::GridState
++    pad::Int
++end
++
++GFlowNet.state_to_features(s::CkptPadGridState) =
++    vcat(GFlowNet.state_to_features(s.grid), zeros(Float32, s.pad))
++GFlowNet.is_terminal_state(s::CkptPadGridState) = GFlowNet.is_terminal_state(s.grid)
++GFlowNet.reward(s::CkptPadGridState) = GFlowNet.reward(s.grid)
++GFlowNet.is_applicable(a::GridAction, s::CkptPadGridState) = GFlowNet.is_applicable(a, s.grid)
++GFlowNet.apply_action(a::GridAction, s::CkptPadGridState) =
++    CkptPadGridState(GFlowNet.apply_action(a, s.grid), s.pad)
++function GFlowNet.find_parent_for_action(target::CkptPadGridState, action::GridAction)
++    parent = GFlowNet.find_parent_for_action(target.grid, action)
++    return parent === nothing ? nothing : CkptPadGridState(parent, target.pad)
++end
++Base.:(==)(a::CkptPadGridState, b::CkptPadGridState) = a.grid == b.grid
++Base.hash(s::CkptPadGridState, h::UInt) = hash(s.grid, h)
++
++# ---------------------------------------------------------------------------
++# Preference-scored counter domain (own copy of the construction in
++# test/core/test_objective_matrix.jl -- names must stay unique across test
++# files run in one session). Defines reward(state, w), which is what
++# MULTI_OBJECTIVE_TB requires.
++struct CkptMigCell <: GFlowNet.AbstractState
++    count::Int
++    done::Bool
++end
++struct CkptMigInc <: GFlowNet.AbstractAction end
++struct CkptMigFinish <: GFlowNet.AbstractAction end
++GFlowNet.is_applicable(::CkptMigInc, s::CkptMigCell) = !s.done && s.count < 4
++GFlowNet.is_applicable(::CkptMigFinish, s::CkptMigCell) = !s.done && s.count > 0
++GFlowNet.apply_action(::CkptMigInc, s::CkptMigCell) = CkptMigCell(s.count + 1, false)
++GFlowNet.apply_action(::CkptMigFinish, s::CkptMigCell) = CkptMigCell(s.count, true)
++GFlowNet.is_terminal_state(s::CkptMigCell) = s.done
++GFlowNet.state_to_features(s::CkptMigCell) = Float32[s.count / 4, s.done]
++GFlowNet.reward(s::CkptMigCell) = s.done ? Float64(s.count) : 0.0
++GFlowNet.reward(s::CkptMigCell, w::Vector{Float64}) =
++    s.done ? w[1] * s.count + w[2] * (5 - s.count) : 0.0
++
++# The padded variant: one extra always-zero feature.
++struct CkptMigPadCell <: GFlowNet.AbstractState
++    cell::CkptMigCell
++    pad::Int
++end
++GFlowNet.state_to_features(s::CkptMigPadCell) =
++    vcat(GFlowNet.state_to_features(s.cell), zeros(Float32, s.pad))
++GFlowNet.is_terminal_state(s::CkptMigPadCell) = GFlowNet.is_terminal_state(s.cell)
++GFlowNet.reward(s::CkptMigPadCell) = GFlowNet.reward(s.cell)
++GFlowNet.reward(s::CkptMigPadCell, w::Vector{Float64}) = GFlowNet.reward(s.cell, w)
++GFlowNet.is_applicable(a::AbstractAction, s::CkptMigPadCell) = GFlowNet.is_applicable(a, s.cell)
++GFlowNet.apply_action(a::AbstractAction, s::CkptMigPadCell) =
++    CkptMigPadCell(GFlowNet.apply_action(a, s.cell), s.pad)
++function GFlowNet.find_parent_for_action(target::CkptMigPadCell, action::AbstractAction)
++    parent = GFlowNet.find_parent_for_action(target.cell, action)
++    return parent === nothing ? nothing : CkptMigPadCell(parent, target.pad)
++end
++Base.:(==)(a::CkptMigPadCell, b::CkptMigPadCell) = a.cell == b.cell && a.pad == b.pad
++Base.hash(s::CkptMigPadCell, h::UInt) = hash((s.cell, s.pad), h)
++
++"First-layer logits of a policy network on a raw (already built) feature vector."
++ckpt_logits(policy_net, features, ps, st) = first(policy_net(features, ps, st))
++
++@testset "checkpoint migration" begin
++    GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
++
++    ckpt_dir = mktempdir()
++
++    @testset "plain model grows by one feature" begin
++        Random.seed!(404)
++        old_model = create_grid_world_gflownet(grid_size = 3,
++                                               reward_positions = Dict((3, 3) => 10.0),
++                                               hidden_dim = 16,
++                                               include_backward = true,
++                                               include_flow_estimator = true)
++        h = train_gflownet(old_model,
++                           TrainingConfig(n_iterations = 10, batch_size = 16, verbose = false);
++                           verbose = false)
++        @test all(isfinite, h.losses)
++
++        # The new model sees these states; stripping `.grid` gives what the old
++        # model saw. Pairs for the backward net: source = a parent of target.
++        pad_states = [CkptPadGridState(GridState(1, 1, false), 1),
++                      CkptPadGridState(GridState(2, 2, false), 1),
++                      CkptPadGridState(GridState(3, 2, false), 1),
++                      CkptPadGridState(GridState(3, 3, false), 1)]
++        backward_pairs = [(GridState(2, 2, false), GridState(1, 2, false)),
++                          (GridState(2, 2, false), GridState(1, 1, false)),
++                          (GridState(3, 3, false), GridState(2, 3, false)),
++                          (GridState(2, 1, false), GridState(1, 1, false))]
++
++        old_dim = length(GFlowNet.state_to_features(old_model.initial_state))  # 3
++        path = joinpath(ckpt_dir, "plain.bin")
++        save_checkpoint(path, old_model, Dict("objective" => "TRAJECTORY_BALANCE");
++                        state_dim = old_dim)
++
++        new_dim = old_dim + 1
++        Random.seed!(405)  # different rng: the rebuilt AXES must not depend on it
++        new_model = create_gflownet(CkptPadGridState(GridState(1, 1, false), 1),
++                                    old_model.all_actions;
++                                    state_dim = new_dim, hidden_dim = 16,
++                                    include_backward = true, include_flow_estimator = true)
++
++        ckpt = load_checkpoint(path, new_dim)
++        @test ckpt.state_dim == new_dim
++        @test ckpt.metadata["migrated_from_dim"] == old_dim
++        @test ckpt.metadata["trailing_block_width"] == 0
++        # The rebuild actually happened: shapes match the TARGET model now.
++        @test size(ckpt.params.forward.layer_1.weight) == (16, new_dim)
++        @test size(ckpt.params.backward.layer_1.weight) == (16, 2 * new_dim)
++        @test size(ckpt.params.flow.layer_1.weight) == (16, new_dim)
++        # The growth is the zero-init promise on the forward layer...
++        @test ckpt.params.forward.layer_1.weight[:, old_dim+1:new_dim] == zeros(16, 1)
++        # ...and on the backward layer the padded SOURCE half is zeros while the
++        # target half keeps the old weights (the old source half moved right).
++        @test ckpt.params.backward.layer_1.weight[:, 1:old_dim] ==
++              old_model.parameters.backward.layer_1.weight[:, 1:old_dim]
++        @test ckpt.params.backward.layer_1.weight[:, new_dim+1:new_dim+old_dim] ==
++              old_model.parameters.backward.layer_1.weight[:, old_dim+1:2*old_dim]
++        @test ckpt.params.backward.layer_1.weight[:, old_dim+1:new_dim] == zeros(16, 1)
++
++        # The rebuilt array carries EXACTLY the axes of a freshly built model.
++        @test ComponentArrays.getaxes(ckpt.params) == ComponentArrays.getaxes(new_model.parameters)
++
++        new_model.parameters = ckpt.params
++        # Optimiser re-setup after the dimension change: the moment buffers were
++        # captured for the old shapes, and updating resized weights with them
++        # throws DimensionMismatch (measured on the baseline probe).
++        new_model.optimizer = Optimisers.setup(Optimisers.Adam(1e-3), new_model.parameters)
++
++        # Forward logits identical on the old states (zero pad contributes 0).
++        worst_forward = 0.0
++        for s in pad_states
++            g = s.grid
++            f_old = GFlowNet.state_to_features(g)
++            f_new = GFlowNet.state_to_features(s)
++            l_old = ckpt_logits(old_model.forward_policy.model, f_old,
++                                old_model.parameters.forward, old_model.states.forward)
++            l_new = ckpt_logits(new_model.forward_policy.model, f_new,
++                                new_model.parameters.forward, new_model.states.forward)
++            worst_forward = max(worst_forward, maximum(abs.(l_old - l_new)))
++        end
++        @info "plain migration max |forward logit diff|" worst_forward
++        @test worst_forward <= 1e-6
++
++        # Backward logits identical for (target, source) pairs, joint input
++        # [target_features | source_features] as the backward loss builds it,
++        # with the pad column inside each half of the new layout.
++        worst_backward = 0.0
++        for (t, src) in backward_pairs
++            joint_old = vcat(GFlowNet.state_to_features(t), GFlowNet.state_to_features(src))
++            joint_new = vcat(GFlowNet.state_to_features(t), zeros(Float32, 1),
++                             GFlowNet.state_to_features(src), zeros(Float32, 1))
++            l_old = ckpt_logits(old_model.backward_policy.model, joint_old,
++                                old_model.parameters.backward, old_model.states.backward)
++            l_new = ckpt_logits(new_model.backward_policy.model, joint_new,
++                                new_model.parameters.backward, new_model.states.backward)
++            worst_backward = max(worst_backward, abs(l_old[1] - l_new[1]))
++        end
++        @info "plain migration max |backward logit diff|" worst_backward
++        @test worst_backward <= 1e-6
++
++        # Flow estimator identical on the old states.
++        worst_flow = 0.0
++        for s in pad_states
++            v_old = GFlowNet.flow_estimate(old_model.flow_estimator, s.grid,
++                                           old_model.parameters.flow, old_model.states.flow)
++            v_new = GFlowNet.flow_estimate(new_model.flow_estimator, s,
++                                           new_model.parameters.flow, new_model.states.flow)
++            worst_flow = max(worst_flow, abs(v_old - v_new))
++        end
++        @info "plain migration max |flow diff|" worst_flow
++        @test worst_flow <= 1e-6
++
++        # And training continues on the wider states.
++        trajectories = [sample_trajectory(new_model) for _ in 1:8]
++        step_cfg = TrainingConfig(n_iterations = 1, batch_size = 8, verbose = false)
++        for i in 1:20
++            loss, _ = GFlowNet.train_step!(new_model, trajectories, step_cfg)
++            @test isfinite(loss)
++        end
++    end
++
++    @testset "MOGFN model keeps its trailing preference block" begin
++        Random.seed!(505)
++        mog = create_mogfn_gflownet(CkptMigCell(0, false),
++                                    AbstractAction[CkptMigInc(), CkptMigFinish()];
++                                    state_dim = 2, hidden_dim = 16, n_objectives = 2,
++                                    preference_dim = 8, include_backward = true)
++        h = train_gflownet(mog,
++                           TrainingConfig(objective = MULTI_OBJECTIVE_TB,
++                                          mogfn_n_objectives = 2, n_iterations = 10,
++                                          batch_size = 8, entropy_weight = 0.0, verbose = false);
++                           verbose = false)
++        @test all(isfinite, h.losses)
++
++        old_dim = 2
++        pref_dim = 8
++        path = joinpath(ckpt_dir, "mogfn.bin")
++        save_checkpoint(path, mog, Dict("objective" => "MULTI_OBJECTIVE_TB"); state_dim = old_dim)
++
++        new_dim = old_dim + 1
++        Random.seed!(506)
++        mog_new = create_mogfn_gflownet(CkptMigPadCell(CkptMigCell(0, false), 1),
++                                        AbstractAction[CkptMigInc(), CkptMigFinish()];
++                                        state_dim = new_dim, hidden_dim = 16, n_objectives = 2,
++                                        preference_dim = pref_dim, include_backward = true)
++
++        ckpt = load_checkpoint(path, new_dim)
++        # save recorded the preference block width; load rebuilt around it.
++        @test ckpt.metadata["trailing_block_width"] == pref_dim
++        @test size(ckpt.params.forward.layer_1.weight) == (16, new_dim + pref_dim)
++        @test size(ckpt.params.backward.layer_1.weight) == (16, 2 * new_dim + pref_dim)
++        @test ComponentArrays.getaxes(ckpt.params) == ComponentArrays.getaxes(mog_new.parameters)
++
++        w = [0.7, 0.3]
++        w_embed, _ = mog.preference_encoder(Float32.(w), mog.parameters.preference,
++                                            mog.states.preference)
++        w_embed_new, _ = mog_new.preference_encoder(Float32.(w), ckpt.params.preference,
++                                                    mog_new.states.preference)
++        @test w_embed_new == w_embed  # untouched component, rebuilt array
++
++        # Forward logits on [features; w_embed] identical on the old states
++        # (the pad column sits between the features and the preference block).
++        worst_forward = 0.0
++        for c in (CkptMigCell(0, false), CkptMigCell(2, false), CkptMigCell(3, true))
++            f = GFlowNet.state_to_features(c)
++            aug_old = vcat(f, w_embed)
++            aug_new = vcat(f, zeros(Float32, 1), w_embed_new)
++            l_old = ckpt_logits(mog.forward_policy.model, aug_old,
++                                mog.parameters.forward, mog.states.forward)
++            l_new = ckpt_logits(mog_new.forward_policy.model, aug_new,
++                                ckpt.params.forward, mog_new.states.forward)
++            worst_forward = max(worst_forward, maximum(abs.(l_old - l_new)))
++        end
++        @info "mogfn migration max |forward logit diff|" worst_forward
++        @test worst_forward <= 1e-6
++
++        # Backward logits on [target | source | w_embed] identical.
++        worst_backward = 0.0
++        for (t, src) in ((CkptMigCell(2, false), CkptMigCell(1, false)),
++                         (CkptMigCell(3, false), CkptMigCell(2, false)),
++                         (CkptMigCell(3, true), CkptMigCell(3, false)))
++            joint_old = vcat(GFlowNet.state_to_features(t),
++                             GFlowNet.state_to_features(src), w_embed)
++            joint_new = vcat(GFlowNet.state_to_features(t), zeros(Float32, 1),
++                             GFlowNet.state_to_features(src), zeros(Float32, 1),
++                             w_embed_new)
++            l_old = ckpt_logits(mog.backward_policy.model, joint_old,
++                                mog.parameters.backward, mog.states.backward)
++            l_new = ckpt_logits(mog_new.backward_policy.model, joint_new,
++                                ckpt.params.backward, mog_new.states.backward)
++            worst_backward = max(worst_backward, abs(l_old[1] - l_new[1]))
++        end
++        @info "mogfn migration max |backward logit diff|" worst_backward
++        @test worst_backward <= 1e-6
++
++        mog_new.parameters = ckpt.params
++        mog_new.optimizer = Optimisers.setup(Optimisers.Adam(1e-3), mog_new.parameters)
++        step_cfg = TrainingConfig(objective = MULTI_OBJECTIVE_TB, mogfn_n_objectives = 2,
++                                  n_iterations = 1, batch_size = 8, entropy_weight = 0.0,
++                                  verbose = false)
++        for i in 1:20
++            trajectories = [GFlowNet.sample_mogfn_trajectory(mog_new, w) for _ in 1:8]
++            loss, _ = GFlowNet.train_step!(mog_new, trajectories, step_cfg)
++            @test isfinite(loss)
++        end
++    end
++
++    @testset "truncation cuts and warns" begin
++        Random.seed!(407)
++        old_model = create_grid_world_gflownet(grid_size = 3,
++                                               reward_positions = Dict((3, 3) => 10.0),
++                                               hidden_dim = 16,
++                                               include_backward = true,
++                                               include_flow_estimator = true)
++        path = joinpath(ckpt_dir, "truncate.bin")
++        save_checkpoint(path, old_model, Dict("objective" => "TRAJECTORY_BALANCE"); state_dim = 3)
++
++        target_dim = 2
++        old_d = 3
++        # The truncation warning is asserted on its own call: @test_logs returns
++        # the test RECORD, not the expression value, so it cannot carry the
++        # assignment. match_mode = :any is required because the default :all
++        # mode demands captured-record COUNT == pattern COUNT, and the load also
++        # emits four Info records (Migrating + one per migrated layer).
++        @test_logs (:warn,) match_mode = :any load_checkpoint(path, target_dim)
++        ckpt = load_checkpoint(path, target_dim)
++        @test ckpt.state_dim == target_dim
++        @test size(ckpt.params.forward.layer_1.weight) == (16, target_dim)
++        @test size(ckpt.params.backward.layer_1.weight) == (16, 2 * target_dim)
++        # Cut: each main block keeps its FIRST target_dim columns, verbatim
++        # (backward target = old columns 1:2, backward source = old columns 4:5).
++        @test ckpt.params.forward.layer_1.weight ==
++              old_model.parameters.forward.layer_1.weight[:, 1:target_dim]
++        @test ckpt.params.backward.layer_1.weight[:, 1:target_dim] ==
++              old_model.parameters.backward.layer_1.weight[:, 1:target_dim]
++        @test ckpt.params.backward.layer_1.weight[:, target_dim+1:2*target_dim] ==
++              old_model.parameters.backward.layer_1.weight[:, old_d+1:old_d+target_dim]
++    end
++end
+diff -ruN baseline/test/training/test_estimate_training_time.jl scratch_util/test/training/test_estimate_training_time.jl
+--- baseline/test/training/test_estimate_training_time.jl	1969-12-31 19:00:00
++++ scratch_util/test/training/test_estimate_training_time.jl	2026-12-07 00:55:36
+@@ -0,0 +1,71 @@
++# test/training/test_estimate_training_time.jl
++#
++# estimate_training_time used to read `model.dag.states` and `model.dag.actions`,
++# fields no GFlowNetModel has, so it threw for every caller (FieldError, measured
++# on the baseline; it had no callers, which is why the throw went unreported).
++# It now measures one iteration on a deepcopy of the model and extrapolates.
++# Pinned here:
++#   - the result is a finite positive number of seconds;
++#   - the call leaves the caller's model and the global RNG state untouched;
++#   - the extrapolation tracks a real train_gflownet run within a factor of 4;
++#   - MULTI_OBJECTIVE_TB returns NaN with a warning instead of a made-up number
++#     (the MOGFN loss samples its own preference vector, so train_step! cannot
++#     be given one and there is nothing to measure).
++
++using Test
++using GFlowNet
++using Random
++
++@testset "estimate_training_time" begin
++    GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
++    Random.seed!(303)
++    model = create_grid_world_gflownet(grid_size = 3,
++                                       reward_positions = Dict((3, 3) => 10.0),
++                                       hidden_dim = 32)
++    config = TrainingConfig(n_iterations = 50, batch_size = 16, verbose = false)
++
++    rng_before = copy(Random.default_rng())
++    params_before = deepcopy(model.parameters)
++    optimizer_ref_before = model.optimizer   # Optimisers.Leaf has no value ==, so
++                                             # identity is the observable: did the
++                                             # call REASSIGN the optimiser? It must not.
++
++    estimate = estimate_training_time(config, model)
++
++    @test estimate isa Real
++    @test isfinite(estimate)
++    @test estimate > 0
++
++    # The probe ran on a deepcopy: identical parameter VALUES, the original
++    # optimiser object still in place, and the global RNG back at its pre-call
++    # state (the probe consumes trajectories, so without the save/restore every
++    # caller's downstream seeding would silently shift).
++    @test model.parameters == params_before
++    @test model.optimizer === optimizer_ref_before
++    @test copy(Random.default_rng()) == rng_before
++
++    # Track a real run: same config, fresh model, seed reset, measured wall time.
++    # MEASURED together with the estimate above (same process, same machine load),
++    # seed 303 / 731 -- the pair is recorded in the file log of the re-audit.
++    Random.seed!(731)
++    fresh = create_grid_world_gflownet(grid_size = 3,
++                                       reward_positions = Dict((3, 3) => 10.0),
++                                       hidden_dim = 32)
++    wall = @elapsed train_gflownet(fresh, config; verbose = false)
++    @info "estimate vs measured wall time" estimate n_iterations = config.n_iterations wall
++    @test 0.25 <= estimate / wall <= 4.0
++
++    @testset "MULTI_OBJECTIVE_TB reports unmeasurable instead of guessing" begin
++        # train_step! cannot be handed a preference: compute_trajectory_loss
++        # samples its own w internally (losses.jl, MOGFN branch), so a probe
++        # batch cannot reproduce what one real iteration does. NaN + warning,
++        # not a constant masquerading as a measurement.
++        mog = create_mogfn_gflownet(GridState(1, 1, false),
++                                    AbstractAction[Terminate()];
++                                    state_dim = 3, hidden_dim = 8,
++                                    n_objectives = 2, preference_dim = 8)
++        cfg = TrainingConfig(objective = MULTI_OBJECTIVE_TB, n_iterations = 5,
++                             batch_size = 4, mogfn_n_objectives = 2, verbose = false)
++        @test_logs (:warn,) @test isnan(estimate_training_time(cfg, mog))
++    end
++end
+diff -ruN baseline/test/utils/test_summarize_performance.jl scratch_util/test/utils/test_summarize_performance.jl
+--- baseline/test/utils/test_summarize_performance.jl	1969-12-31 19:00:00
++++ scratch_util/test/utils/test_summarize_performance.jl	2026-12-07 00:55:51
+@@ -0,0 +1,83 @@
++# test/utils/test_summarize_performance.jl
++#
++# GFlowNet.summarize_performance -- deliberately not exported; the only export of
++# that name lives in the dead GFlowNetUtils submodule -- used to read
++# `model.dag.initial_state` / `model.dag.terminal_states`, fields no
++# GFlowNetModel has, so it threw (UndefVarError from Main, FieldError via the
++# module) for every model with a flow estimator. Its `Z_estimate` was the
++# sampler's MEAN reward, which is not Z: on this grid the converged sampler's
++# mean terminal reward is ~6 against an exact Z of 19 (the mean is
++# reward-weighted, Z is a total). Pinned here:
++#   - the call succeeds on a trained model with a flow estimator;
++#   - `Z_estimate` comes from the model (exp of the learned log_Z), within 15%
++#     of the exact 19 -- a band the sampler mean never enters;
++#   - `flow_consistency` is |F_theta(s0) - F_rec(s0)| / F_rec(s0);
++#   - a model without a flow estimator reports NaN flow_consistency;
++#   - `mean_reward` still carries the sampler mean under the old name.
++
++using Test
++using GFlowNet
++using Random, Statistics
++
++@testset "summarize_performance" begin
++    GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
++    Random.seed!(202)
++    model = create_grid_world_gflownet(grid_size = 3,
++                                       reward_positions = Dict((3, 3) => 10.0),
++                                       hidden_dim = 64,
++                                       include_backward = true,
++                                       include_flow_estimator = true)
++    history = train_gflownet(model,
++                             TrainingConfig(n_iterations = 300, batch_size = 32, verbose = false);
++                             verbose = false)
++    @test all(isfinite, history.losses)
++
++    summary = GFlowNet.summarize_performance(model, 500)
++
++    @test summary isa Dict
++    @test summary["n_samples"] == 500
++    # Old name kept: the sampler mean is now under BOTH keys.
++    @test summary["mean_reward"] == summary["reward_mean"]
++
++    # Z from the MODEL: exact Z on this grid is 19.0 (sum of terminal rewards:
++    # five cells at distance 1-2 reward 1.0, two at distance 3 reward 2.0, the
++    # peak 10.0; the start cell cannot terminate). The sampler mean sits near 6,
++    # so this band also proves the key no longer holds the mean.
++    @test summary["Z_estimate"] ≈ 19.0 rtol = 0.15
++    @test summary["mean_reward"] < summary["Z_estimate"] / 2
++
++    # flow_consistency is the relative error between the flow NETWORK's output
++    # at s0 (exp of a log-flow) and the recursive flow there.
++    F_rec = flow(model, model.initial_state)
++    F_theta = GFlowNet.flow_estimate(model.flow_estimator, model.initial_state,
++                                     model.parameters.flow, model.states.flow)
++    @test summary["flow_consistency"] ≈ abs(F_theta - F_rec) / F_rec rtol = 1e-12
++
++    # NOT `below 0.2`, measured: with TRAJECTORY_BALANCE this is 0.962461
++    # (seed 202, 300 iterations, hidden_dim 64). TB never differentiates through
++    # the flow estimator -- compute_trajectory_loss's TB branch reads only the
++    # forward policy and log_Z -- so F_theta(s0) stays at its initialisation
++    # value (0.713247 with this seed) while F_rec(s0) converges to 19.0000. No
++    # amount of TB training closes that gap; an assertion of < 0.2 here fails by
++    # construction for every TB run, so the file pins the formula and the
++    # measured value instead. (DETAILED_BALANCE does train the estimator; see
++    # util/probe_baseline2.log for the measured contrast.)
++    @test isfinite(summary["flow_consistency"])
++    @info "summarize_performance flow_consistency (TB-trained model)" summary["flow_consistency"] F_theta F_rec
++
++    @testset "model without a flow estimator" begin
++        GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
++        Random.seed!(203)
++        m2 = create_grid_world_gflownet(grid_size = 3,
++                                        reward_positions = Dict((3, 3) => 10.0),
++                                        hidden_dim = 32,
++                                        include_backward = true)
++        h2 = train_gflownet(m2, TrainingConfig(n_iterations = 10, batch_size = 16, verbose = false);
++                            verbose = false)
++        @test all(isfinite, h2.losses)
++        s2 = GFlowNet.summarize_performance(m2, 50)
++        @test isnan(s2["flow_consistency"])
++        @test s2["Z_estimate"] ≈ exp(m2.log_partition_function)
++        @test s2["mean_reward"] == s2["reward_mean"]
++    end
++end

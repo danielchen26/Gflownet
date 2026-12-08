@@ -1,0 +1,10 @@
+################ 68877468  docs: add Zenodo DOI to citation metadata (#8)
+     CITATION.cff | 10 +++++++++-
+     README.md    | 21 ++++++++++++++-------
+     2 files changed, 23 insertions(+), 8 deletions(-)
+---- message ----
+docs: add Zenodo DOI to citation metadata (#8)
+
+v1.0.0 is archived on Zenodo. Records both the concept DOI
+(10.5281/zenodo.22117533, always resolves to the latest release)
+and the version DOI for v1.0.0 (10.5281/zenodo.22117534).

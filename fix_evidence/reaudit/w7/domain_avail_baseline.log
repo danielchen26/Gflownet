@@ -1,0 +1,134 @@
+[ Info: Registered domain: __test_ready => AvailabilityTestReady
+[ Info: Registered domain: __test_blocked => AvailabilityTestBlocked
+[ Info: Unregistered domain: __test_blocked
+[ Info: Unregistered domain: __test_ready
+ERROR: Some tests did not pass: 2 passed, 0 failed, 6 errored, 0 broken.
+the verdict is the adapter's, and (true, nothing) by default: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:38
+  Test threw exception
+  Expression: domain_availability("__test_ready") == (true, nothing)
+  MethodError: no method matching domain_availability(::String)
+  The function `domain_availability` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    domain_availability(!Matched::AvailabilityTestBlocked)
+     @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:31
+  
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:34
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:38 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:38 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+the verdict is the adapter's, and (true, nothing) by default: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:39
+  Test threw exception
+  Expression: domain_availability("__test_blocked") == (false, "nothing to train here")
+  MethodError: no method matching domain_availability(::String)
+  The function `domain_availability` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    domain_availability(!Matched::AvailabilityTestBlocked)
+     @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:31
+  
+  Stacktrace:
+   [1] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:34
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [3] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:38 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:39 [inlined]
+   [6] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+list_domains reports it for every domain: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:44
+  Test threw exception
+  Expression: (entries["__test_ready"])["available"] == true
+  KeyError: key "available" not found
+  Stacktrace:
+   [1] getindex(h::Dict{String, Any}, key::String)
+     @ Base ./dict.jl:477
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:34
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:43 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:44 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+list_domains reports it for every domain: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:45
+  Test threw exception
+  Expression: (entries["__test_ready"])["unavailableReason"] === nothing
+  KeyError: key "unavailableReason" not found
+  Stacktrace:
+   [1] getindex(h::Dict{String, Any}, key::String)
+     @ Base ./dict.jl:477
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:34
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:43 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:45 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+list_domains reports it for every domain: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:46
+  Test threw exception
+  Expression: (entries["__test_blocked"])["available"] == false
+  KeyError: key "available" not found
+  Stacktrace:
+   [1] getindex(h::Dict{String, Any}, key::String)
+     @ Base ./dict.jl:477
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:34
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:43 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:46 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+list_domains reports it for every domain: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:47
+  Test threw exception
+  Expression: (entries["__test_blocked"])["unavailableReason"] == "nothing to train here"
+  KeyError: key "unavailableReason" not found
+  Stacktrace:
+   [1] getindex(h::Dict{String, Any}, key::String)
+     @ Base ./dict.jl:477
+   [2] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:34
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:43 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/test/visualization/test_domain_availability.jl:47 [inlined]
+   [7] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:677 [inlined]
+Test Summary:                                                    | Pass  Error  Total  Time
+outer                                                            |    2      6      8  4.8s
+  domain availability                                            |    2      6      8  1.7s
+    the verdict is the adapter's, and (true, nothing) by default |           2      2  0.8s
+    list_domains reports it for every domain                     |           4      4  0.4s
+    the listing follows the registry                             |    1             1  0.1s
+RNG of the outermost testset: Random.Xoshiro(0x51c54944e871f8e0, 0xfdb8d323a60b8c7c, 0xf3f2b04221e75870, 0xb715315a190d2a94, 0x10418d7133758290)

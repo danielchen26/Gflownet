@@ -1,0 +1,211 @@
+{
+ "nf6_cold": {
+  "n": 21,
+  "ms_ident_median": 5.568167194724083,
+  "ms_ident_p90": 7.28191714733839,
+  "ms_canon_median": 7.472459226846695,
+  "ms_canon_p90": 9.567792527377605,
+  "calls_ident_median": 218,
+  "atoms_median": 22,
+  "bonds_median": 23,
+  "found_ident_median": 2,
+  "found_canon_median": 2
+ },
+ "nf6_warm": {
+  "n": 21,
+  "ms_ident_median": 5.446082912385464,
+  "ms_ident_p90": 8.359124884009361,
+  "ms_canon_median": 6.656167097389698,
+  "ms_canon_p90": 8.524416945874691,
+  "calls_ident_median": 218,
+  "atoms_median": 22,
+  "bonds_median": 23,
+  "found_ident_median": 2,
+  "found_canon_median": 2
+ },
+ "nf7_cold": {
+  "n": 6,
+  "ms_ident_median": 5.938520655035973,
+  "ms_ident_p90": 9.017707780003548,
+  "ms_canon_median": 7.357979193329811,
+  "ms_canon_p90": 9.73933283239603,
+  "calls_ident_median": 232.0,
+  "atoms_median": 19.5,
+  "bonds_median": 20.0,
+  "found_ident_median": 1.5,
+  "found_canon_median": 2.0
+ },
+ "nf7_warm": {
+  "n": 6,
+  "ms_ident_median": 5.12327067553997,
+  "ms_ident_p90": 7.350500673055649,
+  "ms_canon_median": 6.6572511568665504,
+  "ms_canon_p90": 11.906707659363747,
+  "calls_ident_median": 232.0,
+  "atoms_median": 19.5,
+  "bonds_median": 20.0,
+  "found_ident_median": 1.5,
+  "found_canon_median": 2.0
+ },
+ "nf8_cold": {
+  "n": 1,
+  "ms_ident_median": 8.645249530673027,
+  "ms_ident_p90": 8.645249530673027,
+  "ms_canon_median": 9.411042556166649,
+  "ms_canon_p90": 9.411042556166649,
+  "calls_ident_median": 292,
+  "atoms_median": 30,
+  "bonds_median": 32,
+  "found_ident_median": 1,
+  "found_canon_median": 2
+ },
+ "nf8_warm": {
+  "n": 1,
+  "ms_ident_median": 7.181249558925629,
+  "ms_ident_p90": 7.181249558925629,
+  "ms_canon_median": 8.406208828091621,
+  "ms_canon_p90": 8.406208828091621,
+  "calls_ident_median": 292,
+  "atoms_median": 30,
+  "bonds_median": 32,
+  "found_ident_median": 1,
+  "found_canon_median": 2
+ },
+ "worst_cold_ident": [
+  {
+   "nf": 6,
+   "atoms": 20,
+   "bonds": 20,
+   "ms_ident": 9.52195841819048,
+   "ms_canon": 9.567792527377605,
+   "calls": 334
+  },
+  {
+   "nf": 7,
+   "atoms": 24,
+   "bonds": 25,
+   "ms_ident": 9.017707780003548,
+   "ms_canon": 7.795916870236397,
+   "calls": 280
+  },
+  {
+   "nf": 8,
+   "atoms": 30,
+   "bonds": 32,
+   "ms_ident": 8.645249530673027,
+   "ms_canon": 9.411042556166649,
+   "calls": 292
+  },
+  {
+   "nf": 6,
+   "atoms": 24,
+   "bonds": 25,
+   "ms_ident": 7.896792143583298,
+   "ms_canon": 8.012833073735237,
+   "calls": 244
+  },
+  {
+   "nf": 7,
+   "atoms": 20,
+   "bonds": 19,
+   "ms_ident": 7.749750278890133,
+   "ms_canon": 9.73933283239603,
+   "calls": 388
+  }
+ ],
+ "terminal": {
+  "kmax": 2,
+  "rows": {
+   "cold": {
+    "n": 12,
+    "ms_gen_median": 24.575707968324423,
+    "ms_gen_p90": 77.20204070210457,
+    "ms_reach_median": 51.2445205822587,
+    "cands_median": 52.5,
+    "calls_median": 940.0
+   },
+   "warm": {
+    "n": 12,
+    "ms_gen_median": 23.103208281099796,
+    "ms_gen_p90": 81.95562474429607,
+    "ms_reach_median": 55.12604210525751,
+    "cands_median": 52.5,
+    "calls_median": 888.5
+   }
+  },
+  "per_molecule": [
+   {
+    "smiles": "O=C(NC1CCCN1)c1ccc(-c2ccc(SCN3CCOCC3)cc2)cc1",
+    "gen_ms": 93.13879068940878,
+    "cands": 107,
+    "reach": true
+   },
+   {
+    "smiles": "c1ccc(CNc2ccccc2CCN2CCCCC2)nc1",
+    "gen_ms": 66.84975046664476,
+    "cands": 130,
+    "reach": true
+   },
+   {
+    "smiles": "COc1cccc(N)c1",
+    "gen_ms": 5.962000228464603,
+    "cands": 24,
+    "reach": true
+   },
+   {
+    "smiles": "c1ccc(-c2ccsc2)cc1",
+    "gen_ms": 10.245458222925663,
+    "cands": 25,
+    "reach": true
+   },
+   {
+    "smiles": "NC(=O)n1ccnc1C(=O)CCc1cccc(CCS(N)(=O)=O)c1",
+    "gen_ms": 41.65583290159702,
+    "cands": 85,
+    "reach": true
+   },
+   {
+    "smiles": "CS(=O)(=O)c1ccc(NC(=O)c2cccc(C(F)(F)F)n2)cc1",
+    "gen_ms": 19.59916576743126,
+    "cands": 33,
+    "reach": true
+   },
+   {
+    "smiles": "Clc1cccc(-c2ccc3ccccc3c2)c1",
+    "gen_ms": 29.552250169217587,
+    "cands": 67,
+    "reach": true
+   },
+   {
+    "smiles": "COc1ccccc1-c1ccoc1",
+    "gen_ms": 11.823542416095734,
+    "cands": 38,
+    "reach": true
+   },
+   {
+    "smiles": "FC(F)(F)c1c(Cc2ccc(N3CCCCC3)cc2)ccc2ccccc12",
+    "gen_ms": 77.20204070210457,
+    "cands": 89,
+    "reach": true
+   },
+   {
+    "smiles": "COC(=O)c1c(CCCNC(=O)C2CCCO2)ccc2ccccc12",
+    "gen_ms": 70.38000039756298,
+    "cands": 128,
+    "reach": true
+   },
+   {
+    "smiles": "OCC1CCCO1",
+    "gen_ms": 4.777958616614342,
+    "cands": 26,
+    "reach": true
+   },
+   {
+    "smiles": "CN(C)CCSCn1ccnc1",
+    "gen_ms": 8.929583244025707,
+    "cands": 34,
+    "reach": true
+   }
+  ]
+ }
+}

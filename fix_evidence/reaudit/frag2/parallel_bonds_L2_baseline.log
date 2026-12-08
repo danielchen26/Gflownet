@@ -1,0 +1,25 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline
+package /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline/src/GFlowNet.jl
+lattice_size 2, max_bonds 1: 35 actions, 805 states (402 terminal), 2358 edges, of which 1386 repeat the child of another action of the same state; states by number of parents: 0 -> 11 -> 6068 -> 309 -> 168; target classes 26; sum R = 40.2
+  backward_parent_states disagrees with the search on 804 states
+  target mass per class (C, O, bonds): 0,1,0=0.0020,2,0=0.0020,2,1=0.0070,3,0=0.0020,3,1=0.0220,4,0=0.0020,4,1=0.0451,0,0=0.0021,1,0=0.0051,1,1=0.0151,2,0=0.0071,2,1=0.0671,3,0=0.011,3,1=0.1792,0,0=0.0022,0,1=0.0072,1,0=0.0072,1,1=0.0672,2,0=0.0152,2,1=0.2693,0,0=0.0023,0,1=0.0223,1,0=0.013,1,1=0.1794,0,0=0.0024,0,1=0.045
+  TB, uniform P_B       : after 150 iterations: TV(exact law, uniform) = 0.2809   73.2 s
+  TB, uniform P_B       : TV(exact law, uniform) = 0.283   finite losses 300/300, mean of the last 100 0.0214, 87.3 s
+      law   0,1,0=0.00,2,0=0.00,2,1=0.00,3,0=0.00,3,1=0.00,4,0=0.00,4,1=0.0611,0,0=0.01,1,0=0.01,1,1=0.01,2,0=0.01,2,1=0.01,3,0=0.01,3,1=0.2492,0,0=0.02,0,1=0.02,1,0=0.02,1,1=0.02,2,0=0.02,2,1=0.3763,0,0=0.03,0,1=0.03,1,0=0.03,1,1=0.2514,0,0=0.04,0,1=0.062
+  TB, learned P_B       : after 150 iterations: TV(exact law, uniform) = 0.2809   29.8 s
+  TB, learned P_B       : TV(exact law, uniform) = 0.283   finite losses 300/300, mean of the last 100 0.0214, 45.2 s
+      law   0,1,0=0.00,2,0=0.00,2,1=0.00,3,0=0.00,3,1=0.00,4,0=0.00,4,1=0.0611,0,0=0.01,1,0=0.01,1,1=0.01,2,0=0.01,2,1=0.01,3,0=0.01,3,1=0.2492,0,0=0.02,0,1=0.02,1,0=0.02,1,1=0.02,2,0=0.02,2,1=0.3763,0,0=0.03,0,1=0.03,1,0=0.03,1,1=0.2514,0,0=0.04,0,1=0.062
+  DB, flow network      : after 150 iterations: TV(exact law, uniform) = 0.0831   248.9 s
+  DB, flow network      : TV(exact law, uniform) = 0.051   finite losses 300/300, mean of the last 100 0.0017, 464.3 s
+      law   0,1,0=0.0010,2,0=0.0020,2,1=0.0060,3,0=0.0020,3,1=0.0180,4,0=0.0020,4,1=0.0481,0,0=0.0011,1,0=0.0031,1,1=0.0121,2,0=0.0061,2,1=0.0611,3,0=0.0061,3,1=0.1912,0,0=0.0022,0,1=0.0072,1,0=0.0062,1,1=0.0612,2,0=0.012,2,1=0.2883,0,0=0.0023,0,1=0.0183,1,0=0.0073,1,1=0.1954,0,0=0.0014,0,1=0.046
+  DB, recursive flow    : after 150 iterations: TV(exact law, uniform) = 0.1831   178.6 s
+  DB, recursive flow    : TV(exact law, uniform) = 0.0982   finite losses 300/300, mean of the last 100 2.9273, 312.9 s
+      law   0,1,0=0.00,2,0=0.00,2,1=0.0040,3,0=0.00,3,1=0.0180,4,0=0.00,4,1=0.0371,0,0=0.01,1,0=0.0011,1,1=0.0131,2,0=0.0021,2,1=0.11,3,0=0.0011,3,1=0.1692,0,0=0.0012,0,1=0.0062,1,0=0.0022,1,1=0.1042,2,0=0.0012,2,1=0.2843,0,0=0.03,0,1=0.0213,1,0=0.03,1,1=0.1924,0,0=0.04,0,1=0.04
+  FM, flow network      : after 150 iterations: TV(exact law, uniform) = 0.2134   23.6 s
+  FM, flow network      : TV(exact law, uniform) = 0.2134   finite losses 0/300, mean of the last 100 Inf, 26.8 s
+      law   0,1,0=0.0450,2,0=0.0220,2,1=0.0040,3,0=0.0070,3,1=0.0060,4,0=0.0020,4,1=0.0431,0,0=0.0491,1,0=0.0371,1,1=0.0041,2,0=0.0181,2,1=0.0111,3,0=0.0091,3,1=0.1772,0,0=0.0242,0,1=0.0032,1,0=0.022,1,1=0.0082,2,0=0.022,2,1=0.2513,0,0=0.0093,0,1=0.0043,1,0=0.0193,1,1=0.1574,0,0=0.0064,0,1=0.045
+  FM, recursive flow    : after 150 iterations: TV(exact law, uniform) = 0.2134   4.0 s
+  FM, recursive flow    : TV(exact law, uniform) = 0.2134   finite losses 0/300, mean of the last 100 Inf, 5.8 s
+      law   0,1,0=0.0450,2,0=0.0220,2,1=0.0040,3,0=0.0070,3,1=0.0060,4,0=0.0020,4,1=0.0431,0,0=0.0491,1,0=0.0371,1,1=0.0041,2,0=0.0181,2,1=0.0111,3,0=0.0091,3,1=0.1772,0,0=0.0242,0,1=0.0032,1,0=0.022,1,1=0.0082,2,0=0.022,2,1=0.2513,0,0=0.0093,0,1=0.0043,1,0=0.0193,1,1=0.1574,0,0=0.0064,0,1=0.045
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/baseline`
+DONE

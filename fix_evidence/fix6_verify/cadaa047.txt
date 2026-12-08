@@ -1,0 +1,60 @@
+################ cadaa047  fix: remove core->domain coupling that made demos fabricate success; repair 5 examples
+     examples/comprehensive_training_example.jl         | 675 ++++++++++-----------
+     .../domain_agnostic_stb_demo.jl                    |  56 +-
+     .../visualization/demo_extended_training.jl        |  12 +-
+     .../visualization/demo_successful_training.jl      |  14 +-
+     examples/feature_acquisition/main.jl               |  25 +-
+     src/utils/visualization/core/training_session.jl   |  14 +-
+     6 files changed, 392 insertions(+), 404 deletions(-)
+---- message ----
+fix: remove core->domain coupling that made demos fabricate success; repair 5 examples
+
+LAYERING BUG, and it was producing FALSE PASSES.
+
+core/training_session.jl:294 tested `session.adapter isa MolecularAdapter`.
+MolecularAdapter is defined in domains/molecular.jl, which core/ never includes,
+so that line threw UndefVarError for every caller that had not separately
+included the entire molecular chain -- even though this same file documents the
+session as "domain-agnostic" and types the field as AbstractDomainAdapter. Line
+335, 41 lines below, already solved the identical problem correctly with
+`hasproperty(session.adapter, :generated_molecules)`.
+
+step!'s own try/catch swallowed the throw into a status="error" Dict, which made
+the failure invisible and actively misleading. examples/core_features/
+visualization/demo_real_training.jl EXITED 0 while every one of its 100 iterations
+had failed: it guards on `result["status"] == "ok"`, so all 100 UndefVarErrors were
+discarded, the metrics table printed nothing, and the script still announced
+"Training converged successfully (100 iterations)" and "All 3 reward peaks
+discovered". I had recorded that file as PASS on the strength of its exit code.
+
+Now duck-typed, matching the existing precedent. Verified after the change:
+demo_real_training.jl reports 0 training-step errors and prints a real metrics
+table (loss 19.06 -> 33.33, grad norm 26.10, mode coverage reaching 100%,
+empirical-vs-target distribution stated honestly rather than omitted). The server's
+molecular path is unaffected: iter 32, error_count 0, 512 molecules stored,
+validity 1.0, diversity 0.99.
+
+EXAMPLES REPAIRED (all exit 0; no src changes were made to accommodate them):
+
+  comprehensive_training_example.jl -- deep API drift. Used GFlowNet.create_dag,
+  a GFlowNetModel(dag=..., objectives=...) keyword constructor, and the objectives
+  HIERARCHICAL_SUB_TB / ADAPTIVE_SUB_TB / FLOW_CONSISTENCY, none of which exist.
+  Rewritten against the current API, keeping the pedagogical intent. It now also
+  states which enum values are NOT trainable, and reports successful-vs-total
+  iterations, because train_gflownet records NaN for a failed iteration so a run
+  can "complete" having learned nothing.
+
+  domain_agnostic_stb_demo.jl -- two bugs. `sub_count += 1` inside a top-level loop
+  is an ambiguous soft-scope assignment, so the read failed. And the model was
+  built without a flow estimator while training SUB_TRAJECTORY_BALANCE, which
+  requires one; all 100 iterations threw and were swallowed into NaN.
+
+  demo_extended_training.jl, demo_successful_training.jl -- the MolecularAdapter
+  problem above, plus the latter read point["flow"] where compute_flow_field emits
+  "flow_value".
+
+  feature_acquisition/main.jl -- subtyped a `RewardFunction` abstract type that
+  exists nowhere in src/, so the script could only load when GFlowNet was ABSENT,
+  via its own fallback branch. Also referenced the non-existent ADAPTIVE_SUB_TB and
+  FLOW_CONSISTENCY.
+

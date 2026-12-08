@@ -1,0 +1,169 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/molecule_design`
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/molecule_design`
+Precompiling packages...
+   4917.5 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 401 already precompiled.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/molecule_design
+Created molecular design model
+Initial state:
+Molecule Visualization:
+  Atoms (0): 
+  No bonds
+  Status: In Progress
+
+Available actions at initial state:
+  4 actions available
+
+Sample molecule construction sequence:
+
+Step 1:
+  Added atom: O at position (1.0, 1.0, 1.0)
+Molecule Visualization:
+  Atoms (1): O
+  No bonds
+  Status: In Progress
+
+Step 2:
+  Added atom: H at position (1.0, 1.0, 1.0)
+Molecule Visualization:
+  Atoms (2): O, H
+  No bonds
+  Status: In Progress
+
+Step 3:
+  Added atom: H at position (1.0, 1.0, 1.0)
+Molecule Visualization:
+  Atoms (3): O, H, H
+  No bonds
+  Status: In Progress
+
+Step 4:
+  Added atom: O at position (1.0, 1.0, 1.0)
+Molecule Visualization:
+  Atoms (4): O, H, H, O
+  No bonds
+  Status: In Progress
+
+Reward if terminated: 0.1
+
+Feature vector for final state:
+Float32[4.0, 0.0, 0.0, 0.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+============================================================
+TRAINING MOLECULAR DESIGN GFLOWNET
+============================================================
+Training configuration for molecular design:
+  Objective: TRAJECTORY_BALANCE
+  Partition function method: LEARNABLE_ESTIMATION (Z is learned; the terminal set is not enumerable)
+  Batch size: 4
+  Iterations: 5
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 5
+     - Batch size: 4
+     - Learning rate: 0.001
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 2:
+     - Loss: 466.6506
+     - Avg Loss (5): 438.408
+     - Gradient norm: 465.7664
+     - Time: 0.457s
+     - Trajectories: 4
+   Iteration 4:
+     - Loss: 526.9905
+     - Avg Loss (5): 468.4543
+     - Gradient norm: 493.8102
+     - Time: 0.307s
+     - Trajectories: 4
+   ✅ Training completed:
+     - Final loss: 470.8068
+     - Total time: 19.6s
+     - Successful iterations: 5/5
+
+Training completed!
+  Final loss: 470.806837
+  Mean gradient norm: 463.423136
+  Total training iterations: 5
+
+============================================================
+SAMPLING TRAINED MOLECULES
+============================================================
+Generated 5 molecules:
+
+Molecule 1 (Reward: 0.675):
+Molecule Visualization:
+  Atoms (6): O, C, C, C, N, N
+  Bonds (6):
+    O - C
+    C - C
+    O ≡ C
+    O ≡ C
+    N - N
+    C - C
+  Status: Complete
+
+Molecule 2 (Reward: 0.675):
+Molecule Visualization:
+  Atoms (6): O, C, N, C, N, N
+  Bonds (6):
+    O ≡ C
+    O ≡ N
+    C - N
+    C ≡ N
+    C = N
+    N = N
+  Status: Complete
+
+Molecule 3 (Reward: 0.675):
+Molecule Visualization:
+  Atoms (6): N, C, C, N, N, N
+  Bonds (6):
+    N ≡ C
+    C - N
+    N ≡ N
+    C - C
+    C ≡ N
+    N - N
+  Status: Complete
+
+Molecule 4 (Reward: 0.1):
+Molecule Visualization:
+  Atoms (4): N, O, O, C
+  Bonds (3):
+    N ≡ O
+    N - O
+    O = O
+  Status: Complete
+
+Molecule 5 (Reward: 0.625):
+Molecule Visualization:
+  Atoms (5): N, H, C, N, N
+  Bonds (6):
+    C ≡ N
+    H - N
+    C = N
+    N = H
+    H ≡ C
+    N ≡ N
+  Status: Complete
+
+============================================================
+BEST DISCOVERED MOLECULE
+============================================================
+Reward: 0.675
+Molecule Visualization:
+  Atoms (6): O, C, C, C, N, N
+  Bonds (6):
+    O - C
+    C - C
+    O ≡ C
+    O ≡ C
+    N - N
+    C - C
+  Status: Complete
+
+Visualization saved to molecule_design_*.png

@@ -1,0 +1,11 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+Precompiling packages...
+   4073.1 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 422 already precompiled.
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/GFlowNet.jl
+flow(model, root) = 3.0000000000000004   (sum of rewards 3.0)
+ validate_flow_conservation(model, root) = true   (flow(model, s) = 3.0, tolerance 1e-6 relative)
+ validate_flow_conservation(model, [:C]) = true   (flow(model, s) = 1.5, tolerance 1e-6 relative)
+ flow_analysis(model, [:C]): 3 next_states (distinct: 3); sum of transition_probs 1.0; conservation_check true; conservation_error 0.0; flow_value 1.5; forward_flow 0.665585; balance_error 0.834415; backward_probs [1.0, 1.0, 1.0]
+END

@@ -1,0 +1,92 @@
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_ms
+== multi-start matrix ==
+D obj=TRAJECTORY_BALANCE ib=false seed=7        TV(R/Z)=0.0126 TV(kR)=0.0945 Zsum=18.395 Ztrue=19.000 logZ=[2.22, 2.218] finite=1000/1000 t=84.4s
+D obj=TRAJECTORY_BALANCE ib=false seed=11       TV(R/Z)=0.0096 TV(kR)=0.0884 Zsum=18.392 Ztrue=19.000 logZ=[2.218, 2.219] finite=1000/1000 t=43.3s
+D obj=TRAJECTORY_BALANCE ib=false seed=20260827 TV(R/Z)=0.0133 TV(kR)=0.0916 Zsum=18.346 Ztrue=19.000 logZ=[2.217, 2.216] finite=1000/1000 t=43.4s
+D obj=TRAJECTORY_BALANCE ib=true  seed=7        TV(R/Z)=0.0160 TV(kR)=0.1006 Zsum=18.934 Ztrue=19.000 logZ=[2.641, 1.59] finite=1000/1000 t=91.2s
+D obj=TRAJECTORY_BALANCE ib=true  seed=11       TV(R/Z)=0.0111 TV(kR)=0.0967 Zsum=18.831 Ztrue=19.000 logZ=[2.551, 1.794] finite=1000/1000 t=105.8s
+D obj=TRAJECTORY_BALANCE ib=true  seed=20260827 TV(R/Z)=0.0210 TV(kR)=0.0909 Zsum=18.631 Ztrue=19.000 logZ=[1.938, 2.458] finite=1000/1000 t=65.3s
+D obj=DETAILED_BALANCE ib=false seed=7        TV(R/Z)=0.0138 TV(kR)=0.0955 Zsum=18.380 Ztrue=19.000 logZ=[2.219, 2.217] finite=1000/1000 t=78.0s
+D obj=DETAILED_BALANCE ib=false seed=11       TV(R/Z)=0.0101 TV(kR)=0.0901 Zsum=18.333 Ztrue=19.000 logZ=[2.216, 2.215] finite=1000/1000 t=61.2s
+D obj=DETAILED_BALANCE ib=false seed=20260827 TV(R/Z)=0.0103 TV(kR)=0.0906 Zsum=18.374 Ztrue=19.000 logZ=[2.218, 2.218] finite=1000/1000 t=61.8s
+D obj=DETAILED_BALANCE ib=true  seed=7        TV(R/Z)=0.0197 TV(kR)=0.1016 Zsum=17.935 Ztrue=19.000 logZ=[1.667, 2.537] finite=1000/1000 t=88.1s
+D obj=DETAILED_BALANCE ib=true  seed=11       TV(R/Z)=0.0064 TV(kR)=0.0914 Zsum=18.274 Ztrue=19.000 logZ=[2.369, 2.027] finite=1000/1000 t=101.0s
+D obj=DETAILED_BALANCE ib=true  seed=20260827 TV(R/Z)=0.0088 TV(kR)=0.0972 Zsum=17.930 Ztrue=19.000 logZ=[2.538, 1.664] finite=1000/1000 t=114.3s
+D obj=FLOW_MATCHING ib=false seed=7        TV(R/Z)=0.0279 TV(kR)=0.1092 Zsum=17.366 Ztrue=19.000 logZ=[2.101, 2.219] finite=1000/1000 t=12.5s
+D obj=FLOW_MATCHING ib=false seed=11       TV(R/Z)=0.0242 TV(kR)=0.1125 Zsum=17.345 Ztrue=19.000 logZ=[2.367, 1.898] finite=1000/1000 t=9.9s
+D obj=FLOW_MATCHING ib=false seed=20260827 TV(R/Z)=0.0215 TV(kR)=0.1100 Zsum=17.598 Ztrue=19.000 logZ=[1.74, 2.476] finite=1000/1000 t=8.9s
+D obj=FLOW_MATCHING ib=true  seed=7        TV(R/Z)=0.0244 TV(kR)=0.1060 Zsum=17.370 Ztrue=19.000 logZ=[2.145, 2.178] finite=1000/1000 t=10.1s
+D obj=FLOW_MATCHING ib=true  seed=11       TV(R/Z)=0.0216 TV(kR)=0.1091 Zsum=17.365 Ztrue=19.000 logZ=[2.378, 1.883] finite=1000/1000 t=8.5s
+D obj=FLOW_MATCHING ib=true  seed=20260827 TV(R/Z)=0.0222 TV(kR)=0.1112 Zsum=17.634 Ztrue=19.000 logZ=[1.751, 2.474] finite=1000/1000 t=8.5s
+N obj=TRAJECTORY_BALANCE ib=false seed=7        TV(R/Z)=0.0172 TV(kR)=0.0890 Zsum=18.362 Ztrue=19.000 logZ=[2.754, 0.98] finite=1000/1000 t=21.0s
+N obj=TRAJECTORY_BALANCE ib=false seed=11       TV(R/Z)=0.0208 TV(kR)=0.0821 Zsum=18.326 Ztrue=19.000 logZ=[2.751, 0.979] finite=1000/1000 t=20.8s
+N obj=TRAJECTORY_BALANCE ib=false seed=20260827 TV(R/Z)=0.0058 TV(kR)=0.0887 Zsum=18.314 Ztrue=19.000 logZ=[2.75, 0.981] finite=1000/1000 t=21.1s
+N obj=TRAJECTORY_BALANCE ib=true  seed=7        TV(R/Z)=0.0120 TV(kR)=0.0890 Zsum=18.991 Ztrue=19.000 logZ=[1.92, 2.499] finite=1000/1000 t=43.9s
+N obj=TRAJECTORY_BALANCE ib=true  seed=11       TV(R/Z)=0.0106 TV(kR)=0.0989 Zsum=18.959 Ztrue=19.000 logZ=[2.066, 2.404] finite=1000/1000 t=43.7s
+N obj=TRAJECTORY_BALANCE ib=true  seed=20260827 TV(R/Z)=0.0110 TV(kR)=0.0869 Zsum=18.978 Ztrue=19.000 logZ=[2.009, 2.444] finite=1000/1000 t=43.5s
+N obj=DETAILED_BALANCE ib=false seed=7        TV(R/Z)=0.0143 TV(kR)=0.0895 Zsum=16.968 Ztrue=19.000 logZ=[2.662, 0.971] finite=1000/1000 t=59.4s
+N obj=DETAILED_BALANCE ib=false seed=11       TV(R/Z)=0.0124 TV(kR)=0.0857 Zsum=17.102 Ztrue=19.000 logZ=[2.672, 0.97] finite=1000/1000 t=59.3s
+N obj=DETAILED_BALANCE ib=false seed=20260827 TV(R/Z)=0.0052 TV(kR)=0.0877 Zsum=16.799 Ztrue=19.000 logZ=[2.65, 0.97] finite=1000/1000 t=59.0s
+N obj=DETAILED_BALANCE ib=true  seed=7        TV(R/Z)=0.0057 TV(kR)=0.0917 Zsum=18.132 Ztrue=19.000 logZ=[2.502, 1.779] finite=1000/1000 t=79.9s
+N obj=DETAILED_BALANCE ib=true  seed=11       TV(R/Z)=0.0086 TV(kR)=0.0905 Zsum=17.207 Ztrue=19.000 logZ=[2.672, 1.006] finite=1000/1000 t=83.7s
+N obj=DETAILED_BALANCE ib=true  seed=20260827 TV(R/Z)=0.0085 TV(kR)=0.0911 Zsum=18.501 Ztrue=19.000 logZ=[2.409, 1.999] finite=1000/1000 t=79.3s
+N obj=FLOW_MATCHING ib=false seed=7        TV(R/Z)=0.0097 TV(kR)=0.0972 Zsum=18.989 Ztrue=19.000 logZ=[1.506, 2.673] finite=1000/1000 t=9.0s
+N obj=FLOW_MATCHING ib=false seed=11       TV(R/Z)=0.0171 TV(kR)=0.1014 Zsum=18.627 Ztrue=19.000 logZ=[2.143, 2.313] finite=1000/1000 t=8.8s
+N obj=FLOW_MATCHING ib=false seed=20260827 TV(R/Z)=0.0205 TV(kR)=0.0997 Zsum=18.994 Ztrue=19.000 logZ=[1.601, 2.642] finite=1000/1000 t=8.9s
+N obj=FLOW_MATCHING ib=true  seed=7        TV(R/Z)=0.0105 TV(kR)=0.0979 Zsum=18.989 Ztrue=19.000 logZ=[1.513, 2.671] finite=1000/1000 t=9.2s
+N obj=FLOW_MATCHING ib=true  seed=11       TV(R/Z)=0.0170 TV(kR)=0.1040 Zsum=18.423 Ztrue=19.000 logZ=[2.209, 2.232] finite=1000/1000 t=9.1s
+N obj=FLOW_MATCHING ib=true  seed=20260827 TV(R/Z)=0.0188 TV(kR)=0.0979 Zsum=18.994 Ztrue=19.000 logZ=[1.585, 2.647] finite=1000/1000 t=9.1s
+S obj=TRAJECTORY_BALANCE ib=false seed=7        TV(R/Z)=0.0126 TV(kR)=0.0126 Zsum=14.887 Ztrue=17.000 logZ=[2.7] finite=1000/1000 t=20.8s
+S obj=TRAJECTORY_BALANCE ib=false seed=11       TV(R/Z)=0.0114 TV(kR)=0.0114 Zsum=14.876 Ztrue=17.000 logZ=[2.7] finite=1000/1000 t=19.6s
+S obj=TRAJECTORY_BALANCE ib=false seed=20260827 TV(R/Z)=0.0153 TV(kR)=0.0153 Zsum=14.916 Ztrue=17.000 logZ=[2.702] finite=1000/1000 t=19.8s
+S obj=TRAJECTORY_BALANCE ib=true  seed=7        TV(R/Z)=0.0115 TV(kR)=0.0115 Zsum=15.386 Ztrue=17.000 logZ=[2.733] finite=1000/1000 t=41.3s
+S obj=TRAJECTORY_BALANCE ib=true  seed=11       TV(R/Z)=0.0088 TV(kR)=0.0088 Zsum=14.932 Ztrue=17.000 logZ=[2.703] finite=1000/1000 t=39.3s
+S obj=TRAJECTORY_BALANCE ib=true  seed=20260827 TV(R/Z)=0.0117 TV(kR)=0.0117 Zsum=15.054 Ztrue=17.000 logZ=[2.712] finite=1000/1000 t=38.9s
+S obj=DETAILED_BALANCE ib=false seed=7        TV(R/Z)=0.0079 TV(kR)=0.0079 Zsum=14.879 Ztrue=17.000 logZ=[2.7] finite=1000/1000 t=54.1s
+S obj=DETAILED_BALANCE ib=false seed=11       TV(R/Z)=0.0098 TV(kR)=0.0098 Zsum=14.882 Ztrue=17.000 logZ=[2.7] finite=1000/1000 t=53.1s
+S obj=DETAILED_BALANCE ib=false seed=20260827 TV(R/Z)=0.0106 TV(kR)=0.0106 Zsum=14.873 Ztrue=17.000 logZ=[2.7] finite=1000/1000 t=53.3s
+S obj=DETAILED_BALANCE ib=true  seed=7        TV(R/Z)=0.0128 TV(kR)=0.0128 Zsum=14.844 Ztrue=17.000 logZ=[2.698] finite=1000/1000 t=73.0s
+S obj=DETAILED_BALANCE ib=true  seed=11       TV(R/Z)=0.0054 TV(kR)=0.0054 Zsum=14.817 Ztrue=17.000 logZ=[2.696] finite=1000/1000 t=74.8s
+S obj=DETAILED_BALANCE ib=true  seed=20260827 TV(R/Z)=0.0107 TV(kR)=0.0107 Zsum=14.821 Ztrue=17.000 logZ=[2.696] finite=1000/1000 t=77.0s
+S obj=FLOW_MATCHING ib=false seed=7        TV(R/Z)=0.0369 TV(kR)=0.0369 Zsum=13.487 Ztrue=17.000 logZ=[2.602] finite=1000/1000 t=8.7s
+S obj=FLOW_MATCHING ib=false seed=11       TV(R/Z)=0.0296 TV(kR)=0.0296 Zsum=13.292 Ztrue=17.000 logZ=[2.587] finite=1000/1000 t=7.3s
+S obj=FLOW_MATCHING ib=false seed=20260827 TV(R/Z)=0.0324 TV(kR)=0.0324 Zsum=13.544 Ztrue=17.000 logZ=[2.606] finite=1000/1000 t=7.3s
+S obj=FLOW_MATCHING ib=true  seed=7        TV(R/Z)=0.0339 TV(kR)=0.0339 Zsum=13.538 Ztrue=17.000 logZ=[2.606] finite=1000/1000 t=8.7s
+S obj=FLOW_MATCHING ib=true  seed=11       TV(R/Z)=0.0302 TV(kR)=0.0302 Zsum=13.351 Ztrue=17.000 logZ=[2.592] finite=1000/1000 t=6.9s
+S obj=FLOW_MATCHING ib=true  seed=20260827 TV(R/Z)=0.0341 TV(kR)=0.0341 Zsum=13.533 Ztrue=17.000 logZ=[2.605] finite=1000/1000 t=7.2s
+== TV vs iterations (seed 7, include_backward=false, set D) ==
+TRAJECTORY_BALANCE TV@300/600/1000/2000 = [0.0186, 0.0159, 0.0132, 0.0036] (final Zsum=19.000)
+DETAILED_BALANCE TV@300/600/1000/2000 = [0.0257, 0.0107, 0.0137, 0.0061] (final Zsum=19.000)
+FLOW_MATCHING TV@300/600/1000/2000 = [0.1958, 0.0949, 0.0202, 0.0079] (final Zsum=18.990)
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+  11639.5 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 14 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+DONE

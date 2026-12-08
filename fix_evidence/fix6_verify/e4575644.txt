@@ -1,0 +1,68 @@
+################ e4575644  fix: add the missing is_terminal_state methods to src; stop setup_examples from destroying [sources]
+     examples/active_learning/Project.toml              |   11 +-
+     examples/active_learning/active_learning.jl        |  137 ++-
+     examples/active_learning/active_learning_loss.png  |  Bin 56594 -> 26975 bytes
+     .../active_learning/active_learning_results.png    |  Bin 26488 -> 28810 bytes
+     .../active_learning/active_learning_rewards.png    |  Bin 52705 -> 20406 bytes
+     .../active_learning/active_learning_training.csv   | 1020 +-------------------
+     examples/causal_discovery/Project.toml             |    9 +
+     examples/causal_discovery/causal_discovery.jl      |  171 +---
+     .../causal_discovery/causal_discovery_loss.png     |  Bin 11212 -> 27948 bytes
+     examples/causal_discovery/causal_discovery_shd.png |  Bin 14862 -> 14481 bytes
+     examples/molecule_design/Project.toml              |   10 +
+     examples/molecule_design/molecule_design_loss.png  |  Bin 0 -> 27382 bytes
+     .../molecule_design/molecule_design_rewards.png    |  Bin 0 -> 15064 bytes
+     examples/molecule_design/molecule_example.jl       |  124 ++-
+     examples/setup_examples.jl                         |   31 +-
+     src/applications/active_learning.jl                |   13 +
+     src/applications/causal_discovery.jl               |   15 +
+     src/applications/molecular_design.jl               |   13 +
+     18 files changed, 316 insertions(+), 1238 deletions(-)
+---- message ----
+fix: add the missing is_terminal_state methods to src; stop setup_examples from destroying [sources]
+
+MISSING REQUIRED INTERFACE METHODS. DAGState, ExperimentState and MoleculeState are
+all defined in src/applications/, and none of them had an is_terminal_state method --
+zero, confirmed by grep. It is a required interface method that sample_trajectory
+calls on every state it visits, so all three application domains were structurally
+unusable. Each of the three examples had been forced to define the method itself just
+to run.
+
+The methods now live with their types, beside the state_to_features each file already
+defines, and the workaround definitions are removed from the examples.
+
+They are written QUALIFIED -- `GFlowNet.is_terminal_state(state::DAGState) = ...` --
+because none of those three files imports is_terminal_state in its
+`using ..GFlowNet: ...` list. An unqualified definition would have created a NEW
+function local to each module rather than adding a method to GFlowNet's, and the
+package would never have called it: a silent no-op that still lets the file load and
+every example still fail. I wrote it unqualified first and caught it by checking the
+import list against the working precedent at grid_world.jl:141.
+
+Verified registered, not just written: methods(GFlowNet.is_terminal_state) now lists
+GridState, ExperimentState, DAGState and MoleculeState. All three examples exit 0 with
+their local definitions deleted.
+
+EXAMPLE ENVIRONMENTS. active_learning, causal_discovery and molecule_design failed with
+"Package GFlowNet is required but does not seem to be installed". Not a bad UUID: each
+script calls Pkg.activate(@__DIR__), and each example Project.toml named GFlowNet by
+UUID with no way to RESOLVE it, since GFlowNet is unregistered and there was no
+[sources] entry. The only link was the gitignored Manifest.toml, which pinned an
+absolute dev path from another machine -- /Volumes/chetianc/... -- that no longer
+exists.
+
+Fixed with a relative `[sources] GFlowNet = {path = "../.."}` in each example
+Project.toml, plus a Pkg.instantiate() bootstrap whose error names
+examples/setup_examples.jl instead of surfacing an opaque Pkg failure.
+
+And setup_examples.jl would have silently undone exactly that. Its per-example sequence
+was Pkg.rm("GFlowNet") then Pkg.develop(path=main_dir), and Pkg.develop REWRITES
+Project.toml -- deleting the [sources] table and its comments, and putting the absolute
+dev path back in the manifest. Since manifests are deliberately untracked, that
+absolute path was the only remaining link, which is how these three broke in the first
+place. Now it just calls Pkg.instantiate(), which [sources] makes sufficient.
+
+Verified end to end: setup_examples.jl exits 0, sets up all 12 environments, leaves
+examples/active_learning/Project.toml byte-identical, and adds no tracked Manifest.toml.
+Oracle suite 44/44.
+

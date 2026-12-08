@@ -1,0 +1,131 @@
+START 17:16:16
+=== Domain-Agnostic Sub-Trajectory Balance Demo ===
+
+Domain: Counting from 0 to terminal states (40-60)
+Actions: Increment by 1, 2, 5, 10
+Reward: Gaussian centered at count=50
+
+=== Sub-Trajectory Extraction Example ===
+
+Sample trajectory:
+  State 1: count=0, terminal=false
+  State 2: count=1, terminal=false
+  State 3: count=2, terminal=false
+  State 4: count=3, terminal=false
+  State 5: count=8, terminal=false
+  State 6: count=13, terminal=false
+  State 7: count=23, terminal=false
+  State 8: count=28, terminal=false
+  State 9: count=38, terminal=false
+  State 10: count=48, terminal=true
+
+Sub-trajectories (max length 3):
+  Sub-trajectory 1: states 1-2, counts: [0, 1]
+  Sub-trajectory 2: states 1-3, counts: [0, 1, 2]
+  Sub-trajectory 3: states 1-4, counts: [0, 1, 2, 3]
+  Sub-trajectory 4: states 2-3, counts: [1, 2]
+  Sub-trajectory 5: states 2-4, counts: [1, 2, 3]
+  ... (and more)
+
+=== Training Comparison ===
+
+1. Training with TRAJECTORY_BALANCE...
+   ✓ [TRAJECTORY_BALANCE model] all 50 iterations produced a finite loss
+
+2. Training with SUB_TRAJECTORY_BALANCE...
+   ✓ [SUB_TRAJECTORY_BALANCE model] all 50 iterations produced a finite loss
+
+=== Training Results ===
+
+TRAJECTORY_BALANCE Results:
+  Mean terminal count: 43.42 ± 2.86
+  Mean trajectory length: 11.55
+  Mean reward: 0.6321
+  Terminal state distribution:
+    Count 40: 16.4%
+    Count 41: 17.6%
+    Count 42: 13.0%
+    Count 43: 10.8%
+    Count 44: 11.0%
+    Count 45: 6.2%
+    Count 46: 5.4%
+    Count 47: 5.8%
+    Count 48: 6.4%
+    Count 49: 7.4%
+
+SUB_TRAJECTORY_BALANCE Results:
+  Mean terminal count: 43.94 ± 2.8
+  Mean trajectory length: 8.14
+  Mean reward: 0.6756
+  Terminal state distribution:
+    Count 40: 15.0%
+    Count 41: 10.0%
+    Count 42: 10.2%
+    Count 43: 11.6%
+    Count 44: 10.4%
+    Count 45: 12.0%
+    Count 46: 7.6%
+    Count 47: 9.0%
+    Count 48: 8.8%
+    Count 49: 5.4%
+
+=== Loss Analysis ===
+
+TRAJECTORY_BALANCE:
+  Initial loss: 3.9992
+  Final loss: 1.0253
+  Loss variance: 0.601562
+
+SUB_TRAJECTORY_BALANCE:
+  Initial loss: 78.1811
+  Final loss: 82.8772
+  Loss variance: 247.316847
+
+=== Mathematical Insight ===
+Both objectives balance the flow along a path. In logs, each residual is a squared
+difference:
+
+1. Full Trajectory Balance, one residual per trajectory:
+   log Z + sum log P_F - log R(s_T) - sum log P_B
+
+2. Sub-Trajectory Balance, one residual per pair of states s_i, s_j on it:
+   log F(s_i) + sum log P_F - log F(s_j) - sum log P_B
+   with F(s_0) = Z and F(x) = R(x) at the two ends.
+
+What that gives:
+- One residual per pair of states up to the sub-trajectory length (O(T^2) vs O(T))
+- A residual for intermediate states, not only for the whole trajectory
+
+What this demo does not establish:
+- That the gradients have lower variance, or that training is faster or more stable.
+  In the repository's test, SUB_TRAJECTORY_BALANCE converges on one seed in three where
+  TRAJECTORY_BALANCE converges on every seed
+  (test/theory/test_samples_proportional_to_reward.jl).
+
+Trade-offs:
+- Higher computational cost per trajectory
+- Requires a flow estimate at every state
+
+
+=== Demo Complete ===
+The target law of this domain: a terminal count c is drawn in proportion to
+exp(-0.01 (c - 50)^2), the reward, so 0.99 at 49, 0.85 at 46 and 0.37 at 40.
+The distributions printed above are what 50 iterations gave; compare them with that.
+
+Exact law, normalised:
+  Count 40: 5.1%
+  Count 41: 6.2%
+  Count 42: 7.4%
+  Count 43: 8.6%
+  Count 44: 9.8%
+  Count 45: 10.9%
+  Count 46: 11.9%
+  Count 47: 12.8%
+  Count 48: 13.4%
+  Count 49: 13.9%
+Key Takeaway: SUB_TRAJECTORY_BALANCE runs on any state and action types that implement
+the GFlowNet interface. This domain was defined in this file, including the parent lookup
+that backward probabilities need. Whether the objective trains well is a separate
+question, and the numbers above are one run of 50 iterations.
+
+exit=0 END 17:17:35

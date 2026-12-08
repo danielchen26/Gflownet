@@ -1,0 +1,4 @@
+exact law: 29281 DAGs, Z = 2.12619e+188, class of the truth has 2 DAG(s), p(true DAG) = 0.11044, p(true class) = 0.22088, p(empty) = 4.70e-189, E[edges] = 5.5741  [4.3s]
+RESULT	seed=42 model_seed=7 iters=3000 b=16 lr=0.005 h=64 tau=1 ent=0.01 replay=1 ratio=0.5 alpha=0	finite=3000/3000	wall=622s	logZhat=433.3488 logZ=433.6403 zerr=25.29%	p_class=0.2390 exact=0.2209 sigma=0.0093	p_true=0.1135 exact=0.11044	p_empty=0.0000 exact=4.70e-189	E_edges=5.487 exact=5.574	tv_edges=0.3998	last10=2.3025	n=2000
+DONE
+EXIT=0

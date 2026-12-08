@@ -1,0 +1,141 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.030654411764705895
+│   tv_exact = 0.03177878795849196
+└   z = 15.400306283582285
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.03713235294117645
+│   tv_exact = 0.027504616451228762
+└   z = 17.166091935761848
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02692647058823528
+│   tv_exact = 0.023760612880566967
+└   z = 16.43154427827619
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.0214705882352941
+│   tv_exact = 0.028968374549514574
+└   z = 16.271135498534957
+┌ Info: MOGFN after the learning-rate schedule
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.01135294117647058
+│   tv_exact = 0.011419848836260887
+└   z = 16.97766960068668
+┌ Info: MOGFN after the learning-rate schedule
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.014507352941176485
+│   tv_exact = 0.015242513760508676
+└   z = 17.11457254044889
+┌ Info: MOGFN after the learning-rate schedule
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.015080882352941201
+│   tv_exact = 0.0035863370248427895
+└   z = 17.032195725506636
+┌ Info: MOGFN after the learning-rate schedule
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.008242647058823532
+│   tv_exact = 0.003631850181440747
+└   z = 16.985840010017082
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.03836029411764707
+│   tv_exact = 0.036792061847590304
+└   z = 16.26918430700919
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.03743382352941177
+│   tv_exact = 0.03779583126637903
+└   z = 17.740124260586335
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.017580882352941196
+│   tv_exact = 0.017725472284802615
+└   z = 17.40893226791822
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 11
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.01650735294117645
+│   tv_exact = 0.023642788073712735
+└   z = 17.208877206867495
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.030102941176470607
+│   tv_exact = 0.023764749902895996
+└   z = 16.54845941381485
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.046242647058823506
+│   tv_exact = 0.04523807359381338
+└   z = 17.713434590279984
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02977205882352939
+│   tv_exact = 0.0314712935345894
+└   z = 17.225407584041026
+┌ Info: MOGFN sampling accuracy
+│   include_backward = false
+│   seed = 20260827
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.019397058823529392
+│   tv_exact = 0.02051246233825498
+└   z = 16.66470450607888
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.029102941176470595
+│   tv_exact = 0.03149628793485869
+└   z = 15.447055662285312
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02591911764705881
+│   tv_exact = 0.031155805415045125
+└   z = 15.51100435329134
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.0466764705882353
+│   tv_exact = 0.0406022907921183
+└   z = 15.774236830939143
+┌ Info: MOGFN sampling accuracy
+│   include_backward = true
+│   seed = 7
+│   w = 2-element Vector{Float64}: …
+│   tv = 0.02479411764705885
+│   tv_exact = 0.033243540327920415
+└   z = 15.625127980681532
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+Test Summary: | Pass  Total     Time
+outer         |   78     78  3m34.6s
+exit=0

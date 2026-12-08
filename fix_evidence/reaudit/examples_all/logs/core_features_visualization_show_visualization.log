@@ -1,0 +1,65 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization`
+Precompiling packages...
+   5113.4 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 6 seconds. 401 already precompiled.
+ERROR: LoadError: ArgumentError: Package PythonCall not found in current path.
+- Run `import Pkg; Pkg.add("PythonCall")` to install the PythonCall package.
+Stacktrace:
+  [1] macro expansion
+    @ ./loading.jl:2403 [inlined]
+  [2] macro expansion
+    @ ./lock.jl:376 [inlined]
+  [3] __require(into::Module, mod::Symbol)
+    @ Base ./loading.jl:2386
+  [4] require(into::Module, mod::Symbol)
+    @ Base ./loading.jl:2362
+  [5] top-level scope
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:11
+  [6] include(mapexpr::Function, mod::Module, _path::String)
+    @ Base ./Base.jl:307
+  [7] top-level scope
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/api/unified_server.jl:20
+  [8] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+  [9] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [10] _start()
+    @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:9
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/api/unified_server.jl:20
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization`
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization`
+┌ Error: API server crashed!
+│   exception =
+│    failed process: Process(setenv(`julia --project=/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization/../../../src/utils/visualization/api/unified_server.jl`; dir="/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization"), ProcessExited(1)) [1]
+│    
+└ @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization/show_visualization.jl:33
+ERROR: LoadError: API server failed to start after 30 seconds. Check the logs above.
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization/show_visualization.jl:59
+ [3] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [4] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [5] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization/show_visualization.jl:58
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features/visualization
+🎨 GFlowNet Beautiful Visualization
+══════════════════════════════════════
+
+Starting visualization system...
+
+🧹 Cleaning up...
+🚀 Starting API server...
+⏳ Waiting for API...
+   Still waiting... (5/30)
+   Still waiting... (10/30)
+   Still waiting... (15/30)
+   Still waiting... (20/30)
+   Still waiting... (25/30)
+   Still waiting... (30/30)

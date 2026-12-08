@@ -1,0 +1,103 @@
+Precompiling packages...
+Info Given GFlowNet was explicitly requested, output will be shown live [0K
+[0KWARNING: Imported binding GFlowNet.sample_trajectory was undeclared at import time during import to GFlowNetUtils.
+[0KWARNING: Imported binding GFlowNet.reward was undeclared at import time during import to GFlowNetUtils.
+[0K┌ Info: GFlowNet Web Visualization System
+[0K│ ================================
+[0K│ Visualization is handled by a modern web stack with REAL GFlowNet training:
+[0K│ - React + TypeScript for the UI
+[0K│ - Three.js (React Three Fiber) for 3D visualizations
+[0K│ - Real-time polling for training updates
+[0K│ - Oxygen.jl API with actual GFlowNet training integration
+[0K│ 
+[0K│ To start the visualization dashboard:
+[0K│ 1. Run the unified launcher: `julia examples/core_features/visualization/show_visualization.jl`
+[0K│ 
+[0K│ Or manually:
+[0K│ 1. Start the real training server: `julia --project -e 'include("src/utils/visualization/api/unified_server.jl"); start_real_training_server()'`
+[0K│ 2. Start the web dashboard: `cd src/utils/visualization/web && npm run dev`
+[0K└ 3. Open http://localhost:5173
+[0KWARNING: Imported binding GFlowNet.state_to_features was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.apply_action was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+[0KWARNING: Imported binding GFlowNet.is_terminal_state was undeclared at import time during import to GFlowNet.
+  11213.5 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 13 seconds. 422 already precompiled.
+  1 dependency had output during precompilation:
+┌ GFlowNet
+│  [Output was shown above]
+└  
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_kqEBzt/plain.bin"
+│   version = 1
+└   state_dim = 3
+┌ Info: Migrating checkpoint
+│   from_dim = 3
+└   to_dim = 4
+[ Info: Migrated forward.layer_1.weight: (16, 3) → (16, 4)
+[ Info: Migrated backward.layer_1.weight: (16, 6) → (16, 8)
+[ Info: Migrated flow.layer_1.weight: (16, 3) → (16, 4)
+┌ Info: plain migration max |forward logit diff|
+└   worst_forward = 0.0
+┌ Info: plain migration max |backward logit diff|
+└   worst_backward = 0.0
+┌ Info: plain migration max |flow diff|
+└   worst_flow = 0.0
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_kqEBzt/mogfn.bin"
+│   version = 1
+└   state_dim = 2
+┌ Info: Migrating checkpoint
+│   from_dim = 2
+└   to_dim = 3
+[ Info: Migrated forward.layer_1.weight: (16, 10) → (16, 11)
+[ Info: Migrated backward.layer_1.weight: (16, 12) → (16, 14)
+┌ Info: mogfn migration max |forward logit diff|
+└   worst_forward = 0.0
+┌ Info: mogfn migration max |backward logit diff|
+└   worst_backward = 0.0
+┌ Info: Checkpoint saved
+│   path = "/var/folders/_4/lyc4w14j5mx8gg_68zdvk9s80000gn/T/jl_kqEBzt/truncate.bin"
+│   version = 1
+└   state_dim = 3
+┌ Warning: Checkpoint state_dim (3) > target (2). Truncating weights.
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/src/training/checkpoint.jl:132
+┌ Info: Migrating checkpoint
+│   from_dim = 3
+└   to_dim = 2
+[ Info: Migrated forward.layer_1.weight: (16, 3) → (16, 2)
+[ Info: Migrated backward.layer_1.weight: (16, 6) → (16, 4)
+[ Info: Migrated flow.layer_1.weight: (16, 3) → (16, 2)
+ERROR: LoadError: Some tests did not pass: 69 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:101
+truncation cuts and warns: Log Test Failed at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:323
+  Expression: load_checkpoint(path, target_dim)
+  Log Pattern: (:warn,)
+  Captured Logs: 
+    LogRecord(Warn, "Checkpoint state_dim (3) > target (2). Truncating weights.", GFlowNet, :checkpoint, :GFlowNet_0ee65d1a, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/src/training/checkpoint.jl", 132, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+    LogRecord(Info, "Migrating checkpoint", GFlowNet, :checkpoint, :GFlowNet_4c82c73f, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/src/training/checkpoint.jl", 135, Base.Pairs(:from_dim => 3, :to_dim => 2))
+    LogRecord(Info, "Migrated forward.layer_1.weight: (16, 3) → (16, 2)", GFlowNet, :checkpoint, :GFlowNet_4669728e, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/src/training/checkpoint.jl", 256, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+    LogRecord(Info, "Migrated backward.layer_1.weight: (16, 6) → (16, 4)", GFlowNet, :checkpoint, :GFlowNet_4669728e, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/src/training/checkpoint.jl", 256, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+    LogRecord(Info, "Migrated flow.layer_1.weight: (16, 3) → (16, 2)", GFlowNet, :checkpoint, :GFlowNet_4669728e, "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/src/training/checkpoint.jl", 256, Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}())
+
+Stacktrace:
+ [1] backtrace()
+   @ Base ./error.jl:124
+ [2] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+   @ Test ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/logging.jl:166
+ [3] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:102
+ [4] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [5] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:308 [inlined]
+ [6] macro expansion
+   @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [7] macro expansion
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/scratch_util/test/training/test_checkpoint_migration.jl:323 [inlined]
+Test Summary:                                     | Pass  Fail  Total     Time
+checkpoint migration                              |   69     1     70  1m58.7s
+  plain model grows by one feature                |   35           35  1m24.9s
+  MOGFN model keeps its trailing preference block |   28           28    28.7s
+  truncation cuts and warns                       |    6     1      7     4.9s
+RNG of the outermost testset: Xoshiro(0x0ad68013cf7d9944, 0xeb1b206f1a8d9fbb, 0x3b364efe3c50937a, 0x60f105039fce95e4, 0x9ace8f71ab5f7313)

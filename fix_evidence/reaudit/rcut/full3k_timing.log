@@ -1,0 +1,26 @@
+[01:26:23] Kekulization somehow screwed up valence on 5: 0!=1
+
+[01:26:23] Can't kekulize mol.  Unkekulized atoms: 1 2 3 4 5
+[01:26:23] Can't kekulize mol.  Unkekulized atoms: 1 2 3 4 5
+[01:26:23] Can't kekulize mol.  Unkekulized atoms: 1 2 3 4 5
+[01:26:23] Kekulization somehow screwed up valence on 4: 0!=1
+
+[01:26:23] Can't kekulize mol.  Unkekulized atoms: 1 2 3 4 5 6 7 8 9
+[01:26:23] Can't kekulize mol.  Unkekulized atoms: 1 2 3 4 5 6 7 8 9
+[01:26:23] Can't kekulize mol.  Unkekulized atoms: 1 2 3 4 5 6 7 8 9
+setup: 196 RDKit calls for 50 fragment placements
+== /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit/rcut/samples_full3k.json: 216 non-terminal states, 12 terminals ==
+nf6_cold: n=154 atoms~21 bonds~23 ident: 5.0 ms (p90 7.4) canon: 6.4 ms (p90 9.0) calls~217 found i/c ~1/2
+nf6_warm: n=154 atoms~21 bonds~23 ident: 4.9 ms (p90 7.1) canon: 6.3 ms (p90 8.4) calls~217 found i/c ~1/2
+nf7_cold: n=52 atoms~24 bonds~26 ident: 6.3 ms (p90 9.2) canon: 8.1 ms (p90 10.2) calls~247 found i/c ~2/2
+nf7_warm: n=52 atoms~24 bonds~26 ident: 6.3 ms (p90 8.8) canon: 7.4 ms (p90 9.9) calls~247 found i/c ~2/2
+nf8_cold: n=10 atoms~28 bonds~29 ident: 7.8 ms (p90 8.4) canon: 8.4 ms (p90 10.4) calls~289 found i/c ~2/2
+nf8_warm: n=10 atoms~28 bonds~29 ident: 7.6 ms (p90 9.5) canon: 8.6 ms (p90 10.1) calls~289 found i/c ~2/2
+worst cold ident states:
+   nf=8 atoms=36 bonds=39 ident 12.0 ms (306 calls), canon 13.2 ms
+   nf=7 atoms=28 bonds=30 ident 11.5 ms (348 calls), canon 16.2 ms
+   nf=7 atoms=33 bonds=36 ident 10.8 ms (244 calls), canon 11.4 ms
+   nf=7 atoms=29 bonds=32 ident 10.4 ms (232 calls), canon 9.0 ms
+   nf=6 atoms=26 bonds=28 ident 10.1 ms (300 calls), canon 11.8 ms
+terminal cold: gen 33.2 ms (p90 70.9) cands~60 reach 62.5 ms calls~1021
+terminal warm: gen 30.9 ms (p90 73.3) cands~60 reach 58.7 ms calls~1008

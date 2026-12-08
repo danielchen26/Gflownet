@@ -1,0 +1,2 @@
+override lam=10.0   seed=7        finite=600/600 finalloss=     53.9830 TV=  0.8947 topstate=(2, 1) share=0.501 (exact 0.526) logZ=  -0.981
+=== PHASE B DONE ===

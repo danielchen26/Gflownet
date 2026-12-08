@@ -1,0 +1,8 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet`
+[ Info: Registered domain: __test_ready => AvailabilityTestReady
+[ Info: Registered domain: __test_blocked => AvailabilityTestBlocked
+[ Info: Unregistered domain: __test_blocked
+[ Info: Unregistered domain: __test_ready
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+Test Summary: | Pass  Total  Time
+outer         |    8      8  3.7s

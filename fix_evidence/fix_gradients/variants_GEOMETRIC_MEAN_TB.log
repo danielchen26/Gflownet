@@ -1,0 +1,4 @@
+variant GEOMETRIC_MEAN_TB
+backward policy = false: value 3.735204180753189  sum|g| = 68.32947144766278  worst |AD-FD| / max|g| = 1.9002491938618956e-5
+backward policy = true: value 2.635153058256691  sum|g| = 35.071670293198785  worst |AD-FD| / max|g| = 1.1939990474394343e-5
+exit=0

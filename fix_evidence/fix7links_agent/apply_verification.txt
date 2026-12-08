@@ -1,0 +1,20 @@
+### git apply --check
+(silent, exit 0)
+
+### git apply --stat
+ docs/src/api/flow_computation.md                   |    2 +-
+ docs/src/internals/README.md                       |    6 +++---
+ docs/src/internals/architecture/architecture.md    |    4 ++--
+ .../src/internals/architecture/design_decisions.md |    6 +++---
+ docs/src/manual/backward_policy.md                 |    4 ++--
+ docs/src/manual/developer_guide.md                 |    2 +-
+ docs/src/manual/migration.md                       |    2 +-
+ docs/src/manual/objectives.md                      |    2 +-
+ docs/src/manual/overview.md                        |    6 +++---
+ docs/src/reference/core_concepts.md                |    6 +++---
+ docs/src/reference/project_structure.md            |   12 ++++++------
+ docs/src/theory/flow_consistency.md                |    2 +-
+ .../core_features/visualization/DEMO_RESULTS.md    |    2 +-
+ examples/feature_acquisition/DOCUMENTATION.md      |    6 +++---
+ examples/feature_acquisition/README.md             |    4 ++--
+ 15 files changed, 33 insertions(+), 33 deletions(-)

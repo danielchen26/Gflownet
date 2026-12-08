@@ -1,0 +1,13 @@
+START 2026-12-06 23:08:33 S7 train_gflownet with defaults, repository code
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+default TrainingConfig: epsilon = 0.05, entropy_weight = 0.01
+train_gflownet, defaults, 600 iterations                   seed 7: Z learned 18.993 (true 19.0); TV(sampled, R/Z) = 0.0119; all losses finite: true
+train_gflownet, defaults, 600 iterations                   seed 11: Z learned 18.9913 (true 19.0); TV(sampled, R/Z) = 0.0173; all losses finite: true
+train_gflownet, defaults, 600 iterations                   seed 20260827: Z learned 18.997 (true 19.0); TV(sampled, R/Z) = 0.0149; all losses finite: true
+train_gflownet, defaults + use_replay_buffer, 600 iterations seed 7: Z learned 19.0012 (true 19.0); TV(sampled, R/Z) = 0.015; all losses finite: true
+train_gflownet, defaults + use_replay_buffer, 600 iterations seed 11: Z learned 19.0023 (true 19.0); TV(sampled, R/Z) = 0.0163; all losses finite: true
+train_gflownet, defaults + use_replay_buffer, 600 iterations seed 20260827: Z learned 18.9479 (true 19.0); TV(sampled, R/Z) = 0.0363; all losses finite: true
+train_gflownet, defaults, 1000 iterations                  seed 7: Z learned 18.9834 (true 19.0); TV(sampled, R/Z) = 0.0193; all losses finite: true
+train_gflownet, entropy_weight = 0, 600 iterations         seed 7: Z learned 19.0005 (true 19.0); TV(sampled, R/Z) = 0.0099; all losses finite: true
+DONE
+exit=0 END 2026-12-06 23:12:43

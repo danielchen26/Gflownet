@@ -1,0 +1,587 @@
+diff -ruN baseline/src/core/interface.jl scratch_mogfn/src/core/interface.jl
+--- baseline/src/core/interface.jl	2026-12-07 00:26:39
++++ scratch_mogfn/src/core/interface.jl	2026-12-07 00:36:05
+@@ -459,6 +459,15 @@
+ Sample trajectory using Zygote-safe operations.
+ """
+ function sample_trajectory(model::GFlowNetModel; config = SamplingConfig())
++    # A preference-conditioned (MOGFN) forward policy takes [state_features; preference_embedding].
++    # Fed a bare state vector it used to throw DimensionMismatch out of the first Dense layer,
++    # which names neither the cause nor the fix.
++    if !isnothing(model.preference_encoder)
++        throw(ArgumentError(
++            "This model's forward policy is conditioned on a preference vector. Sample with " *
++            "sample_mogfn_trajectory(model, w) and give it a preference vector w."))
++    end
++
+     # Handle both SamplingConfig and named tuple configs
+     if isa(config, NamedTuple)
+         # Convert named tuple to SamplingConfig
+@@ -680,10 +689,25 @@
+             break
+         end
+ 
+-        # Sample action with augmented features
+-        action = sample_mogfn_action(model, current_state, applicable_actions, w_embed; config=config)
+-
+-        next_state = apply_action(action, current_state)
++        # An action that leaves the state unchanged is not a DAG edge; resample over the actions
++        # that advance, exactly as `sample_trajectory(model::GFlowNetModel)` does and for the same
++        # reason (see the comment there). Without it the preference-conditioned sampler records
++        # self-loops that the loss, which renormalises over all applicable actions, does not expect.
++        action = nothing
++        next_state = current_state
++        candidates = applicable_actions
++        while true
++            candidate = sample_mogfn_action(model, current_state, candidates, w_embed; config=config)
++            proposed = compute_next_state(candidate, current_state)
++            if proposed != current_state || is_terminal_state(proposed)
++                action = candidate
++                next_state = proposed
++                break
++            end
++            candidates = ChainRulesCore.@ignore_derivatives filter(a -> a != candidate, candidates)
++            isempty(candidates) && break
++        end
++        action === nothing && break
+ 
+         trajectory_actions = [trajectory_actions..., action]
+         trajectory_states = [trajectory_states..., next_state]
+diff -ruN baseline/src/training/configuration.jl scratch_mogfn/src/training/configuration.jl
+--- baseline/src/training/configuration.jl	2026-12-07 00:26:39
++++ scratch_mogfn/src/training/configuration.jl	2026-12-07 00:36:05
+@@ -603,6 +603,19 @@
+             "throw into a NaN entry and reports the run as complete."))
+     end
+ 
++    # The replay buffer stores trajectories, and a Trajectory carries states and actions only --
++    # not the preference its batch was sampled under. Replaying those under a fresh w is
++    # off-policy in w with no importance weight (compute_weighted_trajectory_loss falls back to
++    # the unweighted loss for every objective but TB), and the buffer's priority comes from
++    # reward(state), which has no w at all.
++    if config.objective == MULTI_OBJECTIVE_TB && config.use_replay_buffer
++        throw(ArgumentError(
++            "MULTI_OBJECTIVE_TB does not support use_replay_buffer = true: the replay buffer " *
++            "stores neither the preference a trajectory was sampled under nor an importance " *
++            "weight for it, so replayed batches would be scored under the wrong preference. " *
++            "Set use_replay_buffer = false."))
++    end
++
+     # A domain whose parents are not enumerable cannot supply a valid P_B, and the objectives
+     # that need one are then training against a biased terminal law. Say so ONCE, here, where
+     # it is visible -- not per-edge inside the loss, where the training loop catches
+diff -ruN baseline/src/training/losses.jl scratch_mogfn/src/training/losses.jl
+--- baseline/src/training/losses.jl	2026-12-07 00:26:39
++++ scratch_mogfn/src/training/losses.jl	2026-12-07 00:36:05
+@@ -29,7 +29,7 @@
+ - FLOW_MATCHING: F(s) = Σ_{s'} P_F(s'|s) * F(s')
+ """
+ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Trajectory},
+-                                params, config::TrainingConfig)
++                                params, config::TrainingConfig; preference = nothing)
+ 
+     if config.objective == TRAJECTORY_BALANCE
+         # Filter valid trajectories (discrete validation - non-differentiable)
+@@ -431,16 +431,29 @@
+             ))
+         end
+ 
+-        # Sample preference vector for this batch (non-differentiable)
++        # The preference vector for this batch (non-differentiable).
++        #
++        # `preference` is the vector the trajectories were SAMPLED under and must be passed by
++        # every caller that has one: trajectory balance is an expectation over trajectories drawn
++        # from P_F(.|w), so scoring them under an independently drawn w' minimises a different
++        # objective. `train_gflownet` passes its sampling preference. Without one (direct calls)
++        # a vector is drawn here, which keeps the old behaviour for callers that sample and
++        # score in separate calls.
+         n_obj = config.mogfn_n_objectives
+         w = ChainRulesCore.@ignore_derivatives begin
+-            alpha = config.mogfn_dirichlet_alpha
+-            if alpha == 1.0
+-                gammas = [randexp() for _ in 1:n_obj]
++            if preference !== nothing
++                length(preference) == n_obj ||
++                    throw(ArgumentError("preference must have mogfn_n_objectives = $n_obj entries, got $(length(preference))"))
++                Float64.(preference)
+             else
+-                gammas = Float64[_mogfn_sample_gamma(alpha) for _ in 1:n_obj]
++                alpha = config.mogfn_dirichlet_alpha
++                if alpha == 1.0
++                    gammas = [randexp() for _ in 1:n_obj]
++                else
++                    gammas = Float64[_mogfn_sample_gamma(alpha) for _ in 1:n_obj]
++                end
++                gammas ./ sum(gammas)
+             end
+-            gammas ./ sum(gammas)
+         end
+         w_f32 = Float32.(w)
+ 
+@@ -704,7 +717,7 @@
+ function compute_weighted_trajectory_loss(model::GFlowNetModel,
+                                          trajectories::Vector{Trajectory},
+                                          weights::Vector{Float64},
+-                                         params, config::TrainingConfig)
++                                         params, config::TrainingConfig; preference = nothing)
+     if isempty(trajectories)
+         return 0.0
+     end
+@@ -752,7 +765,7 @@
+     else
+         # For other objectives, fall back to unweighted loss for now
+         # (Full weighted support can be added as needed)
+-        return compute_trajectory_loss(model, trajectories, params, config)
++        return compute_trajectory_loss(model, trajectories, params, config; preference)
+     end
+ end
+ 
+@@ -934,6 +947,7 @@
+ 
+     # Compute log probability of trajectory under conditioned policy
+     log_prob_sum = 0.0
++    log_backward_sum = 0.0
+ 
+     for i in 1:(length(trajectory.states)-1)
+         state = trajectory.states[i]
+@@ -975,6 +989,13 @@
+         end
+ 
+         log_prob_sum += log_probs[action_pos]
++
++        # P_B(s_i | s_{i+1}, w). Same repair as the single-start TB path: without the term the
++        # residual is log Z + sum log P_F - log R, whose minimum over a lattice is
++        # p(x) proportional to n(x) R(x; w) with n(x) the number of action orders reaching x.
++        child = trajectory.states[i + 1]
++        pb = _mogfn_backward_probability(model, child, state, w_embed, params)
++        log_backward_sum += log(max(pb, 1e-8))
+     end
+ 
+     # Get terminal reward with preference scalarization (non-differentiable)
+@@ -988,8 +1009,41 @@
+     log_reward = log(terminal_reward)
+ 
+     # MOGFN Trajectory Balance Loss
+-    trajectory_balance_error = log_Z + log_prob_sum - log_reward
++    trajectory_balance_error = log_Z + log_prob_sum - log_backward_sum - log_reward
+     return trajectory_balance_error^2
++end
++
++"""
++    _mogfn_backward_probability(model, target_state, source_state, w_embed, params)
++
++P_B(source_state | target_state, w) for a preference-conditioned model, normalised over the
++enumerated parents of `target_state`.
++
++With no backward network the policy is uniform over the parents. With one, the logits are the
++network's outputs on `[features(target); features(parent); w_embed]` -- the layout
++`create_mogfn_gflownet(include_backward = true)` builds (`2 * state_dim + preference_dim`), which
++the generic `compute_backward_probability` cannot feed because it concatenates two feature
++vectors only.
++"""
++function _mogfn_backward_probability(model::GFlowNetModel, target_state, source_state,
++                                     w_embed::AbstractVector, params)
++    parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, model.all_actions)
++    isempty(parents) && return 1.0
++    idx = ChainRulesCore.@ignore_derivatives findfirst(p -> p == source_state, parents)
++    idx === nothing && return 0.0
++    length(parents) == 1 && return 1.0
++    if isnothing(model.backward_policy) || !haskey(params, :backward)
++        return 1.0 / length(parents)
++    end
++    target_features = ChainRulesCore.@ignore_derivatives Float32.(state_to_features(target_state))
++    logits = map(parents) do p
++        joint = ChainRulesCore.@ignore_derivatives vcat(target_features, Float32.(state_to_features(p)))
++        first(safe_model_call(model.backward_policy.model, vcat(joint, w_embed), params.backward,
++                              model.states.backward)[1])
++    end
++    mx = maximum(logits)
++    ex = exp.(logits .- mx)
++    return Float64(ex[idx] / sum(ex))
+ end
+ 
+ """
+diff -ruN baseline/src/training/training.jl scratch_mogfn/src/training/training.jl
+--- baseline/src/training/training.jl	2026-12-07 00:26:39
++++ scratch_mogfn/src/training/training.jl	2026-12-07 00:35:31
+@@ -195,6 +195,12 @@
+             )
+ 
+             # Sample fresh trajectories with ε-uniform exploration
++            #
++            # `batch_preference` is the preference the batch is SAMPLED under. It is handed to the
++            # loss below: trajectory balance is an expectation over trajectories drawn from
++            # P_F(.|w), so the residual has to be evaluated at the SAME w. Before this, the loss
++            # drew its own independent w', and every batch was scored off-policy in w.
++            batch_preference = nothing
+             if config.objective == MULTI_OBJECTIVE_TB
+                 # MOGFN-PC (Gap 5): Sample with preference-conditioned policy
+                 # Each batch uses a single freshly sampled preference vector w from Dirichlet(α)
+@@ -225,6 +231,7 @@
+                     end
+                     gammas ./ sum(gammas)
+                 end
++                batch_preference = w
+                 fresh_trajectories = [GFlowNet.sample_mogfn_trajectory(model, w; config=sampling_config)
+                                       for _ in 1:config.batch_size]
+             else
+@@ -306,9 +313,10 @@
+ 
+             # Compute loss and gradients - use weighted version if replay samples included
+             loss_val, gradient_norm = if training_data.use_weights
+-                train_step_weighted!(model, training_data.trajectories, training_data.weights, config)
++                train_step_weighted!(model, training_data.trajectories, training_data.weights, config;
++                                     preference = batch_preference)
+             else
+-                train_step!(model, training_data.trajectories, config)
++                train_step!(model, training_data.trajectories, config; preference = batch_preference)
+             end
+ 
+             # Record metrics
+@@ -414,17 +422,21 @@
+ end
+ 
+ """
+-    train_step!(model, trajectories, config)
++    train_step!(model, trajectories, config; preference = nothing)
+ 
+ Perform single training step using official Lux+Zygote pattern.
++
++`preference` is the preference vector a MULTI_OBJECTIVE_TB batch was sampled under and must be
++passed by every caller that has one (see `compute_trajectory_loss`).
+ """
+-function train_step!(model::GFlowNetModel, trajectories::Vector{Trajectory}, config::TrainingConfig)
++function train_step!(model::GFlowNetModel, trajectories::Vector{Trajectory}, config::TrainingConfig;
++                      preference = nothing)
+ 
+     # Define loss function following official Lux pattern
+     loss_function = ps -> begin
+         # Clear flow cache before gradient computation to avoid mutation issues
+         ChainRulesCore.@ignore_derivatives clear_flow_cache!()
+-        compute_trajectory_loss(model, trajectories, ps, config)
++        compute_trajectory_loss(model, trajectories, ps, config; preference)
+     end
+ 
+     # Compute gradients using official Zygote pattern
+@@ -530,12 +542,12 @@
+ Tuple of (loss_value, gradient_norm)
+ """
+ function train_step_weighted!(model::GFlowNetModel, trajectories::Vector{Trajectory},
+-                             weights::Vector{Float64}, config::TrainingConfig)
++                             weights::Vector{Float64}, config::TrainingConfig; preference = nothing)
+ 
+     # Define weighted loss function
+     loss_function = ps -> begin
+         ChainRulesCore.@ignore_derivatives clear_flow_cache!()
+-        compute_weighted_trajectory_loss(model, trajectories, weights, ps, config)
++        compute_weighted_trajectory_loss(model, trajectories, weights, ps, config; preference)
+     end
+ 
+     # Compute gradients
+diff -ruN baseline/test/core/test_mogfn_backward_term.jl scratch_mogfn/test/core/test_mogfn_backward_term.jl
+--- baseline/test/core/test_mogfn_backward_term.jl	1969-12-31 19:00:00
++++ scratch_mogfn/test/core/test_mogfn_backward_term.jl	2026-12-07 00:40:38
+@@ -0,0 +1,162 @@
++"""
++MULTI_OBJECTIVE_TB carries the backward term and scores a batch under the preference it was
++sampled with.
++
++The MOGFN residual used to be (log Z(w) + Σ log P_F - log R(x, w))². With no Σ log P_B its
++minimum over a lattice is p(x) ∝ n(x) R(x; w), n(x) the number of action orders reaching x --
++the same omission that once made single-start TB converge to 77.9 against a true 19.0. And
++`train_gflownet` sampled each batch under one w while the loss drew an independent one, so every
++batch was scored off-policy in w.
++
++Whether the law is actually reached is measured by test/theory/test_mogfn_law.jl. This file pins
++the arithmetic.
++"""
++
++using Test
++using GFlowNet
++using Random
++using Zygote
++using LinearAlgebra
++
++GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
++
++# Two objectives on the terminal cells, the same domain as the law test: objective 1 puts a
++# peak of 10 at (3,3), objective 2 a peak of 10 at (1,3), every other cell scores 1.
++# R(x; w) = w1 r1(x) + w2 r2(x). Z(w) = 17 for every w.
++function GFlowNet.reward(s::GridState, w::Vector{Float64})
++    s.is_terminal || return 0.0
++    return w[1] * ((s.x, s.y) == (3, 3) ? 10.0 : 1.0) +
++           w[2] * ((s.x, s.y) == (1, 3) ? 10.0 : 1.0)
++end
++
++# (1,1) -> (2,1) -> (3,1) -> (3,2) -> (3,3) -> terminate at (3,3). A terminal grid state is reached
++# from the same cell by Terminate and has that one parent. The cells (3,2) and (3,3) have two
++# parents each, so the backward term is not zero on this trajectory: Σ log P_B = -2 log 2.
++const MOGFN_BT_STATES = [GridState(1, 1, false), GridState(2, 1, false), GridState(3, 1, false),
++                         GridState(3, 2, false), GridState(3, 3, false), GridState(3, 3, true)]
++const MOGFN_BT_ACTIONS = AbstractAction[MoveRight(), MoveRight(), MoveUp(), MoveUp(), Terminate()]
++
++"Log probability the forward policy gives `action` in `state` under preference embedding `w_embed`."
++function mogfn_bt_log_pf(model, state, action, w_embed, ps)
++    logits, _ = model.forward_policy.model(vcat(GFlowNet.state_to_features(state), w_embed),
++                                           ps.forward, model.states.forward)
++    idx = [k for (k, a) in enumerate(model.all_actions) if GFlowNet.is_applicable(a, state)]
++    ℓ = Float64.(logits[idx])
++    pos = findfirst(==(findfirst(==(action), model.all_actions)), idx)
++    return ℓ[pos] - (maximum(ℓ) + log(sum(exp, ℓ .- maximum(ℓ))))
++end
++
++@testset "MOGFN backward term" begin
++    actions = AbstractAction[MoveRight(), MoveUp(), Terminate()]
++    traj = Trajectory(MOGFN_BT_STATES, MOGFN_BT_ACTIONS)
++    w = [0.8, 0.2]
++    config = TrainingConfig(objective = MULTI_OBJECTIVE_TB, mogfn_n_objectives = 2,
++                            entropy_weight = 0.0, n_iterations = 1, batch_size = 4)
++
++    @testset "without a backward network: uniform over parents, residual evaluated by hand" begin
++        Random.seed!(3)
++        model = create_mogfn_gflownet(GridState(1, 1, false), actions;
++                                      state_dim = 3, hidden_dim = 16, n_objectives = 2,
++                                      preference_dim = 8, include_backward = false)
++        ps = model.parameters
++        w_embed, _ = model.preference_encoder(Float32.(w), ps.preference, model.states.preference)
++        log_z, _ = model.z_network(w_embed, ps.z_net, model.states.z_net)
++
++        log_pf = 0.0
++        log_pb = 0.0
++        for i in 1:length(traj.actions)
++            log_pf += mogfn_bt_log_pf(model, traj.states[i], traj.actions[i], w_embed, ps)
++            parents = GFlowNet.backward_parent_states(traj.states[i + 1], model.all_actions)
++            # The state the trajectory came from is one of them, and P_B is uniform over all.
++            @test any(p -> p == traj.states[i], parents)
++            log_pb += -log(length(parents))
++        end
++        # (2,1), (3,1) and the terminal have one parent, (3,2) and (3,3) have two: Σ log P_B = -2 log 2.
++        @test log_pb ≈ -2 * log(2)
++
++        residual = Float64(log_z[1]) + log_pf - log_pb - log(GFlowNet.reward(traj.states[end], w))
++        loss = GFlowNet.compute_trajectory_loss(model, Trajectory[traj], ps, config; preference = w)
++        @test loss ≈ residual^2 atol = 1e-5
++    end
++
++    @testset "with a backward network: a distribution over the parents that the loss trains" begin
++        Random.seed!(3)
++        model = create_mogfn_gflownet(GridState(1, 1, false), actions;
++                                      state_dim = 3, hidden_dim = 16, n_objectives = 2,
++                                      preference_dim = 8, include_backward = true)
++        ps = model.parameters
++        w_embed, _ = model.preference_encoder(Float32.(w), ps.preference, model.states.preference)
++
++        # (3,2) and the un-terminated (3,3): two parents each.
++        for child in (traj.states[4], traj.states[5])
++            parents = GFlowNet.backward_parent_states(child, model.all_actions)
++            @test length(parents) == 2
++            probs = [GFlowNet._mogfn_backward_probability(model, child, p, w_embed, ps)
++                     for p in parents]
++            @test sum(probs) ≈ 1.0 atol = 1e-5
++            @test all(p -> 0 < p < 1, probs)
++            # The preference enters the backward policy: another w gives another distribution
++            # (not asserted to differ numerically -- an untrained network may barely move -- but
++            # the call must accept it).
++            w2 = [0.2, 0.8]
++            w_embed2, _ = model.preference_encoder(Float32.(w2), ps.preference, model.states.preference)
++            probs2 = [GFlowNet._mogfn_backward_probability(model, child, p, w_embed2, ps)
++                      for p in parents]
++            @test sum(probs2) ≈ 1.0 atol = 1e-5
++        end
++
++        # Every component the objective claims to train receives a gradient: the backward network
++        # used to be built by create_mogfn_gflownet(include_backward = true) and then never read.
++        g = Zygote.gradient(
++            p -> GFlowNet.compute_trajectory_loss(model, Trajectory[traj], p, config; preference = w),
++            ps)[1]
++        for name in (:forward, :backward, :preference, :z_net)
++            @test norm(g[name]) > 0
++        end
++    end
++
++    @testset "the loss scores the batch under the preference it is given" begin
++        Random.seed!(3)
++        model = create_mogfn_gflownet(GridState(1, 1, false), actions;
++                                      state_dim = 3, hidden_dim = 16, n_objectives = 2,
++                                      preference_dim = 8)
++        ps = model.parameters
++        Random.seed!(11)
++        a = GFlowNet.compute_trajectory_loss(model, Trajectory[traj], ps, config; preference = w)
++        Random.seed!(99_999)
++        b = GFlowNet.compute_trajectory_loss(model, Trajectory[traj], ps, config; preference = w)
++        @test a == b
++        c = GFlowNet.compute_trajectory_loss(model, Trajectory[traj], ps, config; preference = [0.2, 0.8])
++        @test c != a
++        @test_throws ArgumentError GFlowNet.compute_trajectory_loss(
++            model, Trajectory[traj], ps, config; preference = [1.0, 0.0, 0.0])
++    end
++
++    @testset "refusals that name the cause" begin
++        Random.seed!(3)
++        model = create_mogfn_gflownet(GridState(1, 1, false), actions;
++                                      state_dim = 3, hidden_dim = 16, n_objectives = 2,
++                                      preference_dim = 8)
++        # sample_trajectory feeds a bare state vector to a policy that expects [state; w].
++        err = try
++            sample_trajectory(model)
++            nothing
++        catch e
++            e
++        end
++        @test err isa ArgumentError
++        @test occursin("sample_mogfn_trajectory", sprint(showerror, err))
++
++        # The replay buffer stores neither the sampling preference nor an importance weight.
++        err = try
++            train_gflownet(model, TrainingConfig(objective = MULTI_OBJECTIVE_TB, mogfn_n_objectives = 2,
++                                                 n_iterations = 2, batch_size = 4,
++                                                 use_replay_buffer = true); verbose = false)
++            nothing
++        catch e
++            e
++        end
++        @test err isa ArgumentError
++        @test occursin("use_replay_buffer", sprint(showerror, err))
++    end
++end
+diff -ruN baseline/test/theory/test_mogfn_law.jl scratch_mogfn/test/theory/test_mogfn_law.jl
+--- baseline/test/theory/test_mogfn_law.jl	1969-12-31 19:00:00
++++ scratch_mogfn/test/theory/test_mogfn_law.jl	2026-12-07 01:16:19
+@@ -0,0 +1,137 @@
++"""
++Does MULTI_OBJECTIVE_TB sample from R(x; w) / Z(w) for each preference w?
++
++The sibling of test_samples_proportional_to_reward.jl for the preference-conditioned objective.
++Its residual had no sum of log P_B terms, so on the 3x3 grid -- a lattice, every interior cell
++has two parents -- the sampled law followed n(x) R(x; w), the reward weighted by the number of
++paths to x, and the Z network learned the path-count partition function.
++
++Domain: two objectives on the terminal cells. Objective 1 puts a peak of 10 at (3,3), objective 2
++a peak of 10 at (1,3), every other cell scores 1, so R(x; w) = w1 r1(x) + w2 r2(x). Terminate is
++not applicable in the initial cell, so there are eight terminal cells and Z(w) = 17 for every w.
++Weighted by path counts the partition function is 72, 27, 49.5 and 63 for the four preferences
++below, so the two candidate laws are far apart by construction.
++
++MEASURED, 1500 iterations, batch 32, learning rate 0.005, 8000 samples, seeds 7 / 11 / 20260827
++(script fixscripts/rea_rb_mogfn.jl, logs in fix_evidence/reaudit/mogfn/):
++
++  TV(p_hat, R(.;w) / 17)        w = (1,0)               (0,1)                  (.5,.5)                (.8,.2)
++  residual without log P_B      0.215 0.254 0.204       0.351 0.350 0.274       0.336 0.391 0.301       0.277 0.329 0.257
++  with it, uniform P_B          0.031 0.038 0.030       0.037 0.037 0.046       0.027 0.018 0.030       0.022 0.017 0.019
++  with it, learned P_B          0.029 0.034 0.027       0.026 0.023 0.050       0.047 0.015 0.027       0.025 0.014 0.042
++
++  Z(w) from the network, same runs: 18.6 to 80.7 without the term, 15.4 to 18.8 with it (17 is
++  the truth). A backward network built for the old loss changed nothing, because the loss never
++  read it: 0.235 to 0.357.
++
++INTERPRETING THE THRESHOLD. Simulated from the exact target, TV between 8000 samples and the
++target has mean 0.010 to 0.011 and a 99.9th percentile of 0.021 to 0.023 (2000 replicates per
++preference, fixscripts/rea_noise_floor.jl). The fixed objective sits at 0.014 to 0.050, so at
++this budget it is not yet at the noise floor. MOGFN_LAW_TOL = 0.08 is about three and a half
++times that percentile and under two fifths of the smallest value the residual without the term
++produced, 0.204. Raising the budget lowers every number.
++"""
++
++using Test
++using GFlowNet
++using Random
++using Statistics
++
++# See the header: noise floor about 0.011 at 8000 samples, measured 0.014-0.050, 0.204-0.391
++# without the backward term.
++const MOGFN_LAW_TOL = 0.08
++const MOGFN_LAW_ITERS = 1500
++const MOGFN_LAW_SEEDS = [7, 11, 20260827]
++const MOGFN_LAW_WS = [[1.0, 0.0], [0.0, 1.0], [0.5, 0.5], [0.8, 0.2]]
++const MOGFN_LAW_SAMPLES = 8000
++
++function GFlowNet.reward(s::GridState, w::Vector{Float64})
++    s.is_terminal || return 0.0
++    return w[1] * ((s.x, s.y) == (3, 3) ? 10.0 : 1.0) +
++           w[2] * ((s.x, s.y) == (1, 3) ? 10.0 : 1.0)
++end
++
++"R(·;w) / Z(w) over the terminal cells, normalised."
++function mogfn_law_target(w)
++    R = Dict{Tuple{Int,Int},Float64}()
++    for x in 1:3, y in 1:3
++        GFlowNet.is_applicable(Terminate(), GridState(x, y, false)) || continue
++        R[(x, y)] = GFlowNet.reward(GridState(x, y, true), w)
++    end
++    Z = sum(values(R))
++    return Dict(k => v / Z for (k, v) in R if v > 0)
++end
++
++"Empirical law of `sample_mogfn_trajectory(model, w)` over the terminal cells."
++function mogfn_law_empirical(model, w; n_samples)
++    counts = Dict{Tuple{Int,Int},Int}()
++    for _ in 1:n_samples
++        s = sample_mogfn_trajectory(model, w).states[end]
++        GFlowNet.is_terminal_state(s) || continue
++        counts[(s.x, s.y)] = get(counts, (s.x, s.y), 0) + 1
++    end
++    total = sum(values(counts); init = 0)
++    total == 0 && return Dict{Tuple{Int,Int},Float64}()
++    return Dict(k => v / total for (k, v) in counts)
++end
++
++mogfn_law_tv(p, q) = sum(abs(get(p, k, 0.0) - get(q, k, 0.0)) for k in union(keys(p), keys(q))) / 2
++
++"exp(log Z(w)) as the network states it."
++function mogfn_law_z(model, w)
++    w_embed, _ = model.preference_encoder(Float32.(w), model.parameters.preference,
++                                          model.states.preference)
++    logz, _ = model.z_network(w_embed, model.parameters.z_net, model.states.z_net)
++    return exp(Float64(logz[1]))
++end
++
++function mogfn_law_train(; seed, include_backward, n_iterations)
++    Random.seed!(seed)
++    GFlowNet.GRID_CONFIG[] = (grid_size = 3, reward_positions = Dict((3, 3) => 10.0))
++    actions = AbstractAction[MoveRight(), MoveUp(), Terminate()]
++    model = create_mogfn_gflownet(GridState(1, 1, false), actions;
++                                  state_dim = 3, hidden_dim = 32, learning_rate = 0.005,
++                                  n_objectives = 2, preference_dim = 16,
++                                  include_backward = include_backward)
++    config = TrainingConfig(objective = MULTI_OBJECTIVE_TB, mogfn_n_objectives = 2,
++                            n_iterations = n_iterations, batch_size = 32, learning_rate = 0.005,
++                            z_learning_rate_multiplier = 10.0, entropy_weight = 0.0, verbose = false)
++    return model, train_gflownet(model, config)
++end
++
++@testset "MULTI_OBJECTIVE_TB samples R(x; w) / Z(w)" begin
++    # Ground truth first. If these fail nothing below means anything.
++    for w in MOGFN_LAW_WS
++        target = mogfn_law_target(w)
++        @test sum(values(target)) ≈ 1.0
++        # Eight terminal cells: Terminate is not applicable in the initial cell, so the two
++        # peaks count once and six cells score w1 + w2 = 1.
++        @test length(target) == 8
++        @test sum(GFlowNet.reward(GridState(x, y, true), w) for x in 1:3 for y in 1:3
++                  if GFlowNet.is_applicable(Terminate(), GridState(x, y, false))) ≈ 17.0
++    end
++
++    for include_backward in (false, true)
++        # One seed for the learned-backward variant: it doubles the runtime of an already slow
++        # group, and the three-seed check is carried by the uniform variant.
++        seeds = include_backward ? MOGFN_LAW_SEEDS[1:1] : MOGFN_LAW_SEEDS
++        @testset "include_backward = $include_backward" begin
++            for seed in seeds
++                model, history = mogfn_law_train(; seed, include_backward, n_iterations = MOGFN_LAW_ITERS)
++                @test count(isfinite, history.losses) == MOGFN_LAW_ITERS
++                for w in MOGFN_LAW_WS
++                    tv = mogfn_law_tv(mogfn_law_empirical(model, w; n_samples = MOGFN_LAW_SAMPLES),
++                                      mogfn_law_target(w))
++                    z = mogfn_law_z(model, w)
++                    @info "MOGFN sampling accuracy" include_backward seed w tv z
++                    # THE DEFINING PROPERTY of a GFlowNet, conditioned on w: p(x|w) ∝ R(x; w).
++                    @test tv < MOGFN_LAW_TOL
++                    # And the partition function is the sum of rewards, not the path-count sum
++                    # (72, 27, 49.5, 63 here). Measured 15.4-18.8 against the truth of 17; the
++                    # band is plus or minus half of the truth.
++                    @test 0.5 * 17.0 < z < 1.5 * 17.0
++                end
++            end
++        end
++    end
++end

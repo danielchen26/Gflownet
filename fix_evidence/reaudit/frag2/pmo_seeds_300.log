@@ -1,0 +1,13 @@
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet
+budget 300 oracle calls, batch 16, hidden 32, full score at 3 fluorine atoms
+old s3      first quarter 0.062  last quarter 0.058  gain -0.004  top-1 1.0  top-10 mean 1.0  calls 300
+runner s3   first quarter 0.04  last quarter 0.258  gain 0.218  top-1 1.0  top-10 mean 1.0  calls 300
+old s5      first quarter 0.098  last quarter 0.062  gain -0.036  top-1 1.0  top-10 mean 1.0  calls 300
+runner s5   first quarter 0.253  last quarter 0.529  gain 0.276  top-1 1.0  top-10 mean 1.0  calls 300
+old s7      first quarter 0.027  last quarter 0.08  gain 0.053  top-1 1.0  top-10 mean 1.0  calls 300
+runner s7   first quarter 0.049  last quarter 0.271  gain 0.222  top-1 1.0  top-10 mean 1.0  calls 300
+old s11     first quarter 0.093  last quarter 0.084  gain -0.009  top-1 1.0  top-10 mean 1.0  calls 300
+runner s11  first quarter 0.156  last quarter 0.378  gain 0.222  top-1 1.0  top-10 mean 1.0  calls 300
+old s13     first quarter 0.076  last quarter 0.076  gain 0.0  top-1 1.0  top-10 mean 1.0  calls 300
+runner s13  first quarter 0.107  last quarter 0.289  gain 0.182  top-1 1.0  top-10 mean 1.0  calls 300
+DONE

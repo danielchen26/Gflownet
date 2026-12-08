@@ -1,0 +1,39 @@
+################ ba037504  fix: flow() is unnormalised mass, so partition_function returns Z
+     src/core/flows.jl | 66 +++++++++++++++++++++++++++++--------------------------
+     1 file changed, 35 insertions(+), 31 deletions(-)
+---- message ----
+fix: flow() is unnormalised mass, so partition_function returns Z
+
+compute_recursive_flow computed F(s) = sum_{s'} P_F(s'|s) F(s'). Since
+sum P_F = 1 that is a CONVEX COMBINATION -- an expectation, not a flow. It
+follows structurally that F(s0) <= max_x R(x), so it can never equal
+Z = sum_x R(x) whenever more than one terminal state is rewarded, which is
+essentially always.
+
+Measured before, 3x3 grid with peak (3,3)=10:
+  flow(model, s0)            = 2.218362209547
+  E_{P_F}[R] exact           = 2.218362209547   |diff| = 0.000e+00
+  Z_true = sum_x R(x)        = 19.0             |diff| = 16.78
+  partition_function(model)  = 2.218362209547
+i.e. the function named `partition_function` was returning a reward
+expectation, and every objective consuming flow() (DB's residual, FM's target)
+was enforcing a value-function identity whose fixed point is not the target
+distribution.
+
+Each child is now weighted by P_B(s|s') instead of P_F(s'|s), so path
+multiplicity cancels rather than accumulating. This is the recursion consistent
+with the corrected Trajectory Balance objective. With no backward policy the
+weight is uniform over the child's parents, which is a valid fixed P_B.
+
+Measured after:
+  no backward policy (uniform P_B):  flow(s0) = 19.0, partition_function = 19.0
+  learned backward policy:           flow(s0) = 19.0, partition_function = 19.0
+  |flow - Z_true| = 0.0 in both cases
+
+The agreement across two different P_B choices is itself the correct property:
+F(s0) = Z for ANY valid backward policy.
+
+Verified `using GFlowNet` still loads, and the 6 pre-existing
+"could not import" precompile warnings are unchanged in count (6 before, 6
+after), so none was introduced here.
+

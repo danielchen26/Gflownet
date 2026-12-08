@@ -1,0 +1,7 @@
+test_exports exit=0 seconds=3 outer | 1 1 2.6s
+test_summarize_performance exit=0 seconds=58 outer | 14 14 58.1s
+test_core_interface exit=0 seconds=8 outer | 45 45 6.9s
+test_core_functions exit=0 seconds=32 outer | 209 209 31.8s
+test_mogfn_session exit=0 seconds=37 outer | 55 55 36.5s
+test_domain_availability exit=0 seconds=4 outer | 8 8 3.7s
+test_multi_start_union exit=0 seconds=31 outer | 47 47 30.2s

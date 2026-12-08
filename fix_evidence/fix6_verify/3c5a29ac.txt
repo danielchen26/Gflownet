@@ -1,0 +1,60 @@
+################ 3c5a29ac  fix: 12 of 32 objective x flag cells returned a silent all-NaN history
+     src/training/configuration.jl      |  96 ++++++++++++++++++++++++++----
+     test/core/test_objective_matrix.jl | 118 +++++++++++++++++++++++++++++++++++++
+     test/runtests.jl                   |   7 ++-
+     3 files changed, 207 insertions(+), 14 deletions(-)
+---- message ----
+fix: 12 of 32 objective x flag cells returned a silent all-NaN history
+
+`train_gflownet` catches every per-iteration exception and pushes NaN, then prints its
+completion banner regardless. So an objective with no implementation does not fail -- it
+returns a full-length history of NaN and reads as a training run that went badly.
+
+MEASURED, sweeping the whole matrix at 5 iterations on a 3x3 grid:
+
+    DIRECT_FLOW_OBJECTIVE   4 of 4 flag combinations, 0 of 5 finite losses
+    COMBINED_OBJECTIVES     4 of 4, 0 of 5
+    MULTI_OBJECTIVE_TB      4 of 4, 0 of 5   (on a plain model)
+
+`validate_training_config` refused none of them, and the reason is structural rather than an
+oversight. DIRECT_FLOW_OBJECTIVE and COMBINED_OBJECTIVES had entries in the requirement table
+whose `why` text said in prose that they were disabled or unimplemented -- while declaring
+zero required components. A table that can only express MISSING COMPONENTS cannot express NOT
+TRAINABLE, so the validator found nothing missing and let them through with the explanation
+sitting right there in the returned tuple, unread. The table now carries a `refuse` field and
+the validator acts on it.
+
+COMBINED_OBJECTIVES additionally has NO branch in `compute_trajectory_loss` at all, so it
+could never have trained under any configuration.
+
+MULTI_OBJECTIVE_TB is refused per MODEL, not per objective: MOGFN is real, but its loss
+dereferences a preference encoder and a Z network that a plain GFlowNetModel leaves as
+`nothing`. My first attempt tested `hasproperty(model, :preference_encoder)` -- which is
+ALWAYS TRUE, because both fields exist on every GFlowNetModel and are simply nothing unless
+`create_mogfn_gflownet` filled them. Re-measuring the matrix caught it: 12 bad cells became
+4, not 0. The check is on the values now.
+
+SAMPLING_ESTIMATION AND ADAPTIVE_ESTIMATION MOVED TO THE CONSTRUCTOR
+
+The refusal I added for these earlier sat in `validate_training_config`, which is reached
+only from single-start `train_gflownet` -- one of six entry points. The audit measured
+`create_gflownet`, `create_grid_world_gflownet`, `TrainingConfig`, `train_step!`,
+`compute_trajectory_loss` and the multi-start `train_gflownet` all accepting them and
+silently pinning Z = 1. It is now in the `TrainingConfig` constructor: every entry point needs
+a config, so one check closes all six and cannot be bypassed by calling a loss function
+directly.
+
+THE REGRESSION GUARD
+
+test/core/test_objective_matrix.jl asserts the rule that makes this class impossible to
+reintroduce quietly: for every (objective, include_backward, include_flow_estimator) cell,
+either `count(isfinite, losses) == n_iterations`, or the call throws ArgumentError. A history
+with any NaN is a failure. No threshold is involved, which is deliberate -- a threshold would
+need calibrating and could then be wrong.
+
+It also pins the three specific cells by name, so a regression identifies itself instead of
+appearing as one of thirty-two anonymous failures, and asserts that the two dead Z methods are
+refused at construction.
+
+Matrix after: 0 of 32 cells return NaN. Suite: 1944 passed, 0 failed, 0 errored.
+

@@ -1,0 +1,71 @@
+  Activating project at `~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features`
+✓ Activated local environment: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/examples/core_features
+======================================================================
+8×8 EXPLORATION TUNING UNDER 3432:1 PATH ASYMMETRY
+Equal rewards: the correct law splits the corners evenly regardless
+======================================================================
+
+Enumerated laws (test/theory/enumerate.jl), grid 8:
+  equal rewards R=10/R=10,   Z =   137.0 : correct 7.2993% / 7.2993%,  biased 64.5185% / 0.0188%
+  old shaped  R=10/R=34320, Z = 34447.0 : correct 0.0290% / 99.6313%, biased 39.2211% / 39.2211%
+  34320 = 3432 x 10 exactly, which is why the biased column ties.
+  No terminal-law assertion is made below; see KNOWN NOT ROBUST in this file.
+
+----------------------------------------------------------------------
+  Test 1: Equal R + high ε=0.3, no decay, 150 iter
+----------------------------------------------------------------------
+  Training (150 iter, ε=0.3, H=0.02, replay=false)...    ✓ [Test 1: Equal R + high ε=0.3, no decay, 150 iter] all 150 iterations produced a finite loss
+done! (loss: 0.0474)
+   ✓ [Test 1: Equal R + high ε=0.3, no decay, 150 iter] loss fell 7.974 → 0.0886 (ratio 0.0111 <= 0.5)
+  Peak(8,8)=149, Peak(1,8)=15, Other=1836, Ratio=9.9:1, Modes=2/2
+  enumerated correct law: 146.0 at EACH corner (7.2993%), 1708.0 elsewhere
+  deviation: (8,8) 0.3 s.d., (1,8) -11.3 s.d. (s.d. = 11.63 counts)
+
+----------------------------------------------------------------------
+  Test 2: Equal R + ε=0.2 + replay buffer, 150 iter
+----------------------------------------------------------------------
+  Training (150 iter, ε=0.2, H=0.02, replay=true)...    ✓ [Test 2: Equal R + ε=0.2 + replay buffer, 150 iter] all 150 iterations produced a finite loss
+done! (loss: 0.2377)
+  Peak(8,8)=99, Peak(1,8)=16, Other=1885, Ratio=6.2:1, Modes=2/2
+  enumerated correct law: 146.0 at EACH corner (7.2993%), 1708.0 elsewhere
+  deviation: (8,8) -4.0 s.d., (1,8) -11.2 s.d. (s.d. = 11.63 counts)
+
+----------------------------------------------------------------------
+  Test 3: Equal R + ε=0.3 + H=0.05 + replay, 150 iter
+----------------------------------------------------------------------
+  Training (150 iter, ε=0.3, H=0.05, replay=true)...    ✓ [Test 3: Equal R + ε=0.3 + H=0.05 + replay, 150 iter] all 150 iterations produced a finite loss
+done! (loss: 0.0258)
+  Peak(8,8)=154, Peak(1,8)=9, Other=1837, Ratio=17.1:1, Modes=1/2
+  enumerated correct law: 146.0 at EACH corner (7.2993%), 1708.0 elsewhere
+  deviation: (8,8) 0.7 s.d., (1,8) -11.8 s.d. (s.d. = 11.63 counts)
+
+----------------------------------------------------------------------
+  Test 4: Equal R + ε=0.5 + H=0.05 + replay, 150 iter
+----------------------------------------------------------------------
+  Training (150 iter, ε=0.5, H=0.05, replay=true)...    ✓ [Test 4: Equal R + ε=0.5 + H=0.05 + replay, 150 iter] all 150 iterations produced a finite loss
+done! (loss: 0.2071)
+  Peak(8,8)=253, Peak(1,8)=12, Other=1735, Ratio=21.1:1, Modes=2/2
+  enumerated correct law: 146.0 at EACH corner (7.2993%), 1708.0 elsewhere
+  deviation: (8,8) 9.2 s.d., (1,8) -11.5 s.d. (s.d. = 11.63 counts)
+
+======================================================================
+SUMMARY
+======================================================================
+
+Enumerated correct law: 146.0 of 2000 at each corner. Deviations in binomial s.d. (11.63 counts).
+
+| Test | Replay | Peak(8,8) | vs law | Peak(1,8) | vs law | Loss   |
+|------|--------|-----------|--------|-----------|--------|--------|
+| 1    |     no |       149 |    0.3 |        15 |  -11.3 |  0.047 |
+| 2    |    yes |        99 |   -4.0 |        16 |  -11.2 |  0.238 |
+| 3    |    yes |       154 |    0.7 |         9 |  -11.8 |  0.026 |
+| 4    |    yes |       253 |    9.2 |        12 |  -11.5 |  0.207 |
+
+No arm reaches the enumerated law, and this is reported rather than
+asserted; see KNOWN NOT ROBUST at the top of this file. The arms are NOT
+ranked by their (1,8) count here: that count is a single seed of a
+quantity measured at 0.75-2.55% across seeds on the best arm, so an
+argmax over four of them ranks seed noise. What does separate the arms is
+whether they train at all: the on-policy arm's loss falls by ~100x at this
+budget, the three replay arms by under 2x.
+======================================================================

@@ -1,0 +1,12 @@
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/Gflownet/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+true parent (canonical): "*c1ccccc1*"  attachments=[0, 7]
+child (canonical):       "*c1ccccc1-c1ccccc1"  attachments=[0]
+fragment 1 first_dummy=4 attach_orig=3 attach_in_core=3
+num matches: 2
+  match mapped=[1, 2, 3, 4, 5, 6] attach_mol=4 ext=Tuple{Int64, Float64}[]
+  match mapped=[7, 8, 9, 10, 11, 12] attach_mol=10 ext=Tuple{Int64, Float64}[]
+done

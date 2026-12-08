@@ -1,0 +1,35 @@
+blocks: forward 1:131  log_Z: true  backward length 137  flow length 113  total 382
+h = 0.01: f(θ) = 0.29000045487155546
+   forward   coordinates 131   max|AD| = 0.14856   max|FD| = 0.14856   max|AD-FD| = 9.183e-6
+   log_Z     coordinates 1   max|AD| = 0.0036278   max|FD| = 0.0023832   max|AD-FD| = 0.001245
+   backward  coordinates 137   max|AD| = 0.013355   max|FD| = 0.0098662   max|AD-FD| = 0.003574
+   flow      coordinates 113   max|AD| = 0.0   max|FD| = 0.0   max|AD-FD| = 0.0
+      coordinate 266 backward  AD = 0.013315     FD = 0.0097407
+      coordinate 187 backward  AD = 0.010369     FD = 0.0068335
+      coordinate 163 backward  AD = 0.013355     FD = 0.0098662
+      coordinate 139 backward  AD = 0.012636     FD = 0.0094962
+      coordinate 147 backward  AD = 0.010677     FD = 0.0082902
+      coordinate 263 backward  AD = -0.003191    FD = -0.0048171
+h = 0.001: f(θ) = 0.29000045487155546
+   forward   coordinates 131   max|AD| = 0.14856   max|FD| = 0.14857   max|AD-FD| = 1.427e-5
+   log_Z     coordinates 1   max|AD| = 0.0036278   max|FD| = 0.0023905   max|AD-FD| = 0.001237
+   backward  coordinates 137   max|AD| = 0.013355   max|FD| = 0.0098751   max|AD-FD| = 0.003581
+   flow      coordinates 113   max|AD| = 0.0   max|FD| = 0.0   max|AD-FD| = 0.0
+      coordinate 266 backward  AD = 0.013315     FD = 0.0097343
+      coordinate 187 backward  AD = 0.010369     FD = 0.0068397
+      coordinate 163 backward  AD = 0.013355     FD = 0.0098751
+      coordinate 139 backward  AD = 0.012636     FD = 0.0094896
+      coordinate 147 backward  AD = 0.010677     FD = 0.0082762
+      coordinate 263 backward  AD = -0.003191    FD = -0.0048179
+h = 0.0001: f(θ) = 0.29000045487155546
+   forward   coordinates 131   max|AD| = 0.14856   max|FD| = 0.14856   max|AD-FD| = 0.000218
+   log_Z     coordinates 1   max|AD| = 0.0036278   max|FD| = 0.0023963   max|AD-FD| = 0.001231
+   backward  coordinates 137   max|AD| = 0.013355   max|FD| = 0.00992   max|AD-FD| = 0.003609
+   flow      coordinates 113   max|AD| = 0.0   max|FD| = 0.0   max|AD-FD| = 0.0
+      coordinate 187 backward  AD = 0.010369     FD = 0.0067592
+      coordinate 266 backward  AD = 0.013315     FD = 0.0097506
+      coordinate 163 backward  AD = 0.013355     FD = 0.00992
+      coordinate 139 backward  AD = 0.012636     FD = 0.0093381
+      coordinate 147 backward  AD = 0.010677     FD = 0.0081698
+      coordinate 210 backward  AD = 0.0094372    FD = 0.0077458
+exit=0

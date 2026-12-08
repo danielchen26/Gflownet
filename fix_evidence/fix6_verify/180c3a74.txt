@@ -1,0 +1,44 @@
+################ 180c3a74  fix: docking reward was INVERTED -- every docking run rewarded non-binders
+     src/utils/visualization/python/rdkit_bridge.jl | 13 +++++-
+     test/applications/molecular/test_docking.jl    | 64 ++++++++++++++++----------
+     2 files changed, 52 insertions(+), 25 deletions(-)
+---- message ----
+fix: docking reward was INVERTED -- every docking run rewarded non-binders
+
+sigmoid_normalize mapped Vina scores the wrong way round:
+
+    1.0 / (1.0 + exp(-(score - center) / scale))
+
+which is INCREASING in `score`. Vina scores are negative for strong binders
+(about -12 kcal/mol) and near zero for non-binders, so with center = -6:
+
+    Vina score      meaning          old value    corrected
+      -12           strong binder      0.047        0.999
+      -10           strong binder      0.119        0.881
+       -6           medium (centre)    0.5          0.5
+       +5           does not bind      0.996        0.003
+
+The docstring three lines above states the intended contract exactly -- "Vina
+scores: ~-12 (strong binder) to ~0 (no binding). center=-6.0 maps to 0.5; more
+negative -> higher score" -- and the body did the opposite.
+
+proxy_dock feeds this straight into the MAXIMISED reward vector
+(src/applications/molecular_generation.jl:414-415), so every docking-conditioned
+run was optimising molecules for NOT binding the target. For a library whose
+headline application is structure-based molecular design, this inverts the
+objective.
+
+HOW IT HID. test/applications/molecular/test_docking.jl was skipped by default:
+the RDKit gate at test/fixtures/molecular.jl:31 requires
+ENV["GFLOWNET_TEST_RDKIT"] == "true". Running it under the gate fails 10 of 18
+assertions, e.g. `sigmoid_normalize(-10.0) > 0.5` evaluated as
+`0.11920292202211755 > 0.5`. The test knew the right answer the whole time and was
+never executed.
+
+Verified after the fix, independently of the test: -10 -> 0.881 (> 0.5), 0 -> 0.047
+(< 0.5), -6 -> 0.5 exactly. Monotonically decreasing in the Vina score, which is
+what "more negative -> higher score" means.
+
+Found by auditing the 47 skipped assertions rather than by anything failing, which
+is the whole argument for that audit: a skipped test is not a passing test.
+

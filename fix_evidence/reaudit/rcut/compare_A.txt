@@ -1,0 +1,12 @@
+== summary ==
+julia: nodes=91 terminal=41 defect_edges=0 ident_nodes=106
+python: nodes=91 terminal=41 defect_edges=0 ident_nodes=106
+== canonical level ==
+nodes only in julia: 0
+nodes only in python: 0
+parent-set mismatches among common nodes: 0
+npaths mismatches: 0 []
+== identity (a) level ==
+ident nodes only in julia: 0
+ident nodes only in python: 0
+ident parent-set mismatches: 0

@@ -1,0 +1,219 @@
+==== api/core_types.html  (36 entries)
+## Core Types
+## States, actions, trajectories and models
+   GFlowNet.AbstractAction
+   GFlowNet.AbstractState
+   GFlowNet.GFlowNetModel
+   GFlowNet.MultiStartGFlowNetModel
+   GFlowNet.Trajectory
+## Grid world
+   GFlowNet.GridAction
+   GFlowNet.GridState
+   GFlowNet.MoveDown
+   GFlowNet.MoveLeft
+   GFlowNet.MoveRight
+   GFlowNet.MoveUp
+   GFlowNet.Terminate
+## Directed acyclic graphs, experiments, molecules and continuous states
+   GFlowNet.AddAtomAction
+   GFlowNet.AddBondAction
+   GFlowNet.AddEdgeAction
+   GFlowNet.ContinuousAction
+   GFlowNet.ContinuousState
+   GFlowNet.DAGAction
+   GFlowNet.DAGData
+   GFlowNet.DAGState
+   GFlowNet.ExperimentAction
+   GFlowNet.ExperimentData
+   GFlowNet.ExperimentState
+   GFlowNet.MoleculeData
+   GFlowNet.MoleculeState
+   GFlowNet.RemoveEdgeAction
+   GFlowNet.SelectExperimentAction
+   GFlowNet.TerminateDAGAction
+   GFlowNet.TerminateExperimentAction
+   GFlowNet.TerminateMoleculeAction
+## Policies, objectives and training
+   GFlowNet.BalanceCondition
+   GFlowNet.ObjectiveConfig
+   GFlowNet.OptimizationMethod
+   GFlowNet.SamplingStrategy
+   GFlowNet.TrainingObjective
+   GFlowNet.TrajectoryBalanceVariant
+==== api/training.html  (44 entries)
+## Training
+   GFlowNet.TrainingConfig
+   GFlowNet.TrainingHistory
+   GFlowNet.create_default_config
+   GFlowNet.create_fast_config-Tuple{}
+   GFlowNet.create_robust_config-Tuple{}
+   GFlowNet.estimate_training_time-Tuple{TrainingConfig, GFlowNetModel}
+   GFlowNet.train_gflownet-Tuple{GFlowNetModel, TrainingConfig}
+   GFlowNet.validate_training_config-Tuple{TrainingConfig, GFlowNetModel}
+## Objectives
+## Losses and gradients
+   GFlowNet.clip_gradients!-Tuple{Any, Float64}
+   GFlowNet.combined_objective-Union{Tuple{S}, Tuple{GFlowNetModel, Vector{
+   GFlowNet.compute_balance_loss-Tuple{BalanceCondition, GFlowNetModel, Any
+   GFlowNet.compute_gradients-Tuple{Any, GFlowNetModel}
+   GFlowNet.compute_training_objective-Tuple{Any, GFlowNetModel, Vararg{Any
+   GFlowNet.detailed_balance_loss-Tuple{GFlowNetModel, Any, Any}
+   GFlowNet.detailed_balance_objective-Union{Tuple{S}, Tuple{GFlowNetModel,
+   GFlowNet.flow_matching_loss-Tuple{GFlowNetModel, Any}
+   GFlowNet.flow_matching_loss_batch-Tuple{GFlowNetModel, Any}
+   GFlowNet.flow_matching_objective-Union{Tuple{S}, Tuple{GFlowNetModel, Ve
+   GFlowNet.parameter_regularization_loss-Tuple{GFlowNetModel}
+   GFlowNet.policy_entropy_loss-Tuple{GFlowNetModel, Vector{Trajectory}}
+   GFlowNet.sub_trajectory_balance_loss-Tuple{GFlowNetModel, Trajectory, An
+   GFlowNet.sub_trajectory_balance_loss_batch-Tuple{GFlowNetModel, Vector{T
+   GFlowNet.trajectory_balance_loss-Tuple{GFlowNetModel, Trajectory}
+   GFlowNet.trajectory_balance_objective-Tuple{GFlowNetModel, Vector{Trajec
+## Replay buffer, logging and checkpoints
+   GFlowNet.GFlowNetLogger
+   GFlowNet.ModelCheckpoint
+   GFlowNet.ReplayBuffer
+   GFlowNet.TrainingMetrics
+   GFlowNet.TrainingState
+   GFlowNet.add!
+   GFlowNet.clear!-Tuple{ReplayBuffer}
+   GFlowNet.compute_trajectory_priority-Tuple{Float64}
+   GFlowNet.create_training_dashboard-Tuple{GFlowNetModel, TrainingHistory,
+   GFlowNet.get_last_metric-Tuple{GFlowNetLogger, String}
+   GFlowNet.get_metric-Tuple{GFlowNetLogger, String}
+   GFlowNet.load_checkpoint-Tuple{String, Int64}
+   GFlowNet.log_iteration!-Tuple{GFlowNetLogger, Real}
+   GFlowNet.log_metric!-Tuple{GFlowNetLogger, String, Real}
+   GFlowNet.plot_training_progress-Tuple{TrainingHistory}
+   GFlowNet.sample_uniform-Tuple{ReplayBuffer, Int64}
+   GFlowNet.sample_with_weights-Tuple{ReplayBuffer, Int64}
+   GFlowNet.save_checkpoint-Tuple{String, Any, Dict}
+   GFlowNet.save_metrics-Tuple{GFlowNetLogger, String}
+   GFlowNet.update_priorities!-Tuple{ReplayBuffer, Vector{Int64}, Vector{Fl
+==== api/policies.html  (42 entries)
+## Policies
+   GFlowNet.BackwardPolicy
+   GFlowNet.ForwardPolicy
+   GFlowNet.GaussianPolicy
+   GFlowNet.backward_transition_probability-Tuple{GFlowNetModel, Any, Any}
+   GFlowNet.compute_backward_probability-Tuple{BackwardPolicy, Vararg{Any, 
+   GFlowNet.compute_flow_logits-Tuple{FlowEstimator, Vector{Float32}, Any, 
+   GFlowNet.compute_forward_logits-Tuple{ForwardPolicy, Vector{Float32}, An
+   GFlowNet.create_backward_policy-Tuple{Int64, Int64, Any}
+   GFlowNet.create_forward_policy-Tuple{Int64, Int64, Int64, Any}
+   GFlowNet.create_gaussian_policy
+   GFlowNet.forward_action_probabilities-Tuple{ForwardPolicy, Vararg{Any, 4
+   GFlowNet.forward_probability-Tuple{ForwardPolicy, Vararg{Any, 5}}
+   GFlowNet.forward_transition_probability-Tuple{GFlowNetModel, Any, Any}
+## Sampling
+   GFlowNet.SamplingConfig
+   GFlowNet.benchmark_sampling
+   GFlowNet.create_default_sampling_config-Tuple{}
+   GFlowNet.create_exploration_sampling_config-Tuple{}
+   GFlowNet.create_greedy_sampling_config-Tuple{}
+   GFlowNet.get_initial_state_distribution-Tuple{MultiStartGFlowNetModel}
+   GFlowNet.sample_action_from_policy-Tuple{GFlowNetModel, AbstractState, V
+   GFlowNet.sample_backward_trajectories_from_terminals-Tuple{GFlowNetModel
+   GFlowNet.sample_backward_trajectory-Tuple{GFlowNetModel, AbstractState}
+   GFlowNet.sample_continuous_action
+   GFlowNet.sample_forward_action-Tuple{ForwardPolicy, Vararg{Any, 4}}
+   GFlowNet.sample_initial_state-Tuple{MultiStartGFlowNetModel}
+   GFlowNet.sample_mogfn_action-Tuple{GFlowNetModel, AbstractState, Vector{
+   GFlowNet.sample_mogfn_trajectory-Tuple{GFlowNetModel, Vector{Float64}}
+   GFlowNet.sample_trajectory-Tuple{GFlowNetModel}
+   GFlowNet.sample_trajectory_batch-Tuple{GFlowNetModel, Int64}
+## States and actions
+   GFlowNet.apply_action
+   GFlowNet.compute_next_state-Tuple{AbstractAction, AbstractState}
+   GFlowNet.filter_valid_trajectories-Tuple{Vector{Trajectory}}
+   GFlowNet.find_parent_for_action-Tuple{AbstractState, AbstractAction}
+   GFlowNet.get_applicable_actions-Tuple{AbstractState, Vector{&lt;:Abstrac
+   GFlowNet.is_applicable
+   GFlowNet.is_terminal_state
+   GFlowNet.is_valid_backward_transition-Tuple{Any, Any, Any}
+   GFlowNet.is_valid_trajectory-Tuple{Trajectory}
+   GFlowNet.is_valid_transition-Tuple{AbstractAction, AbstractState}
+   GFlowNet.reward
+   GFlowNet.state_to_features
+   GFlowNet.validate_trajectory_step-NTuple{4, Any}
+==== api/partition_function.html  (14 entries)
+## Models and the Partition Function
+   GFlowNet.PartitionFunctionMethod
+   GFlowNet.create_gflownet-Tuple{AbstractState, Vector{&lt;:AbstractAction
+   GFlowNet.create_grid_world
+   GFlowNet.create_grid_world_gflownet-Tuple{}
+   GFlowNet.create_mogfn_gflownet-Tuple{AbstractState, Vector{&lt;:Abstract
+   GFlowNet.create_molecular_design_model-Tuple{}
+   GFlowNet.create_multi_start_gflownet-Tuple{Vector{&lt;:AbstractState}, V
+   GFlowNet.create_reaction_gflownet-Tuple{}
+## Evaluating and checking Z
+   GFlowNet.compute_flow_estimate-Tuple{GFlowNetModel, AbstractState}
+   GFlowNet.create_z_network-Tuple{Int64, Any}
+   GFlowNet.partition_function-Tuple{GFlowNetModel}
+   GFlowNet.validate_z_gradients-Tuple{GFlowNetModel, Vector{Trajectory}}
+   GFlowNet.validate_z_learning-Tuple{GFlowNetModel, TrainingConfig}
+   GFlowNet.validate_z_mathematical_properties-Tuple{GFlowNetModel, Vector{
+==== api/flow_networks.html  (7 entries)
+## Flow Estimators and Cyclic Networks
+   GFlowNet.FlowEstimator
+   GFlowNet.create_flow_estimator-Tuple{Int64, Int64, Any}
+   GFlowNet.flow_estimate-Tuple{FlowEstimator, Any, Any, Any}
+## Cyclic flow networks
+   GFlowNet.CyclicFlowNetwork
+   GFlowNet.create_cyclic_network-Union{Tuple{A}, Tuple{S}, Tuple{S, Vector
+   GFlowNet.cyclic_trajectory_balance_loss-Tuple{Any, Any}
+   GFlowNet.sample_cyclic_trajectory
+==== api/flow_computation.html  (9 entries)
+## Flow Computation
+   GFlowNet.FlowComputationMethod
+   GFlowNet.clear_flow_cache!-Tuple{}
+   GFlowNet.edge_flow-Tuple{GFlowNetModel, AbstractState, AbstractState}
+   GFlowNet.flow-Tuple{GFlowNetModel, AbstractState}
+   GFlowNet.flow_analysis-Tuple{GFlowNetModel, AbstractState}
+   GFlowNet.flow_computation_benchmark
+   GFlowNet.validate_balance_conditions-Tuple{GFlowNetModel}
+   GFlowNet.validate_flow_conservation-Tuple{GFlowNetModel, AbstractState}
+   GFlowNet.validate_flow_consistency-Tuple{GFlowNetModel}
+==== api/utils.html  (36 entries)
+## Utilities
+## Validation
+   GFlowNet.monitor_backward_policy_learning-Tuple{GFlowNetModel, Vector{&l
+   GFlowNet.safe_model_call-NTuple{4, Any}
+   GFlowNet.validate_backward_policy_consistency-Tuple{GFlowNetModel, Vecto
+   GFlowNet.validate_backward_policy_normalization-Tuple{GFlowNetModel, Abs
+   GFlowNet.validate_model_parameters-Tuple{Any, String}
+   GFlowNet.validate_neural_network_input-Tuple{Any, String}
+   GFlowNet.validate_neural_network_output-Tuple{Any, String}
+   GFlowNet.validate_numerical_array-Tuple{Any, String}
+   GFlowNet.validate_policy_consistency-Tuple{GFlowNetModel}
+   GFlowNet.validate_policy_output-Tuple{Any, Int64}
+   GFlowNet.validate_reward
+   GFlowNet.validate_state_features-Tuple{Any, String}
+   GFlowNet.validate_state_for_policy-Tuple{AbstractState}
+## Analysis
+   GFlowNet.analyze_grid_world_results
+   GFlowNet.analyze_objective_components-Tuple{GFlowNetModel, Vector{Trajec
+   GFlowNet.analyze_state_space-Tuple{AbstractState, Vector{&lt;:AbstractAc
+   GFlowNet.analyze_trajectories_visual-Tuple{Vector{Trajectory}}
+   GFlowNet.analyze_trajectory_diversity-Tuple{Vector{Trajectory}}
+   GFlowNet.count_reachable_states-Tuple{AbstractState, Vector{&lt;:Abstrac
+   GFlowNet.entropy_estimator
+   GFlowNet.explore_state_space-Tuple{AbstractState, Vector{&lt;:AbstractAc
+   GFlowNet.kl_divergence
+   GFlowNet.mutual_information
+## Molecules
+   GFlowNet.create_initial_molecule_state-Tuple{}
+   GFlowNet.reaction_state_dim-Tuple{}
+## Plots
+   GFlowNet.plot_multiple_trajectories-Tuple{Vector{Trajectory}}
+   GFlowNet.plot_reward_distribution-Tuple{Vector{Trajectory}}
+   GFlowNet.plot_state_visitation-Tuple{Vector{Trajectory}}
+   GFlowNet.plot_trajectory-Tuple{Trajectory}
+## Reports
+   GFlowNet.ReportData
+   GFlowNet.add_metrics!-Tuple{ReportData, Dict{String, Any}}
+   GFlowNet.add_plot!
+   GFlowNet.add_section!-Tuple{ReportData, String, String}
+   GFlowNet.add_table!-Tuple{ReportData, String, Vector{String}, Vector{Vec
+   GFlowNet.generate_html_report-Tuple{ReportData}
+   GFlowNet.save_html_report-Tuple{ReportData, String}
+entries on the seven API pages: 188

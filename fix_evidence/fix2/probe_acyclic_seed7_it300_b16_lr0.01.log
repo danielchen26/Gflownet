@@ -1,0 +1,25 @@
+🚀 Starting GFlowNet training...
+   Configuration:
+     - Objective: TRAJECTORY_BALANCE
+     - Iterations: 300
+     - Batch size: 16
+     - Learning rate: 0.01
+     - Temperature: 1.0
+     - Epsilon (ε-uniform): 0.05 (annealed)
+     - Entropy weight: 0.01
+     - Z learning rate multiplier: 10.0x
+   Iteration 300:
+     - Loss: 0.0262
+     - Avg Loss (5): 0.0499
+     - Gradient norm: 0.7327
+     - Time: 0.028s
+     - Trajectories: 16
+   ✅ Training completed:
+     - Final loss: 0.0262
+     - Total time: 29.0s
+     - Successful iterations: 300/300
+RESULT	seed=7	iters=300	batch=16	lr=0.01	all_moves=0	finite=300/300	last10=0.0370	wall=30.6s	per_iter=0.102s	logZ=5.1161	Zhat=166.69	Ztrue=231.00
+EVAL	seed=7	iters=300	mode=acyclic0.8	optimal=0.0000	TV=115.0000	meanR=28.14	nonterm=0.0000
+EVAL	seed=7	iters=300	mode=plain	optimal=0.0000	TV=115.0000	meanR=28.87	nonterm=0.0000
+TARGET	Z=231.0000	pstar=0.2165	cells=24	sigma_n100=0.0412	sigma_n2000=0.0092
+DONE

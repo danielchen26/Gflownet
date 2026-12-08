@@ -1,0 +1,24 @@
+only in the tested copy (final9):
+data/gflownet_molecules.db
+only in the clone:
+examples/core_features/learnable_partition_function/results/comprehensive_report.html
+examples/core_features/learnable_partition_function/results/comprehensive_results.png
+examples/core_features/learnable_partition_function/results/index.html
+examples/feature_acquisition/results/ANALYSIS_REPORT.md
+examples/feature_acquisition/results/efficiency_analysis.png
+examples/feature_acquisition/results/entropy_detailed_results.csv
+examples/feature_acquisition/results/experiment_ground_truth.csv
+examples/feature_acquisition/results/feature_acquisition_report.html
+examples/feature_acquisition/results/feature_selection_heatmap.png
+examples/feature_acquisition/results/gflownet_training.png
+examples/feature_acquisition/results/gflownet_training_metrics.csv
+examples/feature_acquisition/results/greedy_detailed_results.csv
+examples/feature_acquisition/results/ground_truth_comparison.png
+examples/feature_acquisition/results/ground_truth_vs_strategies.png
+examples/feature_acquisition/results/random_detailed_results.csv
+examples/feature_acquisition/results/strategy_comparison.png
+examples/feature_acquisition/results/strategy_effectiveness_ranking.png
+examples/feature_acquisition/results/strategy_metrics.csv
+examples/feature_acquisition/results/strategy_performance_data.csv
+examples/feature_acquisition/results/strategy_radar_comparison.png
+test/visualization/archive/results/real_training_demo/training_curves.png

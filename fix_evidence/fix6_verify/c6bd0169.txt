@@ -1,0 +1,71 @@
+################ c6bd0169  fix: SubTB requires learnable Z; make the sampling test multi-seed and stop it passing by luck
+     src/core/balance.jl                                |  49 +++++++++
+     src/utils/visualization/api/unified_server.jl      |  37 ++++++-
+     src/utils/visualization/python/rdkit_bridge.jl     |  43 +++++++-
+     test/theory/test_samples_proportional_to_reward.jl | 113 ++++++++++++++++-----
+     4 files changed, 211 insertions(+), 31 deletions(-)
+---- message ----
+fix: SubTB requires learnable Z; make the sampling test multi-seed and stop it passing by luck
+
+MY OWN VERIFICATION WAS FLAWED, and this commit fixes that first.
+
+The sampling-accuracy test I added one commit ago used a SINGLE seed (20260827) and
+reported all five objectives green. Re-running SUB_TRAJECTORY_BALANCE across seeds
+showed that seed was the only one that converged:
+
+  seed         final loss    TV       top share   (target top share 0.526)
+  7             169.661     0.8947      0.503
+  11            169.661     0.8947      0.509
+  20260827        0.000     0.0144      0.536
+
+A stochastic optimiser that succeeds on one seed in three is not fixed, and a
+single-seed test cannot tell the difference. The test now runs three seeds and every
+seed must pass. That is the integrity fix; the rest follows from what it exposed.
+
+SUBTB NOW REQUIRES LEARNABLE_ESTIMATION, for a mathematical reason. SubTB anchors the
+flow at both ends, F(s_0) = Z and F(x) = R(x). Under SIMPLE_ESTIMATION Z is pinned to
+1, so the root anchor asserts F(s_0) = 1 while the true Z on the 3x3 grid is 19: the
+objective is UNSATISFIABLE and the optimiser resolves it by collapsing. Measured, all
+three seeds under SIMPLE_ESTIMATION froze at loss 226.214 -- identical to six
+significant figures -- sampling one terminal state with probability 1.000, TV 0.9474.
+It now throws with that explanation instead of training to a confidently wrong sampler.
+
+SUBTB IS STILL NOT SEED-ROBUST UNDER LEARNABLE_ESTIMATION, and the test says so out
+loud rather than asserting a pass it has not earned. Two seeds freeze at the same loss
+to six significant figures with the gradient decayed to 2e-4, the policy saturated to
+an exact 50/50 split, and log_Z driven to -8.517 against a true log Z of +2.9444. An
+8x budget does not escape it, which a sibling agent independently reproduced on 8 of 8
+seeds.
+
+Diagnosis recorded in the test: the objective sums 6-10 sub-trajectory residuals that
+can be satisfied degenerately by moving the free flow network, against a SINGLE
+full-trajectory residual carrying the reward signal. The many outvote the one. Two
+hypotheses were tested and rejected -- optimisation scale (identical TV at 10x smaller
+lr and 10x tighter clip) and a missing full-trajectory pair (forced it in; unchanged,
+because the median trajectory already contained it). The remaining candidate is the
+lambda weighting of Madan et al. 2023, which is NOT attempted here rather than guessed
+at.
+
+Test result: 38 assertions pass, exit 0, with exactly 2 warnings naming the
+non-converging seeds.
+
+ALSO IN THIS COMMIT
+
+compute_mol_properties is now memoised on SMILES. It is a pure function of the string
+and was the hottest Python path in molecular training: reward(::MolState) calls it for
+every terminal state INSIDE Zygote.withgradient (molecular_generation.jl:362) and
+store_molecules_from_trajectories! calls it again per molecule, so at batch 16 that is
+32+ calls per iteration, each an RDKit parse plus eleven PythonCall crossings at
+1.45 ms. Negative results are cached too, since an invalid SMILES stays invalid and
+the sampler retries the same failures. Capped at 100k entries and cleared wholesale;
+correctness cannot depend on eviction order because a miss just recomputes.
+
+And unified_server.jl now records WHY the training loop stays on @async, so nobody
+repeats the investigation: PythonCall on a non-primary thread aborts with
+"PyThreadState_Get: the function must be called with the GIL held", segfaults inside
+boost-python without GIL discipline, and DEADLOCKS in __psynch_cvwait with correct GIL
+locking because PyGILState_Ensure is a bare ccall with no gc_safe transition, so
+Julia's stop-the-world GC cannot complete. Upstream PythonCall.jl #627, still open. The
+control experiment with GC.enable(false) survived, which pins the mechanism. The real
+fix is a separate process, or a cheaper step, not threads.
+

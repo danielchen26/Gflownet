@@ -1,0 +1,509 @@
+START 2026-12-07 22:23:05  command: julia --startup-file=no --project=. scripts/fragment_rejected_joins.jl  (no arguments, environment as rea_env.sh sets it)
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_scripts_final12/copy
+[22:23:17] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 6: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 6: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 7: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 7: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 15: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 15: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 10: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 10: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 10: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 10: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 6: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 7: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 15: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 10: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 10: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 6: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 7: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 15: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 11: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 10: 0!=1
+
+[22:23:18] DEPRECATION WARNING: please use MorganGenerator
+[22:23:18] Kekulization somehow screwed up valence on 10: 0!=1
+
+Precompiling packages...
+   4071.4 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 5 seconds. 422 already precompiled.
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/reaudit_scripts_final12/copy/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+second joins tried: 400; rejected (state returned unchanged): 20
+rejected by fragment id (id => count over 10 starters):
+   4  pyrrole  c1cc([*])c[nH]1  => 10
+   12  indole  c1ccc2[nH]c([*])cc2c1  => 10
+distinct starters for which a given fragment is rejected:
+   fragment 4 rejected from starters [41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+   fragment 12 rejected from starters [41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+DONE
+exit=0 END 2026-12-07 22:23:19

@@ -1,0 +1,12 @@
+train_step! returns (loss, gradient norm); the second column compares it across the pair.
+parameter_regularization   default 0.0001   set to 5.0      loss identical   parameters identical   (loss 5.566864 / 5.566864)
+exploration_noise          default 0.0      set to 0.5      loss identical   parameters identical   (loss 5.566864 / 5.566864)
+checkpoint_frequency       default 500      set to 7        loss identical   parameters identical   (loss 5.566864 / 5.566864)
+early_stopping_patience    default 200      set to 1        loss identical   parameters identical   (loss 5.566864 / 5.566864)
+early_stopping_threshold   default 1.0e-6   set to 0.9      loss identical   parameters identical   (loss 5.566864 / 5.566864)
+optimization_method        default ADAM     set to SGD      loss identical   parameters identical   (loss 5.566864 / 5.566864)
+validation_frequency       default 100      set to 3        loss identical   parameters identical   (loss 5.566864 / 5.566864)
+controls (fields that ARE read must DIFFER):
+entropy_weight             default 0.01     set to 0.0      loss DIFFER   parameters DIFFER   (loss 5.566864 / 5.575231)
+gradient_clip_norm         default 1.0      set to 1.0e-6   loss identical   parameters DIFFER   (loss 5.566864 / 5.566864)
+DONE

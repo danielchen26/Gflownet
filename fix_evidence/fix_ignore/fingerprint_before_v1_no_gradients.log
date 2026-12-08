@@ -1,0 +1,59 @@
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+## A. losses on a fixed batch
+  tlm_loss FAILED: MethodError: no method matching compute_trajectory_loss(::TrainingObjective, ::GFlowNetModel, ::Vector{Trajectory}; config::TrainingConfig)
+The function `compute_trajectory_loss` exists, but no method
+## B. transition probabilities
+## C. flows
+## D. gradients
+  grad_tb_abs FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_tb_sum FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_db_abs FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_db_sum FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_fm_abs FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_fm_sum FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_stb_abs FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_stb_sum FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_combined_abs FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_combined_sum FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_entropy_abs FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+  grad_entropy_sum FAILED: MethodError: no method matching GFlowNetModel(; initial_state::GridState, all_actions::Vector{GridAction}, forward_policy::ForwardPolicy{Lux.Chain{@NamedTuple{layer_1::Lux.Dense{typeof(tanh), Int64, I
+## E. short trainings
+## F. a preference-conditioned domain
+## G. several initial states
+
+## 34 values written to /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/fix_ignore/fingerprint_before.jls
+  backward_prob_sum                 39.553027868270874
+  backward_probability_sum          39.553027868270874
+  combined                          25.850331132351705
+  conservation_sum                  116.71222414196544
+  db_loss_sum                       99.75864328348509
+  db_objective                      2.3752057924639307
+  edge_flow_sum                     696.73115872733
+  entropy_loss                      -0.8731786470328059
+  flow_analysis_sum                 193.83046726357136
+  flow_estimate_sum                 9.236475856372076
+  flow_sum                          193.83046726357136
+  fm_batch                          111.0036691943752
+  fm_loss_sum                       999.0330227493769
+  fm_objective                      111.0036691943752
+  forward_prob_sum                  19.01845294237137
+  mogfn_counts                      575.0
+  mogfn_train                       83.61965622206182
+  multistart_probs                  1.0
+  multistart_train                  87.01899280778345
+  params_detailed_balance           440.64008876879234
+  params_flow_matching              441.06951656301317
+  params_sub_trajectory_balance     441.3093451206805
+  params_trajectory_balance         441.82061842788244
+  params_trajectory_likelihood_maximization441.67742323028506
+  partition_function                56.99999905224335
+  stb_batch                         87.65411108889009
+  stb_loss_sum                      1402.4657774222414
+  tb_loss_sum                       93.98513778359946
+  tb_objective                      5.874071111474966
+  train_detailed_balance            8.414589439156371
+  train_flow_matching               8.803953871788929
+  train_sub_trajectory_balance      64.50883869801494
+  train_trajectory_balance          130.34944362312797
+  train_trajectory_likelihood_maximization148.0747637577131
