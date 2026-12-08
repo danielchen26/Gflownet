@@ -1,6 +1,7 @@
 """
 The fragment-based molecular DAG is a LATTICE, not a tree, so P_B = 1 is not its
-unique-parent value, and the backward path must REFUSE rather than assume.
+unique-parent value: the domain has to supply the parent SET, and this file pins what
+that set must agree with.
 
 WHAT THIS FILE USED TO ASSERT, AND WHY IT PASSED ANYWAY
 
@@ -30,7 +31,8 @@ the number of trajectories -- and those 65 trajectories land on 41 distinct mole
 
 WHAT IS TRUE
 
-Exhaustive enumeration of the instance below, MEASURED 2026-08-31:
+Exhaustive enumeration of the instance below, MEASURED 2026-08-31 and re-measured
+2026-12-07 (scripts/fragment_path_count.jl):
 
     50 non-terminal + 41 terminal = 91 canonical nodes
     in-degree histogram over all 91:      1 => 72, 2 => 15, 3 => 3, 4 => 1
@@ -43,28 +45,31 @@ Exhaustive enumeration of the instance below, MEASURED 2026-08-31:
     Z_PB1  = sum_x n_paths(x) R(x) = 45.4131   (ratio 1.5937)
     TV(R/Z , n R / sum n R)        = 0.1965
 
-Trajectory Balance on this instance, 1000 iterations, batch 32, lr 0.005,
-z_learning_rate_multiplier 10, seed 20260828, reached Z = 45.4132 while
-`find_parent_for_action` returned `nothing`, and Z = 28.4941 when the enumerated
-parent set was supplied instead. The repair at losses.jl:566 was therefore inert
-here: it reads `backward_parent_states`, which was empty for every MolState.
-
 WHAT THIS FILE ASSERTS NOW
 
- 1. The backward path refuses. `find_parent_for_action` throws
-    `MolecularBackwardUnavailable` for both action types, and so does
-    `backward_parent_states`. This is the assertion that fails if anyone restores the
-    `nothing`, because an empty parent set is read as "unique parent, P_B = 1".
+ 1. The parent set comes from `GFlowNet.enumerated_parents`, and the singular
+    `find_parent_for_action` has no answer for a MolState -- it returns `nothing` and
+    must not throw, because it is called from inside the loss and the training loop
+    records a thrown loss as NaN. With recording switched off, `backward_parent_states`
+    is empty and the P_B = 1 fallback is warned about at training entry. With the
+    exact table served, or with recording on, the query answers and the warning is
+    gone. The exact table is served only to a model whose action list is the one it
+    was built for, and a recorded edge only to a model whose action list contains its
+    action.
 
  2. The DAG really is a lattice, at the measured multiplicity, compared by the
-    CANONICAL form the reward path uses. If a future change ever made this DAG a
-    genuine tree, assertion 2 fails and points at assertion 1: the refusal would then
-    be removable. The two are pinned together so they cannot drift apart.
+    CANONICAL form the reward path uses. This is what P_B = 1 costs, and it is what
+    the tables of assertion 3 are checked against.
 
- 3. The oracle checks itself. With P_B uniform over the enumerated parents, the
+ 3. The exact table agrees with the enumeration node for node, and P_B normalises.
+
+ 4. The oracle checks itself. With P_B uniform over the enumerated parents, the
     backward measure sum_tau P_B(tau | x) must be exactly 1 at every terminal, and
     with P_B = 1 it must be exactly n_paths(x). Those are identities, not
     measurements, so they fail if the enumeration's parent sets are wrong.
+
+The law the trained sampler follows with each of the three modes is measured in
+test_fragment_law.jl.
 """
 
 using Test
@@ -185,8 +190,12 @@ function enumerate_fragment_dag(all_actions)
     return (; npaths, parents, rewards, sequences, root_key = canonical_key(root))
 end
 
+# The prefix matters. This used to be called `backward_measure`, the name of a function in
+# the library that test/core/multi_start/test_multi_start_union.jl imports; in the full suite
+# that file runs first, and defining this one then failed ("must be explicitly imported to
+# be extended"), so none of this file's assertions ran there although the file passes alone.
 """
-    backward_measure(dag, key, pb) -> Float64
+    enumerated_backward_measure(dag, key, pb) -> Float64
 
 sum over backward paths of the product of P_B along them, where `pb(n_parents)` gives
 the backward probability of one edge into a node with `n_parents` parents. With
@@ -194,11 +203,11 @@ the backward probability of one edge into a node with `n_parents` parents. With
 n_paths. Both are identities of the enumeration, which is what makes them a check ON
 the enumeration.
 """
-function backward_measure(dag, key, pb, memo = Dict{Tuple{String,Bool}, Float64}())
+function enumerated_backward_measure(dag, key, pb, memo = Dict{Tuple{String,Bool}, Float64}())
     key == dag.root_key && return 1.0
     haskey(memo, key) && return memo[key]
     ps = dag.parents[key]
-    m = sum(backward_measure(dag, p, pb, memo) for p in ps) * pb(length(ps))
+    m = sum(enumerated_backward_measure(dag, p, pb, memo) for p in ps) * pb(length(ps))
     memo[key] = m
     return m
 end
@@ -206,64 +215,46 @@ end
 histogram(xs) = (h = Dict{Int,Int}(); for x in xs; h[x] = get(h, x, 0) + 1; end; h)
 
 # ============================================================================
-# 1. The backward path is UNAVAILABLE, and the consequence is warned about
-#    where it can be seen. Needs no chemistry.
+# 1. The parent set is served by the tables; the singular query is not answered;
+#    without the tables the P_B = 1 fallback is warned about where it can be seen.
 # ============================================================================
 
-@testset "MolState parents are unrecoverable, and that is surfaced not hidden" begin
-    # A MolState cannot recover its parents: the join history is not stored -- only the
-    # canonical SMILES, the open attachment points and their labels. So neither P_B = 1 nor
-    # uniform-over-parents is computable, and P_B = 1 is NOT valid here because the fragment
-    # DAG is not a tree. Measured on the [1, 2, 5, 41, 42, 43, 44, 45] subset with
-    # TerminateMolAction included and states compared by CANONICAL smiles: 41 terminals, 19
-    # of them multi-path, max n(x) = 4, Z with P_B = 1 is 45.4131 against a true 28.4957 --
-    # a 1.5937x bias toward states reachable by more join orders.
-    #
-    # AN EARLIER VERSION OF THIS TESTSET ASSERTED THAT find_parent_for_action THROWS, and the
-    # source threw MolecularBackwardUnavailable from it. That design was reverted, and the
-    # reason is worth keeping because it is the same mistake this repo has been unwinding all
-    # along.
-    #
-    # find_parent_for_action is a STRUCTURAL QUERY -- "which state precedes this one under
-    # this action" -- reached from backward_parent_states, reached from inside the loss,
-    # reached from inside a training loop that catches every exception and records NaN.
-    # Throwing there produced molecular TB training at 0 of 5 finite losses: the refusal was
-    # correct in substance and INVISIBLE in effect, because the loop converted it into
-    # precisely the silent failure it was meant to prevent. A full history of NaN, with the
-    # completion banner printed.
-    #
-    # So the query returns `nothing`, and the consequence is stated ONCE at training entry by
-    # validate_training_config, where a user reads it. Measured after the revert: molecular TB
-    # 5/5 finite, grid TB 5/5 finite with no warning (grid enumerates parents).
+@testset "the parent set is served by the tables, and the fallback is warned about" begin
+    small_actions = AbstractAction[FRAGMENT_LIBRARY[1], FRAGMENT_LIBRARY[41],
+                                   TerminateMolAction()]
+    @test GFlowNet.parent_enumeration_mode(mol_initial_state(), small_actions) == :discovered
+
+    # The singular query answers nothing and does not throw: it is called from inside the
+    # loss, and a throw there becomes a NaN loss (measured: 0 of 5 finite losses).
     state = MolState("*c1ccccc1", [0], Int[], 1, false, zeros(Float32, FINGERPRINT_DIM))
     terminal = MolState("c1ccccc1", Int[], Int[], 1, true, zeros(Float32, FINGERPRINT_DIM))
-
-    # The query answers rather than throwing.
     @test isnothing(GFlowNet.find_parent_for_action(state, FRAGMENT_LIBRARY[1]))
     @test isnothing(GFlowNet.find_parent_for_action(terminal, TerminateMolAction()))
 
-    all_actions = AbstractAction[FRAGMENT_LIBRARY[1], FRAGMENT_LIBRARY[41],
-                                 TerminateMolAction()]
-    @test isempty(GFlowNet.backward_parent_states(terminal, all_actions))
+    # Recording off: no parent query is answered, the mode says so, and the empty parent
+    # set of an ordinary state is what the training-entry warning keys on.
+    disable_parent_enumeration!()
+    @test isempty(GFlowNet.backward_parent_states(terminal, small_actions))
+    @test GFlowNet.parent_enumeration_mode(terminal, small_actions) == :none
+    @test isnothing(GFlowNet.enumerated_parents(terminal, small_actions))
 
     # THE WARNING AND THE TRAINING RUN NEED RDKIT, and they are gated for a measured reason.
-    # Without it every `apply_action` fails with UndefVarError(:RDKitBridge) and warns, so the
-    # captured log fills with those warnings instead of the P_B one and no trajectory can be
-    # built -- the run then gives 0 of 3 finite losses for a reason that has nothing to do
-    # with what is being tested. The parent-query assertions above need no chemistry and stay
-    # ungated.
+    # Without it every `apply_action` fails and warns, so the captured log fills with those
+    # warnings instead of the P_B one and no trajectory can be built. The parent-query
+    # assertions above need no chemistry and stay ungated.
     if !RDKIT_AVAILABLE
         @warn "P_B surfacing NOT CHECKED -- no RDKit" reason = rdkit_reason()
     else
-        # The WARNING is what carries the finding. This is the assertion that fails if someone
-        # deletes the surfacing and leaves the silent P_B = 1 -- the state this domain was
-        # actually in before any of this. Its CONTENT is asserted, not merely its existence: a
-        # warning that fires without naming the cause or the fix is not a surfacing.
-        model = create_molecular_gflownet(hidden_dim = 8,
-                                          partition_function_method = LEARNABLE_ESTIMATION)
+        model = create_molecular_gflownet(
+            fragment_library = FragmentAction[FRAGMENT_LIBRARY[1], FRAGMENT_LIBRARY[41]],
+            hidden_dim = 8, partition_function_method = LEARNABLE_ESTIMATION)
+        @test model.all_actions == small_actions
         config = TrainingConfig(objective = TRAJECTORY_BALANCE,
                                 partition_function_method = LEARNABLE_ESTIMATION,
                                 n_iterations = 1, batch_size = 2)
+        # The WARNING carries the finding. Its CONTENT is asserted, not merely its
+        # existence: a warning that fires without naming the cause or the fix is not a
+        # surfacing.
         buf = IOBuffer()
         Base.CoreLogging.with_logger(
             Base.CoreLogging.SimpleLogger(buf, Base.CoreLogging.Warn)) do
@@ -273,23 +264,139 @@ histogram(xs) = (h = Dict{Int,Int}(); for x in xs; h[x] = get(h, x, 0) + 1; end;
             end
         end
         text = String(take!(buf))
-        @test occursin("cannot enumerate parents", text)
+        @test occursin("names no parents", text)
         @test occursin("P_B", text)
-        @test occursin("find_parent_for_action", text)
+        @test occursin("enumerated_parents", text)
 
-        # Training itself must still WORK. Throwing from find_parent_for_action broke it:
-        # measured 0 of 5 finite losses, because the training loop caught the refusal and
-        # recorded NaN.
+        # Training itself must still WORK with no parents at all (it is biased, not broken).
         history = train_gflownet(model,
             TrainingConfig(objective = TRAJECTORY_BALANCE,
                            partition_function_method = LEARNABLE_ESTIMATION,
                            n_iterations = 3, batch_size = 2); verbose = false)
         @test count(isfinite, history.losses) == 3
+
+        s_start = mol_initial_state()
+        s41 = GFlowNet.apply_action(FRAGMENT_LIBRARY[41], s_start)
+        term41 = GFlowNet.apply_action(TerminateMolAction(), s41)
+
+        # ---- the exact table ----
+        # Built for one action list. It answers every parent query of a model with that
+        # list, the warning is gone, and the mode of the model says :exact.
+        stats = enable_parent_enumeration!(small_actions)
+        @test stats.nodes > 0
+        @test stats.edges >= stats.nodes - 1
+        @test GFlowNet.backward_parent_states(s41, small_actions) == [s_start]
+        @test GFlowNet.backward_parent_states(term41, small_actions) == [s41]
+        @test GFlowNet.parent_enumeration_mode(model) == :exact
+        buf = IOBuffer()
+        Base.CoreLogging.with_logger(
+            Base.CoreLogging.SimpleLogger(buf, Base.CoreLogging.Warn)) do
+            try
+                GFlowNet.validate_training_config(config, model)
+            catch
+            end
+        end
+        @test isempty(String(take!(buf)))
+
+        # ...and to nobody else. A model with another action list is not served this
+        # table: its states are not in it, and its mode stays :discovered.
+        other_actions = AbstractAction[FRAGMENT_LIBRARY[1], FRAGMENT_LIBRARY[42],
+                                       TerminateMolAction()]
+        s42 = GFlowNet.apply_action(FRAGMENT_LIBRARY[42], s_start)
+        @test GFlowNet.parent_enumeration_mode(mol_initial_state(), other_actions) == :discovered
+        @test isempty(GFlowNet.backward_parent_states(s42, other_actions))
+
+        # ---- recorded edges ----
+        # On by default, and still recording while an exact table is served. An edge is
+        # answered to a model only through an action list that contains its action.
+        # s42's finalize lands on the SAME terminal molecule as s41's (the measured
+        # in-degree-4 collapse), so the terminal below genuinely has two parents.
+        @test lazy_discovered_edge_count() == 0
+        term42 = GFlowNet.apply_action(TerminateMolAction(), s42)
+        @test term42 == term41
+        GFlowNet.record_transition(s41, term41, TerminateMolAction())
+        recorded = lazy_discovered_edge_count()
+        @test recorded == 1
+        GFlowNet.record_transition(s41, term41, TerminateMolAction())     # twice: one edge
+        @test lazy_discovered_edge_count() == 1
+        GFlowNet.record_transition(s42, term42, TerminateMolAction())
+        @test lazy_discovered_edge_count() == 2
+        both = AbstractAction[FRAGMENT_LIBRARY[1], FRAGMENT_LIBRARY[41], FRAGMENT_LIBRARY[42],
+                              TerminateMolAction()]
+        term_parents = GFlowNet.backward_parent_states(term41, both)
+        @test length(term_parents) == 2
+        @test any(p -> p == s41, term_parents)
+        @test any(p -> p == s42, term_parents)
+        # With the exact table served (same action list as before), the table answers.
+        @test GFlowNet.backward_parent_states(term41, small_actions) == [s41]
+        # Through a list without the terminating action, the recorded edge is not served.
+        @test isempty(GFlowNet.backward_parent_states(term41, both[1:3]))
+        # A transition that does not change the state is not an edge.
+        GFlowNet.record_transition(term41, term41, TerminateMolAction())
+        @test lazy_discovered_edge_count() == 2
+
+        # A stored parent carries no fingerprint and computes the same features as the
+        # sampled state it equals.
+        GFlowNet.record_transition(s_start, s41, FRAGMENT_LIBRARY[41])
+        @test lazy_discovered_edge_count() == 3
+        stored = only(GFlowNet.backward_parent_states(s41, both))
+        @test stored == s_start
+        @test isempty(stored.fingerprint)
+        stored41 = only(filter(p -> p == s41, GFlowNet.backward_parent_states(term41, both)))
+        @test isempty(stored41.fingerprint)
+        @test GFlowNet.state_to_features(stored41) == GFlowNet.state_to_features(s41)
+
+        # The mode of a model served by recording alone is :discovered, and training
+        # entry says what that does and does not guarantee -- at @info, with no warning.
+        other_model = create_molecular_gflownet(
+            fragment_library = FragmentAction[FRAGMENT_LIBRARY[1], FRAGMENT_LIBRARY[42]],
+            hidden_dim = 8, partition_function_method = LEARNABLE_ESTIMATION)
+        @test GFlowNet.parent_enumeration_mode(other_model) == :discovered
+        buf2 = IOBuffer()
+        Base.CoreLogging.with_logger(
+            Base.CoreLogging.SimpleLogger(buf2, Base.CoreLogging.Info)) do
+            try
+                GFlowNet.validate_training_config(config, other_model)
+            catch
+            end
+        end
+        info_text = String(take!(buf2))
+        @test occursin("Parents are recorded as trajectories are sampled", info_text)
+        @test occursin("P_B", info_text)
+        @test !occursin("names no parents", info_text)
+
+        # Recording off drops everything; recording on again starts empty.
+        disable_parent_enumeration!()
+        @test lazy_discovered_edge_count() == 0
+        @test GFlowNet.parent_enumeration_mode(model) == :none
+        @test isempty(GFlowNet.backward_parent_states(term41, both))
+        enable_lazy_parent_discovery!()
+        @test GFlowNet.parent_enumeration_mode(model) == :discovered
+        @test isempty(GFlowNet.backward_parent_states(term41, both))
+        @test_throws ArgumentError enable_lazy_parent_discovery!(; max_edges = -1)
+
+        # The most exact kind the library allows, in one call: the complete table for a
+        # library that enumerates, recorded edges for one that does not. The shipped
+        # library is the second kind; the attempt is bounded and reports its cost.
+        @test enable_molecular_parents!(model) == :exact
+        @test GFlowNet.parent_enumeration_mode(model) == :exact
+        shipped = create_molecular_gflownet(hidden_dim = 8,
+                                            partition_function_method = LEARNABLE_ESTIMATION)
+        seconds = @elapsed mode = enable_molecular_parents!(shipped)
+        @info "enable_molecular_parents! on the shipped 50-fragment library" mode seconds = round(seconds; digits = 2)
+        @test mode == :discovered
+        @test GFlowNet.parent_enumeration_mode(shipped) == :discovered
+        @test seconds < 5.0
+        # The library that does enumerate keeps its complete table.
+        @test GFlowNet.parent_enumeration_mode(model) == :exact
+
+        # Leave the domain as a fresh process has it.
+        enable_lazy_parent_discovery!()
     end
 end
 
 # ============================================================================
-# 2 and 3. The lattice itself, and the oracle's self-check.
+# 2 and 4. The lattice itself, and the oracle's self-check.
 # ============================================================================
 
 @testset "The fragment DAG is a lattice, at the measured multiplicity" begin
@@ -330,8 +437,8 @@ end
         # measure exactly 1 at every terminal, and P_B = 1 makes it exactly n_paths.
         # Wrong parent sets break both.
         for k in terminals
-            @test backward_measure(dag, k, n -> 1.0 / n) ≈ 1.0 atol = 1e-12
-            @test backward_measure(dag, k, n -> 1.0) ≈ dag.npaths[k] atol = 1e-9
+            @test enumerated_backward_measure(dag, k, n -> 1.0 / n) ≈ 1.0 atol = 1e-12
+            @test enumerated_backward_measure(dag, k, n -> 1.0) ≈ dag.npaths[k] atol = 1e-9
         end
 
         # ---- 2. The multiplicity ----
@@ -341,9 +448,8 @@ end
         multi_parent = [k for k in keys(dag.parents) if length(dag.parents[k]) > 1]
 
         # THE CLAIM THIS FILE ONCE DENIED. If it ever fails because every node has
-        # exactly one parent, the refusal asserted in the first testset is no longer
-        # necessary and should be replaced by a real parent enumeration -- see the
-        # MolecularBackwardUnavailable docstring.
+        # exactly one parent, P_B = 1 becomes exact on this instance and the parent
+        # tables of the first and third testsets are unnecessary here.
         @test !isempty(multi_parent)
         @test length(multi_parent) == 19
 
@@ -413,5 +519,142 @@ end
           ratio  = $(round(Z_pb1 / Z_true, digits = 4))  (measured when written $(MEASURED_RATIO))
           TV     = $(round(tv, digits = 4))  (measured when written $(MEASURED_TV))
         """
+    end
+end
+
+# ============================================================================
+# 4. The exact parent table agrees with the enumeration above, and the
+#    backward measure is 1 at every terminal with the table on.
+#
+#    This is the assertion that makes the table USABLE for TB: the loss reads
+#    `backward_parent_states`, so the parent sets the table serves must be the
+#    same sets the oracle enumeration produced, node for node. Runs only where
+#    the table exists (a package predating it fails explicitly) and where RDKit
+#    is up (the table is built by apply_action).
+# ============================================================================
+
+@testset "the exact parent table matches the enumeration, and P_B normalises" begin
+    if !RDKIT_AVAILABLE
+        @warn "Exact parent table NOT CHECKED -- no RDKit" reason = rdkit_reason()
+        @test_skip "exact parent table requires RDKit"
+    elseif !isdefined(GFlowNet, :enumerated_parents)
+        println("the exact parent table is missing: the domain cannot supply " *
+                "exact parent sets, so TB stays on the biased P_B = 1 law")
+        @test isdefined(GFlowNet, :enumerated_parents)
+    else
+        fragments = FragmentAction[FRAGMENT_LIBRARY[i] for i in DAG_FRAGMENT_IDS]
+        all_actions = AbstractAction[fragments..., TerminateMolAction()]
+
+        stats = enable_parent_enumeration!(all_actions)
+        dag = enumerate_fragment_dag(all_actions)
+
+        # ALL MolStates per canonical node. The projection cannot use one
+        # representative: the table is keyed by the RAW stored SMILES (the
+        # identity trajectories carry) and one canonical node can have several
+        # raw spellings -- the commuting-join nodes do, by construction. The
+        # canonical projection of the table is the UNION of its parent sets over
+        # every raw state of the node; per raw state the set is complete, which
+        # is what P_B needs (trajectories visit raw states).
+        states_by_key = Dict{Tuple{String,Bool}, Vector{MolState}}()
+        function collect_states!(state)
+            key = canonical_key(state)
+            list = get!(() -> MolState[], states_by_key, key)
+            state in list || push!(list, state)
+            state.is_terminated && return
+            for action in all_actions
+                GFlowNet.is_applicable(action, state) || continue
+                child = GFlowNet.apply_action(action, state)
+                child == state && continue
+                collect_states!(child)
+            end
+        end
+        collect_states!(MolState("", Int[], Int[], 0, false, zeros(Float32, FINGERPRINT_DIM)))
+
+        # Every enumerated node with a parent has table entries, and the unioned
+        # parent sets agree exactly (projected to canonical keys). The collector
+        # also holds the root, which dag.npaths never counts.
+        @test length(states_by_key) == length(dag.npaths) + 1
+        mismatched = Tuple{String,Bool}[]
+        for (key, parent_keys) in dag.parents
+            states = get(states_by_key, key, MolState[])
+            isempty(states) && (push!(mismatched, key); continue)
+            table_keys = Set{Tuple{String,Bool}}()
+            for state in states
+                for p in GFlowNet.backward_parent_states(state, all_actions)
+                    push!(table_keys, canonical_key(p))
+                end
+            end
+            table_keys == parent_keys || push!(mismatched, key)
+        end
+        @test isempty(mismatched)
+
+        # Per RAW state the parent set is complete, so each state's uniform
+        # backward measure is exactly 1/n -- asserted by the count: the number of
+        # raw parents of every raw state equals the table's entry length, and the
+        # union test above pins them to the enumeration.
+        for states in values(states_by_key), state in states
+            state.is_terminated || continue   # non-terminals are covered above
+            entry = GFlowNet.enumerated_parents(state, all_actions)
+            @test entry !== nothing
+            @test length(GFlowNet.backward_parent_states(state, all_actions)) ==
+                  length(entry)
+        end
+
+        # The root has no parents anywhere: the table must not invent any.
+        @test isempty(GFlowNet.backward_parent_states(
+            MolState("", Int[], Int[], 0, false, zeros(Float32, FINGERPRINT_DIM)),
+            all_actions))
+
+        # The table holds EDGES. For every transition, `enumerated_in_edges` names
+        # (parent, action) and `parallel_actions` returns exactly the actions that take that
+        # parent to that child -- which is one action everywhere in this domain: it has no
+        # parallel edges (counted: 0 of its 130 edges), which is why its law did not depend on
+        # the objectives summing over them.
+        bad_edges = String[]
+        n_edges = 0
+        for states in values(states_by_key), state in states
+            edges = GFlowNet.enumerated_in_edges(state, all_actions)
+            if isempty(GFlowNet.backward_parent_states(state, all_actions))
+                (edges === nothing || isempty(edges)) || push!(bad_edges, "in-edges invented for a state without parents")
+                continue
+            end
+            edges === nothing && (push!(bad_edges, "no in-edges for a state with parents"); continue)
+            for (p, a) in edges
+                n_edges += 1
+                GFlowNet.is_applicable(a, p) || push!(bad_edges, "an in-edge's action is not applicable at its parent")
+                GFlowNet.apply_action(a, p) == state || push!(bad_edges, "an in-edge does not lead to its state")
+                parallel_actions(p, state, all_actions) == [a] || push!(bad_edges, "parallel_actions disagrees with the table")
+            end
+        end
+        @test isempty(bad_edges)
+        @test n_edges == 130
+
+        # The backward measure is 1 at every terminal with the table on.
+        # Uniform-over-table-parents (what TB's fallback applies, and what
+        # enumerated_backward_measure uses) is the exact identity -- asserted via the dag,
+        # whose parent sets the table just reproduced. With a LEARNED backward
+        # policy the per-edge P_B is a softmax over the table's parents, and the
+        # asserted identity is the one-step normalisation: the softmax sums to 1
+        # over exactly the table's parent set, at every raw terminal state.
+        model = create_molecular_gflownet(fragment_library = fragments,
+                                          hidden_dim = 8, include_backward = true,
+                                          partition_function_method = SIMPLE_ESTIMATION)
+        terminals = [k for k in keys(dag.npaths) if k[2]]
+        for k in terminals, state in states_by_key[k]
+            parents = GFlowNet.backward_parent_states(state, all_actions)
+            @test !isempty(parents)
+            total = sum(GFlowNet.compute_backward_probability(
+                model.backward_policy, state, p,
+                model.parameters.backward, model.states.backward,
+                model.all_actions) for p in parents)
+            @test total ≈ 1.0 atol = 1e-6
+        end
+        # The loss-side uniform measure through the table is the exact law.
+        for k in terminals
+            @test enumerated_backward_measure(dag, k, n -> 1.0 / n) ≈ 1.0 atol = 1e-12
+        end
+
+        disable_parent_enumeration!()
+        @test GFlowNet.parent_enumeration_mode(model) == :none
     end
 end

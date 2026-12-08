@@ -5,6 +5,7 @@ using Test
 using GFlowNet
 using Statistics
 using Zygote
+import ChainRulesCore
 
 # Import grid world types for testing
 using GFlowNet: GridState, GridAction, MoveRight, MoveUp, MoveLeft, MoveDown, Terminate
@@ -203,7 +204,7 @@ println("\n🔧 Testing Training Code Reorganization...")
             
             # Define loss function
             loss_fn = ps -> begin
-                Zygote.@ignore GFlowNet.clear_flow_cache!()
+                ChainRulesCore.@ignore_derivatives GFlowNet.clear_flow_cache!()
                 GFlowNet.compute_trajectory_loss(model, trajectories, ps, config)
             end
             

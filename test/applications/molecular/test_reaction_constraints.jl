@@ -361,7 +361,14 @@ end
         adapter = ReactionMolecularAdapter()
         # The `model` argument is typed ::GFlowNetModel, so the previous
         # `nothing` here would have thrown MethodError had the testset ever run.
-        model = create_reaction_gflownet()
+        # The factory now REQUIRES a domain -- it used to build a placeholder
+        # grid state with one Terminate action that trained to [Inf, Inf, Inf] --
+        # so this hands it the smallest complete one (3 grid features, 1 action
+        # inside the 3 = n_reactions + 1 logits).
+        model = create_reaction_gflownet(n_reactions = 2, fp_dim = 1, n_scalar_features = 0,
+                                         state_dim = 3, hidden_dim = 8,
+                                         initial_state = GridState(1, 1, false),
+                                         all_actions = AbstractAction[Terminate()])
         metrics = compute_domain_metrics(adapter, model, Trajectory[])
         @test metrics["n_molecules"] == 0
     end
@@ -371,13 +378,20 @@ end
     # =========================================================================
 
     @testset "create_reaction_gflownet factory" begin
-        model = create_reaction_gflownet()
+        # Requires a domain now; see "compute_domain_metrics empty" above.
+        model = create_reaction_gflownet(n_reactions = 2, fp_dim = 1, n_scalar_features = 0,
+                                         state_dim = 3, hidden_dim = 8,
+                                         initial_state = GridState(1, 1, false),
+                                         all_actions = AbstractAction[Terminate()])
         @test model isa GFlowNet.GFlowNetModel
         @test model.forward_policy !== nothing
     end
 
     @testset "create_reaction_gflownet custom params" begin
-        model = create_reaction_gflownet(hidden_dim=128, learning_rate=0.0005)
+        model = create_reaction_gflownet(n_reactions = 2, fp_dim = 1, n_scalar_features = 0,
+                                         state_dim = 3, hidden_dim = 128, learning_rate = 0.0005,
+                                         initial_state = GridState(1, 1, false),
+                                         all_actions = AbstractAction[Terminate()])
         @test model isa GFlowNet.GFlowNetModel
     end
 end

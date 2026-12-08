@@ -320,7 +320,7 @@ end
 
 ## Known Issues
 
-1. **Zygote warnings**: `@ignore` deprecated, use `ChainRulesCore.ignore_derivatives`
+1. **Zygote warnings**: resolved. The suite and the library use `ChainRulesCore.@ignore_derivatives`; `Zygote.@ignore` is the deprecated spelling and under `--depwarn=yes` each call builds a backtrace
 2. **Supply chain**: 1 test fails consistently
 3. **Training infrastructure**: 5 tests fail
 4. **Optimizer ambiguity**: Name conflicts between modules

@@ -31,10 +31,11 @@ trajectories = [sample_trajectory(model) for _ in 1:4]
 # failure message about a component that was working. Asserted properly now: a
 # ComponentArray is itself an AbstractArray, so norm applies directly.
 using Zygote
+import ChainRulesCore
 using LinearAlgebra: norm
 
 loss_val, grads = Zygote.withgradient(model.parameters) do ps
-    Zygote.@ignore clear_flow_cache!()
+    ChainRulesCore.@ignore_derivatives clear_flow_cache!()
     compute_trajectory_loss(model, trajectories, ps, TrainingConfig(objective=DETAILED_BALANCE))
 end
 

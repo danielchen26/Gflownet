@@ -11,7 +11,7 @@ using ComponentArrays
 using GFlowNet: GridState, MoveRight, MoveUp, MoveLeft, MoveDown, Terminate
 using GFlowNet: MultiStartGFlowNetModel, sample_initial_state, get_initial_state_distribution
 
-@testset "Multi-Start GFlowNet Tests" begin
+multi_start_results = @testset "Multi-Start GFlowNet Tests" begin
     Random.seed!(42)
     
     @testset "Model Creation" begin
@@ -308,4 +308,8 @@ using GFlowNet: MultiStartGFlowNetModel, sample_initial_state, get_initial_state
     end
 end
 
-println("\n✅ All multi-start GFlowNet tests passed!")
+# Printed only when nothing failed. A line that says "passed" after a failing run misleads
+# whoever reads the log; the Test summary and the exit code are what count.
+multi_start_counts = Test.get_test_counts(multi_start_results)
+(multi_start_counts.fails + multi_start_counts.errors + multi_start_counts.cumulative_fails +
+ multi_start_counts.cumulative_errors == 0) && println("\n✅ All multi-start GFlowNet tests passed!")

@@ -37,8 +37,6 @@ using GFlowNet: ADAM, ADAMW, RMSPROP, SGD
             temperature=1.0,
             exploration_noise=0.0,
             validation_frequency=10,
-            checkpoint_frequency=50,
-            early_stopping_patience=10,
             verbose=false
         )
         
@@ -126,8 +124,6 @@ using GFlowNet: ADAM, ADAMW, RMSPROP, SGD
             temperature=1.0,
             exploration_noise=0.0,
             validation_frequency=10,
-            checkpoint_frequency=50,
-            early_stopping_patience=10,
             verbose=false
         )
         

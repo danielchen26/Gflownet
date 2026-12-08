@@ -116,3 +116,118 @@ using Random
                                                  n_iterations = 5, batch_size = 4)
     end
 end
+
+# The matrix above uses plain grid models only. MULTI_OBJECTIVE_TB is refused on one of
+# those for missing a preference encoder, which says nothing about a model built FOR it.
+# On a create_mogfn_gflownet model over a domain without a preference-scalarised reward the
+# encoder is present and the component checks pass, while every iteration raises
+# MethodError: the loss calls reward(terminal_state, w), which the domain does not define.
+@testset "MULTI_OBJECTIVE_TB needs a preference-scalarised reward" begin
+    # A domain of this file's own, with reward(s) and no reward(s, w). An earlier version
+    # of this half used the grid and passed only when the file ran on its own: in the full
+    # session test/theory/test_mogfn_law.jl has defined reward(::GridState, w) by the time
+    # this file is reached, the grid then IS preference-scalarised and nothing is refused.
+    # MEASURED in the full run: the two assertions below on `err` failed there and passed
+    # alone, so the domain is now one no other file touches.
+    struct PlainScoredCounter <: AbstractState
+        count::Int
+        done::Bool
+    end
+    struct PlainScoredIncrement <: AbstractAction end
+    struct PlainScoredFinish <: AbstractAction end
+    GFlowNet.is_applicable(::PlainScoredIncrement, s::PlainScoredCounter) = !s.done && s.count < 5
+    GFlowNet.is_applicable(::PlainScoredFinish, s::PlainScoredCounter) = !s.done && s.count > 0
+    GFlowNet.apply_action(::PlainScoredIncrement, s::PlainScoredCounter) =
+        PlainScoredCounter(s.count + 1, false)
+    GFlowNet.apply_action(::PlainScoredFinish, s::PlainScoredCounter) =
+        PlainScoredCounter(s.count, true)
+    GFlowNet.is_terminal_state(s::PlainScoredCounter) = s.done
+    GFlowNet.state_to_features(s::PlainScoredCounter) = Float32[s.count / 5, s.done]
+    GFlowNet.reward(s::PlainScoredCounter) = s.done ? Float64(s.count) : 0.0
+    @test !hasmethod(GFlowNet.reward, Tuple{PlainScoredCounter, Vector{Float64}})
+
+    mogfn = create_mogfn_gflownet(PlainScoredCounter(0, false),
+                                  AbstractAction[PlainScoredIncrement(), PlainScoredFinish()];
+                                  state_dim = 2, hidden_dim = 8, n_objectives = 2,
+                                  preference_dim = 8)
+    @test !isnothing(mogfn.preference_encoder)   # the component checks do not catch it
+    err = try
+        train_gflownet(mogfn,
+                       TrainingConfig(objective = MULTI_OBJECTIVE_TB, mogfn_n_objectives = 2,
+                                      n_iterations = 5, batch_size = 4);
+                       verbose = false)
+        nothing
+    catch e
+        e
+    end
+    @test err isa ArgumentError
+    @test occursin("reward(state, w::Vector{Float64})", sprint(showerror, err))
+
+    # A domain that does define reward(state, w) is accepted, and its iterations are finite.
+    struct PrefScoredCounter <: AbstractState
+        count::Int
+        done::Bool
+    end
+    struct PrefScoredIncrement <: AbstractAction end
+    struct PrefScoredFinish <: AbstractAction end
+    GFlowNet.is_applicable(::PrefScoredIncrement, s::PrefScoredCounter) = !s.done && s.count < 5
+    GFlowNet.is_applicable(::PrefScoredFinish, s::PrefScoredCounter) = !s.done && s.count > 0
+    GFlowNet.apply_action(::PrefScoredIncrement, s::PrefScoredCounter) = PrefScoredCounter(s.count + 1, false)
+    GFlowNet.apply_action(::PrefScoredFinish, s::PrefScoredCounter) = PrefScoredCounter(s.count, true)
+    GFlowNet.is_terminal_state(s::PrefScoredCounter) = s.done
+    GFlowNet.state_to_features(s::PrefScoredCounter) = Float32[s.count / 5, s.done]
+    GFlowNet.reward(s::PrefScoredCounter) = s.done ? Float64(s.count) : 0.0
+    # positive on the terminal states for every w in the simplex
+    GFlowNet.reward(s::PrefScoredCounter, w::Vector{Float64}) =
+        s.done ? w[1] * s.count + w[2] * (6 - s.count) : 0.0
+
+    Random.seed!(20260828)
+    mogfn = create_mogfn_gflownet(PrefScoredCounter(0, false),
+                                  AbstractAction[PrefScoredIncrement(), PrefScoredFinish()];
+                                  state_dim = 2, hidden_dim = 16, n_objectives = 2, preference_dim = 8)
+    history = train_gflownet(mogfn,
+                             TrainingConfig(objective = MULTI_OBJECTIVE_TB, mogfn_n_objectives = 2,
+                                            n_iterations = 20, batch_size = 8, entropy_weight = 0.0);
+                             verbose = false)
+    @test length(history.losses) == 20
+    @test count(isfinite, history.losses) == 20
+end
+
+# compute_training_objective compared against `GFlowNet.COMBINED_OBJECTIVES_TRAINING`, a
+# name defined nowhere, so every objective without a branch raised UndefVarError where the
+# code plainly meant to throw an ArgumentError.
+@testset "compute_training_objective refuses what it does not compute" begin
+    Random.seed!(20260828)
+    model = create_grid_world_gflownet(grid_size = 3; include_backward = true,
+                                       include_flow_estimator = true, hidden_dim = 8)
+    trajectories = [sample_trajectory(model) for _ in 1:4]
+    for objective in (SUB_TRAJECTORY_BALANCE, TRAJECTORY_LIKELIHOOD_MAXIMIZATION,
+                      MULTI_OBJECTIVE_TB, DIRECT_FLOW_OBJECTIVE)
+        err = try
+            compute_training_objective(objective, model, trajectories)
+            nothing
+        catch e
+            e
+        end
+        @test err isa ArgumentError
+        @test occursin("has no loss for", sprint(showerror, err))
+    end
+
+    # With the name it meant, the branch reaches combined_objective.
+    pairs = vcat([[(t.states[i], t.states[i + 1]) for i in 1:length(t.states)-1]
+                  for t in trajectories]...)
+    states = unique(vcat([t.states[1:end-1] for t in trajectories]...))
+    value = compute_training_objective(
+        COMBINED_OBJECTIVES, model, trajectories, pairs, states;
+        config = ObjectiveConfig(objective = COMBINED_OBJECTIVES, trajectory_weight = 0.5,
+                                 detailed_weight = 0.3, flow_weight = 0.2,
+                                 regularization_weight = 0.0))
+    @test value isa Float64
+    @test isfinite(value)
+    # and equals the function it delegates to
+    @test value == combined_objective(
+        model, trajectories, pairs, states;
+        config = ObjectiveConfig(objective = COMBINED_OBJECTIVES, trajectory_weight = 0.5,
+                                 detailed_weight = 0.3, flow_weight = 0.2,
+                                 regularization_weight = 0.0))
+end

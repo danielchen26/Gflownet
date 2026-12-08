@@ -177,3 +177,106 @@ function set_grid!(n::Int, rewards::Dict{Tuple{Int,Int},Float64})
     GFlowNet.GRID_CONFIG[] = (grid_size = n, reward_positions = rewards)
     return nothing
 end
+
+# ---------------------------------------------------------------------------
+# Exact law of a TRAINED grid model, and exact functionals of it. These exist
+# so the estimators in src/extensions/information.jl can be checked against
+# the law the forward policy ACTUALLY defines, which is not R/Z unless the
+# TB residuals are zero.
+# ---------------------------------------------------------------------------
+
+"""
+    exact_forward_law(model) -> Dict{Tuple{Int,Int},Float64}
+
+The model's exact terminal law by dynamic programming over the grid lattice:
+at each cell the forward softmax over the applicable actions is RENORMALISED
+over the actions that actually move the state, because that is what
+`sample_trajectory` samples (it resamples detected self-loops; on the plain
+3x3 grid with actions [MoveRight, MoveUp, Terminate] every applicable action
+moves, so this equals the raw softmax there). Modelled on `exact_law` in
+fixscripts/ess_s4_selfloop.jl, read from `model.parameters` so it describes
+the model exactly as the sampler sees it.
+"""
+function exact_forward_law(model)
+    n = GFlowNet.GRID_CONFIG[].grid_size
+    term = Dict{Tuple{Int,Int},Float64}()
+    reach = Dict{Tuple{Int,Int},Float64}((1, 1) => 1.0)
+    for x in 1:n, y in 1:n
+        p = get(reach, (x, y), 0.0)
+        p == 0.0 && continue
+        s = GS(x, y, false)
+        acts = GFlowNet.get_applicable_actions(s, model.all_actions)
+        logits, _ = model.forward_policy.model(GFlowNet.state_to_features(s),
+                                               model.parameters.forward, model.states.forward)
+        idx = [findfirst(==(a), model.all_actions) for a in acts]
+        l = logits[idx]
+        pr = exp.(l .- maximum(l))
+        pr = pr ./ sum(pr)
+        moves = Float64[(GFlowNet.apply_action(a, s) != s) for a in acts]
+        pr = pr .* moves
+        pr = pr ./ sum(pr)   # renormalise over moving actions, as the sampler does
+        for (a, q) in zip(acts, pr)
+            (q == 0.0) && continue
+            if a isa GFlowNet.Terminate
+                term[(x, y)] = get(term, (x, y), 0.0) + p * q
+            else
+                ns = GFlowNet.apply_action(a, s)
+                reach[(ns.x, ns.y)] = get(reach, (ns.x, ns.y), 0.0) + p * q
+            end
+        end
+    end
+    return term
+end
+
+"""
+    exact_entropy(law) -> Float64
+
+-Shannon entropy of a law given as a Dict of probabilities.
+"""
+exact_entropy(law) = -sum(p * log(p) for p in values(law); init = 0.0)
+
+"""
+    exact_kl(law, target) -> Float64
+
+KL(law || target) where `target` is a Dict over the same keys; `target` must
+cover the law's support (a missing key would mean the true KL is +Inf).
+"""
+function exact_kl(law, target)
+    s = 0.0
+    for (k, p) in law
+        p > 0 || continue
+        haskey(target, k) && target[k] > 0 ||
+            error("exact_kl: target has no mass at $k where the law has $p -- true KL is +Inf")
+        s += p * (log(p) - log(target[k]))
+    end
+    return s
+end
+
+"""
+    exact_mutual_information(law, variable_indices1, variable_indices2) -> Float64
+
+I(X; Y) between two slices of `GFlowNet.state_to_features` under a law given
+as Dict over terminal (x, y) cells. Features are a deterministic function of
+the cell, so the table is exact; categories are the feature values themselves,
+which is equivalent to the estimator's binned categories whenever binning does
+not merge distinct values (true on the 3x3 grid: values 0, 0.5, 1 are farther
+apart than a tenth of the observed range).
+"""
+function exact_mutual_information(law, variable_indices1, variable_indices2)
+    n_xy = Dict{Tuple{Any,Any},Float64}()
+    n_x = Dict{Any,Float64}()
+    n_y = Dict{Any,Float64}()
+    for ((x, y), p) in law
+        f = GFlowNet.state_to_features(GS(x, y, true))
+        kx = Tuple(f[variable_indices1])
+        ky = Tuple(f[variable_indices2])
+        n_xy[(kx, ky)] = get(n_xy, (kx, ky), 0.0) + p
+        n_x[kx] = get(n_x, kx, 0.0) + p
+        n_y[ky] = get(n_y, ky, 0.0) + p
+    end
+    mi = 0.0
+    for ((kx, ky), p) in n_xy
+        mi += p * log(p / (n_x[kx] * n_y[ky]))
+    end
+    return mi
+end

@@ -8,14 +8,22 @@ using Statistics: mean
 
 include(joinpath(@__DIR__, "test_setup.jl"))
 
-# Include RDKitBridge (needed by compute_all_objectives)
-if !@isdefined(RDKitBridge)
-    include(joinpath(@__DIR__, "..", "..", "..", "src", "utils", "visualization", "python", "rdkit_bridge.jl"))
-end
+# RDKitBridge and OracleBridge are loaded only when RDKit is available. Each does
+# `using PythonCall` at its top, and the default suite runs without Python, where that
+# fails at load (PythonCall 0.9.37, Null CondaPkg backend, no `python` on the PATH:
+# "CondaPkg is using the Null backend but Python is not installed"). Once this file was
+# registered, `Pkg.test()` with no chemistry died on it. The fixture keeps the bridge out
+# of the session in the same way (fixtures/molecular.jl).
+if RDKIT_AVAILABLE
+    # Include RDKitBridge (needed by compute_all_objectives)
+    if !@isdefined(RDKitBridge)
+        include(joinpath(@__DIR__, "..", "..", "..", "src", "utils", "visualization", "python", "rdkit_bridge.jl"))
+    end
 
-# Include oracle modules (normally loaded by unified_server.jl)
-if !@isdefined(OracleBridge)
-    include(joinpath(@__DIR__, "..", "..", "..", "src", "utils", "visualization", "python", "oracle_bridge.jl"))
+    # Include oracle modules (normally loaded by unified_server.jl)
+    if !@isdefined(OracleBridge)
+        include(joinpath(@__DIR__, "..", "..", "..", "src", "utils", "visualization", "python", "oracle_bridge.jl"))
+    end
 end
 if !@isdefined(OracleManager)
     include(joinpath(@__DIR__, "..", "..", "..", "src", "utils", "visualization", "core", "oracle_manager.jl"))
@@ -25,7 +33,9 @@ end
 if !@isdefined(AbstractDomainAdapter)
     include(joinpath(@__DIR__, "..", "..", "..", "src", "utils", "visualization", "core", "adapters.jl"))
 end
-if !@isdefined(MolecularAdapter)
+# domains/molecular.jl cannot be loaded without the RDKit bridge either: one method
+# signature of that file names RDKitBridge.MolProperties.
+if RDKIT_AVAILABLE && !@isdefined(MolecularAdapter)
     include(joinpath(@__DIR__, "..", "..", "..", "src", "utils", "visualization", "domains", "molecular.jl"))
 end
 
@@ -148,65 +158,93 @@ end
         @test objs[2] == 0.2  # GSK3B
     end
 
-    # Initialize RDKit for tests that call compute_all_objectives in normal mode
-    RDKitBridge.init_rdkit!()
+    # The two testsets below call compute_all_objectives in normal mode, which reads the
+    # molecule with RDKit. The default suite runs without it (fixtures/molecular.jl), so they
+    # are reported as skipped there. This file used to call init_rdkit! unconditionally: once
+    # it was registered, `Pkg.test()` with no Python died on that line (UndefRefError inside
+    # PythonCall) and the job that needs no chemistry failed.
+    if !RDKIT_AVAILABLE
+        @warn "Oracle assertions that need RDKit SKIPPED" reason = rdkit_reason()
+        @testset "normal mode appends oracle scores to base objectives" begin
+            @test_skip "compute_all_objectives in normal mode needs RDKit ($(rdkit_reason()))"
+        end
 
-    @testset "normal mode appends oracle scores to base objectives" begin
-        configs = [OracleConfig("DRD2", 0.5)]
-        mgr = OracleManager(configs, 10000, 0, Dict{String,Dict{String,Float64}}(), false)
+        @testset "compute_all_objectives backward compatibility" begin
+            @test_skip "compute_all_objectives in normal mode needs RDKit ($(rdkit_reason()))"
+        end
+    else
+        RDKitBridge.init_rdkit!()
 
-        # Pre-populate cache
-        mgr.cache["c1ccccc1"] = Dict("DRD2" => 0.85)
+        @testset "normal mode appends oracle scores to base objectives" begin
+            configs = [OracleConfig("DRD2", 0.5)]
+            mgr = OracleManager(configs, 10000, 0, Dict{String,Dict{String,Float64}}(), false)
 
-        state = MolState("c1ccccc1", Int[], 1, true, zeros(Float32, 1024))
+            # Pre-populate cache
+            mgr.cache["c1ccccc1"] = Dict("DRD2" => 0.85)
 
-        # Without oracle_mgr: base 4 objectives
-        objs_base = compute_all_objectives(state)
+            state = MolState("c1ccccc1", Int[], 1, true, zeros(Float32, 1024))
 
-        # With oracle_mgr: base 4 + 1 oracle
-        objs_with = compute_all_objectives(state; oracle_mgr=mgr)
+            # Without oracle_mgr: base 4 objectives
+            objs_base = compute_all_objectives(state)
 
-        @test length(objs_with) == length(objs_base) + 1
-        @test objs_with[end] == 0.85  # DRD2 score appended
+            # With oracle_mgr: base 4 + 1 oracle
+            objs_with = compute_all_objectives(state; oracle_mgr=mgr)
+
+            @test length(objs_with) == length(objs_base) + 1
+            @test objs_with[end] == 0.85  # DRD2 score appended
+        end
+
+        @testset "compute_all_objectives backward compatibility" begin
+            # Without oracle_mgr (existing behavior unchanged)
+            state = MolState("c1ccccc1", Int[], 1, true, zeros(Float32, 1024))
+            objs = compute_all_objectives(state)
+            @test length(objs) >= 4
+            @test all(0.0 .<= objs .<= 1.0)
+
+            # Non-terminal returns empty
+            non_terminal = MolState("c1ccccc1", Int[], 1, false, zeros(Float32, 1024))
+            @test isempty(compute_all_objectives(non_terminal))
+        end
     end
 
-    @testset "compute_all_objectives backward compatibility" begin
-        # Without oracle_mgr (existing behavior unchanged)
-        state = MolState("c1ccccc1", Int[], 1, true, zeros(Float32, 1024))
-        objs = compute_all_objectives(state)
-        @test length(objs) >= 4
-        @test all(0.0 .<= objs .<= 1.0)
+    # The constants live in OracleBridge, which cannot be loaded without Python (see the
+    # top of this file), although reading them needs no Python call.
+    if !RDKIT_AVAILABLE
+        @testset "OracleBridge module structure" begin
+            @test_skip "OracleBridge needs Python ($(rdkit_reason()))"
+        end
+    else
+        @testset "OracleBridge module structure" begin
+            @test length(OracleBridge.PMO_23_TASKS) == 23
+            @test "drd2" in OracleBridge.PMO_23_TASKS
+            @test "gsk3b" in OracleBridge.PMO_23_TASKS
+            @test "jnk3" in OracleBridge.PMO_23_TASKS
 
-        # Non-terminal returns empty
-        non_terminal = MolState("c1ccccc1", Int[], 1, false, zeros(Float32, 1024))
-        @test isempty(compute_all_objectives(non_terminal))
+            @test length(OracleBridge.BIOACTIVITY_ORACLES) == 3
+
+            available = OracleBridge.get_all_available_oracles()
+            @test haskey(available, "bioactivity")
+            @test haskey(available, "pmo_tasks")
+            @test haskey(available, "all")
+        end
     end
 
-    @testset "OracleBridge module structure" begin
-        # Test module constants (doesn't require Python)
-        @test length(OracleBridge.PMO_23_TASKS) == 23
-        @test "drd2" in OracleBridge.PMO_23_TASKS
-        @test "gsk3b" in OracleBridge.PMO_23_TASKS
-        @test "jnk3" in OracleBridge.PMO_23_TASKS
+    if !RDKIT_AVAILABLE
+        @testset "MolecularAdapter oracle_manager field" begin
+            @test_skip "domains/molecular.jl cannot be loaded without the RDKit bridge ($(rdkit_reason()))"
+        end
+    else
+        @testset "MolecularAdapter oracle_manager field" begin
+            # Without oracle manager
+            adapter1 = MolecularAdapter(8, FRAGMENT_LIBRARY, Dict[])
+            @test adapter1.oracle_manager === nothing
 
-        @test length(OracleBridge.BIOACTIVITY_ORACLES) == 3
-
-        available = OracleBridge.get_all_available_oracles()
-        @test haskey(available, "bioactivity")
-        @test haskey(available, "pmo_tasks")
-        @test haskey(available, "all")
-    end
-
-    @testset "MolecularAdapter oracle_manager field" begin
-        # Without oracle manager
-        adapter1 = MolecularAdapter(8, FRAGMENT_LIBRARY, Dict[])
-        @test adapter1.oracle_manager === nothing
-
-        # With oracle manager
-        configs = [OracleConfig("DRD2", 1.0)]
-        mgr = OracleManager(configs, 10000)
-        adapter2 = MolecularAdapter(8, FRAGMENT_LIBRARY, Dict[], mgr)
-        @test adapter2.oracle_manager !== nothing
-        @test adapter2.oracle_manager.budget == 10000
+            # With oracle manager
+            configs = [OracleConfig("DRD2", 1.0)]
+            mgr = OracleManager(configs, 10000)
+            adapter2 = MolecularAdapter(8, FRAGMENT_LIBRARY, Dict[], mgr)
+            @test adapter2.oracle_manager !== nothing
+            @test adapter2.oracle_manager.budget == 10000
+        end
     end
 end

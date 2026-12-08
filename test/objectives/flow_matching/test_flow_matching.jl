@@ -13,7 +13,7 @@ using Optimisers
 using GFlowNet: GridState, GridAction, MoveRight, MoveUp, MoveLeft, MoveDown, Terminate
 using GFlowNet: Trajectory, GFlowNetModel, create_grid_world_gflownet
 
-@testset "Flow Matching Tests" begin
+flow_matching_results = @testset "Flow Matching Tests" begin
     # Set random seed for reproducibility
     Random.seed!(42)
     
@@ -236,4 +236,8 @@ using GFlowNet: Trajectory, GFlowNetModel, create_grid_world_gflownet
     end
 end
 
-println("\n✅ All flow matching tests passed!")
+# Printed only when nothing failed. A line that says "passed" after a failing run misleads
+# whoever reads the log; the Test summary and the exit code are what count.
+flow_matching_counts = Test.get_test_counts(flow_matching_results)
+(flow_matching_counts.fails + flow_matching_counts.errors + flow_matching_counts.cumulative_fails +
+ flow_matching_counts.cumulative_errors == 0) && println("\n✅ All flow matching tests passed!")

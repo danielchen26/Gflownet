@@ -136,9 +136,10 @@ const CODED_LR = 0.005
 const CODED_Z_MULT = 10.0
 const CODED_SAMPLES = 4000
 
-# THREE seeds. The sibling file test_samples_proportional_to_reward.jl records a
-# case where one seed in three converged and a single-seed test called the
-# objective fixed; 20260828 alone would be that same mistake.
+# THREE seeds. A single-seed test can call an objective fixed that collapses on another
+# seed: SUB_TRAJECTORY_BALANCE did exactly that before its log-flow repair (seed 20260827
+# converged, seeds 7 and 11 collapsed), which the sibling file
+# test_samples_proportional_to_reward.jl records; 20260828 alone would be that same mistake.
 const CODED_SEEDS = (20260828, 7, 11)
 
 @testset "coded TB loss learns Z = sum_x R(x), not sum_x n(x) R(x)" begin

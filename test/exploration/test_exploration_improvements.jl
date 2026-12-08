@@ -10,7 +10,7 @@ using Statistics
 push!(LOAD_PATH, joinpath(@__DIR__, "..", "..", "src"))
 using GFlowNet
 
-@testset "GFlowNet Exploration Improvements" begin
+exploration_results = @testset "GFlowNet Exploration Improvements" begin
 
     @testset "Phase 1: Entropy Regularization Integration" begin
         @testset "1.1 entropy_weight affects TrainingConfig" begin
@@ -151,4 +151,8 @@ using GFlowNet
 
 end
 
-println("\n✅ All exploration improvement tests passed!")
+# Printed only when nothing failed. A line that says "passed" after a failing run misleads
+# whoever reads the log; the Test summary and the exit code are what count.
+exploration_counts = Test.get_test_counts(exploration_results)
+(exploration_counts.fails + exploration_counts.errors + exploration_counts.cumulative_fails +
+ exploration_counts.cumulative_errors == 0) && println("\n✅ All exploration improvement tests passed!")

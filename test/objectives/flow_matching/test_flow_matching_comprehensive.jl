@@ -11,7 +11,7 @@ using Plots
 using GFlowNet: GridState, create_grid_world_gflownet
 using GFlowNet: flow, flow_estimate, flow_matching_loss
 
-@testset "Flow Matching Comprehensive Tests" begin
+comprehensive_results = @testset "Flow Matching Comprehensive Tests" begin
     Random.seed!(42)
     
     @testset "Mathematical Properties" begin
@@ -99,7 +99,7 @@ using GFlowNet: flow, flow_estimate, flow_matching_loss
             ("FM", FLOW_MATCHING, false),
             ("DB", DETAILED_BALANCE, true)
         ]
-            # TB REQUIRES a learnable Z. Under the default SIMPLE_ESTIMATION,
+            # TB REQUIRES a learnable Z. Under the former default SIMPLE_ESTIMATION,
             # Z is fixed at 1 so log Z = 0, and the TB residual
             #   (log Z + sum log P_F - log R - sum log P_B)^2
             # cannot reach zero unless Z_true = 1. The objective is then
@@ -277,4 +277,8 @@ using GFlowNet: flow, flow_estimate, flow_matching_loss
     end
 end
 
-println("\n✅ All comprehensive flow matching tests passed!")
+# Printed only when nothing failed. A line that says "passed" after a failing run misleads
+# whoever reads the log; the Test summary and the exit code are what count.
+comprehensive_counts = Test.get_test_counts(comprehensive_results)
+(comprehensive_counts.fails + comprehensive_counts.errors + comprehensive_counts.cumulative_fails +
+ comprehensive_counts.cumulative_errors == 0) && println("\n✅ All comprehensive flow matching tests passed!")

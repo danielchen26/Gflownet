@@ -176,4 +176,42 @@ const _rdkit_avail_docking = RDKIT_AVAILABLE
             @test RDKitBridge.get_docking_target() == original
         end
     end
+
+    @testset "the proxy trains" begin
+        if !_rdkit_avail_docking
+            @test_skip "RDKitBridge not available"
+        else
+            # Synthetic, as scripts/validate_all_gaps.jl builds it: fingerprints of real
+            # molecules and scores from their QED. `train_proxy!` used to throw on every call,
+            # so `proxy_dock` had nothing but the neutral 0.5 to answer: the Python side applied
+            # `float()` to scikit-learn's `best_loss_`, which is None after a fit with early
+            # stopping (measured on scikit-learn 1.2.2), and scikit-learn itself raised from
+            # `fit()` for ten samples or fewer.
+            smiles = ["CCO", "c1ccccc1", "CC(=O)Oc1ccccc1C(=O)O", "CCN(CC)Cc1ccc(N)cc1",
+                      "c1ccc2[nH]ccc2c1", "CSCC(C(=O)O)N", "CC(C)Cc1ccc(cc1)C(C)C(=O)O",
+                      "OC(=O)c1ccccc1OC(C)=O", "CCOC(=O)c1ccccc1N", "CN1CCC[C@H]1c1cccnc1",
+                      "CC(N)Cc1ccccc1", "O=C(N)c1ccncc1", "CC(C)(C)c1ccc(O)cc1",
+                      "CN1C=NC2=C1C(=O)N(C)C(=O)N2C", "CC(=O)Nc1ccc(O)cc1", "OC(=O)CCc1ccccc1",
+                      "c1ccc(cc1)C=O", "CC(C)NCC(O)COc1cccc1", "NCCCCC(N)C(=O)O", "CC(=O)O",
+                      "CCCCO", "c1ccncc1", "Oc1ccccc1", "CCOCC", "C1CCCCC1", "Clc1ccccc1"]
+            fps = [RDKitBridge.compute_fingerprint(s) for s in smiles]
+            scores = [begin
+                          p = RDKitBridge.compute_mol_properties(s)
+                          p === nothing ? -3.0 : -3.0 - 6.0 * p.qed
+                      end for s in smiles]
+            # Below the early-stopping threshold of 20 samples and above it.
+            for n in (3, 12, length(smiles))
+                result = RDKitBridge.train_proxy!(fps[1:n], scores[1:n])
+                @test Set(keys(result)) == Set(["r2_score", "rmse", "n_samples"])
+                @test result["n_samples"] == n
+                @test isfinite(result["rmse"]) && result["rmse"] >= 0
+                @test isfinite(result["r2_score"])
+                @test RDKitBridge.is_proxy_available()
+                @test 0.0 <= RDKitBridge.proxy_dock("CCO") <= 1.0
+            end
+            # The rest of the suite reads the proxy as untrained; leave it as it was found.
+            RDKitBridge._proxy_available[] = false
+            @test RDKitBridge.proxy_dock("c1ccccc1") ≈ 0.5 atol = 1e-6
+        end
+    end
 end

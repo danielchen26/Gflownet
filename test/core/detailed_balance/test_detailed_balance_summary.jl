@@ -22,6 +22,7 @@ using GFlowNet
 using GFlowNet: compute_trajectory_loss
 using Statistics
 using Zygote
+import ChainRulesCore
 using Random
 
 @testset "DETAILED_BALANCE verification" begin
@@ -38,7 +39,7 @@ using Random
         trajectories = [sample_trajectory(model) for _ in 1:8]
 
         loss_val, grads = Zygote.withgradient(model.parameters) do ps
-            Zygote.@ignore clear_flow_cache!()
+            ChainRulesCore.@ignore_derivatives clear_flow_cache!()
             compute_trajectory_loss(model, trajectories, ps,
                                     TrainingConfig(objective=DETAILED_BALANCE))
         end
