@@ -365,7 +365,7 @@ grep -rn "eval(" src/ examples/
 - [ ] No global variables in hot paths
 - [ ] No `eval()` usage
 - [ ] Use `@views` for array slicing if appropriate
-- [ ] Cache computations when safe (with `Zygote.@ignore`)
+- [ ] Cache computations when safe (with `ChainRulesCore.@ignore_derivatives`)
 
 **Task 8.2: Memory Management**
 ```julia

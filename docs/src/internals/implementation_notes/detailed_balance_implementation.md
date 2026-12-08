@@ -29,7 +29,7 @@ Successfully implemented the DETAILED_BALANCE training objective for GFlowNet.jl
 ### 4. Flow Computation Compatibility
 - **Location**: `src/core/flows.jl` (lines 207-239)
 - Enhanced `compute_recursive_flow_memoized()` for gradient computation
-- Wrapped cache operations with `Zygote.@ignore`
+- Wrapped cache operations with `ChainRulesCore.@ignore_derivatives`
 - Flows treated as fixed constants during optimization (mathematically correct)
 
 ## Critical Fixes Applied
@@ -44,7 +44,7 @@ Successfully implemented the DETAILED_BALANCE training objective for GFlowNet.jl
 
 ### 3. Flow Computation in Gradients
 - **Issue**: Cache access errors during gradient computation
-- **Solution**: Wrapped flow calls with `Zygote.@ignore` since flows are constants
+- **Solution**: Wrapped flow calls with `ChainRulesCore.@ignore_derivatives` since flows are constants
 
 ## Test Results
 

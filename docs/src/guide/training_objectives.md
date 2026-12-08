@@ -14,13 +14,19 @@ At a high level, all GFlowNet training objectives aim to ensure that the network
 
 The training objectives differ in how they enforce these constraints and in their computational and statistical properties.
 
-## Current Implementation Overview
+## What the package implements
 
-**This implementation uses the Trajectory Balance objective with periodic Z estimation** for stability and simplicity. Key characteristics:
+`TrainingConfig` takes one of eight objectives. The [Training](../api/training.md) page
+lists them with what each needs, and documents each loss function.
 
-- **Simplified Trajectory Balance**: Uses the form without backward probabilities `P_B(τ)`
-- **Periodic Z Estimation**: Z is re-estimated every 10 iterations by summing terminal rewards
-- **Stability Focus**: Chosen for robust training rather than theoretical generality
+Trajectory balance is the default, in the general form below: the backward term is always
+part of the residual. `P_B` comes from the model's backward policy or, when the model has
+none, is uniform over a state's parents. `Z` is learned as a parameter
+(`LEARNABLE_ESTIMATION`, the default) or fixed at 1 (`SIMPLE_ESTIMATION`).
+
+Detailed balance, flow matching and sub-trajectory balance are implemented as well.
+`DIRECT_FLOW_OBJECTIVE` is refused by `validate_training_config`, because its loss has no
+gradient with respect to the parameters.
 
 ## Flow Matching (FM)
 
@@ -38,32 +44,10 @@ where:
   - $F(s) = R(s)$ for terminal states
   - $F(s) = \sum_{s'} P_F(s'|s) \cdot F(s')$ for non-terminal states
 
-### Practical Implementation
+### In the package
 
-The current implementation in GFlowNet.jl:
-
-```julia
-# Neural network estimates flow
-estimated_flow = flow_estimate(model.flow_estimator, state, params, states)
-
-# Compute expected flow recursively
-expected_flow = 0.0
-for action in applicable_actions
-    next_state = apply_action(action, state)
-    transition_prob = P_F(next_state|state)
-    next_flow = flow(model, next_state)  # Recursive computation
-    expected_flow += transition_prob * next_flow
-end
-
-# Loss is squared difference
-loss = (estimated_flow - expected_flow)^2
-```
-
-Key features:
-1. Uses a dedicated neural network (`flow_estimator`) to predict F(s)
-2. Computes true flows recursively with memoization for efficiency
-3. Only requires forward policy (no backward policy needed)
-4. Flows are treated as fixed during gradient computation
+`flow_matching_loss(model, state)` computes it; the model needs a flow estimator, which
+`create_gflownet` adds with `include_flow_estimator=true`.
 
 ### Advantages and Limitations
 
@@ -72,7 +56,6 @@ Key features:
 - Provides explicit flow estimates for analysis
 - No backward policy required
 - Can be combined with other objectives
-- Efficient with memoization
 
 **Limitations:**
 - Requires recursive flow computation (can be expensive)
@@ -108,14 +91,12 @@ $$\mathcal{L}_{DB}(F) = \sum_{(s, s') \in \mathcal{A}} \left( \log F(s) + \log P
 
 where $\mathcal{A}$ is the set of all edges.
 
-### Practical Implementation
+### In the package
 
-The Detailed Balance objective requires both forward and backward policies. It can be implemented by:
-
-1. Sampling edges $(s, s')$ from trajectories
-2. Computing the forward and backward policy probabilities
-3. Computing the state flows $F(s)$ and $F(s')$
-4. Minimizing the squared log-ratio
+The Detailed Balance objective requires both forward and backward policies.
+`detailed_balance_loss(model, source_state, target_state)` computes it for one edge;
+the model needs a backward policy, which `create_gflownet` adds with
+`include_backward=true`.
 
 ### Advantages and Limitations
 
@@ -129,87 +110,53 @@ The Detailed Balance objective requires both forward and backward policies. It c
 - Can be sensitive to the flow parametrization
 - May still struggle with long trajectories
 
-## Trajectory Balance (TB) - Current Implementation
+## Trajectory Balance (TB)
 
-Trajectory Balance, introduced by Malkin et al. (2022), provides a more efficient credit assignment mechanism by considering entire trajectories. **This is the primary objective used in the current implementation.**
+Trajectory Balance, introduced by Malkin et al. (2022), provides a more efficient credit assignment mechanism by considering entire trajectories. It is the package's default objective.
 
 ### Mathematical Formulation
 
-#### General Form (Not Used Here)
-The complete Trajectory Balance equation is:
+The Trajectory Balance equation is:
 $$Z \cdot P_F(\tau) = R(s_{|\tau|-1}) \cdot P_B(\tau)$$
-
-#### Simplified Form (Used in This Implementation)
-For problems with **deterministic backward paths** (where each state has exactly one parent), $P_B(\tau) = 1$, simplifying to:
-
-$$Z \cdot P_F(\tau) = R(s_{|\tau|-1})$$
 
 where:
 - $\tau = (s_0, s_1, \ldots, s_{|\tau|-1})$ is a trajectory from the initial state to a terminal state
 - $Z$ is the partition function (total flow)
 - $P_F(\tau) = \prod_{t=0}^{|\tau|-1} P_F(s_{t+1} | s_t)$ is the product of forward transition probabilities
 - $R(s_{|\tau|-1})$ is the reward of the terminal state
+- $P_B(\tau)$ is the product of the backward transition probabilities along the trajectory
+
+Both sides are written over STATES, and in the package that is what they are computed from.
+$P_F(s_{t+1} | s_t)$ is the sum of the policy's probabilities over the actions that take $s_t$
+to $s_{t+1}$: one action in grid world, causal discovery and the fragment domain, eight per
+element in lattice molecular design at `lattice_size = 2`. $P_B$ is a distribution over the
+parent states of $s_{t+1}$. Reading one action's probability instead would ask each of
+several parallel trajectories for the whole flow of one transition, and no policy can do that:
+measured on that lattice domain, the sampled law went from 0.0009 to 0.31 total variation from
+$R(x) / Z$ ([Policies](../api/policies.md#Backward-parents-and-parallel-edges)).
 
 This leads to the loss function:
 
-$$\mathcal{L}_{TB}(F) = \mathbb{E}_{\tau \sim \rho(\tau)} \left[ \left( \log Z + \sum_{t=0}^{|\tau|-1} \log P_F(s_{t+1} | s_t) - \log R(s_{|\tau|-1}) \right)^2 \right]$$
+$$\mathcal{L}_{TB}(F) = \mathbb{E}_{\tau \sim \rho(\tau)} \left[ \left( \log Z + \sum_{t=0}^{|\tau|-1} \log P_F(s_{t+1} | s_t) - \log R(s_{|\tau|-1}) - \sum_{t=0}^{|\tau|-1} \log P_B(s_t | s_{t+1}) \right)^2 \right]$$
 
-### Implementation Details
+### In the package
 
-```julia
-# Compute the trajectory probability
-forward_prob_product = 1.0
-for i in 1:(length(trajectory.states)-1)
-    source = trajectory.states[i]
-    target = trajectory.states[i+1]
-    prob = forward_transition_prob(working_model, source, target)
-    forward_prob_product *= prob
-end
+`trajectory_balance_loss(model, trajectory)` returns the squared term above for one
+trajectory. With no backward policy in the model, each `P_B(s_t | s_{t+1})` is
+`1 / n(s_{t+1})`, where `n(s)` counts the parents of `s`; where a domain enumerates no
+parents for a state, the term is left at 1. `log Z` is the learned parameter, or 0 under
+`SIMPLE_ESTIMATION`.
 
-# Get Z (partition function) - estimated periodically
-Z = model.partition_function
+### When each state has one parent
 
-# Compute the loss
-ratio = (Z * forward_prob_product) / final_reward
-log_ratio = log(ratio)
-total_loss += log_ratio^2
-```
+When every state except the initial one has exactly one parent, $P_B(\tau) = 1$ and the
+condition simplifies to:
 
-### Z Estimation Strategy
+$$Z \cdot P_F(\tau) = R(s_{|\tau|-1})$$
 
-**This implementation uses periodic estimation rather than joint learning:**
-
-```julia
-# In the training loop (every 10 iterations)
-if iter % 10 == 0
-    model.partition_function = estimate_partition_function(model)
-end
-
-# Simple estimation: sum of all terminal rewards
-function estimate_partition_function(model::GFlowNetModel)
-    total = 0.0
-    for state in model.dag.terminal_states
-        total += reward(state)
-    end
-    return total
-end
-```
-
-**Why This Approach?**
-1. **Stability**: Avoids instability from joint Z-policy optimization
-2. **Simplicity**: No additional hyperparameters or learning rates for Z
-3. **Predictability**: Deterministic Z updates based on known terminal states
-
-### When the Simplified Form is Valid
-
-The simplified Trajectory Balance (without $P_B(\tau)$) is appropriate when:
-
-1. **Sequential Construction**: Objects are built step-by-step in a deterministic manner
-2. **Unique Parents**: Each state (except initial) has exactly one possible parent
-3. **Examples**: 
-   - Building molecules atom-by-atom with specific attachment rules
-   - Grid world navigation (each position reached from one previous position)
-   - **Not suitable**: Set construction where order doesn't matter (like feature acquisition)
+This needs no backward policy. Whether it holds depends on the domain: building an
+object with a fixed sequence of steps has it, and a grid crossed by right and up moves
+does not, since cell (2, 2) can be reached from (1, 2) and from (2, 1).
 
 ### Advantages and Limitations
 
@@ -218,13 +165,10 @@ The simplified Trajectory Balance (without $P_B(\tau)$) is appropriate when:
 - Often leads to faster convergence and better sample quality
 - More robust to parametrization choices
 - Works well with off-policy learning
-- **No backward policy needed** in simplified form
 
 **Limitations:**
 - Requires sampling complete trajectories
 - May have higher variance for very long trajectories
-- **Simplified form only works for deterministic backward paths**
-- Periodic Z estimation may lag behind policy learning
 
 ## Comparing Training Objectives
 
@@ -234,28 +178,12 @@ The choice of training objective depends on the specific application and constra
 |-----------|-------------------|--------------------------|--------------------------|-------------------|
 | Flow Matching | Local | No | Moderate | Moderate |
 | Detailed Balance | Edge-level | Yes | Low | Moderate |
-| **Trajectory Balance (Current)** | **Trajectory-level** | **No** | **Low** | **High** |
+| Trajectory Balance | Trajectory-level | No | Low | High |
 
-## Implementation Recommendations
+In the package, trajectory balance is the default and the only one of the three that
+trains a model as `create_gflownet` builds it by default.
 
-### For New Domains
-
-1. **Start with Trajectory Balance** (current implementation) if:
-   - Sequential construction process
-   - Each state has a unique parent
-   - Want simple, stable training
-
-2. **Consider the general TB form** if:
-   - States can have multiple parents
-   - Order of actions doesn't matter
-   - Need theoretical completeness
-
-3. **Use Detailed Balance** if:
-   - Want local, edge-level control
-   - Have specific backward policy requirements
-   - Dealing with complex, non-tree-like state graphs
-
-### Practical Considerations
+## Practical Considerations
 
 When implementing GFlowNet training objectives, consider the following:
 
@@ -268,17 +196,6 @@ When implementing GFlowNet training objectives, consider the following:
 4. **Reward scaling**: Some objectives (particularly TB) can be sensitive to reward scaling. Consider log-transforming rewards if they have a wide dynamic range.
 
 5. **Exploration strategies**: All objectives require adequate exploration of the state space.
-
-## Conclusion
-
-**The current implementation uses Trajectory Balance with periodic Z estimation**, chosen for its excellent balance of:
-- **Stability**: Robust training without hyperparameter sensitivity
-- **Efficiency**: Good credit assignment for sequential tasks
-- **Simplicity**: Minimal implementation complexity
-
-This approach works well for the domains implemented (grid world, molecular design, causal discovery, active learning) where the backward path is typically deterministic.
-
-For new domains with more complex state relationships, consider whether the simplified TB form is appropriate, or if the general form (with $P_B(\tau)$) would be more suitable.
 
 ## References
 

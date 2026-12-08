@@ -10,37 +10,40 @@ This document provides a comprehensive reference for the GFlowNet.jl module stru
 src/
 ├── GFlowNet.jl              # Main module file with exports
 ├── core/                    # Core mathematical components
-│   ├── types.jl            # Abstract types and interfaces
+│   ├── types.jl            # Abstract types, the domain interface, the model struct
 │   ├── graphs.jl           # On-demand DAG operations
-│   ├── policies.jl         # Forward/backward policies + validation
+│   ├── policies.jl         # Forward/backward policies, parent sets, validation
 │   ├── flows.jl            # Flow computation and caching
-│   ├── balance.jl          # Mathematical loss definitions
+│   ├── balance.jl          # Mathematical loss definitions (including SubTB)
 │   ├── sampling.jl         # Trajectory sampling
 │   ├── interface.jl        # Model creation and high-level API
-│   └── multi_start.jl      # Multi-start GFlowNets
-├── training/               # Training infrastructure (NEW organization)
-│   ├── configuration.jl    # TrainingConfig and related types
+│   ├── multi_start.jl      # Multi-start GFlowNets
+│   └── initial_state_check.jl  # The probe that refuses an unreachable parent at training entry
+├── training/               # Training infrastructure
+│   ├── configuration.jl    # TrainingConfig, validation and the training-entry messages
 │   ├── objectives.jl       # Training objective definitions
-│   ├── training.jl         # Main training loop
-│   ├── losses.jl           # Loss computation functions
+│   ├── replay_buffer.jl    # Experience replay
+│   ├── training.jl         # Main training loop, train_step!
+│   ├── losses.jl           # The losses train_gflownet trains on
 │   ├── utils.jl            # Training utilities
-│   └── multi_start_training.jl  # Multi-start training
+│   ├── multi_start_training.jl  # Losses and training for multi-start models
+│   └── checkpoint.jl       # Versioned checkpoint save/load
 ├── utils/                  # Utilities and helpers
-│   ├── utils.jl            # General utilities
 │   ├── validation.jl       # Input/output validation
 │   ├── logging.jl          # Training progress logging
-│   ├── visualization.jl    # Plotting and visualization
-│   └── report.jl           # HTML report generation
+│   ├── visualization.jl    # Plotting
+│   ├── report.jl           # HTML report generation
+│   └── visualization/      # The dashboard: Julia server (api/, core/, domains/), Python bridges, TypeScript frontend (web/)
 ├── applications/           # Domain implementations
 │   ├── grid_world.jl       # Grid navigation domain
-│   ├── molecular_design.jl # Molecular synthesis
+│   ├── molecular_design.jl # Lattice molecular design (atom by atom)
+│   ├── molecular_generation.jl  # Fragment-based molecular generation; loaded by the server and the tests
 │   ├── causal_discovery.jl # DAG structure learning
-│   ├── active_learning.jl  # Experiment selection
-│   └── supply_chain_optimization.jl  # Logistics
+│   └── active_learning.jl  # Experiment selection
 └── extensions/            # Advanced features
     ├── continuous.jl       # Continuous state spaces
-    ├── non_acyclic.jl      # Non-DAG structures
-    └── information.jl      # Information-theoretic objectives
+    ├── non_acyclic.jl      # Cyclic graphs: two unexported functions, not implemented
+    └── information.jl      # Entropy, KL and mutual information estimators
 ```
 
 ## Key Module Changes (January 2025)
@@ -60,9 +63,9 @@ src/
 The modules are loaded in a specific order to handle dependencies:
 
 ```julia
-# 1. Core types and utilities first
+# 1. Core types first: the domain interface functions are declared here, so that a
+#    file can call them whatever order the files are included in
 include("core/types.jl")
-include("utils/utils.jl")
 
 # 2. Core mathematical components
 include("core/graphs.jl")
@@ -77,16 +80,24 @@ include("training/configuration.jl")
 # 4. High-level interface
 include("core/interface.jl")
 include("core/multi_start.jl")
+include("core/initial_state_check.jl")
 
 # 5. Training infrastructure
+include("training/replay_buffer.jl")
 include("training/objectives.jl")
 include("training/utils.jl")
 include("training/losses.jl")
 include("training/training.jl")
 include("training/multi_start_training.jl")
+include("training/checkpoint.jl")
 
 # 6. Utilities, applications, extensions...
 ```
+
+There is no `utils/utils.jl`: it defined a `GFlowNetUtils` submodule whose exports were
+undefined and whose two functions threw a `FieldError` when called. Nothing referenced it,
+and it was the cause of the six warnings at precompile. The functions that were worth
+keeping live in the package itself (`summarize_performance`).
 
 ## Finding Key Functions
 

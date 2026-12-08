@@ -152,6 +152,6 @@ To implement full flow consistency:
 - Approximation quality guarantees
 
 ## See Also
-- [Mathematical Background](mathematical_background.md) - Core GFlowNet theory
+- [Mathematical Background](../guide/mathematical_background.md) - Core GFlowNet theory
 - [Training Objectives](../manual/objectives.md) - Practical implementation
 - [Partition Function](partition_function.md) - Related concepts

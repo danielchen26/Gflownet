@@ -13,7 +13,7 @@
 
 ### Quick Links
 - [Getting Started Guide](../guide/getting_started.md)
-- [Mathematical Theory](../theory/mathematical_background.md)
+- [Mathematical Theory](../guide/mathematical_background.md)
 - [API Reference](../api/core_types.md)
 - [Example Walkthroughs](../guide/examples.md)
 
@@ -88,7 +88,7 @@ trajectories = [sample_trajectory(model) for _ in 1:10]
 
 ## 🔗 **See Also**
 
-- [Theoretical Foundations](../theory/mathematical_background.md) - Mathematical details
-- [Architecture Analysis](../internals/architecture.md) - Implementation decisions
+- [Theoretical Foundations](../guide/mathematical_background.md) - Mathematical details
+- [Architecture Analysis](../internals/architecture/architecture.md) - Implementation decisions
 - [Examples](../guide/examples.md) - Working examples for various domains
 - [API Reference](../api/core_types.md) - Detailed API documentation

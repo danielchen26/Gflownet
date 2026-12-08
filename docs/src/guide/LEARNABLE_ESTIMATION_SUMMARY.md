@@ -6,7 +6,7 @@ LEARNABLE_ESTIMATION is a new feature in GFlowNet.jl that allows the partition f
 
 ## Key Benefits
 
-1. **Improved Exploration**: ~42% better mode discovery in complex environments
+1. **A satisfiable objective**: the Trajectory Balance residual can reach zero when the rewards do not sum to 1
 2. **Theoretical Correctness**: Satisfies the trajectory balance equation exactly
 3. **Better Convergence**: More stable training dynamics
 4. **Future-Proofing**: Prepares for multi-start GFlowNets
@@ -97,9 +97,10 @@ trajectory balance loss missing its backward term, measured at 22.000 on the 2×
 77.928 on the 3×3 (true 19.0), not the partition function.
 
 ### Complex Environments
-- 42% improvement in mode discovery
-- Better exploration of high-reward regions
-- More diverse trajectory sampling
+No figure is given here: earlier revisions of this page quoted a "42% improvement in mode
+discovery" that has no measurement behind it in this repository. What the learnable Z
+guarantees is the satisfiable objective above; exploration and diversity under it have not
+been measured against `SIMPLE_ESTIMATION`.
 
 ## When to Use
 

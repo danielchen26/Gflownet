@@ -1,3 +1,12 @@
 [deps]
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 GFlowNet = "2d7ca041-c8ad-46e9-a25d-4e8f55c0c8f5"
+
+# GFlowNet is not registered, so this environment has to be told where to find it, as in
+# the example environments. A relative `path` is resolved against this file, so it works
+# in any checkout. `docs/Manifest.toml` is deliberately untracked.
+[sources]
+GFlowNet = {path = ".."}
+
+[compat]
+julia = "1.11"

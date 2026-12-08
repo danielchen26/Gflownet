@@ -16,10 +16,10 @@
 2. **Wrap non-differentiable operations**
    ```julia
    # Discrete operations
-   indices = Zygote.@ignore findfirst(...)
+   indices = ChainRulesCore.@ignore_derivatives findfirst(...)
    
    # Flow computations during gradients
-   flow_val = Zygote.@ignore flow(model, state)
+   flow_val = ChainRulesCore.@ignore_derivatives flow(model, state)
    ```
 
 3. **Always use Float32 for NN**

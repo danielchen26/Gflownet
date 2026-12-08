@@ -35,8 +35,8 @@ GFlowNet.jl is a production-ready Julia implementation of Generative Flow Networ
    - Proper caching with Zygote compatibility
 
 3. **Learnable Partition Function** ✅
-   - LEARNABLE_ESTIMATION option for trainable Z
-   - Improves exploration and theoretical correctness
+   - LEARNABLE_ESTIMATION, the default of every `create_*` factory and of `TrainingConfig`
+   - SIMPLE_ESTIMATION fixes Z at 1 and is correct only when the rewards sum to 1
 
 4. **Backward Policy with Joint Representation** ✅
    - P_B(s|s') using concatenated state features
@@ -59,17 +59,22 @@ GFlowNet.jl is a production-ready Julia implementation of Generative Flow Networ
    - Clean separation: interface.jl now only has model creation
    - Better modularity and maintainability
 
-8. **SUB_TRAJECTORY_BALANCE Objective** ✅
-   - Implemented sub-trajectory balance loss for O(T²) learning signals
-   - Better credit assignment for long trajectories
-   - Domain-agnostic implementation
-   - Configurable sub-trajectory length
+8. **SUB_TRAJECTORY_BALANCE Objective** ✅ implemented, held to R(x) / Z by a test
+   - Sub-trajectory balance loss over O(T²) sub-trajectories, domain-agnostic, with a
+     configurable sub-trajectory length
+   - Trained on the 3x3 grid it samples from R(x) / Z on all three seeds of
+     `test/theory/test_samples_proportional_to_reward.jl` (TV 0.0271, 0.0231, 0.0189 at
+     600 iterations). It was reported as "one seed in three" while the loss clamped the flow
+     network's output -- itself a log-flow -- at zero gradient on the other two
+   - It keeps `state_to_features` off the gradient tape like every other loss. Through it,
+     the domain's features used to be differentiated, which throws inside Zygote on lattice
+     molecular design (`test/theory/test_parallel_edges.jl`)
 
-9. **DIRECT_FLOW_OBJECTIVE Training Method** ✅
-   - Neural network directly estimates F(s) instead of recursive computation
-   - Added flow estimator network support with include_flow_estimator parameter
-   - Trades accuracy for computational efficiency
-   - Ideal for large state spaces where recursive flow is expensive
+9. **DIRECT_FLOW_OBJECTIVE Training Method** ❌ not trainable
+   - `train_gflownet` refuses the objective: its loss reads the forward probabilities and
+     the flow from the model, not from the parameters, so it is constant under training
+   - `DETAILED_BALANCE` is the objective that learns a flow network
+     (`include_flow_estimator = true`) instead of computing the flow recursively
 
 10. **Interactive Web Visualization System** ✅ (Frontend Production-Ready, January 2025)
    - **Frontend**: Beautiful real-time visualization UI with Three.js
@@ -79,7 +84,10 @@ GFlowNet.jl is a production-ready Julia implementation of Generative Flow Networ
    - **Backend**: real GFlowNet training, not a mock
      - Julia Oxygen.jl server at `src/utils/visualization/api/unified_server.jl`,
        50 HTTP routes, `GET /health` reports `"real_training": true`
-     - Domains registered at startup: `grid_world`, `molecule`, `reaction_molecule`
+     - Domains registered at startup: `grid_world`, `molecule`, `reaction_molecule`. The
+       reaction domain declares itself unavailable (`create_reaction_gflownet` needs a real
+       `initial_state` and `all_actions`): `GET /api/v2/domains` says so, and
+       `POST /api/v2/training/start` answers 503 for it
      - RDKit reaches Julia via PythonCall (`python/rdkit_bridge.jl`); startup logs
        `RDKitBridge initialized successfully` and `All 50 fragments validated`
      - There is NO WebSocket route; the frontend polls, and connection status
@@ -115,7 +123,21 @@ GFlowNet.jl is a production-ready Julia implementation of Generative Flow Networ
    - Configurable replay ratio and buffer size
    - JMLR 2023 technique for mode retention
 
-15. **z_learning_rate_multiplier** ✅ (February 2025)
+15. **Sampling-law tests on enumerated domains** ✅
+   - Every trainable objective is asserted against `R(x) / Z` by total variation, with `Z`
+     known in closed form: the 3x3 grid (`test/theory/test_samples_proportional_to_reward.jl`),
+     four preferences for `MULTI_OBJECTIVE_TB` (`test/theory/test_mogfn_law.jl`), several
+     start states (`test/theory/test_multistart_law.jl`), the enumerated fragment DAG
+     (`test/applications/molecular/test_fragment_law.jl`) and a domain with parallel edges,
+     with and without two-parent states (`test/theory/test_parallel_edges.jl`). The slow
+     group is skipped by
+     `GFLOWNET_SKIP_SLOW=true`
+   - P_B is a distribution over parent STATES. The parent set comes from the domain
+     (`find_parent_for_action`, or the `enumerated_parents` hook); without one the law is
+     `n(x) R(x)`, and `train_gflownet` warns. A trajectory objective reads the probability of
+     a TRANSITION, summed over the actions that make it (`parallel_actions`)
+
+16. **z_learning_rate_multiplier** ✅ (February 2025)
    - Separate learning rate for partition function
    - Accelerates Z convergence (2-5x typical)
    - Based on peptide generation literature

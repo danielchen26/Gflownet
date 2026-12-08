@@ -310,8 +310,8 @@ new_state = MyState(new_position, false)
 | Neural Networks | Flux/custom | Lux.jl |
 | Parameters | Manual handling | ComponentArrays |
 | Gradients | Manual computation | Automatic (Zygote) |
-| Partition Function | Manual updates | Assumes Z=1 |
-| Backward Policy | Not supported | Not implemented |
+| Partition Function | Manual updates | A learnable `log_Z` by default (`LEARNABLE_ESTIMATION`); `SIMPLE_ESTIMATION` pins Z = 1 |
+| Backward Policy | Not supported | `include_backward = true`; see [Backward Policy](backward_policy.md) |
 
 ## Performance Improvements
 
@@ -370,5 +370,5 @@ rewards = [reward(t.states[end]) for t in trajectories]
 ## See Also
 - [Training System](training_system.md) - Modern training interface
 - [Developer Guide](developer_guide.md) - Implementing new domains
-- [Architecture Analysis](../internals/architecture.md) - Why changes were made
+- [Architecture Analysis](../internals/architecture/architecture.md) - Why changes were made
 - [Examples](../guide/examples.md) - Migrated examples

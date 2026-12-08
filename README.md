@@ -210,7 +210,7 @@ Extensions (Advanced Features)
 - **Configuration System**: Comprehensive training configuration with validation
 - **Hyperparameter Management**: Learning rate, batch size, objective selection
 - **Training Objectives**: TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING
-- **Partition Function Methods**: SIMPLE_ESTIMATION, LEARNABLE_ESTIMATION, ADAPTIVE
+- **Partition Function Methods**: `LEARNABLE_ESTIMATION` (Z is learned), `SIMPLE_ESTIMATION` (Z fixed at 1)
 - **Optimization Methods**: ADAM, RMSPROP, SGD, ADAMW
 
 ### 3. Professional Tooling (`utils/`)
@@ -225,7 +225,7 @@ Each application demonstrates GFlowNet usage in specific domains:
 
 | Application | Domain | Key Features | Complexity |
 |-------------|--------|--------------|------------|
-| **Grid World** | Navigation | Professional visualization, acyclic control | Beginner |
+| **Grid World** | Navigation | Sampler checked against the exact law | Beginner |
 | **Molecular Design** | Chemistry | Constraint handling, validity checking | Advanced |
 | **Causal Discovery** | Statistics | DAG structure learning, interventions | Research |
 | **Active Learning** | ML | Experiment selection, information gain | Intermediate |
@@ -277,31 +277,44 @@ using PythonCall
 pyimport("rdkit").__version__     # e.g. "2026.03.5"
 ```
 
-### 30-Second Professional Demo
+### Quick Start: Proportional Sampling on a Grid
+
+About three minutes on a laptop, 2000 training iterations being about 160 s of that.
+
 ```julia
 using GFlowNet
 
-# Create professional grid world model
+# 5×5 grid with Right / Up / Terminate moves. Z is learnable by default.
 model = create_grid_world_gflownet(
     grid_size=5,
-    reward_positions=Dict((5,5)=>50.0, (1,5)=>40.0, (5,1)=>40.0),
-    allow_all_moves=true
+    reward_positions=Dict(
+        (5, 5) => 50.0, (1, 5) => 40.0, (5, 1) => 40.0,
+        (3, 3) => 30.0, (2, 4) => 20.0, (4, 2) => 20.0
+    ),
+    learning_rate=0.003
 )
 
-# Train with professional configuration
-config = TrainingConfig(objective=TRAJECTORY_BALANCE, n_iterations=50)
-history = train_gflownet(model, config; verbose=true)
+config = TrainingConfig(
+    objective=TRAJECTORY_BALANCE,
+    partition_function_method=LEARNABLE_ESTIMATION,
+    n_iterations=2000, batch_size=32, learning_rate=0.003,
+    use_replay_buffer=true
+)
+history = train_gflownet(model, config; verbose=false)
 
-# Sample with acyclic control
-trajectories = [sample_trajectory(model; 
-    config=create_default_sampling_config(acyclic_rate=0.8)
-) for _ in 1:100]
+# Draw from the trained policy. A GFlowNet samples terminal states in proportion
+# to their reward, so the best cell comes up 50/231 = 21.65% of the time, not always.
+trajectories = [sample_trajectory(model) for _ in 1:3000]
+rewards = [reward(traj.states[end]) for traj in trajectories]
 
-# Generate professional results
-generate_comprehensive_results(history, trajectories, rewards)
+exp(model.parameters.log_Z)                  # the total reward, 231.0
+count(>=(50.0), rewards) / length(rewards)   # the best cell's share, 0.2165
 ```
 
-**Result**: Professional HTML report + publication-quality visualizations + complete CSV export!
+**Result**: the two last lines come out close to `231.0` and `0.2165` (measured over 12
+seeds: Z within 0.3 %, best-cell share 0.208-0.234). The
+[grid world example](examples/grid_world/README.md) runs the same model with assertions,
+four figures, an HTML report and CSV export.
 
 ## 📚 Complete Application Suite
 
@@ -311,14 +324,16 @@ cd examples/grid_world
 julia --project=../.. grid_world.jl
 ```
 
-**Demonstrates**: Core concepts, professional visualization, comprehensive reporting
+**Demonstrates**: Core concepts, proportional sampling checked against the exact law, reporting
 
-**Generated Output**:
-- `comprehensive_report_*.html` (12KB) - Professional analysis
-- `grid_trajectories_*.png` (350KB) - Publication-quality visualization  
-- `training_progress_*.png` (200KB) - Training dynamics
-- `trajectories_*.csv` (56KB) - Complete step-by-step data
-- `rewards_*.csv` (2.4KB) - Performance analysis
+**Generated Output** (in `examples/grid_world/results/`):
+- `comprehensive_report_*.html` (12KB) - Analysis with the exact law
+- `grid_trajectories_*.png` (350KB) - Grid, reward cells, visit counts, drawn paths
+- `reward_distribution_*.png` (270KB) - Reward histogram
+- `training_progress_*.png` (290KB) - Training dynamics
+- `position_heatmap_*.png` (120KB) - Visit count per cell
+- `trajectories_*.csv` (740KB) - Complete step-by-step data
+- `rewards_*.csv` (70KB) - Reward per trajectory
 
 ### 🧪 Active Learning
 ```bash
@@ -385,21 +400,25 @@ Benchmark results: [`reports/2026-03-01_molecular_generation_benchmark_report.md
 
 ## 📈 Performance & Validation
 
-### Grid World Results (v1.0.0)
-```
-✅ Training Performance:
-├── Valid Trajectories: 100/100 (100% success rate)
-├── Optimal Achievement: 21% (theoretically correct)
-├── Mean Reward: 15.2, Maximum: 50.0
-├── Exploration: 21 unique positions discovered
-└── Convergence: 50/50 successful iterations
+### Grid World Results
 
-✅ Mathematical Validation:
-├── Proportional Sampling: ✓ Verified (21% optimal rate)
-├── Flow Conservation: ✓ Maintained throughout training
-├── Balance Conditions: ✓ Trajectory Balance achieved
-└── Acyclic Control: ✓ 80% cycle prevention effective
+The flagship example, seed 42: 2000 training iterations, then 3000 draws from the
+trained policy.
+
 ```
+Training:         2000/2000 iterations produced a finite loss
+Learned Z:        230.1   (exact 231.0, 0.4% low)
+Best-cell share:  20.1%   (exact 21.65%)
+Mean reward:      31.5    (exact 32.3)
+Terminal cells:   24 of 24 reached
+TV from exact:    0.045   (a perfect sampler shows 0.026 at 3000 draws)
+
+Over 12 seeds at this configuration:
+Learned Z within 0.3% of 231.0, best-cell share 0.208-0.234
+```
+
+The example exits non-zero when any of its three assertions fails: every iteration
+finite, learned Z within 5 % of 231.0, best-cell share within ±0.05 of 0.2165.
 
 ### Output Quality
 - **Visualizations**: 300+ DPI publication-ready plots

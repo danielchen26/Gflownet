@@ -7,51 +7,57 @@ The modern GFlowNet.jl framework uses a configuration-based training system that
 ```julia
 struct TrainingConfig
     objective::TrainingObjective
-    partition_function_method::PartitionFunctionMethod
+    partition_function_method::PartitionFunctionMethod   # LEARNABLE_ESTIMATION by default
+    optimization_method::OptimizationMethod              # not read by training
+    n_iterations::Int
     batch_size::Int
     learning_rate::Float64
-    n_iterations::Int
-    partition_update_frequency::Int
-    validation_frequency::Int
-    early_stopping_patience::Int
-    sub_trajectory_config::Dict{Symbol, Any}
+    entropy_weight::Float64
+    gradient_clip_norm::Float64
+    temperature::Float64
+    epsilon::Float64                                    # epsilon-uniform exploration
+    epsilon_decay::Bool
+    validation_frequency::Int                           # gates the progress print
+    # ... replay buffer, sub-trajectory, TLM and MOGFN parameters
 end
 ```
+
+`Base.show(config)` prints the fields that matter, and `?TrainingConfig` documents every
+field, including the ones no training code reads (`parameter_regularization`,
+`exploration_noise`, `checkpoint_frequency`, `early_stopping_patience`,
+`early_stopping_threshold`, `verbose`). `validate_training_config` warns when one of those
+is set away from its default.
 
 ## Core Training Function
 
 The main entry point for training is the `train_gflownet` function:
 
 ```julia
-history = train_gflownet(model, config; verbose=true, validation_data=nothing)
+history = train_gflownet(model, config; verbose=true)
 ```
 
+`verbose` is the only keyword. It prints the configuration, progress every
+`config.validation_frequency` iterations, and a summary.
+
 ### Returns
-Training history with:
-- `:losses` - Training loss over iterations
-- `:partition_function_estimates` - Z evolution
-- `:mean_rewards` - Average rewards (if available)
-- `:max_rewards` - Maximum rewards (if available)
+A `TrainingHistory` with three vectors of length `n_iterations`:
+- `losses` - the training loss, or `NaN` for an iteration that raised
+- `gradient_norms` - the gradient norm of the same iteration
+- `iteration_times` - wall-clock seconds
 
-## Automatic Configuration
+An iteration that raises is recorded as `NaN` and the loop continues, so read the losses
+before trusting a run: `all(isfinite, history.losses)`.
 
-GFlowNet.jl provides domain-specific optimal configurations:
+## Configuration Presets
+
+Three presets exist. None of them knows the domain: they differ in budget and in a few
+hyperparameters.
 
 ```julia
-# Simple deterministic domains
-config = create_modern_training_config(:grid_world)        
-
-# Sequential decision making
-config = create_modern_training_config(:active_learning)   
-
-# Non-deterministic paths
-config = create_modern_training_config(:feature_acquisition) 
-
-# Graph structure learning
-config = create_modern_training_config(:causal_discovery)  
-
-# Multi-scale structures
-config = create_modern_training_config(:molecular_design) 
+config = create_default_config()                    # 1000 iterations, batch 32
+config = create_default_config(DETAILED_BALANCE)    # learning rate 5e-4 for DB
+config = create_fast_config()                       # 100 iterations, batch 16
+config = create_robust_config()                     # 2000 iterations, batch 64
 ```
 
 ## Training Parameters
@@ -63,10 +69,15 @@ config = create_modern_training_config(:molecular_design)
 - `n_iterations`: Total training iterations
 
 ### Advanced Parameters
-- `partition_function_method`: How to handle Z - `SIMPLE_ESTIMATION` (Z=1) or `LEARNABLE_ESTIMATION` (learn Z)
-- `validation_frequency`: How often to compute validation metrics
-- `early_stopping_patience`: Iterations without improvement before stopping
-- `sub_trajectory_config`: Configuration for sub-trajectory objectives
+- `partition_function_method`: How to handle Z. `LEARNABLE_ESTIMATION` (the default) learns
+  log Z as a parameter; `SIMPLE_ESTIMATION` fixes Z at 1 and is correct only when the
+  rewards sum to 1. `SAMPLING_ESTIMATION` and `ADAPTIVE_ESTIMATION` are not implemented and
+  are refused by the constructor.
+- `sub_trajectory_length`: Longest sub-trajectory for `SUB_TRAJECTORY_BALANCE`
+- `validation_frequency`: Iterations between progress prints. No validation loss is computed
+- `checkpoint_frequency`, `early_stopping_patience`, `early_stopping_threshold`,
+  `parameter_regularization`, `exploration_noise`, `verbose`: accepted and read by no
+  training code. `train_gflownet` writes no checkpoints and never stops early
 
 ## Training Workflow
 
@@ -77,7 +88,7 @@ model = create_gflownet(
     all_actions;
     state_dim = state_dim,
     hidden_dim = 64,
-    include_backward = false  # Enable for full trajectory balance
+    include_backward = false  # Trajectory balance works without one: P_B is then uniform over a state's parents
 )
 ```
 
@@ -108,16 +119,21 @@ unique_terminals = unique([t.states[end] for t in trajectories])
 
 ## Optimization Methods
 
-The framework supports various optimizers:
+Every model the `create_*` factories build is trained with Adam, at `config.learning_rate`
+(`train_gflownet` applies that rate to the model's optimiser). `create_optimizer` builds an
+`Optimisers` rule for each value of `OptimizationMethod`:
 
 ```julia
 @enum OptimizationMethod begin
-    ADAM      # Default, good for most cases
-    RMSPROP   # Alternative for some domains
-    SGD       # Basic stochastic gradient descent
-    ADAMW     # Adam with weight decay
+    ADAM      # Optimisers.Adam
+    RMSPROP   # Optimisers.RMSProp
+    SGD       # Optimisers.Descent
+    ADAMW     # Optimisers.AdamW
 end
 ```
+
+The `TrainingConfig` field `optimization_method` is not read by any training code;
+`validate_training_config` warns when it is set to anything but `ADAM`.
 
 ## Monitoring Training
 
@@ -161,14 +177,10 @@ converged = final_loss < 0.1
 - Use 0.001 for more complex objectives
 - Consider learning rate scheduling for long training
 
-### Early Stopping
-```julia
-config = TrainingConfig(
-    # ... other params ...
-    early_stopping_patience = 50,
-    validation_frequency = 10
-)
-```
+### There Is No Early Stopping
+`TrainingConfig` has `early_stopping_patience` and `early_stopping_threshold` fields, and
+no training code reads them: `train_gflownet` always runs `n_iterations`. Decide when to
+stop by inspecting `history.losses`.
 
 ### Memory Management
 - Monitor GPU memory with large state spaces
@@ -214,14 +226,18 @@ end
 Currently not implemented, but planned for future releases.
 
 ### Checkpointing
-Save and restore training state:
+
+`save_checkpoint` stores the parameters of a model in a file, and `load_checkpoint` reads
+them back. It is the parameters that are saved, not the model: put them back into a model
+built the same way.
 
 ```julia
-# Save model
-save_model(model, "checkpoint.jld2")
+state_dim = length(state_to_features(model.initial_state))
 
-# Load model
-model = load_model("checkpoint.jld2")
+save_checkpoint("checkpoint.bin", model, Dict("objective" => "TRAJECTORY_BALANCE");
+                state_dim=state_dim)
+checkpoint = load_checkpoint("checkpoint.bin", state_dim)
+model.parameters = checkpoint.params
 ```
 
 ## See Also

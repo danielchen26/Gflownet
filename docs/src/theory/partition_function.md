@@ -1,12 +1,12 @@
 # Understanding the Partition Function Z in GFlowNets
 
 ## Table of Contents
-1. [Mathematical Foundation](#mathematical-foundation)
-2. [When Z = 1 is Valid](#when-z--1-is-valid)
-3. [When Z Must Be Learned](#when-z-must-be-learned)
-4. [Why Flow Functions Are Needed](#why-flow-functions-are-needed)
-5. [Implementation Strategies](#implementation-strategies)
-6. [Current State in GFlowNet.jl](#current-state-in-gflownetjl)
+1. [Mathematical Foundation](#Mathematical-Foundation)
+2. [When Z = 1 is Valid](#When-Z-1-is-Valid)
+3. [When Z Must Be Learned](#When-Z-Must-Be-Learned)
+4. [Why Flow Functions Are Needed](#Why-Flow-Functions-Are-Needed)
+5. [Implementation Strategies](#Implementation-Strategies)
+6. [Current State in GFlowNet.jl](#Current-State-in-GFlowNet.jl)
 
 ## Mathematical Foundation
 
@@ -207,10 +207,12 @@ features = [state_features; initial_state_features]
 
 ### What We Have
 ```julia
-# Two partition function methods available:
+# Four values exist; two are implemented:
 @enum PartitionFunctionMethod begin
-    SIMPLE_ESTIMATION       # Z = 1 (default)
-    LEARNABLE_ESTIMATION   # Z is learned as parameter
+    SIMPLE_ESTIMATION       # Z = 1; correct only when the rewards sum to 1
+    SAMPLING_ESTIMATION    # not implemented; TrainingConfig refuses it
+    LEARNABLE_ESTIMATION   # Z is learned as a parameter (the default)
+    ADAPTIVE_ESTIMATION    # not implemented; TrainingConfig refuses it
 end
 
 # With LEARNABLE_ESTIMATION:
@@ -251,8 +253,6 @@ learned_Z = exp(model.parameters.log_Z)
 ### What's Still Missing
 1. **Flow network implementation** for $F(s)$ computation
 2. **Multi-initial-state support** with different $Z$ values per initial state
-3. **Detailed balance** and **flow matching** objectives (still require flow functions)
-
 ### When to Implement Full Z
 
 You need proper $Z$ computation when:
@@ -264,16 +264,17 @@ You need proper $Z$ computation when:
 ## Recommendations
 
 ### For Most Applications
-- **Default to $Z = 1$**: Simple and works well with `SIMPLE_ESTIMATION`
+- **Use `LEARNABLE_ESTIMATION`**, the default: one parameter, and the trajectory balance
+  residual can reach zero
 - **Use fixed initial state**: Design your problem with single $s_0$
-- **Consider LEARNABLE_ESTIMATION when**:
-  - You want better exploration/exploitation balance
-  - You need theoretical guarantees on the distribution
-  - You're preparing for future multi-start extensions
-  - You observe mode collapse or poor diversity
+- **Use `SIMPLE_ESTIMATION` only when** the rewards of the terminal states sum to 1.
+  Otherwise the objective cannot be satisfied and training barely moves the sampler
 
 ### Benefits of LEARNABLE_ESTIMATION
-1. **Improved Exploration**: ~42% better mode discovery in complex environments
+1. **A satisfiable objective**: with Z pinned to 1 the Trajectory Balance residual cannot
+   reach zero unless the rewards sum to 1, and training barely moves the sampler. (This item
+   used to quote "~42% better mode discovery", a figure with no measurement behind it in this
+   repository.)
 2. **Theoretical Correctness**: Exact trajectory balance equation satisfaction
 3. **Diagnostic Value**: Learned Z reveals problem structure and is checkable against $\sum_x R(x)$ (12.0 on the 2×2 grid at $R = 10$, 19.0 on the 3×3)
 4. **Future-Proofing**: Easy transition to multi-start GFlowNets
@@ -282,11 +283,12 @@ You need proper $Z$ computation when:
 
 | Scenario | Recommended Method | Reason |
 |----------|-------------------|---------|
-| Simple grid worlds | SIMPLE_ESTIMATION | Fast, sufficient |
+| Rewards that sum to 1 | SIMPLE_ESTIMATION | Z = 1 is exact |
+| Grid worlds and other rewarded domains | LEARNABLE_ESTIMATION | The rewards do not sum to 1, so Z = 1 cannot satisfy the objective |
 | Complex environments | LEARNABLE_ESTIMATION | Better exploration |
 | Research/benchmarking | LEARNABLE_ESTIMATION | Theoretical correctness |
 | Production systems | LEARNABLE_ESTIMATION | Robustness |
-| Quick prototypes | SIMPLE_ESTIMATION | Simplicity |
+| Quick prototypes | LEARNABLE_ESTIMATION | It is the default; nothing to configure |
 
 ### Implementation Priority
 1. **✅ Done**: Learnable scalar $Z$ option implemented
@@ -326,16 +328,16 @@ The loss now falls back to uniform-over-parents, $P_B = 1/|\text{parents}|$, whe
 
 GFlowNet.jl now offers two partition function methods:
 
-1. **SIMPLE_ESTIMATION (Z = 1)**:
-   - Default method
-   - Mathematically valid for fixed initial states
-   - Simple and efficient
-   - Sufficient for most applications
-
-2. **LEARNABLE_ESTIMATION (Z learned)**:
-   - New feature for improved performance
-   - Better exploration and theoretical correctness
+1. **LEARNABLE_ESTIMATION (Z learned)**:
+   - The default of every model factory and of `TrainingConfig`
+   - One parameter, and the trajectory balance residual can reach zero
+   - The learned Z is checkable against $\sum_x R(x)$
    - Prepares for multi-start GFlowNets
-   - Recommended for complex environments
 
-The implementation successfully bridges the gap between simple fixed-Z models and future multi-start GFlowNets, while providing immediate benefits for exploration and convergence.
+2. **SIMPLE_ESTIMATION (Z = 1)**:
+   - Correct only when the rewards of the terminal states sum to 1
+   - With any other reward set the objective cannot be satisfied, and
+     `validate_training_config` warns
+
+`SAMPLING_ESTIMATION` and `ADAPTIVE_ESTIMATION` are enum values without an
+implementation; `TrainingConfig` refuses them.

@@ -435,5 +435,5 @@ Study these existing implementations:
 ## See Also
 - [Core Concepts](../guide/core_concepts.md) - Understanding GFlowNets
 - [API Reference](../api/core_types.md) - Detailed type documentation
-- [Testing Guide](../internals/testing.md) - Writing tests
+- [Testing Guide](../internals/development_guides/comprehensive_gflownet_rules.md) - Writing tests
 - [Examples](../guide/examples.md) - Working examples

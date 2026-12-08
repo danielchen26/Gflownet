@@ -302,21 +302,21 @@ AI agent system files:
 - `docs/src/guide/getting_started.md` - Detailed guide
 
 **API Reference**:
-- [src/core/interface.jl](../../src/core/interface.jl) - Model creation API
-- [src/training/training.jl](../../src/training/training.jl) - Training API
-- [src/training/objectives.jl](../../src/training/objectives.jl) - Training objectives
+- [src/core/interface.jl](https://github.com/danielchen26/GFlownet/blob/main/src/core/interface.jl) - Model creation API
+- [src/training/training.jl](https://github.com/danielchen26/GFlownet/blob/main/src/training/training.jl) - Training API
+- [src/training/objectives.jl](https://github.com/danielchen26/GFlownet/blob/main/src/training/objectives.jl) - Training objectives
 
 ### For Developers
 
 **Implementation Guides**:
-- [docs/src/internals/development_guides/](../internals/development_guides/) - Development workflows
+- [comprehensive_gflownet_rules.md](../internals/development_guides/comprehensive_gflownet_rules.md) - Development workflows
 - [docs/src/reference/architecture.md](architecture.md) - System architecture
 - `.skills/domain-implementation.md` - New domain workflow
 
 **Core Implementation**:
-- [src/core/types.jl](../../src/core/types.jl) - Type definitions
-- [src/core/interface.jl](../../src/core/interface.jl) - High-level API
-- [src/training/losses.jl](../../src/training/losses.jl) - Loss functions
+- [src/core/types.jl](https://github.com/danielchen26/GFlownet/blob/main/src/core/types.jl) - Type definitions
+- [src/core/interface.jl](https://github.com/danielchen26/GFlownet/blob/main/src/core/interface.jl) - High-level API
+- [src/training/losses.jl](https://github.com/danielchen26/GFlownet/blob/main/src/training/losses.jl) - Loss functions
 
 ## Import Patterns
 
@@ -415,6 +415,6 @@ Training Loop (training/training.jl) ← **User Entry Point**
 - **Architecture Overview**: [architecture.md](architecture.md)
 - **Core Concepts**: [core_concepts.md](core_concepts.md)
 - **Module Details**: [module_structure.md](module_structure.md)
-- **Development Guides**: [../internals/development_guides/](../internals/development_guides/)
+- **Development Guides**: [comprehensive_gflownet_rules.md](../internals/development_guides/comprehensive_gflownet_rules.md)
 
 This structure ensures clean organization, clear dependencies, and easy navigation for both users and developers.

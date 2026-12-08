@@ -29,14 +29,14 @@ end
 
 ### Validation Must Be Non-Differentiable
 
-**CRITICAL PATTERN**: All validation functions must be wrapped with `Zygote.@ignore`:
+**CRITICAL PATTERN**: All validation functions must be wrapped with `ChainRulesCore.@ignore_derivatives`:
 
 ```julia
 # ✅ CORRECT - Non-differentiable validation
 function safe_model_call(model, features, parameters, states)
     # All validation wrapped to prevent inclusion in computational graph
-    Zygote.@ignore validate_neural_network_input(features, "features")
-    Zygote.@ignore validate_model_parameters(parameters, "parameters")
+    ChainRulesCore.@ignore_derivatives validate_neural_network_input(features, "features")
+    ChainRulesCore.@ignore_derivatives validate_model_parameters(parameters, "parameters")
     
     # Convert to Float32 for type stability
     features = convert(Array{Float32}, features)
@@ -45,11 +45,38 @@ function safe_model_call(model, features, parameters, states)
     outputs, new_states = model(features, parameters, states)
     
     # Output validation (non-differentiable)
-    Zygote.@ignore validate_neural_network_output(outputs, "model output")
+    ChainRulesCore.@ignore_derivatives validate_neural_network_output(outputs, "model output")
     
     return outputs, new_states
 end
 ```
+
+
+### Logging has no place in differentiated code
+
+`@warn`, `@info`, `@debug` and `@error` inside code that Zygote differentiates can end the
+Julia 1.12.4 process with signal 11 when the branch they sit in returns. Decide what to
+skip outside the gradient, and log there:
+
+```julia
+# ✅ CORRECT - the decision and the warning are both outside the gradient
+kept = ChainRulesCore.@ignore_derivatives begin
+    usable = map(samples) do s
+        try
+            loss(model, s)
+            true
+        catch e
+            @warn "skipping a sample" error = e
+            false
+        end
+    end
+    samples[usable]
+end
+```
+
+`Zygote.@ignore` is the deprecated spelling of the same thing: it calls the deprecated
+`Zygote.ignore`, and under `--depwarn=yes` every call builds a backtrace (545 microseconds
+against 0.1, measured on Julia 1.12.4).
 
 ### AD-Friendly vs AD-Hostile Patterns
 

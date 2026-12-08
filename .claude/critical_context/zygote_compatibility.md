@@ -107,15 +107,46 @@ function scale_z_gradient(grads)
 end
 ```
 
-### Use Zygote.@ignore for Non-Differentiable Operations
+### Use ChainRulesCore.@ignore_derivatives for Non-Differentiable Operations
 
 Wrap operations that shouldn't be differentiated (discrete checks, filtering):
 
 ```julia
 # ✅ CORRECT - Prevent Zygote from tracing non-differentiable code
-valid_trajectories = Zygote.@ignore filter(is_valid, trajectories)
-action_count = Zygote.@ignore length(applicable_actions)
+valid_trajectories = ChainRulesCore.@ignore_derivatives filter(is_valid, trajectories)
+action_count = ChainRulesCore.@ignore_derivatives length(applicable_actions)
 ```
+
+`Zygote.@ignore` is the deprecated spelling. It calls the deprecated `Zygote.ignore`, and
+under `--depwarn=yes` (the default for `Pkg.test`) every call builds a backtrace: measured
+on Julia 1.12.4, 545 microseconds per call against 0.1. The package imports ChainRulesCore
+as a direct dependency, so use the qualified name.
+
+### No logging macros in differentiated code
+
+`@warn`, `@info`, `@debug` and `@error` inside code that Zygote differentiates can end the
+Julia 1.12.4 process with signal 11 when the branch they sit in returns. Measured, by
+bisection: a batch loss that skipped failing samples with `try ... catch e; @warn ...` and
+then returned crashed the compiler on `Zygote.gradient`. Removing the `@warn` and nothing
+else stopped it. Decide which samples to keep outside the gradient, and log there:
+
+```julia
+kept = ChainRulesCore.@ignore_derivatives begin
+    usable = map(samples) do s
+        try
+            loss(model, s)
+            true
+        catch e
+            @warn "skipping a sample" error = e
+            false
+        end
+    end
+    samples[usable]
+end
+```
+
+The same place is for parent enumeration (`backward_parent_states` pushes into a vector)
+and for try/catch around a loss: inside `@ignore_derivatives`, not in the gradient.
 
 ### Performance: Avoid pushfirst! in Loops
 

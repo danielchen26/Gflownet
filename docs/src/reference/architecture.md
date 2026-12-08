@@ -124,7 +124,7 @@ Clear separation between:
 **CRITICAL**: Core functions must be Zygote-compatible:
 - No in-place mutations (`+=`, `push!`, etc.)
 - Pure functional transformations
-- Careful cache management with `Zygote.@ignore`
+- Careful cache management with `ChainRulesCore.@ignore_derivatives`
 
 ### 5. On-Demand DAG Construction
 
@@ -194,37 +194,28 @@ states = (
 
 ## Training Objective Architecture
 
-### Available Objectives
+`TrainingConfig` takes one of eight objectives. What each needs, and what `train_gflownet`
+does with it, is tabulated on the [Training](../api/training.md) API page and described on
+the [Training Objectives](../manual/objectives.md) manual page. In short:
 
-1. **TRAJECTORY_BALANCE** (default)
-   - Enforces: `Z · P_F(τ) = R(s_T)`
-   - No special requirements
-
-2. **DETAILED_BALANCE**
-   - Enforces: `P_F(s'|s) · F(s) = P_B(s|s') · F(s')`
-   - Requires: Backward policy (`include_backward=true`)
-
-3. **SUB_TRAJECTORY_BALANCE**
-   - O(T²) learning signals from sub-trajectories
-   - Configurable sub-trajectory length
-
-4. **FLOW_MATCHING**
-   - Minimizes: `(Z(s) - F(s))²`
-   - Requires: Flow estimator (`include_flow_estimator=true`)
-
-5. **DIRECT_FLOW_OBJECTIVE**
-   - Direct neural network flow estimation
-   - Requires: Flow estimator (`include_flow_estimator=true`)
-
-6. **COMBINED_OBJECTIVES**
-   - Weighted combination of multiple objectives
+- `TRAJECTORY_BALANCE` is the default. It enforces `Z · P_F(τ) = R(s_T) · P_B(τ)` and
+  needs nothing beyond the model `create_gflownet` builds.
+- `DETAILED_BALANCE` needs a backward policy (`include_backward=true`).
+- `FLOW_MATCHING` needs a flow estimator (`include_flow_estimator=true`).
+- `SUB_TRAJECTORY_BALANCE` needs both.
+- `TRAJECTORY_LIKELIHOOD_MAXIMIZATION` needs a backward policy.
+- `MULTI_OBJECTIVE_TB` needs a model from `create_mogfn_gflownet` and a domain that
+  defines `reward(state, w)`.
+- `DIRECT_FLOW_OBJECTIVE` and `COMBINED_OBJECTIVES` are refused by `train_gflownet`.
 
 ### Partition Function Methods
 
-1. **SIMPLE_ESTIMATION**: Z = 1 (fixed constant)
-2. **LEARNABLE_ESTIMATION**: Z learned as trainable parameter (⭐ recommended)
-3. **SAMPLING_ESTIMATION**: Sample-based estimation
-4. **ADAPTIVE_ESTIMATION**: Adaptive approach
+1. **SIMPLE_ESTIMATION**: Z = 1, a fixed constant. Correct only when the rewards of the
+   terminal states sum to 1
+2. **LEARNABLE_ESTIMATION**: Z learned as a trainable parameter; the default
+
+`SAMPLING_ESTIMATION` and `ADAPTIVE_ESTIMATION` are enum values without an
+implementation; `TrainingConfig` refuses both.
 
 ## High-Level API
 

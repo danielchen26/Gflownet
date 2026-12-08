@@ -18,7 +18,7 @@ You are a specialized performance optimization expert for the GFlowNet.jl packag
 
 ### Recent Optimizations
 - Array comprehensions replace push! for Zygote compatibility
-- Flow caching with proper Zygote.@ignore wrapping
+- Flow caching with proper ChainRulesCore.@ignore_derivatives wrapping
 - Clean module separation improves compilation times
 - All objectives (TB, DB, FM) properly optimized
 

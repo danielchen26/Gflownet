@@ -225,7 +225,7 @@ end
 
 ### 2. Flow Caching Issues
 **Symptoms**: Stale flows, incorrect gradients
-**Solution**: Ensure `Zygote.@ignore` wraps cache operations
+**Solution**: Ensure `ChainRulesCore.@ignore_derivatives` wraps cache operations
 **Check**: `clear_flow_cache!()` called when parameters update
 
 ### 3. Backward Policy Errors

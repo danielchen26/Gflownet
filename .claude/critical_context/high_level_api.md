@@ -27,10 +27,13 @@ flow_estimator, flow_ps, flow_st = GFlowNet.create_flow_estimator(input_dim, hid
 
 All examples must use these high-level functions:
 
-1. **Neural Network Creation:**
-   - `GFlowNet.create_forward_policy(input_dim, hidden_dim, n_actions, rng)`
-   - `GFlowNet.create_flow_estimator(input_dim, hidden_dim, rng)`
-   - `GFlowNet.create_backward_policy()` (if needed)
+1. **Model Creation:**
+   - `GFlowNet.create_gflownet(initial_state, all_actions; state_dim, hidden_dim, ...)` for a user-defined domain
+   - a domain factory such as `GFlowNet.create_grid_world_gflownet(...)` where one exists
+
+   `GFlowNet.create_forward_policy`, `GFlowNet.create_flow_estimator` and
+   `GFlowNet.create_backward_policy` are what `create_gflownet` calls internally. Examples
+   do not call them, and do not assemble parameters by hand.
 
 2. **Training:**
    - `GFlowNet.TrainingConfig()` for configuration
@@ -42,30 +45,37 @@ All examples must use these high-level functions:
 ## ✅ Complete Working Example Pattern
 
 ```julia
-# 1. Create model using HIGH-LEVEL functions
-forward_policy, forward_ps, forward_st = GFlowNet.create_forward_policy(3, 64, 5, rng)
-flow_estimator, flow_ps, flow_st = GFlowNet.create_flow_estimator(3, 64, rng)
-
-# 2. Setup parameters with ComponentArray
-parameters = ComponentArray(
-    forward=ComponentArray(forward_ps),
-    flow=ComponentArray(flow_ps)
+# 1. Create the model with the high-level factory
+model = GFlowNet.create_grid_world_gflownet(
+    grid_size = 5,
+    reward_positions = Dict((5, 5) => 10.0),
+    hidden_dim = 64
 )
 
-# 3. Use high-level training
+# 2. Configure training. TRAJECTORY_BALANCE needs LEARNABLE_ESTIMATION unless the
+#    rewards really sum to 1: with Z pinned to 1 the residual cannot reach zero, and
+#    validate_training_config warns about the configuration.
 config = GFlowNet.TrainingConfig(
-    objective=GFlowNet.TRAJECTORY_BALANCE,
-    partition_function_method=GFlowNet.SIMPLE_ESTIMATION,
-    n_iterations=50,
-    batch_size=16,
-    learning_rate=0.01
+    objective = GFlowNet.TRAJECTORY_BALANCE,
+    partition_function_method = GFlowNet.LEARNABLE_ESTIMATION,
+    n_iterations = 1000,
+    batch_size = 32,
+    learning_rate = 0.001
 )
 
-training_history = GFlowNet.train_gflownet(model, config; verbose=true)
+# 3. Train
+training_history = GFlowNet.train_gflownet(model, config; verbose = true)
 
-# 4. Use high-level evaluation
-trajectories = [GFlowNet.sample_trajectory(model) for _ in 1:50]
+# 4. Evaluate: sample from the trained policy
+trajectories = [GFlowNet.sample_trajectory(model) for _ in 1:1000]
 ```
+
+A configuration is a measured claim, not a default. The pattern above was run on three
+seeds: the learned Z came out within 0.3 % of the exact 51.0 and (5,5) was drawn
+0.179-0.206 of the time against an exact 0.196. `examples/grid_world/README.md` records
+the budget, the learning rate and the seed counts the flagship example was measured at;
+start from those numbers for a grid of that size, and say in the example what was
+measured.
 
 ## Configuration Helpers (Convenience Functions)
 
@@ -91,10 +101,10 @@ Use the high-level training interface:
 # ✅ CORRECT - High-level training
 config = GFlowNet.TrainingConfig(
     objective=GFlowNet.TRAJECTORY_BALANCE,
-    partition_function_method=GFlowNet.SIMPLE_ESTIMATION,
-    n_iterations=50,
-    batch_size=16,
-    learning_rate=0.01
+    partition_function_method=GFlowNet.LEARNABLE_ESTIMATION,
+    n_iterations=1000,
+    batch_size=32,
+    learning_rate=0.001
 )
 
 training_history = GFlowNet.train_gflownet(model, config; verbose=true)
@@ -160,7 +170,8 @@ model = GFlowNet.create_gflownet(
     hidden_dim = 64,                  # Neural network hidden layer size
     learning_rate = 0.01,
     include_backward = false,         # Set true for DETAILED_BALANCE
-    include_flow_estimator = false    # Set true for FLOW_MATCHING/DIRECT_FLOW
+    include_flow_estimator = false,   # Set true for FLOW_MATCHING/DIRECT_FLOW
+    partition_function_method = GFlowNet.LEARNABLE_ESTIMATION
 )
 
 # ✅ DOMAIN-SPECIFIC CONVENIENCE (Grid World example)
@@ -171,5 +182,11 @@ model = GFlowNet.create_grid_world_gflownet(
     learning_rate = 0.01
 )
 ```
+
+Every factory (`create_gflownet`, `create_grid_world_gflownet`,
+`create_molecular_design_model`) and `TrainingConfig` default to `LEARNABLE_ESTIMATION`.
+`SIMPLE_ESTIMATION` (Z fixed at 1) is correct only when the rewards sum to 1.
+`SAMPLING_ESTIMATION` and `ADAPTIVE_ESTIMATION` are not implemented, and `TrainingConfig`
+refuses them.
 
 This ensures users interact with GFlowNet at the appropriate abstraction level without getting bogged down in neural network implementation details.

@@ -17,7 +17,7 @@ You are a specialized debugging expert for the GFlowNet.jl package. Your experti
 
 ### Recent Fixes
 - Zygote mutations resolved (push! → array comprehensions)
-- Flow caching fixed with Zygote.@ignore
+- Flow caching fixed with ChainRulesCore.@ignore_derivatives
 - Backward policy validation functions added
 - Training reorganization completed successfully
 
@@ -84,7 +84,7 @@ Use systematic debugging:
 
 #### Gradient Issues
 - [ ] No in-place mutations in differentiable code
-- [ ] All validation wrapped with Zygote.@ignore
+- [ ] All validation wrapped with ChainRulesCore.@ignore_derivatives
 - [ ] Pure functional state transitions
 - [ ] Proper use of ComponentArrays
 

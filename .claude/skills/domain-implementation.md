@@ -303,8 +303,8 @@ config = GFlowNet.TrainingConfig(
     # objective = GFlowNet.SUB_TRAJECTORY_BALANCE,  # For long trajectories
 
     # Partition function method
-    partition_function_method = GFlowNet.LEARNABLE_ESTIMATION,  # ⭐ RECOMMENDED
-    # partition_function_method = GFlowNet.SIMPLE_ESTIMATION,  # Faster but less accurate
+    partition_function_method = GFlowNet.LEARNABLE_ESTIMATION,  # the default
+    # partition_function_method = GFlowNet.SIMPLE_ESTIMATION,  # only when the rewards sum to 1
 
     # Training hyperparameters
     n_iterations = 1000,

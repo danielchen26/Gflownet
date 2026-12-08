@@ -91,10 +91,13 @@ end
 - Transitions computed via `apply_action(action, state)`
 
 ### 2. Partition Function Handling
-- **SIMPLE_ESTIMATION**: Z = 1 (default, valid for fixed initial state)
-- **LEARNABLE_ESTIMATION**: Z as trainable parameter (implemented)
-- **SAMPLING_ESTIMATION**: Monte Carlo estimation (planned)
-- See [Partition Function Analysis](../theory/partition_function.md)
+- **LEARNABLE_ESTIMATION**: Z as a trainable parameter. The default of every `create_*`
+  factory and of `TrainingConfig`
+- **SIMPLE_ESTIMATION**: Z = 1. Correct only when the rewards of the terminal states sum
+  to 1; `validate_training_config` warns otherwise
+- **SAMPLING_ESTIMATION**, **ADAPTIVE_ESTIMATION**: not implemented. `TrainingConfig`
+  refuses them, because they would silently pin Z = 1
+- See [Partition Function Analysis](../../theory/partition_function.md)
 
 ### 3. Pure Functional State Transitions
 - No in-place mutations (Zygote compatibility)
@@ -178,7 +181,7 @@ Flow computation is now fully implemented using on-demand computation without re
 
 ### Implementation Details
 - **Location**: `src/core/flows.jl`
-- **API Documentation**: [Flow Computation API](../api/flow_computation.md)
+- **API Documentation**: [Flow Computation API](../../api/flow_computation.md)
 - **Zygote Compatible**: No mutations, pure functional
 - **On-Demand**: Computes flows as needed, no pre-computation
 - **Efficient**: Memoization prevents redundant calculations

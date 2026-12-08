@@ -4,33 +4,33 @@ This directory contains internal documentation about the GFlowNet.jl implementat
 
 ## Directory Structure
 
-### 📐 [architecture/](architecture/)
+### 📐 architecture/
 Core system design and architectural documentation:
 - **[architecture.md](architecture/architecture.md)** - System architecture overview
 - **[design_decisions.md](architecture/design_decisions.md)** - Key design choices and rationale
 - **[web_visualization_architecture.md](architecture/web_visualization_architecture.md)** - Visualization system design
 
-### 📝 [implementation_notes/](implementation_notes/)
+### 📝 implementation_notes/
 Detailed implementation documentation for specific features:
 - **[detailed_balance_implementation.md](implementation_notes/detailed_balance_implementation.md)** - DETAILED_BALANCE objective implementation
 - **[flow_matching_implementation.md](implementation_notes/flow_matching_implementation.md)** - FLOW_MATCHING objective details
 - **[flow_functions_multistart.md](implementation_notes/flow_functions_multistart.md)** - Multi-start flow functions
 - **[multi_start_gflownets.md](implementation_notes/multi_start_gflownets.md)** - Multiple initial states support
 
-### 🛠️ [development_guides/](development_guides/)
+### 🛠️ development_guides/
 Development guidelines and best practices:
 - **[comprehensive_gflownet_rules.md](development_guides/comprehensive_gflownet_rules.md)** - Critical development rules (Zygote compatibility, etc.)
 - **[known_limitations.md](development_guides/known_limitations.md)** - Current limitations and planned improvements
 - **[roadmap.md](development_guides/roadmap.md)** - Project development roadmap and vision
-- **[training_reorganization_plan.md](development_guides/training_reorganization_plan.md)** - Training system refactoring guide
-- **[visualization_fixes_plan.md](development_guides/visualization_fixes_plan.md)** - Visualization improvement plan
+- **training_reorganization_plan.md** - Training system refactoring guide (file removed from repo as outdated)
+- **visualization_fixes_plan.md** - Visualization improvement plan (file removed from repo as outdated)
 
 ## Quick Navigation
 
 ### For Contributors
 1. Start with [comprehensive_gflownet_rules.md](development_guides/comprehensive_gflownet_rules.md) for critical rules
 2. Review [architecture.md](architecture/architecture.md) for system overview
-3. Check [known_limitations.md](known_limitations.md) for areas needing work
+3. Check [known_limitations.md](development_guides/known_limitations.md) for areas needing work
 
 ### For Implementers
 1. See implementation_notes/ for feature-specific guides

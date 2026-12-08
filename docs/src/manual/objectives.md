@@ -1,303 +1,95 @@
 # Training Objectives
 
-This page describes all available training objectives in GFlowNet.jl and when to use each one.
+`TrainingConfig` takes one `TrainingObjective`. This page says what each one is in the
+package. The mathematics is on the [Training Objectives guide](../guide/training_objectives.md),
+and each loss function is documented on the [Training](../api/training.md) API page.
 
-## Overview
+The second column is what `get_objective_requirements` returns for the objective; the third
+is what `train_gflownet` does with it.
 
-GFlowNet.jl supports multiple training objectives, each suited for different types of problems:
+| Objective | Needs | In the package |
+|---|---|---|
+| `TRAJECTORY_BALANCE` | forward policy, learned log Z | the default |
+| `DETAILED_BALANCE` | forward policy, backward policy | trains |
+| `FLOW_MATCHING` | forward policy, flow estimator | trains |
+| `SUB_TRAJECTORY_BALANCE` | forward policy, backward policy, flow estimator, learned log Z | trains; samples `R(x) / Z` on the 3x3 grid on three seeds |
+| `TRAJECTORY_LIKELIHOOD_MAXIMIZATION` | forward policy, backward policy, learned log Z | trains |
+| `MULTI_OBJECTIVE_TB` | forward policy, preference encoder, Z network | trains on a domain that defines `reward(state, w)`; refused on one that does not |
+| `DIRECT_FLOW_OBJECTIVE` | forward policy | refused: its loss has no gradient with respect to the parameters |
+| `COMBINED_OBJECTIVES` | forward policy | refused by `train_gflownet`: it has no loss there |
 
-| Objective | Best For | Key Feature |
-|-----------|----------|-------------|
-| Trajectory Balance | Simple deterministic paths | Standard, well-tested |
-| Sub-Trajectory Balance | Long sequences needing credit assignment | Better gradient flow |
-| Hierarchical Sub-TB | Multi-scale structures | Scale-aware learning |
-| Adaptive Sub-TB | Sparse rewards | Intelligent sampling |
-| Flow Consistency | Local structure learning | Unifies DB + FM |
+## The objectives that train
 
-## Trajectory Balance (Standard)
+### Trajectory balance
 
-```julia
-objective = TRAJECTORY_BALANCE
-```
+The default. It needs nothing beyond the model `create_gflownet` builds, and learns `Z` as
+a parameter. The [guide](../guide/training_objectives.md) has the equation.
 
-### Use For
-- Simple deterministic paths where each state has unique parent
-- Grid worlds, simple sequential construction
-- When you want the most tested, stable objective
+### Detailed balance
 
-### Mathematical Formulation
-Without backward policy: 
-$$L = (\log P_F(\tau) - \log R(s_T))^2$$
+Balances one transition, `P_F(s'|s) F(s) = P_B(s|s') F(s')`. The model needs a backward
+policy: `create_gflownet(...; include_backward=true)`. `detailed_balance_loss(model,
+source_state, target_state)` returns the loss of one edge.
 
-With backward policy:
-$$L = (\log P_F(\tau) - \log R(s_T) - \log P_B(\tau))^2$$
+### Flow matching
 
-### Example
-```julia
-config = TrainingConfig(
-    objective = TRAJECTORY_BALANCE,
-    n_iterations = 1000,
-    batch_size = 32
-)
-```
+Enforces flow conservation at each state. The model needs a flow estimator:
+`include_flow_estimator=true`. `flow_matching_loss(model, state)` returns the loss of one
+state.
 
-### Notes
-- Assumes $Z = 1$ by default (valid for fixed initial state)
-- Now supports learnable $Z$ with `partition_function_method=LEARNABLE_ESTIMATION`
-- Supports optional backward policy with `include_backward=true`
-- Most efficient for simple domains
+### Sub-trajectory balance
 
-## General Trajectory Balance (Not Yet Implemented)
+Applies the trajectory balance condition to pieces of a trajectory. The model needs both a
+backward policy and a flow estimator. `sub_trajectory_length` of `TrainingConfig`, 10 by
+default, is the length of the longest piece.
 
-```julia
-objective = GENERAL_TRAJECTORY_BALANCE  # Currently not available
-```
+In `test/theory/test_samples_proportional_to_reward.jl` it samples from `R(x) / Z` on
+three seeds (TV 0.0271, 0.0231 and 0.0189 after 600 iterations). It used to collapse on two
+of them: the loss took the logarithm of the flow network's output, which already is a
+log-flow, and clamped every state whose output was `<= 0` at a constant with no gradient.
 
-### Planned Features
-- Non-deterministic paths with multiple ways to reach states
-- Full backward policy support
-- Better for graph generation, causal discovery
+### Trajectory likelihood maximization
 
-### Workaround
-Use `TRAJECTORY_BALANCE` with `include_backward=true` for similar functionality.
+Trains the backward policy directly, so the model needs one.
 
-## Sub-Trajectory Balance (Credit Assignment)
+### Multi-objective trajectory balance
 
-```julia
-objective = SUB_TRAJECTORY_BALANCE
-sub_trajectory_config = Dict(
-    :min_length => 2,
-    :max_length => 5,
-    :n_subtrajectories => 3
-)
-```
+Conditions the policy on a preference vector `w` and scores a terminal state with
+`reward(state, w)`, which the domain has to define. The model has to come from
+`create_mogfn_gflownet`. The molecular domain defines that reward; the grid world does not,
+and the run is refused there. `mogfn_n_objectives` of `TrainingConfig` is the number of
+objectives and has to be the one the model was built for.
 
-### Use For
-- Long sequences where credit assignment is difficult
-- Sequential decision making (active learning, experiment design)
-- When full trajectories have sparse rewards
+- `train_gflownet` draws one preference per batch from a Dirichlet distribution with
+  concentration `mogfn_dirichlet_alpha` (1.0 by default, uniform over the simplex), samples
+  the batch under it with `GFlowNet.sample_mogfn_trajectory(model, w)`, and trains on it
+  under the same `w`.
+- `GFlowNet.train_step!(model, trajectories, config; preference = w)` takes the preference
+  the trajectories were sampled under. Called without one, it draws a fresh preference, which
+  is right only for a batch that was not sampled under any.
+- `preference_reward = f` replaces `reward(state, w)`; `f` is called as `f(state, w)`. The
+  dashboard's oracle sessions use it to score a state by its cached oracle values.
+- `use_replay_buffer = true` is refused: a replayed batch was sampled under another
+  preference and would be scored under the wrong one.
 
-### How It Works
-- Samples sub-trajectories of varying lengths
-- Applies trajectory balance to each sub-trajectory
-- Improves gradient flow to early actions
+On a two-objective 3x3 grid the law is within TV 0.014 to 0.050 of `R(x; w) / Z(w)` after
+1500 iterations, over three seeds and four preferences, and within 0.008 to 0.015 after a
+learning-rate schedule (`test/theory/test_mogfn_law.jl`). The residual used to have no
+`sum log P_B` term, and the law followed `n(x) R(x; w)` at TV 0.204 to 0.391.
 
-### Configuration Parameters
-- `min_length`: Minimum sub-trajectory length
-- `max_length`: Maximum sub-trajectory length  
-- `n_subtrajectories`: Number to sample per full trajectory
+## The objectives that are refused
 
-### Example
-```julia
-config = TrainingConfig(
-    objective = SUB_TRAJECTORY_BALANCE,
-    sub_trajectory_config = Dict(
-        :min_length => 3,
-        :max_length => 10,
-        :n_subtrajectories => 5
-    ),
-    n_iterations = 1000
-)
-```
+### Direct flow
 
-## Hierarchical Sub-Trajectory Balance (Multi-Scale)
+`DIRECT_FLOW_OBJECTIVE` has no gradient: its loss does not depend on the parameters.
 
-```julia
-objective = HIERARCHICAL_SUB_TB
-sub_trajectory_config = Dict(
-    :scales => [2, 4, 8, 16],
-    :n_subtrajectories => 5
-)
-```
+### Combined objectives
 
-### Use For
-- Multi-scale structures with hierarchical components
-- Molecular design with functional groups
-- Any domain with natural hierarchies
+`COMBINED_OBJECTIVES` has no loss in `train_gflownet`. `combined_objective(model,
+trajectories, state_pairs, states; config)` computes the weighted sum of the trajectory
+balance, detailed balance and flow matching losses when it is called directly.
 
-### How It Works
-- Samples sub-trajectories at multiple scales
-- Learns patterns at different granularities
-- Balances local and global objectives
+## See also
 
-### Configuration Parameters
-- `scales`: List of sub-trajectory lengths to use
-- `n_subtrajectories`: Number per scale
-
-### Example
-```julia
-# For molecule generation
-config = TrainingConfig(
-    objective = HIERARCHICAL_SUB_TB,
-    sub_trajectory_config = Dict(
-        :scales => [3, 6, 12, 24],  # Atom, group, fragment, molecule
-        :n_subtrajectories => 4
-    )
-)
-```
-
-## Adaptive Sub-Trajectory Balance (Intelligent)
-
-```julia
-objective = ADAPTIVE_SUB_TB
-sub_trajectory_config = Dict(
-    :difficulty_threshold => 0.05,
-    :n_subtrajectories => 8
-)
-```
-
-### Use For
-- Sparse important decisions with varying difficulty
-- Feature acquisition with different costs
-- Complex decision making with rare critical choices
-
-### How It Works
-- Identifies difficult decision points
-- Focuses sub-trajectory sampling on hard regions
-- Adapts to the learning progress
-
-### Configuration Parameters
-- `difficulty_threshold`: Threshold for identifying hard decisions
-- `n_subtrajectories`: Base number of sub-trajectories
-
-### Example
-```julia
-# For feature selection
-config = TrainingConfig(
-    objective = ADAPTIVE_SUB_TB,
-    sub_trajectory_config = Dict(
-        :difficulty_threshold => 0.1,
-        :n_subtrajectories => 10
-    )
-)
-```
-
-## Flow Consistency (Local Balance)
-
-```julia
-objective = FLOW_CONSISTENCY
-flow_mode = EDGE_LEVEL  # or STATE_LEVEL or MIXED_LEVEL
-```
-
-### Use For
-- Local structure learning
-- When flow conservation is critical
-- Combining benefits of detailed balance and flow matching
-
-### Mathematical Breakthrough
-Unifies two classical approaches:
-
-Edge-Level (Detailed Balance):
-$$F(s) \cdot P_F(s \to s') = F(s') \cdot P_B(s' \to s)$$
-
-State-Level (Flow Matching):
-$$\sum \text{incoming flow} = \sum \text{outgoing flow}$$
-
-### Modes
-- `EDGE_LEVEL`: Focus on individual transitions
-- `STATE_LEVEL`: Focus on state conservation  
-- `MIXED_LEVEL`: Combine both constraints
-
-### Note
-Currently not fully implemented due to missing flow functions.
-
-## Choosing the Right Objective
-
-### Decision Tree
-
-1. **Is your domain simple with unique paths?**
-   - Yes → Use `TRAJECTORY_BALANCE`
-   - No → Continue to 2
-
-2. **Do you have long sequences with sparse rewards?**
-   - Yes → Use `SUB_TRAJECTORY_BALANCE`
-   - No → Continue to 3
-
-3. **Does your domain have natural hierarchies?**
-   - Yes → Use `HIERARCHICAL_SUB_TB`
-   - No → Continue to 4
-
-4. **Do you have rare but critical decisions?**
-   - Yes → Use `ADAPTIVE_SUB_TB`
-   - No → Use `TRAJECTORY_BALANCE` with backward policy
-
-### Performance Considerations
-
-| Objective | Training Speed | Memory Usage | Convergence |
-|-----------|---------------|--------------|-------------|
-| Trajectory Balance | Fast | Low | Good |
-| Sub-Trajectory | Medium | Medium | Better |
-| Hierarchical | Slow | High | Best for hierarchical |
-| Adaptive | Medium | Medium | Best for sparse |
-| Flow Consistency | Slow | High | Theoretical best |
-
-## Implementation Status
-
-### Fully Implemented
-- ✅ Trajectory Balance (with optional backward policy and learnable Z)
-- ✅ Detailed Balance (with joint backward policy representation)
-- ✅ Flow Matching (complete implementation)
-- ✅ Sub-Trajectory Balance (O(T²) learning signals)
-- ✅ Direct Flow Objective (neural network flow estimation)
-
-### Flow Computation
-- ✅ Recursive flow computation with memoization
-- ✅ Edge flows and partition function
-- ✅ Zygote-compatible caching
-
-## Examples by Domain
-
-### Grid World
-```julia
-config = TrainingConfig(
-    objective = TRAJECTORY_BALANCE,
-    n_iterations = 100,
-    batch_size = 16
-)
-```
-
-### Molecular Design
-```julia
-config = TrainingConfig(
-    objective = HIERARCHICAL_SUB_TB,
-    sub_trajectory_config = Dict(
-        :scales => [5, 10, 20, 40],
-        :n_subtrajectories => 5
-    ),
-    n_iterations = 5000
-)
-```
-
-### Active Learning
-```julia
-config = TrainingConfig(
-    objective = SUB_TRAJECTORY_BALANCE,
-    sub_trajectory_config = Dict(
-        :min_length => 2,
-        :max_length => 10,
-        :n_subtrajectories => 4
-    ),
-    n_iterations = 2000
-)
-```
-
-## Advanced Usage
-
-### Combining Objectives
-Future versions will support:
-```julia
-config = TrainingConfig(
-    objective = COMBINED_OBJECTIVES,
-    trajectory_weight = 0.5,
-    sub_trajectory_weight = 0.3,
-    flow_weight = 0.2
-)
-```
-
-### Custom Objectives
-See [Developer Guide](developer_guide.md) for implementing custom objectives.
-
-## See Also
-- [Training System](training_system.md) - How to configure training
-- [Mathematical Background](../theory/training_objectives.md) - Theoretical details
-- [Examples](../guide/examples.md) - Working examples
+- [Training system](training_system.md), for `TrainingConfig`
+- [Training Objectives](../guide/training_objectives.md), for the mathematics

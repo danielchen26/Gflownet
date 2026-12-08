@@ -43,7 +43,9 @@ warning is deliberate: these tests used to skip silently, so
 `test_reward_function.jl` and `test_diversity.jl` reported green while running
 zero assertions.
 
-The full suite takes 40–48 minutes. While iterating, run one file:
+The full suite takes about 25 minutes as a script on an idle machine and about 36 minutes
+through `Pkg.test()` in a fresh checkout (measured on an Apple M4 Max, Julia 1.12.4).
+While iterating, run one file:
 
 ```bash
 julia --project=. -e 'using Test; using GFlowNet; include("test/core/test_core_functions.jl")'
@@ -51,6 +53,11 @@ julia --project=. -e 'using Test; using GFlowNet; include("test/core/test_core_f
 
 ### Rules for tests
 
+- **The suite has to pass `Pkg.test()` in a fresh checkout, not only as a script.** The
+  test sandbox contains exactly what `[deps]` and `[extras]` declare. A local
+  `Manifest.toml` that carries more packages hides the difference: three test files
+  imported `Logging` or `Printf`, neither declared, and loaded as a script while failing
+  under `Pkg.test()`.
 - **Register every new test file in the `test_groups` table in
   `test/runtests.jl`.** A file that is not listed does not run — 30 files were
   orphaned that way, including the only coverage of
@@ -63,6 +70,15 @@ julia --project=. -e 'using Test; using GFlowNet; include("test/core/test_core_f
   `@test true`, and never `try/catch` around the assertion you care about.
 - Models exercising flow functions need
   `create_grid_world_gflownet(include_flow_estimator = true)`.
+- **No logging macros where a gradient is taken.** `@warn`, `@info`, `@debug` and
+  `@error` inside differentiated code can end the Julia 1.12.4 process with signal 11
+  when the branch they sit in returns. Decide what to skip outside the gradient, inside
+  `ChainRulesCore.@ignore_derivatives`, and log there. `test/training/test_objective_gradients.jl`
+  is the pattern, and it pins the gradients of every objective function.
+- **Use `ChainRulesCore.@ignore_derivatives`, not the deprecated `Zygote.@ignore`.** They
+  do the same thing, but the second calls a deprecated function, and under
+  `--depwarn=yes` (the default for `Pkg.test()`) each call builds a backtrace: measured
+  at 545 microseconds against 0.1.
 
 ## Running the app
 
@@ -87,13 +103,22 @@ poll — if it says Disconnected, the backend is genuinely down.
 ## Docs
 
 ```bash
-julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
+julia --project=docs -e 'using Pkg; Pkg.instantiate()'
 julia --project=docs docs/make.jl
 ```
 
+`docs/Project.toml` finds GFlowNet through its `[sources]` entry, as the example
+environments do. Do not `Pkg.develop` it: that rewrites the tracked
+`docs/Project.toml` with an absolute path.
+
+`docs/make.jl` reads the repository URL from the `origin` remote, so build from a clone.
+
 Output goes to `docbuild/` (gitignored). Every page must appear in the `pages=`
 structure of `docs/make.jl`; `makedocs` errors on a listed page that does not
-exist, which is how the docs build stayed broken unnoticed.
+exist, which is how the docs build stayed broken unnoticed. A page that is not
+listed is still built, only without a place in the navigation. Broken links are
+warnings (`warnonly` in `docs/make.jl`), so the build exits 0 with them: read the
+log for `Warning: invalid local link`.
 
 ## Conventions
 

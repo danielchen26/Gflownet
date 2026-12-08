@@ -114,7 +114,7 @@ trajectories = [sample_trajectory(multi_model) for _ in 1:100]
 
 **Decision**: Keep multiple models for now, document multi-start as future enhancement when needed.
 
-**Technical Note**: Implementing proper multi-start models requires flow functions to compute Z(s₀) for each initial state. See [Why Flow Functions Are Required for Multi-Start Models](flow_functions_multistart.md) for detailed explanation.
+**Technical Note**: Implementing proper multi-start models requires flow functions to compute Z(s₀) for each initial state. See [Why Flow Functions Are Required for Multi-Start Models](../implementation_notes/flow_functions_multistart.md) for detailed explanation.
 
 ## Interface Design
 
@@ -202,17 +202,19 @@ new_state = MyState(
 
 ### 11. Validation with @ignore
 
-**Decision**: Wrap validation in `Zygote.@ignore`.
+**Decision**: Wrap validation in `ChainRulesCore.@ignore_derivatives`.
 
 **Rationale**:
 - **AD Safety**: Validation isn't differentiable
 - **Performance**: Skip validation in gradients
 - **Debugging**: Keep helpful error messages
 - **Correctness**: Catch issues early
+- **Deprecation**: `Zygote.@ignore` is the deprecated spelling; under `--depwarn=yes` every
+  call builds a backtrace
 
 **Pattern**:
 ```julia
-Zygote.@ignore begin
+ChainRulesCore.@ignore_derivatives begin
     @assert all(features .>= 0) "Features must be non-negative"
 end
 ```
@@ -323,5 +325,5 @@ utils/    - Supporting utilities
 
 ## See Also
 - [Architecture Analysis](architecture.md) - Current state
-- [Known Limitations](known_limitations.md) - What's missing
-- [Contributing](../contributing.md) - How to help
+- [Known Limitations](../development_guides/known_limitations.md) - What's missing
+- [Contributing](https://github.com/danielchen26/GFlownet/blob/main/CONTRIBUTING.md) - How to help

@@ -43,14 +43,14 @@ end
 The `compute_trajectory_loss` function handles FLOW_MATCHING:
 - Extracts non-terminal states from trajectories
 - Computes flow matching loss for each state
-- Wraps recursive flow computation in `Zygote.@ignore`
+- Wraps recursive flow computation in `ChainRulesCore.@ignore_derivatives`
 
 ### 3. Key Design Decisions
 
 #### Flow Computation During Training
 Flows are computed recursively but treated as constants during gradient computation:
 ```julia
-expected_flow = Zygote.@ignore begin
+expected_flow = ChainRulesCore.@ignore_derivatives begin
     # Recursive flow computation
     # Not differentiated through
 end

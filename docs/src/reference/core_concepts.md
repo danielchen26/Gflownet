@@ -133,23 +133,25 @@ GFlowNet.jl implements 6 training objectives:
 
 ## Partition Function Methods
 
-The partition function Z normalizes the distribution. Four methods available:
+The partition function Z normalizes the distribution. Four enum values exist; two are
+implemented:
 
-### SIMPLE_ESTIMATION (Default)
+### SIMPLE_ESTIMATION
 
 **Z = 1** (fixed constant)
 
-**Pros**: Fast, no overhead
-**Cons**: Inaccurate for multi-modal distributions
-**Use when**: Quick experiments, single-mode problems
+**Pros**: No overhead
+**Cons**: With rewards that do not sum to 1 the trajectory balance residual cannot reach
+zero, and training barely moves the sampler
+**Use when**: The rewards of the terminal states sum to 1
 
-### LEARNABLE_ESTIMATION ⭐ **RECOMMENDED**
+### LEARNABLE_ESTIMATION (Default)
 
 **Z as trainable parameter**
 
 **Pros**:
 - Theoretically correct
-- Improves exploration (~42% better)
+- Keeps the objective satisfiable when the rewards do not sum to 1
 - Minimal computational overhead
 
 **Cons**: One additional parameter
@@ -164,17 +166,12 @@ model = create_gflownet(
 
 ### SAMPLING_ESTIMATION
 
-**Z estimated from samples**
-
-**Pros**: More accurate than fixed Z
-**Cons**: Higher computational cost, variance
+Not implemented. Selecting it pins Z = 1 without saying so, which is why `TrainingConfig`
+refuses it.
 
 ### ADAPTIVE_ESTIMATION
 
-**Z adapts during training**
-
-**Pros**: Balances accuracy and computation
-**Cons**: More complex, hyperparameter sensitive
+Not implemented. Refused by `TrainingConfig` for the same reason.
 
 ## Mathematical Properties
 
@@ -409,6 +406,6 @@ When rewards are very sparse, consider:
 ## Further Reading
 
 For implementation details, see:
-- [src/core/balance.jl](../../src/core/balance.jl) - Loss functions
-- [src/training/objectives.jl](../../src/training/objectives.jl) - Objective enumeration
-- [src/training/losses.jl](../../src/training/losses.jl) - Loss computation
+- [src/core/balance.jl](https://github.com/danielchen26/GFlownet/blob/main/src/core/balance.jl) - Loss functions
+- [src/training/objectives.jl](https://github.com/danielchen26/GFlownet/blob/main/src/training/objectives.jl) - Objective enumeration
+- [src/training/losses.jl](https://github.com/danielchen26/GFlownet/blob/main/src/training/losses.jl) - Loss computation
