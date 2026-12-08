@@ -1,0 +1,11 @@
+START 2026-12-08 01:00:34  script: fixscripts/rev2_causal.jl  tree: d1f64f4d (copy)
+package: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+nodes = 5, samples = 1000, seed = 42
+labeled DAGs enumerated: 29281
+complete DAGs (10 edges) enumerated: 120
+law.p_complete (what report() prints as Exact) = 2.5039493686225084e-8  -- it is dags[5728] alone
+posterior mass of ALL complete DAGs = 3.004739242346283e-6  (min 2.503949368617954e-8, max 2.5039493686247858e-8)
+sum / law.p_complete = 119.99999999997095
+distinct probabilities among the complete DAGs: 1 of 120
+posterior mass of the generating DAG = 0.15190469238259025; of its Markov equivalence class = 0.3038093847651805
+exit=0 END 2026-12-08 01:00:41

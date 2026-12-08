@@ -1,0 +1,11 @@
+START 2026-12-08 00:44:17  script: fixscripts/rev2_grid.jl  tree: d1f64f4d (copy)
+Precompiling packages...
+   4657.0 ms  ✓ GFlowNet
+  1 dependency successfully precompiled in 8 seconds. 422 already precompiled.
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy
+1. after creating A (3x3, reward 17 at (3,3)): reward(3,3 terminal) = 17.0 | MoveRight applicable at (3,3) = false | features(3,3) = Float32[1.0, 1.0, 0.0]
+   2000 draws from A: distinct terminals = 8, largest x = 3, terminals outside the 3x3 grid = 0
+2. after creating B (5x5, rewards (3,3)=>2, (5,5)=>50); A itself was not touched: reward(3,3 terminal) = 2.0 | MoveRight applicable at (3,3) = true | features(3,3) = Float32[0.5, 0.5, 0.0]
+   the same seeded 2000 draws from A: distinct terminals = 24, largest x = 5, terminals outside the 3x3 grid = 405
+DONE
+exit=0 END 2026-12-08 00:44:33

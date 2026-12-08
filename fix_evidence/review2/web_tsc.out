@@ -1,0 +1,25 @@
+branch copy identical to the working clone: yes
+branch_fixed: line 1057 is now '                  })}'
+TypeScript Version 7.0.2
+files checked: 50
+main: parser errors (tsc --noCheck) 0, exit 0; full run: 4160 errors
+branch: parser errors (tsc --noCheck) 1, exit 1; full run: 1 errors
+components/ProblemSetup.tsx(1057,20): error TS1005: ',' expected.
+branch_fixed: parser errors (tsc --noCheck) 0, exit 0; full run: 4168 errors
+--- errors the branch has and main does not, in the four files of commit fab372a6 (file and code; line numbers ignored)
+App.tsx: main 4 kinds, branch_fixed 4 kinds; only on branch_fixed:
+GFlowNetTrainingDashboard.tsx: main 7 kinds, branch_fixed 7 kinds; only on branch_fixed:
+MonitoringDashboard.tsx: main 8 kinds, branch_fixed 8 kinds; only on branch_fixed:
+ProblemSetup.tsx: main 12 kinds, branch_fixed 12 kinds; only on branch_fixed:
+--- the one-line change, branch -> branch_fixed
+--- branch/src/utils/visualization/web/src/components/ProblemSetup.tsx	2026-12-07 23:32:01
++++ branch_fixed/src/utils/visualization/web/src/components/ProblemSetup.tsx	2026-12-08 01:08:37
+@@ -1054,7 +1054,7 @@
+                     z_learning_rate_multiplier: 10.0,
+                     use_replay_buffer: true,
+                     reward_shaping: false,
+-                  }}
++                  })}
+                   className="px-3 py-1.5 text-xs bg-neon-green/10 text-neon-green border border-neon-green/30 rounded-md hover:bg-neon-green/20 transition-colors"
+                 >
+                   Balanced (Default)

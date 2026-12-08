@@ -1,0 +1,50 @@
+tree: d1f64f4d, 0 uncommitted changes; 2026-12-08 01:15:07
+tracked files: 466
+Julia files under examples/: 46 (archived under examples/feature_acquisition/archive/: 14)
+markdown pages under docs/src: 55
+julia fenced blocks under docs/src: 202
+files under scripts/: 8 -> estimate_tv_noise_floor.jl fragment_exact_table_budget.jl fragment_law_series.jl fragment_path_count.jl fragment_rejected_joins.jl generate_brics_library.py server_smoke.jl validate_all_gaps.jl 
+--- docs/src/theory/partition_function.md, lines 38-48
+38: $$\log Z + \sum \log P_F(s_{i+1}|s_i) = \log R(s_T) + \sum \log P_B(s_i|s_{i+1})$$
+39: 
+40: ## When Z = 1 is Valid
+41: 
+42: ### Fixed Initial State Scenario
+43: 
+44: $Z = 1$ is mathematically valid when:
+45: 
+46: 1. **The initial state $s_0$ is fixed and known**
+47: 2. **We define our probability distribution starting from $s_0$**
+48: 
+--- whole-word search for an Ising model in the tracked files (case-insensitive)
+matches: 0
+--- src/utils/visualization/api/unified_server.jl: the preference keys of generate-pareto and the hard-coded hypervolume
+1408:            "hypervolume" => 0.0,
+1420:            "hypervolume" => 0.0,
+1427:    objective_names = ["qed", "sa_norm", "logp_score", "mw_score"]
+1449:                    "is_pareto_optimal" => false,  # Computed below
+1540:    objective_names = ["qed", "sa_norm", "logp_score", "mw_score"]
+1584:    objective_names = ["qed", "sa_norm", "logp_score", "mw_score"]
+1585:    w = Float64[get(preferences, Symbol(name), 0.25) for name in objective_names]
+1617:                        "is_pareto_optimal" => false,
+1629:        "hypervolume" => 0.0,  # TODO: compute when pymoo available
+--- src/utils/visualization/web/src/components/PreferenceSliders.tsx: how the keys are built; who renders the component
+7:  onGenerate?: (molecules: ParetoGenerateResponse) => void
+11:const DEFAULT_OBJECTIVES = ['QED', 'SA', 'LogP', 'MW']
+29:  objectives = DEFAULT_OBJECTIVES,
+30:  onGenerate,
+94:        prefs[obj.toLowerCase()] = weights[i]
+96:      const result = await molecularApi.generatePareto({
+103:        onGenerate?.(result)
+src/utils/visualization/web/src/pages/MolecularToolkit.tsx:203:              <PreferenceSliders />
+src/utils/visualization/web/src/components/MonitoringDashboard.tsx:852:            <PreferenceSliders compact />
+--- examples/causal_discovery/causal_discovery.jl: the two definitions of P(complete graph)
+184:        p_complete = probability[findfirst(g -> sum(g) == COMPLETE_EDGES, dags)],
+238:        p_complete = count(g -> sum(g) == COMPLETE_EDGES, graphs) / n,
+324:    @printf("%-44s %8.4f  %8.1e\n", "P(complete graph)", ev.p_complete, law.p_complete)
+371:            control.n, control.p_true_class, control.p_complete, control.mean_edges,
+453:        println(io, "p_complete_graph,$(control.p_complete),$(ev.p_complete),$(law.p_complete)")
+julia fenced blocks under docs/src (55 pages), by definition:
+  tag at column 0 and nothing after it: 202
+  tag at any indentation or with text after it: 213 (indented: 11; text after the tag: 0)
+  with four backticks: 0

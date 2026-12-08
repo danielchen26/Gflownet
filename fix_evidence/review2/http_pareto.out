@@ -1,0 +1,9 @@
+server pid 48520 started 00:50:36
+health after about 21 s: ok=1
+--- start a MULTI_OBJECTIVE_TB molecule session (6 episodes):
+{'error': None, 'status': 'started', 'objective': 'MULTI_OBJECTIVE_TB', 'preference_conditioned': True}
+--- what the UI posts for 100% SA (PreferenceSliders.tsx lower-cases the names; the server looks up qed, sa_norm, logp_score, mw_score):
+error: None
+preferences_used: {'mw_score': 0.3333333333333333, 'sa_norm': 0.3333333333333333, 'logp_score': 0.3333333333333333, 'qed': 0.0}
+keys: ['hypervolume', 'molecules', 'pareto_front', 'preferences_used']
+server stopped 00:51:29; still listening on the port: 0

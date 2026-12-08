@@ -1,0 +1,27 @@
+copy of the working tree at d1f64f4d (2026-12-07 23:32:01 -0500)
+review2_copy: 132 files, sha256 of the list e5695429f80bd8ee, dir /Users/tianchichen/.zcode/workspac
+
+review2: the reports of a second reader on the code branch at d1f64f4d, each run once against copy/ on 2026-12-08.
+No file of the code branch was changed.  Scripts are fixscripts/rev2_*.jl and .zsh; this folder holds their output.
+  grid.log          two grid models share one configuration (rev2_grid.jl)                    holds
+  replay.log        a replay draw of size zero (rev2_replay.jl)                               holds
+  multistart.log    config.learning_rate ignored; throwing callback adds an entry (rev2_multistart.jl)  holds
+  tlm.log           backward sampling weights a parent once per action (rev2_tlm.jl)           holds: 6638 of 10,000
+  pmo.log           the AUC depends on the batch size (rev2_pmo.jl)                            holds
+  pmo_reference/    the benchmark's own top_auc (optimizer.py at commit 2da631b, repo_head.txt), run on the
+                    same calls by fixscripts/rev2_pmo_reference.py: reference_auc.txt
+  web_tsc.out, web_tsc/   the dashboard sources parsed (tsc --noCheck) on main, the branch and the branch
+                    with the bracket restored; the three outputs (<tree>.parse.txt, <tree>.tsc.txt) and
+                    bracket_fix.patch, which was NOT applied to the code branch
+  http_pareto.out, http_server.log        preference weights as the dashboard posts them (rev2_http.zsh)
+  http_pareto2.out, http2_server.log      three preferences, and the pareto-front route (rev2_http2.zsh)
+  active.log        the example's exact_law and an independent enumeration on [1, 2, 3], 2 picks (rev2_active.jl;
+                    active_exact_law_extract.jl is lines 117-154 of the example, unmodified)
+  causal.log        the example's exact posterior on its own data (rev2_causal.jl; causal_extract.jl is lines
+                    50-192 of the example, unmodified)
+  ckpt.log          checkpoint widths 2 -> 3 with a preference block of 8; the fragment parent table between two
+                    models (rev2_ckpt.jl, rev2_misc_run.zsh)
+  counts.txt        file counts of the tree and the source lines the reports refer to
+Several scripts of this check failed on their first starts, from faults of the scripts, not of the code under test (a line range that cut off an
+`end`, an `include` of a file outside the tree, a field name, a soft-scope assignment, names qualified with
+`GFlowNet.` for a file that is not in the module). Each was corrected and rerun; the logs hold the final runs.

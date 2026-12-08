@@ -3,7 +3,8 @@
 This branch shares no history with `main`. It holds the working record of two repair passes on
 GFlowNet.jl, made from 2026-12-05 to 2026-12-07: every log, measurement output, note, helper
 script, plot and intermediate source tree, except for the files listed under
-[Not included](#not-included). Nothing here is part of the package or needed to build it.
+[Not included](#not-included). Added on 2026-12-08: the runs that checked a second reader's
+review of the branch (`fix_evidence/review2/`). Nothing here is part of the package or needed to build it.
 
 The code this evidence supports is
 [`fix/reaudit-2026-12`](https://github.com/danielchen26/Gflownet/compare/main...fix/reaudit-2026-12):
@@ -12,7 +13,7 @@ by kind, not by time: nothing was committed while the work went on. The last thr
 (00312e71, 8b01fa80, d1f64f4d) correct quoted durations, record what had not been run, and
 name this branch; they change documentation only. The `CHANGELOG.md` of that branch,
 section *Unreleased*, states what was found, what was changed and the numbers measured before
-and after. This branch is where those numbers come from. In all: 2425 files, 320.0 MB. By kind: logs (1028 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (599 files), notes and drafts (173 files).
+and after. This branch is where those numbers come from. In all: 2481 files, 322.8 MB. By kind: logs (1038 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (609 files), notes and drafts (173 files).
 
 - **First pass, 2026-12-05 to 12-06.** The published code was read, and a claim about it was
   not called a problem until it had been reproduced. The first two runs of the suite were
@@ -117,6 +118,29 @@ edited.
 | `fix_evidence/reaudit_examples_archive_final13/` | `examples/feature_acquisition/main.jl` and the 14 archived scripts under `examples/feature_acquisition/archive/`, each started once (`summary.txt`, one log per script) |
 | `fix_evidence/reaudit_grid_ablation_final14/` | the 36-run ablation behind `examples/grid_world/README.md` (replay buffer, learning rate), rerun with the first pass's arguments (`jobs.txt`, `summary.txt`, `logs/`); its first two starts were stopped for faults of the runner, not of the code: one started all 36 runs at once, one wrote twelve runs to one log |
 
+### A second reader's review of the branch, checked 2026-12-08: `fix_evidence/review2/`
+
+Another reader reviewed the code branch at d1f64f4d and reported defects, with a repair
+plan. The plan was not carried out. Each report that could be checked was run against
+`copy/` (the tree at d1f64f4d with the local `Manifest.toml`; `info.txt`). No file of the
+code branch was changed, and nothing in this folder is a repair: `web_tsc/bracket_fix.patch`
+is a one-line change tried in a third copy of the web sources and not applied. The scripts
+are `fixscripts/rev2_*`; `info.txt` lists the files.
+
+| evidence | the report | what the run shows |
+|---|---|---|
+| `grid.log` | two grid models in one process share one configuration | confirmed. Model A (3x3, reward 17 at (3,3)) alone: 2000 seeded draws, 8 distinct terminals, none outside the grid. After model B (5x5) was created, A's reward at (3,3) reads 2.0, `MoveRight` is applicable there, its features are `[0.5, 0.5, 0.0]` where they were `[1.0, 1.0, 0.0]`, and the same seeded draws give 24 distinct terminals, 405 of them outside A's grid |
+| `replay.log` | a replay draw of size zero | confirmed. Batch 2 with `replay_ratio` 0.0 or 0.1 draws nothing from the buffer and the losses are `[1.7166, NaN, NaN, NaN, NaN]`; with the buffer off, and at 0.5 and 1.0, all five are finite |
+| `multistart.log` | multi-start training ignores `config.learning_rate`; a callback that throws adds a second entry | confirmed. Learning rates 0.0001 and 0.2 give the same losses `[4.849923, 5.876844]` and the same trained parameters (which did change). Two iterations with a throwing callback give four entries, `[4.8499, NaN, 5.8768, NaN]` |
+| `tlm.log` | backward sampling weights a parent once per action | confirmed. A state with two parents, of backward probabilities 0.5 and 0.5, is listed as three (parent, action) pairs; in 10,000 backward draws the parent with two actions is chosen 6638 times and the other 3362 (the report had 6668) |
+| `pmo.log`, `pmo_reference/` | the PMO AUC depends on the batch size | confirmed. The same 200 scores (100 zeros, then 100 ones) give 0.25 at batch 1, 10, 25, 50 and 100; 0.5 at 40, 75, 120 and 150; 1.0 at batch 200. `pmo_reference/optimizer.py` is `main/optimizer.py` of the benchmark's own repository (`wenhao-gao/mol_opt`, commit 2da631b), and `reference_auc.txt` is its `top_auc` on the same calls: 0.2500 with a budget of 200 calls, 0.0050 with a budget of 10,000 calls, 0.9850 when the curve is held to the budget. The reference takes no batch size, starts from 0 at call 0 and divides by the budget; the function under review divides by the number of checkpoints it happened to record. The two agree on this scenario and are not the same metric |
+| `web_tsc.out`, `web_tsc/` | the dashboard's sources do not parse | confirmed. TypeScript 7.0.2, `tsc --noCheck`, 50 files: main has 0 parser errors, the branch 1 (`ProblemSetup.tsx(1057,20)`, TS1005), the branch with the bracket restored 0. The bracket was dropped by fab372a6. Without the type libraries a full run has 4160 errors on main and 4168 on the branch with the bracket restored, and no kind of error in any file that main does not have |
+| `http_pareto.out`, `http_pareto2.out`, `http_server.log`, `http2_server.log` | the dashboard asks for 100% SA and the server weights three objectives equally; the generated molecules are not shown | confirmed. The server was started from the copy with `scripts/server_smoke.jl serve` (a stand-in oracle) and one `MULTI_OBJECTIVE_TB` session. Posted as `PreferenceSliders.tsx` posts (`qed`, `sa`, `logp`, `mw`), 100% SA comes back as `preferences_used` 0.0 on `qed` and 0.3333 on each of `sa_norm`, `logp_score`, `mw_score`; 100% QED as 0.5714 and 0.1429 three times. Posted with the server's own keys it is 1.0 on `sa_norm`. `generate-pareto` returned 8 molecules and an empty `pareto_front` with hypervolume 0.0 on all three requests; `GET /api/v2/molecular/pareto-front` returned 40 points and hypervolume 0.5454. The component renders nothing from the response and both pages that render it pass no `onGenerate` (`counts.txt`). `PreferenceSliders.tsx` is not changed on this branch |
+| `active.log` | the proposed check of the active learning example: values `[1, 2, 3]`, at most 2 ordered picks give 9 terminals and Z = 22 | correct. The example's own `exact_law` gives 9 and 22.0; an enumeration written for this check, sharing no code with it, gives 9 and 22.0 |
+| `causal.log` | the proposed check of the causal discovery example: 29,281 labeled DAGs on 5 nodes, 120 of them complete | correct: the example's own enumeration gives both. The same run shows that the example's exact figure for `P(complete graph)` is the posterior of one complete DAG; see *Corrections* |
+| `ckpt.log` | a checkpoint migrated from 2 to 3 features with a preference block of 8; the fragment parent table is shared by every model in a process | widths as reported: forward first layer `(16, 10)` to `(16, 11)`, backward `(16, 12)` to `(16, 14)`, forward logits on an old state unchanged (difference 0.0). Table shared, as its comment says: after 40 trajectories of one model (148 edges recorded) a second model that has sampled nothing is served them (`:discovered`); its own 40 trajectories add 138 edges |
+| `counts.txt` | 466 tracked files; 46 Julia files under `examples/`, 14 archived; 55 pages under `docs/src`; 213 `julia` code fences in them; 8 files under `scripts/` | all correct. 213 is every fence at any indentation (202 at column 0, 11 indented). No Ising model is in the tracked files, so the two-spin values the review lists are a proposed reference, not a check of existing code. `docs/src/theory/partition_function.md` lines 40 to 47 do list a fixed initial state as the condition under which Z = 1 |
+
 ## Verification runs
 
 Three configurations, all on one desktop (Apple M4 Max, 16 cores, Julia 1.12.4). Two or
@@ -201,7 +225,7 @@ The three commits that follow on the code branch (00312e71, 8b01fa80, d1f64f4d) 
 example READMEs. No test reads those files and `src/` and `test/` are unchanged (the same
 hash, recorded as `head_final`), so the runs above stand for them.
 
-Other checks made on that tree:
+Other checks made on that tree (the last row was added on 2026-12-08):
 
 | check | evidence | result |
 |---|---|---|
@@ -214,6 +238,7 @@ Other checks made on that tree:
 | the five measurement scripts of the last commit, each run once as its header says | `fix_evidence/reaudit_scripts_final12/*.log` | all five exited 0 and printed what their headers describe, with the numbers the repository quotes: `sum R` 28.4957 against `sum n(x) R(x)` 45.4131 (ratio 1.5937, TV 0.1965); fragments 4 and 12 rejected from all ten starters; a search allowed 20,000 joins gave up after 36 s at 17,216 states; the sampling-noise floor 0.017 at 3000 samples and 0.011 at 8000; the exact law of the default fragment policy after 300 iterations at TV 0.0013, the sampled law 0.018 with 20,000 trajectories. The logs hold RDKit's warnings too: about 92,000 lines of `fragment_law_series.log` are `DEPRECATION WARNING` and `Kekulization` lines |
 | `examples/feature_acquisition/main.jl`, and each of the 14 archived scripts, started once from the root | `fix_evidence/reaudit_examples_archive_final13/summary.txt` | `main.jl` exit 0 in 18 s. Of the 14 archived scripts 11 exit with an error and 3 exit 0 without doing what their names say; the list is in the CHANGELOG's *Known issues*. None was repaired |
 | the 36-run ablation behind `examples/grid_world/README.md`, rerun with the first pass's arguments | `fix_evidence/reaudit_grid_ablation_final14/summary.txt`, and the first pass's `fix_evidence/fix2/ablation_summary.txt` beside it | 36 of 36 runs identical to the first pass's in the best cell's share, the learned Z and the TV distance, to four decimals, so the README's statements on the replay buffer and the learning rate hold on the final tree; 167 to 202 s of training per run, six runs at a time |
+| the defects a second reader reported on d1f64f4d, each reproduced once; no code changed | `fix_evidence/review2/` (the last table under *Layout*) | all six hold, one of them a bracket this branch dropped; two further findings came out of the same runs (*Corrections*) |
 
 ## NUMBER-INDEX.tsv
 
@@ -251,7 +276,9 @@ Files that are neither here nor tracked
 restored. Tested on 2026-12-07 with clones made from GitHub, exactly as above:
 `reaudit/baseline` rebuilt to 188 files, identical one by one; `reaudit_ci_final9/copy` and
 `reaudit_ci_final8/copy` to 445 of 447 each, the two left out being an empty
-`data/.gitkeep` and the database the package creates on demand.
+`data/.gitkeep` and the database the package creates on demand. On 2026-12-08,
+`fix_evidence/review2/copy` was rebuilt from the assembled evidence the same way, against the
+working clone: 458 files, identical one by one, the same two left out.
 
 ## Weak points
 
@@ -280,8 +307,13 @@ restored. Tested on 2026-12-07 with clones made from GitHub, exactly as above:
 - **The default suite does not exercise chemistry.** The RDKit tests run only with
   `GFLOWNET_TEST_RDKIT=true`, and four files of the dashboard server cannot load without
   Python at all. See *Known issues* in the CHANGELOG.
-- **The dashboard's frontend was not built** (`npm install` was not run); its changes are
-  checked at the source level only.
+- **The dashboard's frontend was not built** (`npm install` was not run), and as the code
+  branch stands it cannot be: one bracket is missing from `ProblemSetup.tsx` (see
+  *Corrections*). The web sources were checked with the parser only
+  (`fix_evidence/review2/web_tsc.out`).
+- **The HTTP runs in `fix_evidence/review2/`** used the stand-in oracle of
+  `scripts/server_smoke.jl`; the objectives in their responses are the stand-in's. The
+  preference weights they report (`preferences_used`) do not depend on the oracle.
 - **The rest of the CHANGELOG's *Known issues*** stands as written there: reaction templates
   missing from every checkout, five documentation pages not rewritten, SubTB behind TB and DB
   at every budget measured, seven `TrainingConfig` fields read by no training code, and the
@@ -318,16 +350,40 @@ Statements made during the passes that were wrong, and what replaced them:
 - **SubTB.** Its docstring said its distance from the law had not been measured. It has been
   measured on the 6x6 grid of its example; it is behind TB and DB at every budget measured,
   and the docstring and the *Known issues* say so.
+- **The dashboard's sources do not parse.** The CHANGELOG says the frontend changes are
+  "checked at the source level only; they have not been built". Both are true, but the
+  check included no syntax check, which needed no `npm install`. Commit fab372a6 changed
+  the Balanced preset's `reward_shaping` from `true` to `false` and closed its `onClick`
+  with `}}` instead of `})}` (`ProblemSetup.tsx`, line 1057). Found by
+  the second reader on 2026-12-08, reproduced, and a one-line change passes the parser in
+  a copy (`fix_evidence/review2/web_tsc/`). Not applied to the code branch when this was
+  written. The CHANGELOG entry stays true only in its second half until a real build is run.
+- **`P(complete graph)` in the causal discovery example compares two different quantities.**
+  The exact column is the posterior probability of one complete DAG, 2.5e-8. The sampled
+  column counts every complete DAG, and the 120 of them hold equal posterior, 3.0e-6
+  together. In the run on the final tree
+  (`reaudit/examples_all/logs/causal_discovery_causal_discovery.log`, line 115) the row
+  reads 0.0012 against 2.5e-08; like for like it is 0.0012 against 3.0e-06. No assertion
+  uses this quantity. The README's "the complete graph holds 2.5e-8 of it" is true of each
+  complete DAG and reads as a statement about all of them. Found on 2026-12-08 while
+  checking the second reader's numbers; the second reader did not report it. Not changed on
+  the code branch.
+- **`generate-pareto` never returns a Pareto front or a hypervolume.** Every molecule is
+  returned with `is_pareto_optimal` false and never updated, so `pareto_front` is always
+  empty, and `hypervolume` is a hard-coded 0.0 (`unified_server.jl` lines 1617 and 1629).
+  Measured on 2026-12-08 over HTTP on three requests (`fix_evidence/review2/http_pareto2.out`).
+  The CHANGELOG makes no claim about these two fields, and neither pass had looked at the
+  route's response. Not changed on the code branch.
 
 ## Not included
 
-`MANIFEST-EXCLUDED.tsv` lists the 17733 files of the working evidence that are not here, each with its size, its git blob hash and the reason:
+`MANIFEST-EXCLUDED.tsv` lists the 18333 files of the working evidence that are not here, each with its size, its git blob hash and the reason:
 
-- 17025 files are byte-identical to a file the repository tracks, in the copies of the tree that the evidence holds (976.0 MB). The hash is all that is needed to get one back.
+- 17621 files are byte-identical to a file the repository tracks, in the copies of the tree that the evidence holds (1000.6 MB). The hash is all that is needed to get one back.
 - 552 files belong to `.git` directories of those copies (104.6 MB).
 - 67 files are built documentation (`docbuild/`), rebuildable with `docs/make.jl` (4.1 MB).
-- 18 files are databases and caches (`.db`, `.pyc`, `.pack`, `.idx`), which a run recreates (0.6 MB).
-- 71 files are empty.
+- 19 files are databases and caches (`.db`, `.pyc`, `.pack`, `.idx`), which a run recreates (0.6 MB).
+- 74 files are empty.
 
 Never copied into the evidence at all: the RDKit Python environment, the reaction templates
 file (it belongs to another checkout of the owner), and the TDC oracles (not used; stand-in

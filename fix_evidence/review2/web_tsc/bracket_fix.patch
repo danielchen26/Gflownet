@@ -1,0 +1,11 @@
+--- branch/src/utils/visualization/web/src/components/ProblemSetup.tsx	2026-12-07 23:32:01
++++ branch_fixed/src/utils/visualization/web/src/components/ProblemSetup.tsx	2026-12-08 01:08:37
+@@ -1054,7 +1054,7 @@
+                     z_learning_rate_multiplier: 10.0,
+                     use_replay_buffer: true,
+                     reward_shaping: false,
+-                  }}
++                  })}
+                   className="px-3 py-1.5 text-xs bg-neon-green/10 text-neon-green border border-neon-green/30 rounded-md hover:bg-neon-green/20 transition-colors"
+                 >
+                   Balanced (Default)
