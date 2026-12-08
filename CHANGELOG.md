@@ -67,7 +67,20 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   1.12, with one BLAS thread per process. Run locally in a clean copy on 1.12.4,
   `Pkg.instantiate()` takes 10 to 14 seconds (the packages were already in the local
   depot) and `Pkg.test()` 76 minutes, and the suite passes: 3918 passed, 38 broken. The
-  workflow has not run on GitHub yet.
+  same two commands pass in a clone of this branch made from GitHub, where `Pkg.test()`
+  took 83 minutes with other jobs on the machine. The workflow itself has not run on
+  GitHub: a push to a side branch starts no run, and no pull request has been opened.
+- Six scripts under `scripts/`, the checks the two passes made, kept so that the numbers
+  quoted here can be repeated. `estimate_tv_noise_floor.jl` is the sampling-noise floor of
+  the total-variation distances the two law tests assert; `fragment_path_count.jl`,
+  `fragment_rejected_joins.jl`, `fragment_exact_table_budget.jl` and
+  `fragment_law_series.jl` are the fragment-domain measurements quoted in this file;
+  `server_smoke.jl` starts the dashboard's server, with a stand-in oracle in place of the
+  TDC one, and drives its routes over HTTP (the molecule sessions train; three
+  configurations are refused with their reasons). The five measurement scripts were each
+  run once as committed on the final tree on 2026-12-07 and exited 0, with the numbers
+  quoted here; the smoke check ran on the final tree at 15:08 the same day, client
+  exit 0.
 - `test/training/test_inert_config_fields.jl` shows that seven `TrainingConfig` fields
   are not read by training (the loss and the parameters are identical after one
   `train_step!` with and without each field, and the histories are identical over 40
@@ -985,6 +998,17 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - `examples/feature_acquisition/main.jl` trains no model and is labelled as a benchmark.
   Making it a GFlowNet example needs the library's interface for its state type and a
   reward under which sampling in proportion to the reward is worth doing.
+- The 14 scripts under `examples/feature_acquisition/archive/` are kept as they were.
+  Started the plain way from the root of a checkout (`julia --project=. <script>`), 11 end
+  with an error: two name functions the package does not have (`GFlowNet.create_dag`,
+  `GFlowNet.RewardFunction`), four activate their own directory as a project in which
+  GFlowNet is not declared, two define a module inside a `try` block, which Julia does
+  not allow, one needs `StatsBase`, one opens files that are not where it looks, and one
+  activates the literal path `$(pwd())`. Of the other three, `v1/run_v1.jl` catches its
+  error and prints `Completed!`, `development_files/cleanup.jl` deletes and recreates the
+  `v2_results` and `v3_results` directories, and
+  `development_files/report_generation.jl` only defines functions. `main.jl` itself ran in
+  18 seconds. Measured on 2026-12-07.
 - Ten example scripts call `train_gflownet` without `assert_finite_iterations`: the eight
   listed in `examples/README.md` and two earlier implementations kept under
   `examples/feature_acquisition/archive/`. `molecule_design/molecule_example.jl` is one
@@ -1021,7 +1045,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   and `pmo_benchmark.jl` (it reads `OracleBridge.PMO_23_TASKS` while loading).
 - The package allows Julia 1.11, but the suite has been run only on 1.12.4 (Apple M4
   Max), which is also the only version the new CI workflow tests. The workflow itself has not run on GitHub: its two commands were
-  validated by running them in a clean copy.
+  validated by running them in a clean copy and in a clone of this branch made from GitHub.
 - `docker build` remains unverified.
 
 ## [1.0.0] - 2025-07-28
