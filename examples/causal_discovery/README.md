@@ -17,9 +17,9 @@ From the repository root:
 julia examples/causal_discovery/causal_discovery.jl
 ```
 
-The first run resolves and precompiles the example's environment. The run itself takes
-6 1/2 minutes on an Apple M4 Max with Julia 1.12.4, measured while other jobs were
-running. It is seeded, so it prints
+The first run resolves and precompiles the example's environment. The run itself took
+6 1/2 minutes in one run and 7 1/2 in another on an Apple M4 Max with Julia 1.12.4, both
+measured while other jobs were running. It is seeded, so it prints
 the same numbers on every run on the same hardware and Julia version.
 
 ## What the run shows

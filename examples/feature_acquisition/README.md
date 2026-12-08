@@ -16,9 +16,9 @@ From the repository root:
 julia --project=. examples/feature_acquisition/main.jl
 ```
 
-The run takes under a minute once the package is compiled (26 seconds on an Apple M4
-Max with Julia 1.12.4) and writes `results/` in the directory it is started from. It is
-seeded, so the run repeats on the same hardware and Julia version.
+The run takes under a minute once the package is compiled (18 and 24 seconds in two runs
+on an Apple M4 Max with Julia 1.12.4) and writes `results/` in the directory it is started
+from. It is seeded, so the run repeats on the same hardware and Julia version.
 
 ## The problem
 

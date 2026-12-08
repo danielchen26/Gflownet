@@ -26,9 +26,10 @@ julia examples/active_learning/active_learning.jl
 ```
 
 The first run resolves and precompiles the example's environment. The run itself took 17
-minutes in two runs and 28 in a third on an Apple M4 Max with Julia 1.12.4, with other
-jobs running on the machine; the 2000 training iterations were about 990 seconds of the
-faster runs. It is seeded: all three runs printed the numbers below.
+minutes in two runs, 18 in a third and 28 in a fourth on an Apple M4 Max with Julia
+1.12.4, with other jobs running on the machine; the 2000 training iterations were about
+990 seconds of the first two and 1059 of the third. It is seeded: all four runs printed
+the numbers below.
 
 ## What the run shows
 

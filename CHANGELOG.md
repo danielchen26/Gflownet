@@ -64,9 +64,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   as well, as they should.
 - CI: the Julia test suite runs on every push to `main` and on every pull request
   (.github/workflows/julia_tests.yml): `Pkg.instantiate()` then `Pkg.test()` on Julia
-  1.12, with one BLAS thread per process. Run locally in a clean copy on 1.12.4, `Pkg.instantiate()` takes 14
-  seconds and `Pkg.test()` 37, and the suite passes: 2367 passed, 28 broken. The workflow
-  has not run on GitHub yet.
+  1.12, with one BLAS thread per process. Run locally in a clean copy on 1.12.4,
+  `Pkg.instantiate()` takes 10 to 14 seconds (the packages were already in the local
+  depot) and `Pkg.test()` 76 minutes, and the suite passes: 3918 passed, 38 broken. The
+  workflow has not run on GitHub yet.
 - `test/training/test_inert_config_fields.jl` shows that seven `TrainingConfig` fields
   are not read by training (the loss and the parameters are identical after one
   `train_step!` with and without each field, and the histories are identical over 40
@@ -638,7 +639,9 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - The library's 100 calls of `Zygote.@ignore` went through the deprecated
   `Zygote.ignore`. Under `--depwarn=yes`, the default of `Pkg.test()`, each call builds
   a backtrace: 545 µs against 0.1 µs with warnings off, measured on 1.12.4. In a fresh
-  checkout `Pkg.test()` did not finish in 8000 seconds; it now takes about 37 minutes. The
+  checkout `Pkg.test()` did not finish in 8000 seconds; at the end of the first day of
+  repairs, on the tree as it stood then (2395 tests), it took 37 minutes. On this branch
+  the suite has 3956 tests and takes 76 minutes (the CI entry under *Added*). The
   library calls `ChainRulesCore.ignore_derivatives`, which is all the deprecated function
   did, and `ChainRulesCore` is a direct dependency. A fingerprint of 55 seeded quantities
   (losses, gradients, transition probabilities, flows, short trainings of the five
@@ -666,9 +669,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   six pages under `docs/src` and five agent instruction files under `.claude`, names the
   macro the library uses. CONTRIBUTING.md and two of the guides state the rule found
   while fixing the crash above: no logging macros in code a gradient is taken through.
-  CONTRIBUTING.md also said the suite takes 40-48 minutes; it takes about 26 minutes as a
-  script with the chemistry tests on and about 37 minutes through `Pkg.test()` in a fresh
-  checkout, and it now says the suite has to pass `Pkg.test()`, not only run as a script.
+  CONTRIBUTING.md also said the suite takes 40-48 minutes. On the tree as it stood at the
+  end of the first day of repairs that was 26 minutes as a script with the chemistry tests
+  on and 37 through `Pkg.test()` in a fresh checkout; on this branch it takes 76 minutes
+  through `Pkg.test()` in a fresh checkout without the chemistry tests and 91 with them
+  on. CONTRIBUTING.md now says the latter, and that the suite has to pass `Pkg.test()`,
+  not only run as a script.
 - `reward(::DAGState, data)` skipped the log-likelihood of variables without parents.
   That inflated a graph's BIC by `n / 2 (log 2π + 1)` nats per parentless variable and
   favoured sparse graphs whatever the data; at `n = 1000` it is 1.418 nats per variable

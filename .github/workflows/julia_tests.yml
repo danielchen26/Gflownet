@@ -13,10 +13,11 @@ jobs:
   test:
     name: Julia ${{ matrix.version }}
     runs-on: ubuntu-latest
-    # The suite trains models. In a fresh checkout on a desktop, with one BLAS thread,
-    # Pkg.test() took 37 minutes on Julia 1.12 (measured on 1.12.4); GitHub's runners
-    # may be slower, so the limit is three times that.
-    timeout-minutes: 120
+    # The suite trains models. In a fresh checkout on a desktop (Apple M4 Max, Julia 1.12.4), with
+    # one BLAS thread and without the opt-in chemistry tests -- what this job runs -- Pkg.test()
+    # took 76 minutes on 2026-12-07, while a second run of the suite was going on the same machine.
+    # GitHub's runners have not been measured and may be slower, so the limit is three times that.
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:

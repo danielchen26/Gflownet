@@ -43,9 +43,10 @@ warning is deliberate: these tests used to skip silently, so
 `test_reward_function.jl` and `test_diversity.jl` reported green while running
 zero assertions.
 
-The full suite takes about 25 minutes as a script on an idle machine and about 36 minutes
-through `Pkg.test()` in a fresh checkout (measured on an Apple M4 Max, Julia 1.12.4).
-While iterating, run one file:
+The full suite takes about 76 minutes through `Pkg.test()` in a fresh checkout without the
+opt-in chemistry tests, and about 91 minutes with them on (measured on 2026-12-07 on an
+Apple M4 Max, Julia 1.12.4, while a second run of the suite was going on the same
+machine). While iterating, run one file:
 
 ```bash
 julia --project=. -e 'using Test; using GFlowNet; include("test/core/test_core_functions.jl")'

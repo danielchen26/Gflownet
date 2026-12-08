@@ -52,7 +52,9 @@ julia --project=../.. grid_world.jl
 ```
 
 This uses the package's own environment, which already has the plotting dependencies.
-The run takes about three minutes, 2000 training iterations being about 160 s of that.
+The run takes about four minutes with other jobs on the machine, the 2000 training
+iterations being about 190 s of that (182 s and 194 s in two runs on an Apple M4 Max with
+Julia 1.12.4).
 
 The seed is fixed at 42, so a run is reproducible.
 
