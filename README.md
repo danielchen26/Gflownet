@@ -12,12 +12,14 @@ by kind, not by time: nothing was committed while the work went on. The last two
 (00312e71, 8b01fa80) correct quoted durations and record what had not been run; they
 change documentation only. The `CHANGELOG.md` of that branch,
 section *Unreleased*, states what was found, what was changed and the numbers measured before
-and after. This branch is where those numbers come from. In all: 2401 files, 301.3 MB. By kind: logs (1027 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (597 files), notes and drafts (173 files).
+and after. This branch is where those numbers come from. In all: 2407 files, 301.4 MB. By kind: logs (1027 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (599 files), notes and drafts (173 files).
 
 - **First pass, 2026-12-05 to 12-06.** The published code was read, and a claim about it was
-  not called a problem until it had been reproduced. The confirmed defects were then repaired
-  one at a time: reproduce, write the test, see it fail on the unchanged code, repair, see it
-  pass, change the documentation.
+  not called a problem until it had been reproduced. The first two runs of the suite were
+  made in the owner's research checkout, before the working clone existed; what that
+  touched is under [Paths and names in the logs](#paths-and-names-in-the-logs). The
+  confirmed defects were then repaired one at a time: reproduce, write the test, see it
+  fail on the unchanged code, repair, see it pass, change the documentation.
 - **Second pass, 2026-12-07.** A second audit found that four objectives did not sample in
   proportion to the reward and that no test asserted it. The plan measured first (gates R-A
   to R-G) and then repaired in a fixed order (W1 to W9); see `.zcode/plans/`.
@@ -50,6 +52,11 @@ fix13_scratch/          a scratch tree of step 13 of the first pass
                         testrun_*.log, verify_*.log, probe_sampling.log, rdkit_*.log,
                         docsbuild_main*.log, fix_env_gridworld.log, fix_logs_precompile.log,
                         examples_main.log
+*.txt, *.jl, *.bak      records of 2026-12-05: gitstatus_before*.txt and condapkg_before.txt
+                        (the state of the owner's research checkout before and after the first
+                        run made there), verify_sampling.jl and run_molecular_group.jl (the
+                        first two helper scripts), and the lock file that was moved out of
+                        that checkout (stale-condapkg-lock-from-theory-sprint.bak)
 ```
 
 Folder names are the ones the scripts wrote at the time. Nothing was renamed, and no log was
@@ -122,6 +129,18 @@ another check were running as well (a fault in that check's runner):
 "Broken" is the count of tests skipped by `@test_skip` with a stated reason. Wall time is from
 the `START` line to the `exit=` line of `test.log`; the Test Summary's own time is about ten
 seconds shorter.
+
+### Before any change, 2026-12-05: the published code's own tests
+
+| log | where it ran | result | wall time |
+|---|---|---|---|
+| `testrun.log` | the owner's research checkout, in place | no Test Summary: the log ends soon after the start, CondaPkg having reported that it waits for a lock there | 22:45 |
+| `testrun_research.log` | the same | exit 1: 1904 passed, 6 failed, 13 errored, 45 broken | 23:13 to 23:19, 6 min |
+| `testrun_main.log` | a tree of `main` (50c6a458, its head then and now) | exit 0: 2040 passed, 28 broken | 23:18 to 23:43, 26 min |
+| `testrun_tag.log` | a tree of the tag `v1.0.0` | 1203 passed, 4 failed, 2 errored, 48 broken; no exit code recorded | 23:38 to 23:44, 6 min |
+
+The two trees, `main-tree` and `tag-tree`, were made in the workspace for these runs and
+no longer exist.
 
 ### First pass, 2026-12-06 (its suite had 2395 to 2691 tests)
 
@@ -305,13 +324,28 @@ Logs are verbatim and contain absolute local paths under
   written;
 - `fix_evidence/...` and `fixscripts/...` are the same paths as on this branch;
 - `~/Documents/GitHub/Gflownet` and `~/Documents/GitHub/Gflownet-theory-sprint` are two other
-  checkouts of the owner. Only the second one's Python environment (RDKit) was executed.
-  Nothing in either was modified.
+  checkouts of the owner. In the first, nothing was changed: `git status` was run there at
+  22:43 on 2026-12-05, which refreshed `.git/index` and nothing else. In the second, no
+  file that git tracks or reports was changed: its `git status` is the same now as in the
+  snapshot taken at 22:45 that day (`gitstatus_before.txt`; `gitstatus_before4.txt` is the
+  one taken at 23:13), and `.git/index` was refreshed at 22:43 in the same way. Three
+  things did happen there, all on 2026-12-05 before the working clone existed:
+  - its suite was run in place, twice (`testrun.log`, `testrun_research.log`);
+  - a lock file left in `.CondaPkg/` by a process that had died in June was moved out, to
+    get past the wait it caused; it is kept here as
+    `stale-condapkg-lock-from-theory-sprint.bak` and was not put back;
+  - loading PythonCall there made CondaPkg resolve that project's environment
+    (`testrun_research.log`, lines 34 to 66): `pixi.toml` and `meta` in `.CondaPkg/` were
+    rewritten (`condapkg_before.txt` is the listing from before: the same sizes, older
+    dates), and pixi touched `.pixi/config.toml` and two files under
+    `.pixi/envs/default/conda-meta/`. Whether any package version changed is not recorded.
+  `.CondaPkg/` is ignored by git there. Since then only that environment's Python has been
+  used, and from the working clone.
 
 ## How this branch was built
 
 `fixscripts/rea_publish_evidence.py` copies the evidence roots (`fix_evidence`,
-`fixscripts`, `fix13_scratch`, `.zcode/plans`, the top-level logs) and writes the two
-manifests; `fixscripts/rea_number_index.py` writes `NUMBER-INDEX.tsv`;
+`fixscripts`, `fix13_scratch`, `.zcode/plans`, the top-level logs, notes and scripts) and
+writes the two manifests; `fixscripts/rea_number_index.py` writes `NUMBER-INDEX.tsv`;
 `fixscripts/rea_evidence_assemble.py` runs both, copies in the README and `restore_tree.py`
 and refuses to write a README with a placeholder left. The originals are not modified.

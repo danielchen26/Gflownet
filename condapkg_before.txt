@@ -1,0 +1,10 @@
+total 160
+drwxr-xr-x   9 tianchichen  staff    288 Dec  5 23:13 .
+drwxr-xr-x  29 tianchichen  staff    928 Sep  2 13:18 ..
+-rw-r--r--   1 tianchichen  staff    122 Mar 30  2026 .gitattributes
+-rw-r--r--   1 tianchichen  staff     38 Mar 30  2026 .gitignore
+drwxr-xr-x   5 tianchichen  staff    160 Mar 30  2026 .pixi
+-rw-r--r--   1 tianchichen  staff   1060 Mar 30  2026 meta
+-rw-------   1 tianchichen  staff    676 Mar 30  2026 pixi 2.toml
+-rw-r--r--   1 tianchichen  staff  61276 Mar 30  2026 pixi.lock
+-rw-r--r--   1 tianchichen  staff    676 Mar 30  2026 pixi.toml

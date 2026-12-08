@@ -79,9 +79,10 @@ roots = []
 for name in ["fix_evidence", "fixscripts", "fix13_scratch"]:
     roots.append(os.path.join(OUT, name))
 roots.append(os.path.join(OUT, ".zcode", "plans"))
+TOP_LEVEL_EXT = (".log", ".txt", ".jl", ".bak")   # the first session's logs, notes and helper scripts
 top_logs = sorted(
     os.path.join(OUT, n) for n in os.listdir(OUT)
-    if os.path.isfile(os.path.join(OUT, n)) and n.endswith(".log"))
+    if os.path.isfile(os.path.join(OUT, n)) and n.endswith(TOP_LEVEL_EXT))
 
 included, excluded = [], []
 excluded_bytes = {}
