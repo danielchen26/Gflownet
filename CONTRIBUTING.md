@@ -44,9 +44,9 @@ warning is deliberate: these tests used to skip silently, so
 zero assertions.
 
 The full suite takes about 76 minutes through `Pkg.test()` in a fresh checkout without the
-opt-in chemistry tests, and about 91 minutes with them on (measured on 2026-12-07 on an
-Apple M4 Max, Julia 1.12.4, while a second run of the suite was going on the same
-machine). While iterating, run one file:
+opt-in chemistry tests, about 91 minutes with them on, and about 74 minutes as a script
+with them on (measured on 2026-12-07 on an Apple M4 Max, Julia 1.12.4, with other jobs on
+the same machine). While iterating, run one file:
 
 ```bash
 julia --project=. -e 'using Test; using GFlowNet; include("test/core/test_core_functions.jl")'

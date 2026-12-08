@@ -7,6 +7,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+The logs, measurement outputs, helper scripts and intermediate trees behind this section
+are on the branch
+[`evidence/reaudit-2026-12`](https://github.com/danielchen26/Gflownet/tree/evidence/reaudit-2026-12),
+which shares no history with `main`. Its `README.md` is the index, and its
+`NUMBER-INDEX.tsv` lists, for each number quoted below, the files that hold it.
+
 ### Added
 
 - Fragment-based molecular generation pipeline (`src/applications/molecular_generation.jl`)
@@ -302,8 +308,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   Molecular Generation group in one session 683 passed and 37 skipped, the Visualization
   group 256 passed, no file failing to load. The chemistry-free `Pkg.test()` in a clean
   copy then passes: 3918 passed, 38 skipped. With chemistry on nothing changes: 49, 57 and
-  12 assertions, as before, and `Pkg.test()` in a clean copy with chemistry passes 4753 of
-  4753.
+  12 assertions, as before; `Pkg.test()` in a clean copy with chemistry passes 4753 of
+  4753, and so does the whole suite run as a script with chemistry on.
 - **`sub_trajectory_balance_demo.jl` still described the old Sub-trajectory balance defect.**
   Its comments and the `reason` it prints said the objective froze near a loss of 226 on
   almost every seed and needed a repair in `src/core/balance.jl`; that repair is in this
@@ -685,9 +691,9 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   CONTRIBUTING.md also said the suite takes 40-48 minutes. On the tree as it stood at the
   end of the first day of repairs that was 26 minutes as a script with the chemistry tests
   on and 37 through `Pkg.test()` in a fresh checkout; on this branch it takes 76 minutes
-  through `Pkg.test()` in a fresh checkout without the chemistry tests and 91 with them
-  on. CONTRIBUTING.md now says the latter, and that the suite has to pass `Pkg.test()`,
-  not only run as a script.
+  through `Pkg.test()` in a fresh checkout without the chemistry tests, 91 with them
+  on, and 74 as a script with them on. CONTRIBUTING.md now says the latter, and that the
+  suite has to pass `Pkg.test()`, not only run as a script.
 - `reward(::DAGState, data)` skipped the log-likelihood of variables without parents.
   That inflated a graph's BIC by `n / 2 (log 2π + 1)` nats per parentless variable and
   favoured sparse graphs whatever the data; at `n = 1000` it is 1.418 nats per variable
