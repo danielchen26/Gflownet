@@ -1,0 +1,64 @@
+exit=0 END 2026-12-09 23:43:02
+exit=0 END 2026-12-09 23:43:02
+exit=0 END 2026-12-09 23:43:02
+exit=0 END 2026-12-09 23:43:03
+exit=0 END 2026-12-09 23:43:04
+exit=0 END 2026-12-09 23:43:05
+exit=0 END 2026-12-09 23:44:35
+exit=0 END 2026-12-09 23:44:37
+exit=0 END 2026-12-09 23:44:37
+exit=0 END 2026-12-09 23:44:39
+exit=0 END 2026-12-09 23:45:38
+exit=0 END 2026-12-09 23:45:40
+exit=0 END 2026-12-09 23:46:05
+exit=0 END 2026-12-09 23:46:07
+exit=0 END 2026-12-09 23:46:08
+exit=0 END 2026-12-09 23:46:09
+exit=0 END 2026-12-09 23:48:12
+exit=0 END 2026-12-09 23:48:15
+exit=0 END 2026-12-09 23:48:38
+exit=0 END 2026-12-09 23:48:39
+exit=0 END 2026-12-09 23:48:42
+exit=0 END 2026-12-09 23:48:42
+exit=0 END 2026-12-09 23:50:05
+exit=0 END 2026-12-09 23:50:06
+exit=0 END 2026-12-09 23:50:09
+exit=0 END 2026-12-09 23:50:10
+exit=0 END 2026-12-09 23:50:50
+exit=0 END 2026-12-09 23:50:50
+exit=0 END 2026-12-09 23:51:30
+exit=0 END 2026-12-09 23:51:30
+exit=0 END 2026-12-09 23:51:33
+exit=0 END 2026-12-09 23:51:35
+variant s01 seed 1 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.1918, P(Stay | s1) = 0.1065; learned Z = 2.6223 (true 2); sampler law by enumeration x1 = 0.4719, x2 = 0.5281; 20,000 samples x1 = 9424, x2 = 10576
+variant s01 seed 1 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.008736, all finite = true; P(Stay | s0) = 0.1934, P(Stay | s1) = 0.2761; learned Z = 2.9466 (true 2); sampler law by enumeration x1 = 0.4204, x2 = 0.5796; 20,000 samples x1 = 8360, x2 = 11640
+variant s01 seed 2 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.1712, P(Stay | s1) = 0.2255; learned Z = 2.7644 (true 2); sampler law by enumeration x1 = 0.4365, x2 = 0.5635; 20,000 samples x1 = 8778, x2 = 11222
+variant s01 seed 2 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.008825, all finite = true; P(Stay | s0) = 0.2084, P(Stay | s1) = 0.2923; learned Z = 3.0437 (true 2); sampler law by enumeration x1 = 0.4147, x2 = 0.5853; 20,000 samples x1 = 8422, x2 = 11578
+variant s01 seed 3 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.1506, P(Stay | s1) = 0.1824; learned Z = 2.6173 (true 2); sampler law by enumeration x1 = 0.4498, x2 = 0.5502; 20,000 samples x1 = 8900, x2 = 11100
+variant s01 seed 3 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.008695, all finite = true; P(Stay | s0) = 0.1903, P(Stay | s1) = 0.2722; learned Z = 2.9266 (true 2); sampler law by enumeration x1 = 0.4213, x2 = 0.5787; 20,000 samples x1 = 8446, x2 = 11554
+variant s01 seed 4 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.0873, P(Stay | s1) = 0.1752; learned Z = 2.4239 (true 2); sampler law by enumeration x1 = 0.452, x2 = 0.548; 20,000 samples x1 = 9047, x2 = 10953
+variant s01 seed 4 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.008525, all finite = true; P(Stay | s0) = 0.17, P(Stay | s1) = 0.242; learned Z = 2.788 (true 2); sampler law by enumeration x1 = 0.4314, x2 = 0.5686; 20,000 samples x1 = 8662, x2 = 11338
+variant s01 seed 5 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.1069, P(Stay | s1) = 0.1615; learned Z = 2.4551 (true 2); sampler law by enumeration x1 = 0.4561, x2 = 0.5439; 20,000 samples x1 = 9080, x2 = 10920
+variant s01 seed 5 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.008553, all finite = true; P(Stay | s0) = 0.1725, P(Stay | s1) = 0.2508; learned Z = 2.8152 (true 2); sampler law by enumeration x1 = 0.4287, x2 = 0.5713; 20,000 samples x1 = 8603, x2 = 11397
+variant s01 seed 6 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.1816, P(Stay | s1) = 0.2107; learned Z = 2.7702 (true 2); sampler law by enumeration x1 = 0.4411, x2 = 0.5589; 20,000 samples x1 = 8901, x2 = 11099
+variant s01 seed 6 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.008832, all finite = true; P(Stay | s0) = 0.208, P(Stay | s1) = 0.292; learned Z = 3.0412 (true 2); sampler law by enumeration x1 = 0.4149, x2 = 0.5851; 20,000 samples x1 = 8409, x2 = 11591
+variant s01 seed 7 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.2326, P(Stay | s1) = 0.3541; learned Z = 3.3205 (true 2); sampler law by enumeration x1 = 0.3924, x2 = 0.6076; 20,000 samples x1 = 7926, x2 = 12074
+variant s01 seed 7 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.009139, all finite = true; P(Stay | s0) = 0.2665, P(Stay | s1) = 0.3578; learned Z = 3.4832 (true 2); sampler law by enumeration x1 = 0.3913, x2 = 0.6087; 20,000 samples x1 = 7930, x2 = 12070
+variant s01 seed 8 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.3663, P(Stay | s1) = 0.1506; learned Z = 3.4359 (true 2); sampler law by enumeration x1 = 0.4593, x2 = 0.5407; 20,000 samples x1 = 9187, x2 = 10813
+variant s01 seed 8 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.009166, all finite = true; P(Stay | s0) = 0.28, P(Stay | s1) = 0.3683; learned Z = 3.5851 (true 2); sampler law by enumeration x1 = 0.3874, x2 = 0.6126; 20,000 samples x1 = 7761, x2 = 12239
+variant s1 seed 1 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.0977; learned Z = 2.1083 (true 2); sampler law by enumeration x1 = 0.4743, x2 = 0.5257; 20,000 samples x1 = 9527, x2 = 10473
+variant s1 seed 1 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.006463, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.2779; learned Z = 2.3809 (true 2); sampler law by enumeration x1 = 0.4196, x2 = 0.5804; 20,000 samples x1 = 8396, x2 = 11604
+variant s1 seed 2 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.177; learned Z = 2.2151 (true 2); sampler law by enumeration x1 = 0.4515, x2 = 0.5485; 20,000 samples x1 = 9079, x2 = 10921
+variant s1 seed 2 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.006522, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.2992; learned Z = 2.4238 (true 2); sampler law by enumeration x1 = 0.4123, x2 = 0.5877; 20,000 samples x1 = 8288, x2 = 11712
+variant s1 seed 3 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.1634; learned Z = 2.1953 (true 2); sampler law by enumeration x1 = 0.4555, x2 = 0.5445; 20,000 samples x1 = 9063, x2 = 10937
+variant s1 seed 3 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.006501, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.2902; learned Z = 2.4056 (true 2); sampler law by enumeration x1 = 0.4154, x2 = 0.5846; 20,000 samples x1 = 8231, x2 = 11769
+variant s1 seed 4 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.1723; learned Z = 2.2082 (true 2); sampler law by enumeration x1 = 0.4529, x2 = 0.5471; 20,000 samples x1 = 9004, x2 = 10996
+variant s1 seed 4 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.006501, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.2916; learned Z = 2.4084 (true 2); sampler law by enumeration x1 = 0.415, x2 = 0.585; 20,000 samples x1 = 8322, x2 = 11678
+variant s1 seed 5 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.1653; learned Z = 2.1981 (true 2); sampler law by enumeration x1 = 0.4549, x2 = 0.5451; 20,000 samples x1 = 9055, x2 = 10945
+variant s1 seed 5 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.006494, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.2885; learned Z = 2.4022 (true 2); sampler law by enumeration x1 = 0.416, x2 = 0.584; 20,000 samples x1 = 8218, x2 = 11782
+variant s1 seed 6 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.2082; learned Z = 2.2629 (true 2); sampler law by enumeration x1 = 0.4419, x2 = 0.5581; 20,000 samples x1 = 8720, x2 = 11280
+variant s1 seed 6 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.006546, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.3095; learned Z = 2.4455 (true 2); sampler law by enumeration x1 = 0.4086, x2 = 0.5914; 20,000 samples x1 = 8143, x2 = 11857
+variant s1 seed 7 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.3195; learned Z = 2.4696 (true 2); sampler law by enumeration x1 = 0.4049, x2 = 0.5951; 20,000 samples x1 = 8187, x2 = 11813
+variant s1 seed 7 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.006631, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.3617; learned Z = 2.5652 (true 2); sampler law by enumeration x1 = 0.39, x2 = 0.61; 20,000 samples x1 = 7867, x2 = 12133
+variant s1 seed 8 entropy_weight 0.0: mean loss over the last 100 of 3000 iterations = 0.0, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.1356; learned Z = 2.1568 (true 2); sampler law by enumeration x1 = 0.4636, x2 = 0.5364; 20,000 samples x1 = 9241, x2 = 10759
+variant s1 seed 8 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.006444, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.2695; learned Z = 2.3651 (true 2); sampler law by enumeration x1 = 0.4225, x2 = 0.5775; 20,000 samples x1 = 8408, x2 = 11592

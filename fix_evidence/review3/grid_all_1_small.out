@@ -1,0 +1,5 @@
+START 2026-12-10 00:44:42  script: fixscripts/rev3_grid_moves.jl all 1 small  tree: d1f64f4d (copy in fix_evidence/review2/copy)
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+all seed 1, 150 iterations: 8 terminal cells, true Z = 25.0, learned Z = 73.4827 (ratio 2.9393); mean loss over the last 100 iterations = 2.63421, all finite = true; self-loop share of the policy over the 9 cells: mean 0.0, largest 0.0; law of the sampler by exact absorption probabilities: distance from R/Z 0.299; the marked cel
+DONE
+exit=0 END 2026-12-10 01:06:55

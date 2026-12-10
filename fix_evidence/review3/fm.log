@@ -1,0 +1,18 @@
+START 2026-12-09 23:54:12  script: fixscripts/rev3_fm.jl   tree: d1f64f4d (copy in fix_evidence/review2/copy)
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+batch: 60 trajectories, 17 distinct states (9 not terminal); trajectories end in a terminal state: 60
+training entry, compute_trajectory_loss (FLOW_MATCHING, no entropy term): 2.615813
+public flow_matching_objective on the non-terminal states: 40.088769; on all states: 40.088769
+gradient of the training entry loss: forward 5.169157, backward 0.0, flow 6.535363, log_Z 0.0
+gradient of the public function loss: forward 38.084075, backward 0.0, flow 25.18864, log_Z 0.0
+compute_objective(model, states, FLOW_MATCHING_CONDITION) = error: UndefVarError: `compute_objective` not defined in `GFlowNet` Suggestion: check for spelling errors or missing imports.
+
+--- two spins, one bond: H = -J s1 s2, s in {-1, +1}
+J = 1.0, beta = 0.5, shift = 0.0: Z = 4.5105038608 against 4 cosh(beta J) = 4.5105038608; mean H = -0.4621171573 against -J tanh(beta J) + shift = -0.4621171573; Z(H + shift) against exp(-beta shift) Z(H): 4.5105038608 against 4.5105038608; mean(H + shift) against mean(H) + shift: 0.0
+J = 1.0, beta = 0.5, shift = 0.4: Z = 3.6928882227 against 4 cosh(beta J) = 4.5105038608; mean H = -0.0621171573 against -J tanh(beta J) + shift = -0.0621171573; Z(H + shift) against exp(-beta shift) Z(H): 3.6928882227 against 3.6928882227; mean(H + shift) against mean(H) + shift: -0.0
+J = 1.0, beta = 2.0, shift = 0.0: Z = 15.0487827643 against 4 cosh(beta J) = 15.0487827643; mean H = -0.9640275801 against -J tanh(beta J) + shift = -0.9640275801; Z(H + shift) against exp(-beta shift) Z(H): 15.0487827643 against 15.0487827643; mean(H + shift) against mean(H) + shift: 0.0
+J = 1.0, beta = 2.0, shift = 0.4: Z = 6.7618539707 against 4 cosh(beta J) = 15.0487827643; mean H = -0.5640275801 against -J tanh(beta J) + shift = -0.5640275801; Z(H + shift) against exp(-beta shift) Z(H): 6.7618539707 against 6.7618539707; mean(H + shift) against mean(H) + shift: 0.0
+J = -0.7, beta = 1.3, shift = 0.0: Z = 5.7736935148 against 4 cosh(beta J) = 5.7736935148; mean H = -0.5047925779 against -J tanh(beta J) + shift = -0.5047925779; Z(H + shift) against exp(-beta shift) Z(H): 5.7736935148 against 5.7736935148; mean(H + shift) against mean(H) + shift: 0.0
+J = -0.7, beta = 1.3, shift = 0.4: Z = 3.4325794323 against 4 cosh(beta J) = 5.7736935148; mean H = -0.1047925779 against -J tanh(beta J) + shift = -0.1047925779; Z(H + shift) against exp(-beta shift) Z(H): 3.4325794323 against 3.4325794323; mean(H + shift) against mean(H) + shift: 0.0
+DONE
+exit=0 END 2026-12-09 23:54:42

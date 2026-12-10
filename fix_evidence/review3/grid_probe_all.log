@@ -1,0 +1,11 @@
+START 2026-12-10 00:55:38  script: fixscripts/rev3_grid_probe.jl all  tree: d1f64f4d (copy in fix_evidence/review2/copy)
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+mode all: after the first (compiled) step
+iteration 10: 11.57 s, mean trajectory length 45.6, longest 100, trajectories ending in a terminal state 58 of 64, P(Terminate | (1,2)) = 0.0292
+iteration 20: 3.67 s, mean trajectory length 15.2, longest 56, trajectories ending in a terminal state 64 of 64, P(Terminate | (1,2)) = 0.0431
+iteration 30: 8.36 s, mean trajectory length 32.6, longest 100, trajectories ending in a terminal state 62 of 64, P(Terminate | (1,2)) = 0.0145
+iteration 40: 7.12 s, mean trajectory length 26.2, longest 100, trajectories ending in a terminal state 63 of 64, P(Terminate | (1,2)) = 0.0151
+iteration 50: 7.03 s, mean trajectory length 24.4, longest 95, trajectories ending in a terminal state 64 of 64, P(Terminate | (1,2)) = 0.0152
+iteration 60: 10.78 s, mean trajectory length 42.9, longest 100, trajectories ending in a terminal state 59 of 64, P(Terminate | (1,2)) = 0.0108
+DONE
+exit=0 END 2026-12-10 01:03:24

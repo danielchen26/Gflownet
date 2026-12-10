@@ -1,0 +1,7 @@
+START 2026-12-09 23:43:02  script: fixscripts/rev3_selfloop.jl train s1 7 0.01  tree: d1f64f4d (copy in fix_evidence/review2/copy)
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+defaults: z_learning_rate_multiplier 10.0, entropy_weight 0.01, log Z at the start 0.0, learning rate of the config 0.001
+law of the sampler at the start: x1 = 0.4968, x2 = 0.5032
+variant s1 seed 7 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.006631, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.3617; learned Z = 2.5652 (true 2); sampler law by enumeration x1 = 0.39, x2 = 0.61; 20,000 samples x1 = 7867, x2 = 12133
+DONE
+exit=0 END 2026-12-09 23:45:40

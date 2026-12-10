@@ -1,0 +1,43 @@
+START 2026-12-09 23:36:15  script: fixscripts/rev3_selfloop.jl constructed s01  tree: d1f64f4d (copy in fix_evidence/review2/copy)
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+variant s01: self-loop applicable at s1 and at s0 only.  True Z = 2 (two terminal states of reward 1); the policy's log Z is set to log 4.0.
+policy probabilities over [Stay, GoX1, GoS1, GoX2]: at s0 = [0.25, 0.25, 0.5, 0.0], at s1 = [0.5, 0.0, 0.0, 0.5]
+law of the sampler by enumeration: x1 = 0.3333, x2 = 0.6667  (target: 0.5 and 0.5)
+at this policy: trajectory balance loss, trajectory s0->x1 = 0.0, trajectory s0->s1->x2 = 0.0
+   as the loss reads them: log Z = 1.386294; P_F on the edges s0->x1, s0->s1, s1->x2 = 0.25, 0.5, 0.5; P_B on the same edges = 1.0, 1.0, 1.0
+   parents the library lists for s1: [s0]
+   parents the library lists for x1: [s0]
+   parents the library lists for x2: [s1]
+20,000 samples of the package's sampler: x1 = 6586, x2 = 13414  ratio 1 : 2.037
+200,000 more: x1 = 66361, x2 = 133639; share of x1 = 0.3318 against 0.33333 by enumeration (z = -1.45)
+the same policy, on a model with a backward policy and a flow network:
+   same policy: trajectory balance loss, trajectory s0->x1 = 0.0, trajectory s0->s1->x2 = 0.0
+   as the loss reads them: log Z = 1.386294; P_F on the edges s0->x1, s0->s1, s1->x2 = 0.25, 0.5, 0.5; P_B on the same edges = 1.0, 1.0, 1.0
+   parents the library lists for s1: [s0]
+   parents the library lists for x1: [s0]
+   parents the library lists for x2: [s1]
+   detailed balance loss on the edge s0->x1 = error: ArgumentError: cyclic state graph: R3State(:s0, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) = sum_children F(c) P_B(s|c). Trajectory balance has no Z on this graph. For gri
+   detailed balance loss on the edge s0->s1 = error: ArgumentError: cyclic state graph: R3State(:s0, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) = sum_children F(c) P_B(s|c). Trajectory balance has no Z on this graph. For gri
+   detailed balance loss on the edge s1->x2 = error: ArgumentError: cyclic state graph: R3State(:s1, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) = sum_children F(c) P_B(s|c). Trajectory balance has no Z on this graph. For gri
+   flow matching loss at s0 = error: ArgumentError: cyclic state graph: R3State(:s0, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) = sum_children F(c) P_B(s|c). Trajectory balance has no Z on this graph. For gri
+   flow matching loss at s1 = error: ArgumentError: cyclic state graph: R3State(:s1, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) = sum_children F(c) P_B(s|c). Trajectory balance has no Z on this graph. For gri
+   sub-trajectory balance loss, trajectory s0->x1 = error: ArgumentError: cyclic state graph: R3State(:s0, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) = sum_children F(c) P_B(s|c). Trajectory balance has no Z on this graph. For gri
+   sub-trajectory balance loss, trajectory s0->s1->x2 = error: ArgumentError: cyclic state graph: R3State(:s0, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) = sum_children F(c) P_B(s|c). Trajectory balance has no Z on this graph. For gri
+   training entry, TRAJECTORY_BALANCE: loss on the two trajectories at this policy = -0.009241962432861328
+      two training steps, default model: losses [2.5381, 3.6141]
+      two training steps, model with backward policy and flow network: losses [2.5381, 3.009]
+   training entry, DETAILED_BALANCE: loss on the two trajectories at this policy = 0.8908293635549518
+      two training steps, default model: error: ArgumentError: DETAILED_BALANCE cannot be trained on this model. Missing: a backward policy (include_backward = true). DB enforces P_F(s'|s) F(s) = P_B(s|s') F(s'), so it needs P_B. A flow estimator is optional: with one, F is learned; without one, F is the re
+      two training steps, model with backward policy and flow network: losses [1.4775, 1.74]
+   training entry, FLOW_MATCHING: loss on the two trajectories at this policy = 0.6658115320579985
+      two training steps, default model: error: ArgumentError: FLOW_MATCHING cannot be trained on this model. Missing: a flow estimator (include_flow_estimator = true). FM enforces sum over parents of F(p) P_F(s|p) = F(s) with F(x) = R(x), so F must exist and be trainable. P_B does not appear in the residua
+      two training steps, model with backward policy and flow network: losses [1.3348, 1.2917]
+   training entry, SUB_TRAJECTORY_BALANCE: loss on the two trajectories at this policy = 0.5561585539362758
+      two training steps, default model: error: ArgumentError: SUB_TRAJECTORY_BALANCE cannot be trained on this model. Missing: a backward policy (include_backward = true); a flow estimator (include_flow_estimator = true). SubTB balances log F(s_i) + sum log P_F against log F(s_j) + sum log P_B, anchored at
+      two training steps, model with backward policy and flow network: losses [1.2814, 1.8338]
+DONE
+exit=0 END 2026-12-09 23:37:04

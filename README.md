@@ -4,7 +4,8 @@ This branch shares no history with `main`. It holds the working record of two re
 GFlowNet.jl, made from 2026-12-05 to 2026-12-07: every log, measurement output, note, helper
 script, plot and intermediate source tree, except for the files listed under
 [Not included](#not-included). Added on 2026-12-08: the runs that checked a second reader's
-review of the branch (`fix_evidence/review2/`). Nothing here is part of the package or needed to build it.
+review of the branch (`fix_evidence/review2/`). Added on 2026-12-09 and 10: the runs that
+checked that reader's handoff note (`fix_evidence/review3/`). Nothing here is part of the package or needed to build it.
 
 The code this evidence supports is
 [`fix/reaudit-2026-12`](https://github.com/danielchen26/Gflownet/compare/main...fix/reaudit-2026-12):
@@ -13,7 +14,7 @@ by kind, not by time: nothing was committed while the work went on. The last thr
 (00312e71, 8b01fa80, d1f64f4d) correct quoted durations, record what had not been run, and
 name this branch; they change documentation only. The `CHANGELOG.md` of that branch,
 section *Unreleased*, states what was found, what was changed and the numbers measured before
-and after. This branch is where those numbers come from. In all: 2481 files, 322.8 MB. By kind: logs (1038 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (609 files), notes and drafts (173 files).
+and after. This branch is where those numbers come from. In all: 2602 files, 325.0 MB. By kind: logs (1097 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (614 files), notes and drafts (173 files).
 
 - **First pass, 2026-12-05 to 12-06.** The published code was read, and a claim about it was
   not called a problem until it had been reproduced. The first two runs of the suite were
@@ -140,6 +141,23 @@ are `fixscripts/rev2_*`; `info.txt` lists the files.
 | `causal.log` | the proposed check of the causal discovery example: 29,281 labeled DAGs on 5 nodes, 120 of them complete | correct: the example's own enumeration gives both. The same run shows that the example's exact figure for `P(complete graph)` is the posterior of one complete DAG; see *Corrections* |
 | `ckpt.log` | a checkpoint migrated from 2 to 3 features with a preference block of 8; the fragment parent table is shared by every model in a process | widths as reported: forward first layer `(16, 10)` to `(16, 11)`, backward `(16, 12)` to `(16, 14)`, forward logits on an old state unchanged (difference 0.0). Table shared, as its comment says: after 40 trajectories of one model (148 edges recorded) a second model that has sampled nothing is served them (`:discovered`); its own 40 trajectories add 138 edges |
 | `counts.txt` | 466 tracked files; 46 Julia files under `examples/`, 14 archived; 55 pages under `docs/src`; 213 `julia` code fences in them; 8 files under `scripts/` | all correct. 213 is every fence at any indentation (202 at column 0, 11 indented). No Ising model is in the tracked files, so the two-spin values the review lists are a proposed reference, not a check of existing code. `docs/src/theory/partition_function.md` lines 40 to 47 do list a fixed initial state as the condition under which Z = 1 |
+
+### The second reader's handoff note, checked 2026-12-09 and 10: `fix_evidence/review3/`
+
+The second reader then stopped and left a handoff note. Its own repairs are on a local branch
+of its own that is not on GitHub; the note names the defects it held for confirmed and the
+order in which it would accept a repair. Each claim that could be run was run against the
+same copy of d1f64f4d (`review2/copy`); no file of the code branch was changed. The scripts
+are `fixscripts/rev3_*`.
+
+| evidence | the claim | what the run shows |
+|---|---|---|
+| `selfloop_constructed_s1.log`, `selfloop_constructed_s01.log` | with two terminal states of equal reward the training loss can be zero while the sampler draws about 1 : 2, because the sampler draws again on an action that leaves the state unchanged and the loss uses the probabilities before that | holds. Domain `s0 -> x1`, `s0 -> s1 -> x2`, reward 1 at `x1` and `x2`, so Z = 2. Policy set by hand: `x1` with 1/3 and `s1` with 2/3; at `s1` a self-loop and the move with 1/2 each; log Z = log 3. The package's trajectory balance loss is 3.6e-15 and 8.9e-16 on the two trajectories. The package's sampler: 20,000 draws 6505 to 13495, 200,000 more 66,558 to 133,442, against a target of 1 to 1. With the self-loop also at `s0` (log Z = log 4): losses 0.0 and 0.0, draws 6,586 to 13,414 and 66,361 to 133,639. The recursive forms of detailed balance, flow matching and sub-trajectory balance throw `cyclic state graph` on this domain; through the training entry they train |
+| `train_summary.txt`, `train_*.out`, `selfloop_train_*.log` | the same, reached by training and not set by hand | holds: 32 of 32. Trajectory balance with the package defaults, 3000 iterations of 64, two placements of the self-loop, entropy weight 0.01 (the default) and 0, eight seeds each. The share of `x1` the sampler produces is 0.3874 to 0.4743 where the target is 0.5 (distance 0.0257 to 0.1126); the learned Z is 2.108 to 3.585 where the true value is 2; the loss is at its minimum (0 with the entropy term off, the entropy term alone with it on); the probability left on the self-loop is 0.098 to 0.368 |
+| `grid_moves_acyclic_*.log`, `grid_moves_*_small.log`, `grid_probe_*.log` | not in the note: does the defect reach the grid world's `allow_all_moves` option? | it does not: the grid has no self-loop, a move towards the edge being not applicable. Control, 4x4 with up, right and terminate, 1500 iterations, four seeds: learned Z 38.955 to 39.0025 against 39.0, and the sampler's law by exact absorption probabilities 0.0006 to 0.0075 from R/Z. With all moves allowed the graph has cycles through other cells and the run was not taken to convergence. On a 3x3 grid at 150 iterations (two seeds) the learned Z is 73.5 and 77.8 against 25.0 and the law 0.299 and 0.205 from R/Z, where the control at the same budget is at 20.1 and 20.7 and 0.048 and 0.040; and it is slow, 22 minutes against 43 seconds. `grid_probe_all.log` shows why: by iteration 10 the probability of terminating at (1,2) is 0.03 (0.21 in the control), the mean trajectory 46 steps, and 6 of 64 trajectories reach the length cap without a terminal state; an iteration takes 4 to 11 s against 0.09 s. The 4x4 runs at the full budget with all moves were stopped after 24 minutes (`grid_stopped_long_runs/`) |
+| `molx.log` | after a second fragment model samples, the first model's backward probability for a parent it can reach drops | holds. One table of recorded edges serves every model, and an edge is served when its action is in the model's list; whether the parent is reachable for that model is not checked. The 8-fragment instance, the first model without one fragment and the second with all eight, 600 and 1200 trajectories with the package's sampler. Without fragment 2 the child `c1ccc(-c2ccccn2)cc1` (two fragments) has one reachable parent and is served three more: P_B 1.0 to 0.25. Without fragment 41, 42 or 43 three children go from 2 served parents to 3 (0.5 to 0.3333) and one from 3 to 4 (0.3333 to 0.25). Without 1 or 44: 0.3333 to 0.25. The two graphs enumerated outright hold the same cross edges |
+| `fm.log` | the public flow matching function and the training entry use different formulas | holds at d1f64f4d, not only in the past. Same model and batch (3x3 grid, 60 trajectories, 17 states): training entry 2.6158 with gradient norms forward 5.17 and flow 6.54; the public `flow_matching_objective` 40.0888 with forward 38.08 and flow 25.19. Neither sends a gradient to the backward policy or to log Z. The docstring of the public function says that the two differ. The two-spin Ising values the note proposes as a reference (Z = 4 cosh(βJ), mean energy −J tanh(βJ), and a shifted Hamiltonian) hold by enumeration to ten digits |
+| `review2/counts.txt`, `review2/causal.log`, `review2/active.log` | a fixed start does not imply Z = 1; 9 terminals and Z = 22; all 120 complete DAGs summed | hold, from the check of the day before |
 
 ## Verification runs
 
@@ -314,6 +332,12 @@ working clone: 458 files, identical one by one, the same two left out.
 - **The HTTP runs in `fix_evidence/review2/`** used the stand-in oracle of
   `scripts/server_smoke.jl`; the objectives in their responses are the stand-in's. The
   preference weights they report (`preferences_used`) do not depend on the oracle.
+- **The suite passes with both defects of the handoff note in the code.** The law test of the
+  fragment domain has two fragments whose joins RDKit rejects, and asserts the learned Z
+  within 5 % of the true one (measured 1.5 % above) under the name "rejected joins do not
+  bias the law". No test has a self-loop that the policy keeps a third of its probability
+  on, and none has two fragment models with different libraries in one process. The 3918
+  passing tests say nothing about either.
 - **The rest of the CHANGELOG's *Known issues*** stands as written there: reaction templates
   missing from every checkout, five documentation pages not rewritten, SubTB behind TB and DB
   at every budget measured, seven `TrainingConfig` fields read by no training code, and the
@@ -374,16 +398,41 @@ Statements made during the passes that were wrong, and what replaced them:
   Measured on 2026-12-08 over HTTP on three requests (`fix_evidence/review2/http_pareto2.out`).
   The CHANGELOG makes no claim about these two fields, and neither pass had looked at the
   route's response. Not changed on the code branch.
+- **"The objectives do not drive such no-op actions away; at their fixed point the loss law
+  is R/Z and the sampler law keeps a small residual"** (CHANGELOG, *Known issues*, "Fragment
+  joins produced phantom states"). The residual is small on the instance measured there
+  and is not small in general. With an applicable action that leaves the state unchanged,
+  the trajectory balance loss is zero for a whole family of policies, and which one training
+  ends on is decided by the start: in 32 runs of a four-state domain the sampler's share of
+  one of two equally rewarded terminal states was 0.3874 to 0.4743 against a target of 0.5,
+  with the learned Z 2.108 to 3.585 against 2 (`fix_evidence/review3/train_summary.txt`).
+  The "loss law" being `R/Z` is a statement about probabilities the sampler never uses.
+  Reported by the second reader on 2026-12-09; found by me on 2026-12-06 and recorded as
+  small (`fix_evidence/essential/s4_selfloop.log`: one instance, one seed, a distance of
+  0.0006 at the end). Not changed on the code branch.
+- **"The fragment parent table is shared by design, and is not a defect"** (my report to the
+  owner of 2026-12-08 on the first review; the `ckpt.log` row above stops at the same
+  statement). True for two models with the same library and false for two with different
+  ones: the table serves an edge by its action alone, so the model with the smaller library
+  is given parents it cannot reach, and its backward probability for its own parent drops
+  (`fix_evidence/review3/molx.log`: 1.0 to 0.25, 0.5 to 0.3333). The comment in the source
+  ("an edge is part of a model's DAG exactly when its action is in the model's action set")
+  is wrong for the parent. Not changed on the code branch.
+- **"Trajectory balance has no Z on this graph … train with a LEARNABLE partition
+  function, which absorbs the cycles"** (the error text of `flow()` and
+  `partition_function()` in `src/core/flows.jl`). A learnable log Z does not absorb a
+  self-loop: the two constructed policies of `fix_evidence/review3/selfloop_constructed_*.log`
+  have log Z = log 3 and log 4 where the true value is log 2, with every residual zero.
 
 ## Not included
 
-`MANIFEST-EXCLUDED.tsv` lists the 18333 files of the working evidence that are not here, each with its size, its git blob hash and the reason:
+`MANIFEST-EXCLUDED.tsv` lists the 18340 files of the working evidence that are not here, each with its size, its git blob hash and the reason:
 
 - 17621 files are byte-identical to a file the repository tracks, in the copies of the tree that the evidence holds (1000.6 MB). The hash is all that is needed to get one back.
 - 552 files belong to `.git` directories of those copies (104.6 MB).
 - 67 files are built documentation (`docbuild/`), rebuildable with `docs/make.jl` (4.1 MB).
 - 19 files are databases and caches (`.db`, `.pyc`, `.pack`, `.idx`), which a run recreates (0.6 MB).
-- 74 files are empty.
+- 81 files are empty.
 
 Never copied into the evidence at all: the RDKit Python environment, the reaction templates
 file (it belongs to another checkout of the owner), and the TDC oracles (not used; stand-in

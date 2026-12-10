@@ -1,0 +1,67 @@
+START 2026-12-10 00:18:42  script: fixscripts/rev3_grid_moves.jl all 2  tree: d1f64f4d (copy in fix_evidence/review2/copy)
+
+[81613] signal 15: Terminated: 15
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_grid_moves.jl:84
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+_ZN4llvm12DenseMapBaseINS_8DenseMapINS_3orc12ExecutorAddrEyNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_yEEEES3_yS5_S8_E11try_emplaceIJyEEENSt3__14pairINS_16DenseMapIteratorIS3_yS5_S8_Lb0EEEbEEOS3_DpOT_ at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZZN4llvm3orc26MapperJITLinkMemoryManager8allocateEPKNS_7jitlink12JITLinkDylibERNS2_9LinkGraphENS_15unique_functionIFvNS_8ExpectedINSt3__110unique_ptrINS2_20JITLinkMemoryManager13InFlightAllocENSA_14default_deleteISD_EEEEEEEEEEN3$_0clENS9_INS0_17ExecutorAddrRangeEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc26MapperJITLinkMemoryManager8allocateEPKNS_7jitlink12JITLinkDylibERNS2_9LinkGraphENS_15unique_functionIFvNS_8ExpectedINSt3__110unique_ptrINS2_20JITLinkMemoryManager13InFlightAllocENSA_14default_deleteISD_EEEEEEEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm7jitlink13JITLinkerBase10linkPhase1ENSt3__110unique_ptrIS1_NS2_14default_deleteIS1_EEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm7jitlink9JITLinkerINS0_20MachOJITLinker_arm64EE4linkIJNSt3__110unique_ptrINS0_14JITLinkContextENS5_14default_deleteIS7_EEEENS6_INS0_9LinkGraphENS8_ISB_EEEENS0_17PassConfigurationEEEEvDpOT_ at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm7jitlink16link_MachO_arm64ENSt3__110unique_ptrINS0_9LinkGraphENS1_14default_deleteIS3_EEEENS2_INS0_14JITLinkContextENS4_IS7_EEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm7jitlink10link_MachOENSt3__110unique_ptrINS0_9LinkGraphENS1_14default_deleteIS3_EEEENS2_INS0_14JITLinkContextENS4_IS7_EEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm7jitlink4linkENSt3__110unique_ptrINS0_9LinkGraphENS1_14default_deleteIS3_EEEENS2_INS0_14JITLinkContextENS4_IS7_EEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc18ObjectLinkingLayer4emitENSt3__110unique_ptrINS0_29MaterializationResponsibilityENS2_14default_deleteIS4_EEEENS3_INS_12MemoryBufferENS5_IS8_EEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc35BasicObjectLayerMaterializationUnit11materializeENSt3__110unique_ptrINS0_29MaterializationResponsibilityENS2_14default_deleteIS4_EEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc19MaterializationTask3runEv at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm6detail18UniqueFunctionBaseIvJNSt3__110unique_ptrINS_3orc4TaskENS2_14default_deleteIS5_EEEEEE8CallImplIPFvS8_EEEvPvRS8_ at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc16ExecutionSession22dispatchOutstandingMUsEv at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc16ExecutionSession17OL_completeLookupENSt3__110unique_ptrINS0_21InProgressLookupStateENS2_14default_deleteIS4_EEEENS2_10shared_ptrINS0_23AsynchronousSymbolQueryEEENS2_8functionIFvRKNS_8DenseMapIPNS0_8JITDylibENS_8DenseSetINS0_15SymbolStringPtrENS_12DenseMapInfoISG_vEEEENSH_ISE_vEENS_6detail12DenseMapPairISE_SJ_EEEEEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc25InProgressFullLookupState8completeENSt3__110unique_ptrINS0_21InProgressLookupStateENS2_14default_deleteIS4_EEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc16ExecutionSession19OL_applyQueryPhase1ENSt3__110unique_ptrINS0_21InProgressLookupStateENS2_14default_deleteIS4_EEEENS_5ErrorE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc16ExecutionSession6lookupENS0_10LookupKindERKNSt3__16vectorINS3_4pairIPNS0_8JITDylibENS0_19JITDylibLookupFlagsEEENS3_9allocatorIS9_EEEENS0_15SymbolLookupSetENS0_11SymbolStateENS_15unique_functionIFvNS_8ExpectedINS_8DenseMapINS0_15SymbolStringPtrENS0_17ExecutorSymbolDefENS_12DenseMapInfoISK_vEENS_6detail12DenseMapPairISK_SL_EEEEEEEEENS3_8functionIFvRKNSJ_IS7_NS_8DenseSetISK_SN_EENSM_IS7_vEENSP_IS7_SX_EEEEEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm3orc16ExecutionSession6lookupERKNSt3__16vectorINS2_4pairIPNS0_8JITDylibENS0_19JITDylibLookupFlagsEEENS2_9allocatorIS8_EEEENS0_15SymbolLookupSetENS0_10LookupKindENS0_11SymbolStateENS2_8functionIFvRKNS_8DenseMapIS6_NS_8DenseSetINS0_15SymbolStringPtrENS_12DenseMapInfoISK_vEEEENSL_IS6_vEENS_6detail12DenseMapPairIS6_SN_EEEEEEE at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+findSymbols at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jitlayers.cpp:2101
+jl_compile_codeinst_now at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jitlayers.cpp:677
+jl_compile_codeinst_impl at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jitlayers.cpp:824
+jl_compile_method_internal at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/gf.c:3524
+_jl_invoke at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/gf.c:4002 [inlined]
+ijl_apply_generic at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/gf.c:4210
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia.h:2391 [inlined]
+jl_f__apply_iterate at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/builtins.c:868
+promote_typeof at ./promotion.jl:384
+vect at ./array.jl:184
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia.h:2391 [inlined]
+jl_f__apply_iterate at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/builtins.c:868
+#sample_trajectory#201 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/interface.jl:595
+sample_trajectory at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/interface.jl:476 [inlined]
+#530 at ./none (unknown line) [inlined]
+iterate at ./generator.jl:48 [inlined]
+collect_to! at ./array.jl:848 [inlined]
+collect_to_with_first! at ./array.jl:826 [inlined]
+collect at ./array.jl:800
+#train_gflownet#520 at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/training/training.jl:218
+train_gflownet at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/training/training.jl:71
+unknown function (ip: 0x113a6005f) at (unknown file)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia.h:2391 [inlined]
+do_call at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/interpreter.c:123
+eval_stmt_value at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/interpreter.c:194
+eval_body at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/interpreter.c:689
+jl_interpret_toplevel_thunk at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/interpreter.c:898
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1035
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1047 [inlined]
+ijl_toplevel_eval_in at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+eval at ./boot.jl:489
+include_string at ./loading.jl:2870
+_include at ./loading.jl:2930
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_70416.1 at /Users/tianchichen/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/./julia.h:2391 [inlined]
+true_main at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XG3Q6T6R70.0/build/default-honeycrisp-XG3Q6T6R70-0/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 6344462271 (Pool: 6344359106; Big: 103165); GC: 1078

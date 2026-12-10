@@ -1,0 +1,5 @@
+START 2026-12-10 00:18:42  script: fixscripts/rev3_grid_moves.jl acyclic 2  tree: d1f64f4d (copy in fix_evidence/review2/copy)
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+acyclic seed 2, 1500 iterations: 15 terminal cells, true Z = 39.0, learned Z = 38.9995 (ratio 1.0); mean loss over the last 100 iterations = -0.00773, all finite = true; self-loop share of the policy over the 16 cells: mean 0.0, largest 0.0; law of the sampler by exact absorption probabilities: distance from R/Z 0.0006; the mark
+DONE
+exit=0 END 2026-12-10 00:22:28

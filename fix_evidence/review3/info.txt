@@ -1,0 +1,36 @@
+review3: the claims of the second reader's handoff note, each run once against the tree copy of the earlier check
+(fix_evidence/review2/copy: the code branch at d1f64f4d with the local Manifest.toml; the branch has not moved),
+on 2026-12-09 and 2026-12-10.  No file of the code branch was changed.  Scripts are fixscripts/rev3_*; rev3_run.zsh is
+the runner (START / exit / END lines).  tree hash of the copy: see review2/info.txt (same 132 source and test files).
+  selfloop_constructed_s1.log, selfloop_constructed_s01.log   a policy set by hand at which the trajectory balance
+                    loss is zero and the sampler draws 1 : 2 on two equally rewarded terminal states
+                    (rev3_selfloop.jl constructed <variant>)
+  train_summary.txt  the 32 training runs below, one table
+  train_<variant>_<seed>_<entropy>.out, selfloop_train_<variant>_<seed>_<entropy>.log
+                    training with the package defaults from eight starts: every run ends at the wrong law
+                    (rev3_selfloop.jl train <variant> <seed> <entropy>; rev3_train_all.zsh, rev3_train_one.zsh;
+                    six at a time).  train_all.txt holds START and END of the sweep, train_all_run.out its printed log.
+  selfloop_train_s1_1.log   the first run of the sweep's configuration, made alone before it (same numbers as
+                    selfloop_train_s1_1_0.01.log)
+  molx.log          the fragment parent table between two models with different libraries (rev3_molx.jl)
+  fm.log            the public flow matching objective and the training entry's on one batch; the two-spin Ising
+                    values by enumeration (rev3_fm.jl)
+  grid_jobs.txt, grid_all.txt, grid_<mode>_<seed>.out, grid_moves_<mode>_<seed>.log
+                    the grid world without all moves allowed (the control), 4x4, 1500 iterations, four seeds (rev3_grid_moves.jl
+                    <all|acyclic> <seed>, rev3_grid_one.zsh, all eight jobs of grid_jobs.txt at once).  The .out files hold
+                    the printed lines cut at 330 characters by the runner; the .log files hold the full lines.
+  grid_small.txt, grid_<mode>_<seed>_small.out, grid_moves_<mode>_<seed>_small.log
+                    the same at a smaller budget, 3x3, 150 iterations, 3000 samples, two seeds each, with and without all moves
+                    (rev3_grid_small.zsh, rev3_grid_one_small.zsh; REV3_GRID_N, REV3_GRID_ITERS, REV3_GRID_SAMPLES).
+  grid_probe_all.log, grid_probe_acyclic.log, grid_probe_*.out
+                    time per training iteration and trajectory length, 60 iterations (rev3_grid_probe.jl <all|acyclic>)
+  grid_stopped_long_runs/   the 4x4 runs with all moves at the full budget: stopped after 24 minutes, none near its end
+  grid_first_starts/   the first starts of the eight full-budget runs, kept: four ended in an error of the script (the target
+                    law was taken over cells that are not terminal) and four were stopped before that; the script
+                    was corrected and every run was made again.
+The grid has no self-loop: a move towards the edge is not applicable.  With all moves allowed the graph has cycles
+through other cells, which is a different question from the note's self-loop; those runs did not reach convergence.
+Faults of the instruments in this folder, none of them in the code under test: a method of the test domain written
+with the state's type alone made a state its own parent; a keyword that did not exist; a field name; a call with
+three arguments where four were needed; a gradient taken of a closure that did not use the variable; a pattern that
+counted the runner's own output as a run.  Each was corrected and the run made again; the logs hold the last runs.
