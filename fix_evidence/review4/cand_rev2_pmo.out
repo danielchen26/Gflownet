@@ -1,0 +1,15 @@
+log: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review4/rev2_pmo_candidate_run.log
+START 2026-12-10 02:37:33  script: fixscripts/rev2_pmo.jl   project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+batch 1  : checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+batch 10 : checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+batch 25 : checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+batch 40 : checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+batch 50 : checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+batch 75 : checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+batch 100: checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+batch 120: checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+batch 150: checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+batch 200: checkpoints = [0.0, 1.0]  AUC = 0.05  (calls used = 200)
+DONE
+exit=0 END 2026-12-10 02:37:37

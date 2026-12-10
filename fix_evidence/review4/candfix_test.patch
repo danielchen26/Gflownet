@@ -1,0 +1,235 @@
+diff -ruN candidate_run/test/applications/molecular/test_enumerated_parents_hook.jl candfix/test/applications/molecular/test_enumerated_parents_hook.jl
+--- a/test/applications/molecular/test_enumerated_parents_hook.jl	2026-12-10 01:58:55
++++ b/test/applications/molecular/test_enumerated_parents_hook.jl	2026-12-10 03:24:36
+@@ -105,13 +105,14 @@
+     @test pb(model.backward_policy, ToyHookState(9, 0)) == 0.0
+ 
+     # ---- 3. the loss records hand-built edges ----
+-    # D is NOT reachable under the domain rules (apply_action maps (id, 0) to
+-    # (id, 1) with the same id), so no sampler could ever produce this edge:
+-    # that is the point. If compute_trajectory_loss did not feed every edge it
+-    # is handed to record_transition, D's parent set would stay empty and the
+-    # trajectory would be scored as if its own step were impossible.
+-    hand_child = ToyHookState(4, 1)
+-    hand_traj = GFlowNet.Trajectory([TOYHOOK_PARENT_B, hand_child],
++    # Built by hand and never through a sampler: the model's initial state and the state
++    # its action leads to. Nothing has put (0, 1) in the table, so its parent set is empty
++    # until the loss replays the trajectory and hands every edge to record_transition; a
++    # trajectory scored without that would read its own step as impossible.
++    hand_child = ToyHookState(0, 1)
++    @test GFlowNet.apply_action(ToyHookAction(), model.initial_state) == hand_child
++    @test isempty(GFlowNet.backward_parent_states(hand_child, TOYHOOK_ALL_ACTIONS))
++    hand_traj = GFlowNet.Trajectory(GFlowNet.AbstractState[model.initial_state, hand_child],
+                                     GFlowNet.AbstractAction[ToyHookAction()])
+     config = GFlowNet.TrainingConfig(
+         objective = GFlowNet.TRAJECTORY_BALANCE,
+@@ -121,10 +122,20 @@
+     @test isfinite(loss)
+ 
+     recorded = GFlowNet.backward_parent_states(hand_child, TOYHOOK_ALL_ACTIONS)
+-    @test any(p -> p == TOYHOOK_PARENT_B, recorded)
++    @test any(p -> p == model.initial_state, recorded)
+ 
+     # And the recorded edge feeds a normalised P_B, not a blind spot: with
+     # exactly one recorded parent the backward probability through the loss's
+     # fallback is 1/n = 1, i.e. the transition is a legal backward step.
+     @test length(recorded) == 1
++
++    # A trajectory that does not replay from the model's initial state is not a trajectory
++    # of this model -- (2, 0) -> (4, 1) is not even an edge of the domain (apply_action maps
++    # (id, 0) to (id, 1)). The loss drops it rather than scoring it, and records nothing.
++    off_root = GFlowNet.Trajectory(GFlowNet.AbstractState[TOYHOOK_PARENT_B, ToyHookState(4, 1)],
++                                   GFlowNet.AbstractAction[ToyHookAction()])
++    off_loss = GFlowNet.compute_trajectory_loss(model, [off_root], model.parameters, config)
++    println("CANDMOD E  loss on the hand-built on-root trajectory: $loss; on the off-root one alone: $off_loss")
++    @test off_loss == 0.0
++    @test isempty(GFlowNet.backward_parent_states(ToyHookState(4, 1), TOYHOOK_ALL_ACTIONS))
+ end
+diff -ruN candidate_run/test/applications/molecular/test_fragment_join_defects.jl candfix/test/applications/molecular/test_fragment_join_defects.jl
+--- a/test/applications/molecular/test_fragment_join_defects.jl	2026-12-10 01:58:55
++++ b/test/applications/molecular/test_fragment_join_defects.jl	2026-12-10 03:24:36
+@@ -119,7 +119,13 @@
+ 
+         parent = MolState(parent_smiles, dummy_idx, Int[], 2, false,
+                           zeros(Float32, FINGERPRINT_DIM))
+-        hydroxyl = FragmentAction(901, "[*]O", "test_hydroxyl")
++        # An action that is APPLICABLE from this state: apply_action applies only applicable
++        # actions, and a fragment without metadata is a starter when its id is >= 41, so it is
++        # refused from a state that already has a fragment.
++        hydroxyl = FragmentAction(5, "[*]O", "test_hydroxyl")
++        println("CANDMOD F  is_applicable from the parent: id 901 (starter by the legacy rule) -> ",
++                GFlowNet.is_applicable(FragmentAction(901, "[*]O", "test_hydroxyl"), parent),
++                ",  id 5 -> ", GFlowNet.is_applicable(hydroxyl, parent))
+ 
+         # ---- 1. join at the FIRST dummy, by atom index ----
+         product = GFlowNet.apply_action(hydroxyl, parent)
+@@ -156,7 +162,7 @@
+         # With the fix, every failure path returns ('', []) and apply_action
+         # returns the state itself; before, the same failure produced a phantom
+         # that passed the sampler's `proposed != current_state` filter.
+-        junk = FragmentAction(902, "this-is-not-a-molecule", "test_junk")
++        junk = FragmentAction(6, "this-is-not-a-molecule", "test_junk")
+         junk_product = GFlowNet.apply_action(junk, parent)
+         @test junk_product == parent
+     end
+diff -ruN candidate_run/test/applications/molecular/test_pmo.jl candfix/test/applications/molecular/test_pmo.jl
+--- a/test/applications/molecular/test_pmo.jl	2026-12-10 01:58:55
++++ b/test/applications/molecular/test_pmo.jl	2026-12-10 03:26:02
+@@ -73,6 +73,18 @@
+             @test report.n_runs == 5
+             @test report.budget_per_task == 10000
+             @test length(report.task_results) == 2
++            @test isempty(report.runs)
++
++            # The form `run_pmo_benchmark` builds: every run of every task is kept, and the
++            # task's figures in the dictionary are the means over its runs.
++            runs = [PMOResult("drd2", 0.70, 0.90, 0.80, 0.60, 10000, 4000),
++                    PMOResult("drd2", 0.80, 0.95, 0.88, 0.65, 10000, 5000)]
++            full = PMOBenchmarkReport([last(runs)], 0.75, 2, 10000, runs)
++            @test length(full.runs) == 2
++            full_dict = benchmark_results_to_dict(full)
++            @test length(full_dict["tasks"][1]["runs"]) == 2
++            @test full_dict["tasks"][1]["auc_top10"] ≈ 0.75
++            @test full_dict["tasks"][1]["auc_top10_std"] ≈ 0.05 * sqrt(2)
+         end
+ 
+         @testset "benchmark_results_to_dict" begin
+diff -ruN candidate_run/test/extensions/test_information.jl candfix/test/extensions/test_information.jl
+--- a/test/extensions/test_information.jl	2026-12-10 01:58:55
++++ b/test/extensions/test_information.jl	2026-12-10 03:24:36
+@@ -140,7 +140,8 @@
+ struct InfoNoParentAdvance <: GFlowNet.AbstractAction end
+ 
+ GFlowNet.state_to_features(s::InfoNoParentState) = Float32[s.step]
+-GFlowNet.is_terminal_state(::InfoNoParentState) = false
++# The last step is terminal, so the estimator's refusal is reached for a terminal endpoint.
++GFlowNet.is_terminal_state(s::InfoNoParentState) = s.step >= 64
+ GFlowNet.is_applicable(::InfoNoParentAdvance, s::InfoNoParentState) = s.step < 64
+ GFlowNet.apply_action(::InfoNoParentAdvance, s::InfoNoParentState) = InfoNoParentState(s.step + 1)
+ GFlowNet.reward(::InfoNoParentState) = 1.0
+@@ -238,14 +239,23 @@
+ 
+     @testset "refusal on a domain without parent enumeration" begin
+         model = info_no_parent_model()
++        # A terminal endpoint, as the estimator requires.
+         err = try
+-            GFlowNet.estimate_log_terminal_probability(model, InfoNoParentState(1); n_backward = 5)
++            GFlowNet.estimate_log_terminal_probability(model, InfoNoParentState(64); n_backward = 5)
+             nothing
+         catch e
+             e
+         end
+         @test err isa ArgumentError
+         @test occursin("find_parent_for_action", err isa ArgumentError ? err.msg : "")
++        # A non-terminal endpoint is refused before any walk starts.
++        err_nt = try
++            GFlowNet.estimate_log_terminal_probability(model, InfoNoParentState(1); n_backward = 5)
++            nothing
++        catch e
++            e
++        end
++        @test err_nt isa ArgumentError
+     end
+ 
+     @testset "3x3 grid, trained TB" begin
+diff -ruN candidate_run/test/theory/test_objective_health.jl candfix/test/theory/test_objective_health.jl
+--- a/test/theory/test_objective_health.jl	2026-12-10 01:58:55
++++ b/test/theory/test_objective_health.jl	2026-12-10 03:32:36
+@@ -71,20 +71,42 @@
+     end
+ end
+ 
++"A model built from the test's seed with `rewards` at (3, 3): the same parameters as the model
++above, a different reward."
++function build_model_with_reward(n::Int, rewards::Dict{Tuple{Int,Int},Float64})
++    Random.seed!(20260826)
++    return create_grid_world_gflownet(
++        grid_size = n,
++        reward_positions = rewards,
++        hidden_dim = 8,
++        include_backward = true,
++        include_flow_estimator = true,
++        partition_function_method = GFlowNet.LEARNABLE_ESTIMATION,
++    )
++end
++
++"The trajectory with its states' environment replaced by `environment`. A grid state carries its
++environment, so the reward the loss reads is a property of the states, and a trajectory is scored
++only when its first state IS the model's initial state, environment included."
++with_environment(traj::Trajectory, environment) =
++    Trajectory(AbstractState[GFlowNet.GridState(s.x, s.y, s.is_terminal, environment) for s in traj.states],
++               traj.actions)
++
+ @testset "every objective responds to the reward" begin
+     n = 3
+     set_grid!(n, Dict((3, 3) => 10.0))
+     model = build_model(n)
++    other = build_model_with_reward(n, Dict((3, 3) => 1000.0))
++    @test other.initial_state.environment.grid_size == n
++    @test model.parameters.forward.layer_1.weight == other.parameters.forward.layer_1.weight
+     trajs = [sample_trajectory(model) for _ in 1:8]
+ 
+     for obj in keys(REQUIRED_COMPONENTS)
+         cfg = TrainingConfig(objective = obj, n_iterations = 1, batch_size = 8)
+-        set_grid!(n, Dict((3, 3) => 10.0))
+         l1 = GFlowNet.compute_trajectory_loss(model, trajs, model.parameters, cfg)
+-        set_grid!(n, Dict((3, 3) => 1000.0))
+-        l2 = GFlowNet.compute_trajectory_loss(model, trajs, model.parameters, cfg)
+-        set_grid!(n, Dict((3, 3) => 10.0))
+-        @info "reward sensitivity" objective = obj loss_R10 = l1 loss_R1000 = l2 delta = abs(l1 - l2)
++        l2 = GFlowNet.compute_trajectory_loss(other, with_environment.(trajs, Ref(other.initial_state.environment)),
++                                              other.parameters, cfg)
++        println("CANDMOD A  objective=$obj  reward 10 at (3,3): loss $l1;  reward 1000: loss $l2")
+         # Measured before the repair: SUB_TRAJECTORY_BALANCE gives exactly 0.0,
+         # both losses being 9.990423551228066.
+         @test abs(l1 - l2) > 1e-6
+diff -ruN candidate_run/test/theory/test_parallel_edges.jl candfix/test/theory/test_parallel_edges.jl
+--- a/test/theory/test_parallel_edges.jl	2026-12-10 01:58:55
++++ b/test/theory/test_parallel_edges.jl	2026-12-10 03:32:36
+@@ -477,13 +477,19 @@
+         GFlowNet.MOLECULE_CONFIG[] = bond_limits
+         try
+             bactions = pe_actions(PE_LATTICE; max_atoms = 3, max_bonds = 1)
+-            border = pe_states(bactions, root)
+-            btarget, bz = pe_target(bactions, root)
++            # A state carries the limits it was built under, so the instance's root and its first
++            # two states are built here, after the limits were set; the root of the tree instance
++            # was built under the tree limits and never gains a bond.
++            broot = create_initial_molecule_state()
++            bone, btwo = pe_atoms(:C), pe_atoms(:C, :O)
++            border = pe_states(bactions, broot)
++            btarget, bz = pe_target(bactions, broot)
+             bparents = pe_parents(border, bactions)
+             # One two-parent state, by hand: [:C, O, C] with bond (1, 2, 1).
+             bonded = pe_atoms(:C, :O; bonds = [(1, 2, 1)])
+             plain = pe_atoms(:C, :O, :C)
+             three = pe_atoms(:C, :O, :C; bonds = [(1, 2, 1)])
++            println("CANDMOD B  states $(length(border))  terminals $(count(is_terminal_state, border))  Z $bz  classes $(length(btarget))")
+ 
+             @testset "the DAG with one bond allowed" begin
+                 @test length(bactions) == 26                # 16 atom, 9 bond, 1 terminate
+@@ -497,7 +503,7 @@
+                 # The distinct transitions are the edges the same instance has at lattice_size = 1.
+                 single = pe_actions(1; max_atoms = 3, max_bonds = 1)
+                 @test length(unique((s, c) for (s, _, c) in bedges)) ==
+-                      length(pe_edges(pe_states(single, root), single))
++                      length(pe_edges(pe_states(single, broot), single))
+                 @test length(bedges) - length(unique((s, c) for (s, _, c) in bedges)) == 266
+                 two_parent = [c for c in border if length(get(bparents, c, MoleculeState[])) == 2]
+                 @test length(two_parent) == 24
+@@ -519,11 +525,11 @@
+                 # root --:C--> [:C] --:O--> [:C, O] --bond(1,2,1)--> [:C, O]+bond --:C--> [:C, O, C]+bond --End--> done
+                 # The fourth state has two parents, so P_B([:C, O]+bond | [:C, O, C]+bond) is 1/2,
+                 # or the learned softmax over the two.
+-                path = MoleculeState[root, one, two, bonded, three,
++                path = MoleculeState[broot, bone, btwo, bonded, three,
+                                      pe_atoms(:C, :O, :C; bonds = [(1, 2, 1)], complete = true)]
+-                btraj = Trajectory(path, AbstractAction[first(pe_leads_to(bactions, root, one)),
+-                                                       first(pe_leads_to(bactions, one, two)),
+-                                                       first(pe_leads_to(bactions, two, bonded)),
++                btraj = Trajectory(path, AbstractAction[first(pe_leads_to(bactions, broot, bone)),
++                                                       first(pe_leads_to(bactions, bone, btwo)),
++                                                       first(pe_leads_to(bactions, btwo, bonded)),
+                                                        first(pe_leads_to(bactions, bonded, three)),
+                                                        TerminateMoleculeAction()])
+                 @test btraj.actions[3] isa AddBondAction && btraj.actions[4] isa AddAtomAction

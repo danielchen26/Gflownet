@@ -1,0 +1,9 @@
+START 2026-12-10 02:36:56  script: fixscripts/rev2_replay.jl   project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+use_replay_buffer=false replay_ratio=0.5 (draws per iteration = 1): losses = [1.7166, 2.3001, 0.031, 0.2295, -0.0025]
+use_replay_buffer=true replay_ratio=0.0 (draws per iteration = 0): losses = [1.7166, 2.3001, 0.031, 0.2295, -0.0025]
+use_replay_buffer=true replay_ratio=0.1 (draws per iteration = 0): losses = [1.7166, 2.3001, 0.031, 0.2295, -0.0025]
+use_replay_buffer=true replay_ratio=0.5 (draws per iteration = 1): losses = [1.7166, 2.3001, 9.0324, 0.1607, 0.0586]
+use_replay_buffer=true replay_ratio=1.0 (draws per iteration = 2): losses = [1.7166, 0.0153, 4.8777, 0.2472, 1.7951]
+DONE
+exit=0 END 2026-12-10 02:37:26

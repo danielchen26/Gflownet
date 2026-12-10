@@ -1,0 +1,18 @@
+START 2026-12-10 01:48:28  script: fixscripts/rev3_joinfail.jl   tree: d1f64f4d (copy in fix_evidence/review2/copy)
+START 2026-12-10T01:48:35.727  RDKit 2026.03.1
+fragments: 50; starters by metadata: 41, 42, 43, 44, 45, 46, 47, 48, 49, 50
+fragment 1 (benzene, c1ccc([*])cc1): SanitizeMol(frag) ok  atoms [(0, 'C', '-', 0, 0), (1, 'C', '-', 0, 0), (2, 'C', '-', 0, 0), (3, 'C', '-', 0, 0), (4, '*', '-', 0, 0), (5, 'C', '-', 0, 0), (6, 'C', '-', 0, 0)]
+starters placed: 10 molecules of one fragment
+molecules of one to three fragments built with the package's functions: 130
+  1 fragment(s), fragment 1: 10 molecules -> join ok
+  2 fragment(s), fragment 1: 30 molecules -> join ok
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+  3 fragment(s), fragment 1: 90 molecules -> no dummy in the molecule
+  3 fragment(s), fragment 4: 90 molecules -> no dummy in the molecule
+  3 fragment(s), fragment 12: 90 molecules -> no dummy in the molecule
+END 2026-12-10T01:48:36.814
+exit=0 END 2026-12-10 01:48:37

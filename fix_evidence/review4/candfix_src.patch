@@ -1,0 +1,70 @@
+diff -ruN candidate_run/src/training/objectives.jl candfix/src/training/objectives.jl
+--- a/src/training/objectives.jl	2026-12-10 01:58:55
++++ b/src/training/objectives.jl	2026-12-10 03:25:37
+@@ -196,8 +196,9 @@
+ backward-policy entries are the gradient at the flows as they stand, not the full gradient
+ of the value.
+ """
+-function detailed_balance_objective(model::GFlowNetModel, state_pairs::Vector{Tuple{S,S}};
+-    config::ObjectiveConfig=ObjectiveConfig())::Float64 where {S<:AbstractState}
++function detailed_balance_objective(model::GFlowNetModel,
++    state_pairs::AbstractVector{<:Tuple{<:AbstractState,<:AbstractState}};
++    config::ObjectiveConfig=ObjectiveConfig())::Float64
+     if isnothing(model.backward_policy)
+         throw(ArgumentError("Detailed balance objective requires backward policy"))
+     end
+@@ -214,8 +215,8 @@
+ # =============================================================================
+ 
+ """
+-    flow_matching_objective(model::GFlowNetModel, states::Vector{S};
+-                           config::ObjectiveConfig = ObjectiveConfig())::Float64 where {S<:AbstractState}
++    flow_matching_objective(model::GFlowNetModel, states::AbstractVector{<:AbstractState};
++                           config::ObjectiveConfig = ObjectiveConfig())::Float64
+ 
+ Mean squared log flow-conservation residual over the supplied states. Each
+ non-source state compares `Σₚ F(p) P_F(s|p)` with its learned flow, or its
+@@ -225,8 +226,8 @@
+ The gradient reaches the forward policy and the flow estimator. Training on
+ `FLOW_MATCHING` uses the same residual on each distinct visited state.
+ """
+-function flow_matching_objective(model::GFlowNetModel, states::Vector{S};
+-    config::ObjectiveConfig=ObjectiveConfig())::Float64 where {S<:AbstractState}
++function flow_matching_objective(model::GFlowNetModel, states::AbstractVector{<:AbstractState};
++    config::ObjectiveConfig=ObjectiveConfig())::Float64
+     if isnothing(model.flow_estimator)
+         throw(ArgumentError("Flow matching objective requires flow estimator"))
+     end
+@@ -283,8 +284,9 @@
+ full gradients. The detailed balance component holds recursive flows fixed.
+ """
+ function combined_objective(model::GFlowNetModel, trajectories::Vector{Trajectory},
+-    state_pairs::Vector{Tuple{S,S}}, states::Vector{S};
+-    config::ObjectiveConfig=ObjectiveConfig())::Float64 where {S<:AbstractState}
++    state_pairs::AbstractVector{<:Tuple{<:AbstractState,<:AbstractState}},
++    states::AbstractVector{<:AbstractState};
++    config::ObjectiveConfig=ObjectiveConfig())::Float64
+     total_loss = 0.0
+ 
+     # Trajectory Balance component
+diff -ruN candidate_run/src/utils/visualization/core/pmo_benchmark.jl candfix/src/utils/visualization/core/pmo_benchmark.jl
+--- a/src/utils/visualization/core/pmo_benchmark.jl	2026-12-10 01:58:55
++++ b/src/utils/visualization/core/pmo_benchmark.jl	2026-12-10 03:25:37
+@@ -46,10 +46,16 @@
+ """
+ struct PMOBenchmarkReport
+     task_results::Vector{PMOResult}
+-    total_score::Float64     # Sum of AUC top-10 across all tasks
++    total_score::Float64     # Sum over tasks of the mean AUC top-10 over the runs
+     n_runs::Int              # Number of independent runs per task
+     budget_per_task::Int     # Oracle budget per task
++    runs::Vector{PMOResult}  # Every run of every task, in the order they were run
+ end
++
++"Four arguments: a report that kept no per-run results."
++PMOBenchmarkReport(task_results::Vector{PMOResult}, total_score::Float64, n_runs::Int,
++                   budget_per_task::Int) =
++    PMOBenchmarkReport(task_results, total_score, n_runs, budget_per_task, PMOResult[])
+ 
+ """
+     run_pmo_task(task_name; budget=10000, hidden_dim=256, learning_rate=0.001,

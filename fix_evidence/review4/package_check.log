@@ -1,0 +1,56 @@
+START 2026-12-10 01:53:38
+zip: c25920d15c1f61108904f5aac134dc80f9613bf5ddb99a16b77e324d004df544  /Users/tianchichen/Downloads/GFlowNet-review-snapshot-d1f64f4d.zip
+zip entries: 254   entries with an absolute or parent-relative path: 0
+--- 1. SHA256SUMS ---
+entries 253: OK 253, not OK 0
+--- 2. rebuilt tree ---
+clone HEAD: d1f64f4da191b9463f9de20a5ae2013a04d1db9f
+git apply --index --binary candidate.patch: exit 0 (run before this script; see the session log)
+write-tree: 1075bad23dee2672e1760b2c64ec999f93dc75dd
+stated by the package: 1075bad23dee2672e1760b2c64ec999f93dc75dd
+ 157 files changed, 4950 insertions(+), 11977 deletions(-)
+status:  17 A ; 140 M ;
+--- 3. per-file SHA-256 against CHANGED.tsv ---
+rows: 157   rebuilt-tree files that differ from the row: 0   changed-files copies that differ from the row: 0
+paths under changed-files: 157   rows: 157   path sets identical: yes
+--- rows by status ---
+  17 A
+ 140 M
+--- rows by directory and status ---
+   1 A	examples/feature_acquisition
+   7 A	src/utils
+   1 A	test/applications
+   1 A	test/core
+   1 A	test/extensions
+   1 A	test/theory
+   1 A	test/training
+   4 A	test/visualization
+   1 M	.github/workflows
+   1 M	CHANGELOG.md
+  28 M	docs/src
+   3 M	examples/causal_discovery
+   5 M	examples/core_features
+  22 M	examples/feature_acquisition
+   1 M	examples/README.md
+   1 M	experiments/objective_comparison_drd2.jl
+   1 M	README.md
+   1 M	scripts/fragment_exact_table_budget.jl
+   1 M	scripts/fragment_law_series.jl
+   1 M	scripts/fragment_path_count.jl
+   1 M	scripts/fragment_rejected_joins.jl
+   1 M	scripts/server_smoke.jl
+   1 M	scripts/validate_all_gaps.jl
+   4 M	src/applications
+   9 M	src/core
+   2 M	src/extensions
+   1 M	src/GFlowNet.jl
+   8 M	src/training
+  28 M	src/utils
+   9 M	test/applications
+   3 M	test/core
+   1 M	test/extensions
+   1 M	test/objectives
+   1 M	test/runtests.jl
+   2 M	test/training
+   2 M	test/visualization
+END 2026-12-10 01:53:41

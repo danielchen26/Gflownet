@@ -1,0 +1,18 @@
+START 2026-12-10 02:35:35  script: fixscripts/rev4_ckpt_read.jl /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/ckpt_main  project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+┌ Info: Migrating checkpoint
+│   from_dim = 2
+└   to_dim = 3
+[ Info: Migrated forward.layer_1.weight: (16, 10) → (16, 11)
+[ Info: Migrated backward.layer_1.weight: (16, 12) → (16, 14)
+reader: GFlowNet from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/GFlowNet.jl
+widths the target model needs (forward / backward): 11 / 14
+widths after load_checkpoint (forward / backward): 11 / 14
+nonzero entries in the loaded forward first layer's preference block: 128
+metadata: ["migrated_at", "migrated_from_dim", "n_actions", "saved_at", "trailing_block_width"]
+restore_checkpoint!: done; optimiser re-set up: Optimisers.Leaf{Optimisers.Adam{Float64, Tuple{Float64, Float64}, Float64}, Tuple{Vector{Float32}, Vector{Float32}, Tuple{Float32, Float32}}}
+reader logits 1: 1.1343947649002075 -0.6922701001167297   largest difference from the writer: 0.0
+reader logits 2: -0.026772858574986458 0.0006205556564964354   largest difference from the writer: 0.0
+reader logits 3: 0.2719862759113312 -0.2742273807525635   largest difference from the writer: 0.0
+RESULT largest difference over the three inputs: 0.0
+DONE
+exit=0 END 2026-12-10 02:35:42

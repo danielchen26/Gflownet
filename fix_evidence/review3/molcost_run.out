@@ -1,0 +1,63 @@
+START 2026-12-10 01:49:52  script: fixscripts/rev3_molcost.jl   tree: d1f64f4d (copy in fix_evidence/review2/copy)
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+START 2026-12-10T01:50:00.784
+===== (1) the 8-fragment instance, every reachable state =====
+states reachable: 107   (enumeration 0.9494 s)
+terminal states: 41   non-terminal: 66
+applicable (state, action) pairs over non-terminal states: 130
+of which self-loops: 0  (0.0 %)
+non-terminal states with at least one self-loop: 0 of 66
+time to list applicable actions, all states: 0.0002337 s;  to apply every applicable action, all states: 0.2212 s
+per applied action: 1.702 ms
+per number of fragments (states, applicable, self-loops):
+  0 fragments: 1 states, 5 applicable, 0 self-loops
+  1 fragments: 5 states, 20 applicable, 0 self-loops
+  2 fragments: 15 states, 60 applicable, 0 self-loops
+  3 fragments: 45 states, 45 applicable, 0 self-loops
+states with self-loops (first 80):
+===== (2) the full library =====
+fragments in the library: 50   actions with Terminate: 51
+states one fragment from the root: 10   (0.01624 s)
+one join from the root: applicable 410, self-loops 20 (4.878 %), states with a self-loop 10, time 0.6756 s, per applied action 1.648 ms, per state 67.56 ms
+self-loops by fragment (fragment:count), all: 4:10 12:10
+(first attachment label, fragment) pairs: 39 with a successful join, 2 with a failed join, 0 with BOTH
+states two joins from the root: 387
+300 states two joins from the root: applicable 12054, self-loops 588 (4.878 %), states with a self-loop 294, time 20.74 s, per applied action 1.721 ms, per state 69.13 ms
+(first attachment label, fragment) pairs: 39 with a successful join, 2 with a failed join, 0 with BOTH
+===== (3) the package's iteration: 8-fragment instance, batch 16, 60 iterations =====
+objective TRAJECTORY_BALANCE, learning rate 0.001, epsilon 0.05, z multiplier 10.0, entropy weight 0.01, forward input width 1042 (factory default hidden size), parameters 335114
+distinct states ever visited: 65
+  first 10 iterations:
+    sample_trajectory x16: mean 0.2305 s    train_step!: mean 2.353 s
+    applying every applicable action of the states not seen before: mean 0.01763 s  (mean 10.4 actions applied)
+    distinct states per batch: mean 31.8    states per trajectory (batch mean) 4.431    trajectories ending in a terminal state per batch: 16.0
+    share of applicable actions that are self-loops on visited states: 0.0 %
+    loss: first 11.83   last 4.189
+  last 10 iterations:
+    sample_trajectory x16: mean 0.1045 s    train_step!: mean 0.2128 s
+    applying every applicable action of the states not seen before: mean 0.0001586 s  (mean 0.1 actions applied)
+    distinct states per batch: mean 38.5    states per trajectory (batch mean) 4.719    trajectories ending in a terminal state per batch: 16.0
+    share of applicable actions that are self-loops on visited states: 0.0 %
+    loss: first 2.806   last 1.513
+===== (3) the package's iteration: full library, batch 16, 30 iterations =====
+objective TRAJECTORY_BALANCE, learning rate 0.001, epsilon 0.05, z multiplier 10.0, entropy weight 0.01, forward input width 1042 (factory default hidden size), parameters 345908
+distinct states ever visited: 1348
+  first 10 iterations:
+    sample_trajectory x16: mean 0.1604 s    train_step!: mean 0.8673 s
+    applying every applicable action of the states not seen before: mean 1.904 s  (mean 1095.0 actions applied)
+    distinct states per batch: mean 69.0    states per trajectory (batch mean) 5.744    trajectories ending in a terminal state per batch: 16.0
+    share of applicable actions that are self-loops on visited states: 4.45 %
+    loss: first 189.0   last 75.37
+  last 10 iterations:
+    sample_trajectory x16: mean 0.182 s    train_step!: mean 0.4597 s
+    applying every applicable action of the states not seen before: mean 2.624 s  (mean 1393.0 actions applied)
+    distinct states per batch: mean 87.8    states per trajectory (batch mean) 7.025    trajectories ending in a terminal state per batch: 16.0
+    share of applicable actions that are self-loops on visited states: 4.575 %
+    loss: first 135.9   last 96.5
+END 2026-12-10T01:52:35.693
+exit=0 END 2026-12-10 01:52:36

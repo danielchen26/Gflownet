@@ -1,0 +1,51 @@
+START 2026-12-10 02:36:33  script: fixscripts/rev2_multistart.jl   project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+┌ Warning: Mixed-Precision `matmul_cpu_fallback!` detected and Octavian.jl cannot be used for this set of inputs (C [Matrix{Float64}]: A [Base.ReshapedArray{Float64, 2, SubArray{Float64, 1, Vector{Float64}, Tuple{UnitRange{Int64}}, true}, Tuple{}}] x B [Matrix{Float32}]). Falling back to generic implementation. This may be slow.
+└ @ LuxLib.Impl ~/.julia/packages/LuxLib/bYUJG/src/impl/matmul.jl:190
+┌ Warning: Multi-start training callback failed
+│   iteration = 1
+│   exception =
+│    callback fails on purpose
+│    Stacktrace:
+│     [1] error(s::String)
+│       @ Base ./error.jl:44
+│     [2] (::var"#3#4")(m::MultiStartGFlowNetModel, h::TrainingHistory, i::Int64)
+│       @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev2_multistart.jl:27
+│     [3] train_gflownet(model::MultiStartGFlowNetModel, config::TrainingConfig; verbose::Bool, callback::var"#3#4")
+│       @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/training/multi_start_training.jl:346
+│     [4] top-level scope
+│       @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev2_multistart.jl:26
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:306
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:317
+│     [7] _start()
+│       @ Base ./client.jl:550
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/training/multi_start_training.jl:349
+┌ Warning: Multi-start training callback failed
+│   iteration = 2
+│   exception =
+│    callback fails on purpose
+│    Stacktrace:
+│     [1] error(s::String)
+│       @ Base ./error.jl:44
+│     [2] (::var"#3#4")(m::MultiStartGFlowNetModel, h::TrainingHistory, i::Int64)
+│       @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev2_multistart.jl:27
+│     [3] train_gflownet(model::MultiStartGFlowNetModel, config::TrainingConfig; verbose::Bool, callback::var"#3#4")
+│       @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/training/multi_start_training.jl:346
+│     [4] top-level scope
+│       @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev2_multistart.jl:26
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:306
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:317
+│     [7] _start()
+│       @ Base ./client.jl:550
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/training/multi_start_training.jl:349
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+lr 0.0001: losses = [4.849923, 6.854889]
+lr 0.2   : losses = [4.849923, 1.94159]
+losses identical: false | all parameters identical after training: false
+parameters did change during training (so the step is not vacuous): true
+2 iterations with a callback that throws: 2 history entries = [4.849923170302806, 6.900244962869133]
+DONE
+exit=0 END 2026-12-10 02:36:56

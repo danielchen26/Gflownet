@@ -5,7 +5,9 @@ GFlowNet.jl, made from 2026-12-05 to 2026-12-07: every log, measurement output, 
 script, plot and intermediate source tree, except for the files listed under
 [Not included](#not-included). Added on 2026-12-08: the runs that checked a second reader's
 review of the branch (`fix_evidence/review2/`). Added on 2026-12-09 and 10: the runs that
-checked that reader's handoff note (`fix_evidence/review3/`). Nothing here is part of the package or needed to build it.
+checked that reader's handoff note (`fix_evidence/review3/`). Added later on 2026-12-10: the
+runs that checked that reader's repair snapshot, Git tree `1075bad2` (`fix_evidence/review4/`).
+Nothing here is part of the package or needed to build it.
 
 The code this evidence supports is
 [`fix/reaudit-2026-12`](https://github.com/danielchen26/Gflownet/compare/main...fix/reaudit-2026-12):
@@ -14,7 +16,7 @@ by kind, not by time: nothing was committed while the work went on. The last thr
 (00312e71, 8b01fa80, d1f64f4d) correct quoted durations, record what had not been run, and
 name this branch; they change documentation only. The `CHANGELOG.md` of that branch,
 section *Unreleased*, states what was found, what was changed and the numbers measured before
-and after. This branch is where those numbers come from. In all: 2602 files, 325.0 MB. By kind: logs (1097 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (614 files), notes and drafts (173 files).
+and after. This branch is where those numbers come from. In all: 2756 files, 352.3 MB. By kind: logs (1174 files), stderr captures (45 files), plots (104 files), Julia sources and scripts (624 files), notes and drafts (173 files).
 
 - **First pass, 2026-12-05 to 12-06.** The published code was read, and a claim about it was
   not called a problem until it had been reproduced. The first two runs of the suite were
@@ -158,6 +160,102 @@ are `fixscripts/rev3_*`.
 | `molx.log` | after a second fragment model samples, the first model's backward probability for a parent it can reach drops | holds. One table of recorded edges serves every model, and an edge is served when its action is in the model's list; whether the parent is reachable for that model is not checked. The 8-fragment instance, the first model without one fragment and the second with all eight, 600 and 1200 trajectories with the package's sampler. Without fragment 2 the child `c1ccc(-c2ccccn2)cc1` (two fragments) has one reachable parent and is served three more: P_B 1.0 to 0.25. Without fragment 41, 42 or 43 three children go from 2 served parents to 3 (0.5 to 0.3333) and one from 3 to 4 (0.3333 to 0.25). Without 1 or 44: 0.3333 to 0.25. The two graphs enumerated outright hold the same cross edges |
 | `fm.log` | the public flow matching function and the training entry use different formulas | holds at d1f64f4d, not only in the past. Same model and batch (3x3 grid, 60 trajectories, 17 states): training entry 2.6158 with gradient norms forward 5.17 and flow 6.54; the public `flow_matching_objective` 40.0888 with forward 38.08 and flow 25.19. Neither sends a gradient to the backward policy or to log Z. The docstring of the public function says that the two differ. The two-spin Ising values the note proposes as a reference (Z = 4 cosh(βJ), mean energy −J tanh(βJ), and a shifted Hamiltonian) hold by enumeration to ten digits |
 | `review2/counts.txt`, `review2/causal.log`, `review2/active.log` | a fixed start does not imply Z = 1; 9 terminals and Z = 22; all 120 complete DAGs summed | hold, from the check of the day before |
+
+### The second reader's repair snapshot (Git tree `1075bad2`), checked 2026-12-10: `fix_evidence/review4/`
+
+The second reader then sent a review package: a ZIP holding a patch that applies to d1f64f4d and
+yields Git tree `1075bad23dee2672e1760b2c64ec999f93dc75dd`, its repair stopped mid-work (157
+files: 140 changed, 17 added). The reader wrote that the final snapshot had not been built or
+given the full suite. Every check below was run against a checkout of that tree
+(`gpt_snapshot/candidate_run`), beside d1f64f4d and main (50c6a458) exported the same way.
+No file of the code branch was changed. `fix_evidence/review4/info.txt` says what each file
+is; the scripts are `fixscripts/rev4_*` and `fixscripts/gpt_pkg_check.zsh`.
+
+**The package** (`package_check.log`). 254 entries, none with an unsafe path; `SHA256SUMS` 253
+of 253; `git apply --index --binary` of `candidate.patch` on a detached checkout of d1f64f4d
+writes the tree named; every row of `CHANGED.tsv` and every file of `changed-files/` equal that
+tree. Two statements of the package could not be checked here and were only read: that the tree
+equals the reader's working tree byte for byte, and the two frontend build logs.
+
+**The suite of the snapshot, as a script with the chemistry tests on**
+(`full_suite_candidate_run.log`, 02:00:44 to 03:06:43): exit 1, 5026 pass, 24 fail, 3 error,
+65 min 56 s. The 27 are in seven files and are the same when those seven run alone
+(`failing7_on_candidate.log`: 890 pass, 24 fail, 3 error); on d1f64f4d the same seven files
+pass, 1104 tests (`failing7_on_d1f64f4d.log`). The causes, each from reading the snapshot and
+from a run of the edited test against it:
+
+| file | count | cause | what the run shows |
+|---|---|---|---|
+| `test/theory/test_objective_health.jl` | 4 fail | a grid state now carries its environment, so the reward is read from the state (this is how the snapshot repairs the interference between grid models); the test changes a process-global table after the model was built | a second model from the same seed with reward 1000, the same trajectories with that environment: trajectory balance 5.53 to 12.75, detailed balance 0.876 to 2.86, flow matching 1.29 to 4.80, sub-trajectory balance 2.11 to 4.26. A test edit that changes the reward and not the states' environment passes for the wrong reason: the trajectories no longer start at the model's initial state, the loss drops them, and the loss is 0.0 |
+| `test/theory/test_parallel_edges.jl` | 13 fail, 1 error | a state of lattice molecular design now carries its limits; the test sets the limits after building the root, which therefore never gains a bond (61 states against 197) | root rebuilt after the limits are set: 197 states, 98 terminals, Z 9.8, 16 classes, and the five law tests pass |
+| `test/core/test_objective_matrix.jl` | 1 error | the snapshot's sampler builds `Vector{AbstractState}` where d1f64f4d built a vector of the concrete type; `combined_objective` and the two functions it delegates to take `Vector{S}` | **a defect of the snapshot**: state lists taken from sampled trajectories are refused |
+| `test/extensions/test_information.jl` | 1 fail | the snapshot's own rewritten test calls the estimator on a non-terminal state of a domain that has no terminal state; the snapshot's own new check refuses that first | **a defect of the snapshot's test** |
+| `test/applications/molecular/test_enumerated_parents_hook.jl` | 2 fail | the loss now drops a trajectory that does not replay from the model's initial state instead of recording its edges | a hand-built trajectory from the initial state is recorded (loss 0.4805); one that starts elsewhere is dropped (loss 0.0, nothing recorded) |
+| `test/applications/molecular/test_fragment_join_defects.jl` | 4 fail | `apply_action` now applies only applicable actions, and fragment 901 is a starter by the legacy rule (id 41 or more), so it is refused from a state that already has a fragment | with an id below 41 the four assertions hold |
+| `test/applications/molecular/test_pmo.jl` | 1 error | `run_pmo_benchmark` builds `PMOBenchmarkReport` with five arguments and `benchmark_results_to_dict` reads `report.runs`; the struct has four fields | **a defect of the snapshot**: the benchmark throws on its last line, after every task has run |
+
+The six test files as edited, against the unmodified snapshot
+(`candmod_tests_only_candidate_run.log`): 1135 pass, and three errors, which are the two
+source defects and one call that the first edit had missed. With the two source fixes (the
+struct gains `runs`, the four-argument constructor kept; the three signatures take
+`AbstractVector{<:…}`) all seven files pass: 1162 tests, exit 0
+(`candfix7_candidate_plus_two_source_fixes_and_six_test_edits.log`). `candfix_src.patch` and
+`candfix_test.patch` hold those changes; each passes `git apply --check` on the snapshot.
+None of this is on the code branch.
+
+**The counterexamples of the two earlier checks, repeated on the snapshot.** Each of them
+is repaired there:
+
+| evidence | the earlier finding | on the snapshot |
+|---|---|---|
+| `rev4_selfloop_law_candidate_run_1,7.log`, `rev4_selfloop_law_copy_1,7.log` | the self-loop: loss zero at a law of 1 to 2 | a four-state domain with one self-loop, checked against values written in the script (`fixscripts/rev4_selfloop_law.jl`), 20 checks, exit 0. The correct policy with the self-loop's logit at +5 and at −30: every loss at most 3.6e-18, and 200,000 draws 100,090 to 99,910. Three wrong policies set by hand: trajectory balance 0.4805, 0.1644 and 0.1644 (0.962 for the first with the self-loop at the start). Trained from the defaults: Z 1.9999973 and 1.9999974, and 1,000,000 draws 0.50107 and 0.50013 of `x1`. The same script on d1f64f4d fails 12 of its checks: trajectory balance 3.553e-15 at the wrong policy, Z 2.3809 and 2.5652, 0.41999 and 0.38965. The first run of the script on the snapshot exited 1 on two of its own checks, because I had set the tolerance on Z to 1e-6; the run above is the final script, with 0.1 % (`…_run1_ztol.log` is that first run, `…_D.log` a rerun of its last section) |
+| `cand_train_*.out`, `cand_train_summary.txt` | 32 of 32 default runs off target | 32 of 32 on target: Z 2.0, no probability left on the self-loop, 0.5 of `x1` by enumeration; the counts in 20,000 draws run from 9,884 to 10,219 |
+| `rev3_molx_candidate_run.log` | the parent table between two models with different libraries | 0 children of the first model whose served parents changed after the second sampled, in the six cases (0 of 59, 59, 87, 87, 87, 84) |
+| `rev2_{grid,multistart,replay,pmo,tlm}_candidate_run.log` | review 2: models interfere; the multi-start learning rate is not applied; a callback's error is swallowed; zero replay draws; the PMO AUC; backward sampling weighted per action | reward 17.0 kept, 8 terminals, none outside, after a 5×5 model with other rewards was built; second loss 6.85 at learning rate 0.0001 and 1.94 at 0.2; two history entries with a callback that throws; losses `1.7166, 2.3001, 0.031, 0.2295, −0.0025` with zero replay draws, the same as without a buffer; AUC 0.05 at batch 1 to 150 with a budget of 1000; 5032 to 4968 over two parents |
+| `rev4_ckpt_*` | a checkpoint written by main, read by the branch | written at widths 10 / 12: read by the snapshot at 11 / 14 with 128 preference weights, and logits equal to the writer's on three inputs (largest difference 0.0); d1f64f4d reads it at 3 / 6 |
+| `cand_http_pareto2.out`, `cand_http2_server.log` | the dashboard's preference keys, Pareto front and hypervolume | the dashboard's own key names honoured (`sa_norm` at weight 1.0); fronts of 7, 8 and 8 of 8 molecules, hypervolumes 0.768, 0.715, 0.729; 40 points by the route, hypervolume 0.8258. The stand-in oracle of the review-2 runs was used again |
+| `seven_new_test_files_on_candidate.log` | — | 669 of 669, in seven files the snapshot added or rewrote |
+| `web_parse_candidate.txt` | the missing bracket | 54 files, 0 syntax errors. The frontend was not built |
+
+**Time per training iteration** (40 iterations, batch 32, `rev4_domain_cost_*.log`). The
+snapshot is as fast or faster than d1f64f4d on every other domain: grid 5×5 trajectory
+balance 0.0997 against 0.124 s, 8×8 detailed balance 0.242 against 0.412; lattice molecular
+design 2.74 against 8.54, 1.24 against 4.53 and 2.22 against 4.35 under trajectory balance,
+detailed balance and flow matching; a synthetic domain of 41 actions 0.297 against 0.290 and
+0.350 against 0.467. The losses are equal under trajectory and detailed balance and differ
+under flow matching, which the snapshot rewrote. On the synthetic domain flow matching throws
+on the snapshot (no parent enumeration) and gives a meaningless −0.026 on d1f64f4d. The
+fragment domain is the exception (`rev4_molcost_*.log`, full library, batch 16, 90 iterations,
+per iteration from the second to the last block of ten): 0.7351 to 1.484 s on the snapshot
+against 0.5399 to 0.6976 s on d1f64f4d, all of it in sampling (0.382 to 0.979 against 0.162 to
+0.220; the step is 0.353 to 0.505 against 0.378 to 0.477). Where it goes
+(`rev4_molbreak_candidate_run_90_16.log`): the snapshot lists every advancing action of a
+state the first time it is met, by applying each applicable action without a fingerprint.
+One such probe of a state met for the first time: 6.7 ms mean, 8.4 ms median, 28.5 joins. One
+join: 1.68 ms with the fingerprint, 0.07 ms without. In the 90 iterations: 5,485 probes, of
+which 679 (12.4 %) were of a state probed before, because the row cache holds 2,048 rows and
+is cleared whole when full (at iterations 47 and 76); 165,370 joins, of which 7,992 (4.8 %)
+were with the two fragments that never join and 25,524 (15.4 %) had been made before for the
+same molecule, attachment point and fragment; 49.09 s in joins of 125.7 s of iterations (39 %).
+
+**The backward measure on a cyclic grid** (`cycle_measure.txt`, `fixscripts/rev4_cycle_measure.py`,
+exact fractions, nothing from the package). With every move allowed the start cell has
+parents, `I − W` is singular (rank n − 1 for 2×2, 3×3 and 4×4), the backward chain is
+absorbed nowhere, and the partial sums grow (3×3: 2.08 at 10 steps, 5.42 at 50, 17.9 at 200).
+The text "a learnable partition function absorbs the cycles" is therefore wrong for the grid
+as well, and `src/core/flows.jl` of the snapshot still carries it (lines 156 to 161 and 246 to 251).
+
+**Open in the snapshot.** The two source defects and the five stale test files above; the
+fragment domain's time; a CHANGELOG entry that names none of the changes of interface and
+behaviour (`apply_action` refuses an inapplicable action; a trajectory is scored only when it
+replays from the model's initial state; grid states carry their environment and lattice-design
+states their limits; flow matching refuses a domain without parents; the parent-table
+functions take a model), and a line that still calls the self-loop's residual small; the two
+constants of `test_fragment_law.jl` (28.4957 and 0.1965) replaced by intervals, which hold on
+this machine (learned Z 28.4803, 28.4811 and 28.4902 in the suite log, and a law 0.1965 from
+R/Z when no parents are named); a frontend never built, with browser tests newly added; the
+reader's list of 71 entries, the documentation build, Julia 1.11 and the CI configuration,
+none run on it.
 
 ## Verification runs
 
@@ -338,6 +436,15 @@ working clone: 458 files, identical one by one, the same two left out.
   bias the law". No test has a self-loop that the policy keeps a third of its probability
   on, and none has two fragment models with different libraries in one process. The 3918
   passing tests say nothing about either.
+- **The repair snapshot is not on the code branch, and its own suite is red.** It was run once,
+  as a script with the chemistry tests on: exit 1, 27 failures in seven files (the table under
+  *Layout*). The fixes rehearsed against it exist only as `fix_evidence/review4/candfix_*.patch`
+  and in a scratch copy that is not in the evidence (the snapshot plus those patches). Not run
+  on it at all: the CI configuration, the suite without chemistry, `Pkg.test()`, the frontend
+  build and the browser tests, the documentation build, the reader's 71 entries, Julia 1.11.
+- **The timings of 2026-12-10 were taken with two or three Julia processes running** (the suite,
+  the comparison runs and the breakdown overlapped at times), and each fragment-domain cost is
+  from one run.
 - **The rest of the CHANGELOG's *Known issues*** stands as written there: reaction templates
   missing from every checkout, five documentation pages not rewritten, SubTB behind TB and DB
   at every budget measured, seven `TrainingConfig` fields read by no training code, and the
@@ -423,6 +530,20 @@ Statements made during the passes that were wrong, and what replaced them:
   `partition_function()` in `src/core/flows.jl`). A learnable log Z does not absorb a
   self-loop: the two constructed policies of `fix_evidence/review3/selfloop_constructed_*.log`
   have log Z = log 3 and log 4 where the true value is log 2, with every residual zero.
+- **"669 of 669 new and rewritten test files pass"** (2026-12-10, while the repair snapshot was
+  being read). The run covered seven files, not every file the snapshot changed. The suite then
+  found one file the snapshot had rewritten failing on a check the snapshot itself had added
+  (`test_information.jl`), and 26 other failures in six files.
+- **"The acceptance script passes on the snapshot"** (2026-12-10, before 03:48). Its first run
+  there exited 1: two of its own checks failed on a tolerance of 1e-6 on Z that I had set,
+  tighter than the optimiser settles (Z 1.9999973). Only that section was rerun after the
+  tolerance was set to 0.1 %, so until 03:48 no single run had passed. The run in the table is
+  one whole run of the final script.
+- **"Every new state probes all 41 actions, at 67 ms"** (2026-12-10, the first account of the
+  fragment domain's time). A probe applies the applicable actions only, without fingerprints:
+  28.5 joins on average at 0.23 ms, 6.7 ms for the probe. The 67 ms was 41 joins with a
+  fingerprint (1.68 ms each), which no probe makes. The time goes with the number of probes,
+  72 to 80 per iteration late in the run.
 
 ## Not included
 

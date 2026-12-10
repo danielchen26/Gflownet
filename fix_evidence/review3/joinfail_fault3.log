@@ -1,0 +1,38 @@
+START 2026-12-10 01:44:49  script: fixscripts/rev3_joinfail.jl   tree: d1f64f4d (copy in fix_evidence/review2/copy)
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+ERROR: LoadError: Python: TypeError: exec() globals must be a dict, not module
+Python stacktrace: none
+Stacktrace:
+  [1] pythrow()
+    @ PythonCall.Core ~/.julia/packages/PythonCall/83z4q/src/Core/err.jl:77
+  [2] errcheck
+    @ ~/.julia/packages/PythonCall/83z4q/src/Core/err.jl:10 [inlined]
+  [3] pycallargs(f::Py, args::Py)
+    @ PythonCall.Core ~/.julia/packages/PythonCall/83z4q/src/Core/builtins.jl:194
+  [4] #pycall#26
+    @ ~/.julia/packages/PythonCall/83z4q/src/Core/builtins.jl:213 [inlined]
+  [5] pycall
+    @ ~/.julia/packages/PythonCall/83z4q/src/Core/builtins.jl:203 [inlined]
+  [6] Py
+    @ ~/.julia/packages/PythonCall/83z4q/src/Core/Py.jl:363 [inlined]
+  [7] pyexec(::Type{Nothing}, code::String, globals::Py, locals::Nothing)
+    @ PythonCall.Core ~/.julia/packages/PythonCall/83z4q/src/Core/builtins.jl:1227
+  [8] pyexec (repeats 2 times)
+    @ ~/.julia/packages/PythonCall/83z4q/src/Core/builtins.jl:1232 [inlined]
+  [9] main()
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_joinfail.jl:70
+ [10] top-level scope
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_joinfail.jl:123
+ [11] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [12] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [13] _start()
+    @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_joinfail.jl:123
+START 2026-12-10T01:44:56.011  RDKit 2026.03.1
+exit=1 END 2026-12-10 01:44:57

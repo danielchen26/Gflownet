@@ -1,0 +1,116 @@
+fix_evidence/review4 -- 核对另一位读者（GPT）的修复快照，2026-12-10
+
+对象：GPT 交来的核对包 GFlowNet-review-snapshot-d1f64f4d.zip（1,218,353 字节，SHA-256
+c25920d15c1f61108904f5aac134dc80f9613bf5ddb99a16b77e324d004df544）。它的 candidate.patch 应用到
+d1f64f4d 得到 Git tree 1075bad23dee2672e1760b2c64ec999f93dc75dd（下称"候选"）。代码分支
+fix/reaudit-2026-12 的任何文件都没有改；所有运行都在工作区 gpt_snapshot/ 下的副本里
+（candidate_run = 候选，d1f64f4d_run = d1f64f4d，main_run = main 50c6a458，candmod / candfix = 草稿）。
+环境：同一台桌面，Julia 1.12.4，化学测试开（fixscripts/rea_env.sh）。脚本是 fixscripts/rev4_*、gpt_pkg_check.zsh。
+
+一、核对包本身
+  package_check.log                     254 个条目，无危险路径；SHA256SUMS 253 项全对；补丁能应用到 d1f64f4d；
+                                        tree 1075bad2…；157 个文件（140 改、17 增），+4950/-11977；CHANGED.tsv 每一行、
+                                        changed-files/ 每个文件都与该 tree 一致。包里"与它的工作树逐字节相同"这句和两份前端
+                                        构建日志在这里没法复核，只是读过。
+
+二、候选的全套测试（第一次有人跑；GPT 自己说最终快照没跑过全套）
+  full_suite_candidate_run.log          脚本方式，化学开，02:00:44 到 03:06:43：退出 1，5026 通过 / 24 失败 / 3 报错（共 5053），
+                                        65 分 56 秒。日志 12.5 MB，大部分是弃用警告；用 grep -a 读。
+  full_suite_candidate_run.out          运行器的摘要（几行）。
+  full_suite_candidate_run_stopped1.log 第一次启动的残片：我担心工具超时停掉了那次启动，重新用 nohup 启动。
+  failing7_on_candidate.log             红的 7 个测试文件单独在候选上跑：890 通过 / 24 失败 / 3 报错，退出 1——与全套里的 27 条相同，
+                                        与执行顺序无关。
+  failing7_on_d1f64f4d.log              同样 7 个文件在 d1f64f4d 上单独跑：1104 通过，退出 0。
+  failing7_*.out                        两次运行的摘要。
+
+三、27 条失败的根因（读代码 + 改测试的对照运行）
+  A  test/theory/test_objective_health.jl，4 条：候选让格点状态自带环境（奖励在状态里，这正是它修好"格点模型互相干扰"的办法）；
+     测试只改了进程全局表。改测试：用同一种子再建一个奖励为 1000 的模型，把轨迹的状态换成它的环境。
+     四个目标的损失：TB 5.53 -> 12.75，DB 0.876 -> 2.86，FM 1.29 -> 4.80，SubTB 2.11 -> 4.26。
+     注意：只换奖励而不换环境时轨迹会被回放校验丢掉（损失 0.0），不能拿来当"对奖励有反应"的证据——第一版修改就踩了这个坑。
+  B  test/theory/test_parallel_edges.jl，13 失败 + 1 报错：候选让分子设计的状态自带限额；测试在建好根状态之后才改限额，根状态永远不会长出
+     化学键（61 个状态而不是 197）。改测试：改完限额再建根状态。197 个状态、98 个终态、Z = 9.8、16 个类；五个目标的律都过。
+  C  test/core/test_objective_matrix.jl，1 报错：候选的采样器返回 Vector{AbstractState}（d1f64f4d 里是具体类型），
+     combined_objective、detailed_balance_objective、flow_matching_objective 只收 Vector{S}。源码修复：改收 AbstractVector{<:…}。
+  D  test/extensions/test_information.jl，1 失败：候选自己新写的测试对一个没有终态的玩具域调用估计器，而候选自己新加的检查先拒绝
+     "不是终态"。改测试：给玩具域一个终态并用它。
+  E  test/applications/molecular/test_enumerated_parents_hook.jl，2 失败：候选的损失入口对"不能从模型初始状态回放"的轨迹是丢弃，
+     不再登记它的边。改测试：从初始状态手工构造的轨迹会被登记（损失 0.4805）；不从初始状态出发的被丢弃（损失 0.0，什么都不登记）。
+  F  test/applications/molecular/test_fragment_join_defects.jl，4 失败：候选的 apply_action 只执行适用的动作；测试用的片段编号 901 按旧规则
+     （编号 >= 41）是起始片段，对已有片段的状态不适用。改测试：编号 5。
+  G  test/applications/molecular/test_pmo.jl，1 报错：候选的 run_pmo_benchmark 用 5 个参数构造 PMOBenchmarkReport，
+     benchmark_results_to_dict 读 report.runs，而结构体只有 4 个字段。这是候选的代码缺陷：基准跑完所有任务后在最后一行必然抛错。
+     源码修复：加上 runs 字段，保留 4 参数构造。
+  candmod_tests_only_candidate_run.log  改过的 6 个测试文件对未改动的候选：1135 通过、0 失败、3 报错（C、G 两处源码缺陷，加上我改测试时
+                                        漏改的一处调用——之后已改正）。
+  candfix7_candidate_plus_two_source_fixes_and_six_test_edits.log
+                                        候选 + 两处源码修复 + 六个测试文件的修改：1162 通过、0 失败、0 报错，退出 0（7 分 30 秒）。
+  candfix_src.patch, candfix_test.patch 这两份修改，对候选树 git apply --check 都通过。
+
+四、在候选上重做第一轮和第二轮的反例（全部翻过来了）
+  rev4_selfloop_law_candidate_run_1,7.log   第一条验收（4 状态小图），最终版脚本的一次完整运行（03:47:59 到 03:52:03）：20 项全过，退出 0。
+                                            正确策略 + 自环 logit +5 / -30 时各损失 <= 3.6e-18；20 万次抽样 x1 占 0.50045（100,090 : 99,910，z = 0.40）；
+                                            三个已知错误策略残差非零（TB 0.4805、0.1644、0.1644；自环在 s0 时 0.962）；训练后 Z = 1.9999973 / 1.9999974，
+                                            100 万次抽样 x1 占 0.50107 / 0.50013。
+  rev4_selfloop_law_candidate_run_1,7_run1_ztol.log
+                                            同一脚本的第一次运行（02:17:08 到 02:21:18，留存的是 02:22 做的副本）：A、B、C 段通过，D 段两项失败，退出 1。
+                                            原因在我：当时 Z 的容差写的是 1e-6，比优化器能停到的精度还紧。之后把容差定在 0.1% 并写进脚本。
+  rev4_selfloop_law_candidate_run_1,7_D.log  改完容差后只重跑 D 段（02:22 到 02:26）：两项通过，退出 0。
+                                            所以在 03:48 之前并没有"一次运行全过"的日志，结论是由两次运行拼起来的；上面第一行才是。
+  rev4_selfloop_law_copy_1,7.log            同一脚本在 d1f64f4d 上：12 项失败，退出 1（TB 在错误策略下 3.553e-15；Z 2.3809 / 2.5652；
+                                            x1 占 0.41999 / 0.38965）。
+  cand_train_*.out, cand_train_summary.txt, cand_train_all.txt
+                                            review3 的 32 次训练（两个自环位置 x 八个种子 x 熵权重 0.01 / 0）：全部 Z = 2.0，P(Stay) = 0，
+                                            x1 的占比 0.5（review3 在 d1f64f4d 上是 32 次全部偏离）。
+  rev3_molx_candidate_run.log               片段库不同的两个模型：6 种情形（模型 A 去掉片段 1、2、41、42、43、44 之一）里，模型 B 采样之后，
+                                            模型 A 能到达的状态里"被服务的父节点变了"的都是 0 个（0 of 59、59、87、87、87、84）。
+                                            并起来的图里仍有跨边（去掉 1、2、41、42、43、44、5、45 时分别是 1、3、4、4、4、1、0、0 条），只是不再服务给 A。
+                                            review3 在 d1f64f4d 上是 P_B 从 1.0 掉到 0.25 等。
+  rev2_{grid,multistart,replay,pmo,tlm}_candidate_run.log, cand_rev2_*.out
+                                            格点隔离（奖励仍是 17.0；8 个终态；出界 0）；多起点学习率生效（0.0001 时第二次损失 6.85，
+                                            0.2 时 1.94），回调抛错后历史 2 条；回放抽 0 条时损失有限且与不开回放逐个相同
+                                            （[1.7166, 2.3001, 0.031, 0.2295, -0.0025]）；PMO 的 AUC 在批 1 到 150 下都是 0.05
+                                            （预算 1000，用量 200）；反向采样两个父节点各 0.5。
+  cand_http_pareto2.out, cand_http2_server.log
+                                            候选的仪表板服务：界面自己的键 sa_norm 被认（权重 1.0）；Pareto 前沿 7/8、8/8、8/8，
+                                            超体积 0.768、0.715、0.729；GET front 40 个点，超体积 0.8258。
+  rev4_ckpt_write_main_run_ckpt_main.log, rev4_ckpt_read_candidate_run_ckpt_main.log, rev4_ckpt_read_copy_ckpt_main.log
+                                            main（50c6a458）写的偏好条件检查点（宽 10 / 12）：候选读进来是 11 / 14，128 个偏好权重非零，
+                                            三个输入上 logits 与写入方相差 0.0；d1f64f4d 读进来是 3 / 6（那一行的"非零块"打印是我的脚本自己出的错）。
+  seven_new_test_files_on_candidate.log   候选新增或重写的 7 个测试文件：669 / 669 通过。只是这 7 个文件，不是候选改过的全部测试文件。
+  seven_new_test_files_on_candidate_fault2.log
+                                            同一次运行的前两次启动之一：没传项目目录，6 个文件报错——是我的运行器用法错了。
+  web_parse_candidate.txt                  候选前端的 54 个 TypeScript 文件语法检查：0 个错误。候选的前端没有构建过。
+
+五、耗时
+  rev4_domain_cost_{candidate_run,copy}.log, rev4_domain_cost_{candidate_run,copy}_20_32_synt.log
+                                            一个训练迭代（40 轮，批 32）：候选等于或快于 d1f64f4d。格点 5x5 TB 0.0997 对 0.124 秒；
+                                            8x8 DB 0.242 对 0.412；晶格分子设计 TB 2.74 对 8.54，DB 1.24 对 4.53，FM 2.22 对 4.35。
+                                            TB、DB 的损失两棵树相同；FM 不同（候选重写了流匹配）。合成域（40 个加法动作 + 结束）：
+                                            TB 0.297 对 0.290，DB 0.350 对 0.467；FM 在候选上抛 ArgumentError（没有父节点枚举），
+                                            在 d1f64f4d 上给出一个没有意义的 -0.026。
+  rev4_molcost_candidate_run_full_90_16.log, rev4_molcost_copy_full_90_16.log
+                                            片段域全库，批 16，90 轮，每轮秒数（第 11-20 轮 -> 第 81-90 轮）：候选 0.7351 -> 1.484，d1f64f4d 0.5399 -> 0.6976。
+                                            差在采样：0.382 -> 0.979 对 0.162 -> 0.220；训练步两边差不多（0.353 -> 0.505 对 0.378 -> 0.477）。
+  rev4_molbreak_candidate_run_90_16.log    时间去哪了：对 121 个首次见到的状态，一次探测（把所有适用动作都试一遍，不要指纹）
+                                            平均 6.7 毫秒、中位 8.4 毫秒；每次探测 28.5 次连接（最多 41）；一次连接带指纹 1.68 毫秒、
+                                            不带 0.07 毫秒。90 轮里共 5485 次探测，其中 679 次（12.4%）是之前探测过的状态（行缓存满 2048 行
+                                            就整表清空，发生在第 47、76 轮）；165,370 次连接里 7,992 次（4.8%）是永远连不上的片段 4 和 12，
+                                            25,524 次（15.4%）是同一（分子、连接点、片段）重复做的；连接共 49.09 秒，占 125.7 秒迭代时间的 39%。
+                                            日志里"probes taking 0.0 s"一栏是脚本没累计这一项，以"joins taking"为准。
+  rev4_molbreak_candidate_run_90_16_fault2.log, ..._fault3.log
+                                            这个脚本的前两次有效运行：第二次对结束动作读了不存在的字段；第三次在打印处 Int(223.7) 出错，
+                                            但"一次探测"那一段是对的。第一次运行（把函数别名当包装，栈溢出）的日志被我自己改名时覆盖了，没有留下。
+  cycle_measure.txt                        所有移动都允许的格点上的 TB：用精确分数算反向测度。起点格自己有父节点，I - W 奇异（2x2、3x3、4x4 的秩都是 n-1），
+                                            反向链处处不被吸收，部分和递增（3x3：N = 10 时 2.08，50 时 5.42，200 时 17.9）。
+                                            所以"可学习的 Z 吸收环"这句话是错的；候选的 src/core/flows.jl 第 156-161、246-251 行还留着它。
+
+六、候选里还没解决的
+  1. 上面 C、G 两处源码缺陷，和 A、B、D、E、F 五组没跟上的测试。
+  2. 片段域训练变慢（见第五节）。
+  3. CHANGELOG 的新条目没有列出任何破坏兼容的接口和行为变化；第 373 行还写着自环"只有很小的残差"。
+  4. test_fragment_law.jl 里 28.4957 和 0.1965 两个常数被换成了区间。这台机器上它们仍然成立：候选的全套日志里学到的 Z 是
+     28.4803 / 28.4811 / 28.4902，"没有父节点"那一行的 TV 是 0.1965。GPT 的理由是它那边装了真正的 SA 评分器，奖励会变。
+  5. 候选的前端没有构建；Playwright 的浏览器测试是新加的，没跑过。
+  6. 流匹配在没有父节点枚举的域上现在会拒绝（需要写进文档）。
+  7. 71 个入口的清单、文档构建、Julia 1.11、CI 配置：都没在候选上跑过。

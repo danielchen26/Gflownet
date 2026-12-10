@@ -1,0 +1,8 @@
+log: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review4/rev3_selfloop_candidate_run_train_s1_7_0.01.log
+START 2026-12-10 02:05:30  script: fixscripts/rev3_selfloop.jl train s1 7 0.01  project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/GFlowNet.jl
+defaults: z_learning_rate_multiplier 10.0, entropy_weight 0.01, log Z at the start 0.0, learning rate of the config 0.001
+law of the sampler at the start: x1 = 0.4968, x2 = 0.5032
+variant s1 seed 7 entropy_weight 0.01: mean loss over the last 100 of 3000 iterations = -0.004622, all finite = true; P(Stay | s0) = 0.0, P(Stay | s1) = 0.0; learned Z = 2.0 (true 2); sampler law by enumeration x1 = 0.5, x2 = 0.5; 20,000 samples x1 = 10219, x2 = 9781
+DONE
+exit=0 END 2026-12-10 02:08:01

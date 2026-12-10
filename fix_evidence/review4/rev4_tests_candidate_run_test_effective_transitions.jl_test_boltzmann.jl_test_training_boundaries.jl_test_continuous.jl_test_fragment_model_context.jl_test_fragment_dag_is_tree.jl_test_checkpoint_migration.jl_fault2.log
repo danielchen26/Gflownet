@@ -1,0 +1,164 @@
+START 2026-12-10 02:58:12  script: fixscripts/rev4_tests.jl core/policies/test_effective_transitions.jl theory/test_boltzmann.jl training/test_training_boundaries.jl extensions/test_continuous.jl applications/molecular/test_fragment_model_context.jl applications/molecular/test_fragment_dag_is_tree.jl training/test_checkpoint_migration.jl  project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+ERROR: LoadError: Some tests did not pass: 0 passed, 0 failed, 6 errored, 0 broken.
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:6
+tests of the tree in core/policies/test_effective_transitions.jl; GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/GFlowNet.jl
+
+==== FILE theory/test_boltzmann.jl  (2026-12-10T02:58:15.216)
+theory/test_boltzmann.jl: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:10
+  Got exception outside of a @test
+  SystemError: opening file "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/core/policies/test_effective_transitions.jl/test/theory/test_boltzmann.jl": No such file or directory
+  Stacktrace:
+   [1] include(mapexpr::Function, mod::Module, _path::String)
+     @ Base ./Base.jl:307
+   [2] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:7
+   [7] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [8] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [9] _start()
+     @ Base ./client.jl:550
+==== END theory/test_boltzmann.jl  (2026-12-10T02:58:15.668)
+
+==== FILE training/test_training_boundaries.jl  (2026-12-10T02:58:15.668)
+training/test_training_boundaries.jl: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:10
+  Got exception outside of a @test
+  SystemError: opening file "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/core/policies/test_effective_transitions.jl/test/training/test_training_boundaries.jl": No such file or directory
+  Stacktrace:
+   [1] include(mapexpr::Function, mod::Module, _path::String)
+     @ Base ./Base.jl:307
+   [2] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:7
+   [7] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [8] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [9] _start()
+     @ Base ./client.jl:550
+==== END training/test_training_boundaries.jl  (2026-12-10T02:58:15.671)
+
+==== FILE extensions/test_continuous.jl  (2026-12-10T02:58:15.671)
+extensions/test_continuous.jl: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:10
+  Got exception outside of a @test
+  SystemError: opening file "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/core/policies/test_effective_transitions.jl/test/extensions/test_continuous.jl": No such file or directory
+  Stacktrace:
+   [1] include(mapexpr::Function, mod::Module, _path::String)
+     @ Base ./Base.jl:307
+   [2] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:7
+   [7] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [8] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [9] _start()
+     @ Base ./client.jl:550
+==== END extensions/test_continuous.jl  (2026-12-10T02:58:15.675)
+
+==== FILE applications/molecular/test_fragment_model_context.jl  (2026-12-10T02:58:15.675)
+applications/molecular/test_fragment_model_context.jl: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:10
+  Got exception outside of a @test
+  SystemError: opening file "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/core/policies/test_effective_transitions.jl/test/applications/molecular/test_fragment_model_context.jl": No such file or directory
+  Stacktrace:
+   [1] include(mapexpr::Function, mod::Module, _path::String)
+     @ Base ./Base.jl:307
+   [2] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:7
+   [7] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [8] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [9] _start()
+     @ Base ./client.jl:550
+==== END applications/molecular/test_fragment_model_context.jl  (2026-12-10T02:58:15.678)
+
+==== FILE applications/molecular/test_fragment_dag_is_tree.jl  (2026-12-10T02:58:15.678)
+applications/molecular/test_fragment_dag_is_tree.jl: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:10
+  Got exception outside of a @test
+  SystemError: opening file "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/core/policies/test_effective_transitions.jl/test/applications/molecular/test_fragment_dag_is_tree.jl": No such file or directory
+  Stacktrace:
+   [1] include(mapexpr::Function, mod::Module, _path::String)
+     @ Base ./Base.jl:307
+   [2] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:7
+   [7] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [8] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [9] _start()
+     @ Base ./client.jl:550
+==== END applications/molecular/test_fragment_dag_is_tree.jl  (2026-12-10T02:58:15.681)
+
+==== FILE training/test_checkpoint_migration.jl  (2026-12-10T02:58:15.681)
+training/test_checkpoint_migration.jl: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:10
+  Got exception outside of a @test
+  SystemError: opening file "/Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/core/policies/test_effective_transitions.jl/test/training/test_checkpoint_migration.jl": No such file or directory
+  Stacktrace:
+   [1] include(mapexpr::Function, mod::Module, _path::String)
+     @ Base ./Base.jl:307
+   [2] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:11 [inlined]
+   [5] macro expansion
+     @ ~/.julia/juliaup/julia-1.12.4+0.aarch64.apple.darwin14/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [6] top-level scope
+     @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:7
+   [7] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [8] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [9] _start()
+     @ Base ./client.jl:550
+==== END training/test_checkpoint_migration.jl  (2026-12-10T02:58:15.684)
+Test Summary:                                           | Error  Total  Time
+selected test files                                     |     6      6  0.5s
+  theory/test_boltzmann.jl                              |     1      1  0.4s
+  training/test_training_boundaries.jl                  |     1      1  0.0s
+  extensions/test_continuous.jl                         |     1      1  0.0s
+  applications/molecular/test_fragment_model_context.jl |     1      1  0.0s
+  applications/molecular/test_fragment_dag_is_tree.jl   |     1      1  0.0s
+  training/test_checkpoint_migration.jl                 |     1      1  0.0s
+RNG of the outermost testset: Random.Xoshiro(0x9e72f8e141b42da0, 0xc45d6ab19ba6dda0, 0x98f52b9759bf3bf0, 0x56017ce65a2ab905, 0x425f7d374c900153)
+exit=1 END 2026-12-10 02:58:17

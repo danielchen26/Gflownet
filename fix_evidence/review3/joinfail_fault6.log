@@ -1,0 +1,178 @@
+START 2026-12-10 01:47:52  script: fixscripts/rev3_joinfail.jl   tree: d1f64f4d (copy in fix_evidence/review2/copy)
+[01:47:59] Kekulization somehow screwed up valence on 5: 0!=1
+
+[01:47:59] Kekulization somehow screwed up valence on 4: 0!=1
+
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:47:59] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] DEPRECATION WARNING: please use MorganGenerator
+[01:48:00] Kekulization somehow screwed up valence on 11: 0!=1
+
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+ERROR: LoadError: MethodError: no method matching strip(::Py)
+The function `strip` exists, but no method is defined for this combination of argument types.
+
+Closest candidates are:
+  strip(::Any, !Matched::AbstractString)
+   @ Base strings/util.jl:447
+  strip(!Matched::AbstractString, !Matched::AbstractString)
+   @ Base strings/util.jl:446
+  strip(!Matched::AbstractString, !Matched::Union{AbstractChar, Tuple{Vararg{AbstractChar}}, AbstractSet{<:AbstractChar}, AbstractVector{<:AbstractChar}})
+   @ Base strings/util.jl:445
+  ...
+
+Stacktrace:
+ [1] main()
+   @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_joinfail.jl:111
+ [2] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_joinfail.jl:123
+ [3] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [4] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [5] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_joinfail.jl:123
+START 2026-12-10T01:47:59.225  RDKit 2026.03.1
+fragments: 50; starters by metadata: 41, 42, 43, 44, 45, 46, 47, 48, 49, 50
+
+fragment 4 (pyrrole, c1cc([*])c[nH]1): SanitizeMol(frag): AtomKekulizeException('Kekulization somehow screwed up valence on 5: 0!=1\n')  atoms [(0, 'C', '-', 0, 0), (1, 'C', '-', 0, 0), (2, 'C', '-', 0, 0), (3, '*', '-', 0, 0), (4, 'C', '-', 0, 0), (5, 'N', '-', 0, 0)]
+
+fragment 12 (indole, c1ccc2[nH]c([*])cc2c1): SanitizeMol(frag): AtomKekulizeException('Kekulization somehow screwed up valence on 4: 0!=1\n')  atoms [(0, 'C', '-', 0, 0), (1, 'C', '-', 0, 0), (2, 'C', '-', 0, 0), (3, 'C', '-', 0, 0), (4, 'N', '-', 0, 0), (5, 'C', '-', 0, 0), (6, '*', '-', 0, 0), (7, 'C', '-', 0, 0), (8, 'C', '-', 0, 0), (9, 'C', '-', 0, 0)]
+
+fragment 1 (benzene, c1ccc([*])cc1): SanitizeMol(frag) ok  atoms [(0, 'C', '-', 0, 0), (1, 'C', '-', 0, 0), (2, 'C', '-', 0, 0), (3, 'C', '-', 0, 0), (4, '*', '-', 0, 0), (5, 'C', '-', 0, 0), (6, 'C', '-', 0, 0)]
+
+starters placed: 10 molecules of one fragment
+molecules of one to three fragments built with the package's functions: 130
+exit=1 END 2026-12-10 01:48:01

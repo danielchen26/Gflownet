@@ -1,0 +1,7 @@
+START 2026-12-10 03:01:59  script: fixscripts/rev4_domain_cost.jl 20 32 synt  project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl; START 2026-12-10T03:02:01.687
+  synthetic: 40 add-k actions + finish         TRAJECTORY_BALANCE         sample 0.00311 s   step 0.287 s   per iteration 0.29 s   loss 217.1 -> 201.9
+  synthetic: 40 add-k actions + finish         DETAILED_BALANCE           sample 0.00164 s   step 0.465 s   per iteration 0.467 s   loss 6.875 -> 2.926
+  synthetic: 40 add-k actions + finish         FLOW_MATCHING              sample 0.00164 s   step 0.16 s   per iteration 0.161 s   loss -0.02608 -> -0.02564
+END 2026-12-10T03:02:52.837
+exit=0 END 2026-12-10 03:02:53

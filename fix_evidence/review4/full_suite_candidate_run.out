@@ -1,0 +1,8 @@
+log: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review4/full_suite_candidate_run.log
+206492:the residual on a two-parent state: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/test/theory/test_parallel_edges.jl:518
+206649:compute_training_objective refuses what it does not compute: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/test/core/test_objective_matrix.jl:199
+212643:benchmark_results_to_dict: Error During Test at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/test/applications/molecular/test_pmo.jl:78
+212714:  ✓ Error handling works
+212736:=== Testing Error Handling ===
+212744:Test Summary:                                                                | Pass  Fail  Error  Total      Time
+212839:exit=1 END 2026-12-10 03:06:43

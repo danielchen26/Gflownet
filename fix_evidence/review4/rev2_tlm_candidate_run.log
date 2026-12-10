@@ -1,0 +1,7 @@
+START 2026-12-10 02:37:26  script: fixscripts/rev2_tlm.jl   project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+P_B(3 -> 2) = 0.5   P_B(3 -> 1) = 0.5
+parent candidates for 3, as the sampler lists them: [("state 2", :Plus1), ("state 2", :Plus1Again), ("state 1", :Plus2)]
+10,000 backward draws from state 3: parent 2 chosen 5032 times, parent 1 chosen 4968 times  (per-state 0.5/0.5 would give 5000/5000; one weight per action gives 6667/3333)
+DONE
+exit=0 END 2026-12-10 02:37:33

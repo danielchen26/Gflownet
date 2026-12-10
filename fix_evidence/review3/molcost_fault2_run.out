@@ -1,0 +1,52 @@
+START 2026-12-10 01:37:04  script: fixscripts/rev3_molcost.jl   tree: d1f64f4d (copy in fix_evidence/review2/copy)
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/utils/visualization/python/rdkit_bridge.jl:73
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+ERROR: LoadError: FieldError: type Lux.Dense has no field `weight`, available fields: `activation`, `in_dims`, `out_dims`, `init_weight`, `init_bias`, `use_bias`
+Stacktrace:
+ [1] getproperty(x::Lux.Dense{typeof(tanh), Int64, Int64, Nothing, Nothing, Static.True}, f::Symbol)
+   @ Base ./Base_compiler.jl:54
+ [2] part3(label::String, ids::Vector{Int64}; iters::Int64, batch::Int64)
+   @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_molcost.jl:185
+ [3] part3
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_molcost.jl:177 [inlined]
+ [4] main()
+   @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_molcost.jl:240
+ [5] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_molcost.jl:245
+ [6] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [8] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev3_molcost.jl:245
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+START 2026-12-10T01:37:12.179
+===== (1) the 8-fragment instance, every reachable state =====
+states reachable: 107   (enumeration 0.9382 s)
+terminal states: 41   non-terminal: 66
+applicable (state, action) pairs over non-terminal states: 130
+of which self-loops: 0  (0.0 %)
+non-terminal states with at least one self-loop: 0 of 66
+time to list applicable actions, all states: 0.0001962 s;  to apply every applicable action, all states: 0.2199 s
+per applied action: 1.691 ms
+per number of fragments (states, applicable, self-loops):
+  0 fragments: 1 states, 5 applicable, 0 self-loops
+  1 fragments: 5 states, 20 applicable, 0 self-loops
+  2 fragments: 15 states, 60 applicable, 0 self-loops
+  3 fragments: 45 states, 45 applicable, 0 self-loops
+states with self-loops (first 80):
+===== (2) the full library =====
+fragments in the library: 50   actions with Terminate: 51
+states one fragment from the root: 10   (0.01651 s)
+one join from the root: applicable 410, self-loops 20 (4.878 %), states with a self-loop 10, time 0.6708 s, per applied action 1.636 ms, per state 67.08 ms
+self-loops by fragment (fragment:count), all: 4:10 12:10
+(first attachment label, fragment) pairs: 39 with a successful join, 2 with a failed join, 0 with BOTH
+states two joins from the root: 387
+300 states two joins from the root: applicable 12054, self-loops 588 (4.878 %), states with a self-loop 294, time 20.41 s, per applied action 1.693 ms, per state 68.04 ms
+(first attachment label, fragment) pairs: 39 with a successful join, 2 with a failed join, 0 with BOTH
+===== (3) the package's iteration: 8-fragment instance, batch 16, 60 iterations =====
+exit=1 END 2026-12-10 01:37:36

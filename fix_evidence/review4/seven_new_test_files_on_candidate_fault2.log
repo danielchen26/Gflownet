@@ -1,0 +1,14 @@
+START 2026-12-10 02:56:17  script: fixscripts/rev4_tests.jl core/policies/test_effective_transitions.jl theory/test_boltzmann.jl training/test_training_boundaries.jl extensions/test_continuous.jl applications/molecular/test_fragment_model_context.jl applications/molecular/test_fragment_dag_is_tree.jl training/test_checkpoint_migration.jl  project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+ERROR: LoadError: UndefVarError: `GFlowNet` not defined in `Main`
+Suggestion: check for spelling errors or missing imports.
+Stacktrace:
+ [1] top-level scope
+   @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:5
+ [2] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [3] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [4] _start()
+   @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_tests.jl:5
+exit=1 END 2026-12-10 02:56:19

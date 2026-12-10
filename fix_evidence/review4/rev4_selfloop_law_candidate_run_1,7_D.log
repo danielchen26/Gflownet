@@ -1,0 +1,11 @@
+START 2026-12-10 02:22:13  script: fixscripts/rev4_selfloop_law.jl 1,7 D  project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/GFlowNet.jl
+
+===== D  training from the package defaults, variant s1, 3000 iterations of 64 trajectories, 8 seeds' configuration =====
+   seed 1: finite losses 3000/3000; learned Z 1.999997262; law by enumeration x1 = 0.5; 1000000 draws x1 = 501067 (share 0.50107, z = 2.13)
+PASS  D seed 1: learned Z within 0.1 % of 2 and share of x1 in 1000000 draws within 0.5 +/- 0.00165: Z 1.999997262, share 0.50107
+   seed 7: finite losses 3000/3000; learned Z 1.999997381; law by enumeration x1 = 0.5; 1000000 draws x1 = 500129 (share 0.50013, z = 0.26)
+PASS  D seed 7: learned Z within 0.1 % of 2 and share of x1 in 1000000 draws within 0.5 +/- 0.00165: Z 1.999997381, share 0.50013
+
+CHECKS FAILED: 0
+exit=0 END 2026-12-10 02:26:13

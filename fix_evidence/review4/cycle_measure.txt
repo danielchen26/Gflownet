@@ -1,0 +1,35 @@
+START 2026-12-10 02:59:33  python3 fixscripts/rev4_cycle_measure.py <size>
+grid 2x2, every move allowed, start (1,1); parents of a live cell = its in-grid neighbours; uniform P_B over them
+parents of the start cell: [(2, 1), (1, 2)]   (an empty list would make the backward chain absorb there)
+rank of I - W: 3 of 4  ->  SINGULAR: the backward chain is absorbed nowhere, so m(x) is infinite for every x
+  N =   1: m_N(start cell) =    1.000   m_N((2, 2)) =    0.000   min over cells 0.000   max over cells 1.000
+  N =   5: m_N(start cell) =    2.000   m_N((2, 2)) =    1.000   min over cells 1.000   max over cells 2.000
+  N =  10: m_N(start cell) =    3.500   m_N((2, 2)) =    2.500   min over cells 2.500   max over cells 3.500
+  N =  20: m_N(start cell) =    6.000   m_N((2, 2)) =    5.000   min over cells 5.000   max over cells 6.000
+  N =  50: m_N(start cell) =   13.500   m_N((2, 2)) =   12.500   min over cells 12.500   max over cells 13.500
+  N = 100: m_N(start cell) =   26.000   m_N((2, 2)) =   25.000   min over cells 25.000   max over cells 26.000
+  N = 200: m_N(start cell) =   51.000   m_N((2, 2)) =   50.000   min over cells 50.000   max over cells 51.000
+
+grid 3x3, every move allowed, start (1,1); parents of a live cell = its in-grid neighbours; uniform P_B over them
+parents of the start cell: [(2, 1), (1, 2)]   (an empty list would make the backward chain absorb there)
+rank of I - W: 8 of 9  ->  SINGULAR: the backward chain is absorbed nowhere, so m(x) is infinite for every x
+  N =   1: m_N(start cell) =    1.000   m_N((3, 3)) =    0.000   min over cells 0.000   max over cells 1.000
+  N =   5: m_N(start cell) =    1.556   m_N((3, 3)) =    0.111   min over cells 0.111   max over cells 1.556
+  N =  10: m_N(start cell) =    2.082   m_N((3, 3)) =    0.584   min over cells 0.584   max over cells 2.082
+  N =  20: m_N(start cell) =    2.917   m_N((3, 3)) =    1.417   min over cells 1.417   max over cells 2.917
+  N =  50: m_N(start cell) =    5.417   m_N((3, 3)) =    3.917   min over cells 3.917   max over cells 5.417
+  N = 100: m_N(start cell) =    9.583   m_N((3, 3)) =    8.083   min over cells 8.083   max over cells 9.583
+  N = 200: m_N(start cell) =   17.917   m_N((3, 3)) =   16.417   min over cells 16.417   max over cells 17.917
+
+grid 4x4, every move allowed, start (1,1); parents of a live cell = its in-grid neighbours; uniform P_B over them
+parents of the start cell: [(2, 1), (1, 2)]   (an empty list would make the backward chain absorb there)
+rank of I - W: 15 of 16  ->  SINGULAR: the backward chain is absorbed nowhere, so m(x) is infinite for every x
+  N =   1: m_N(start cell) =    1.000   m_N((4, 4)) =    0.000   min over cells 0.000   max over cells 1.000
+  N =   5: m_N(start cell) =    1.537   m_N((4, 4)) =    0.000   min over cells 0.000   max over cells 1.537
+  N =  10: m_N(start cell) =    1.916   m_N((4, 4)) =    0.132   min over cells 0.132   max over cells 1.916
+  N =  20: m_N(start cell) =    2.366   m_N((4, 4)) =    0.516   min over cells 0.516   max over cells 2.366
+  N =  50: m_N(start cell) =    3.620   m_N((4, 4)) =    1.762   min over cells 1.762   max over cells 3.620
+  N = 100: m_N(start cell) =    5.703   m_N((4, 4)) =    3.846   min over cells 3.846   max over cells 5.703
+  N = 200: m_N(start cell) =    9.870   m_N((4, 4)) =    8.012   min over cells 8.012   max over cells 9.870
+
+END 2026-12-10 02:59:33

@@ -1,0 +1,48 @@
+START 2026-12-10 03:31:11  script: fixscripts/rev4_molbreak.jl 90 16  project: gpt_snapshot/candidate_run
+[03:31:21] DEPRECATION WARNING: please use MorganGenerator
+[03:31:21] Kekulization somehow screwed up valence on 11: 0!=1
+
+[03:31:21] Kekulization somehow screwed up valence on 11: 0!=1
+
+[ Info: Initializing RDKitBridge...
+┌ Warning: SA Score: no sascorer found, using descriptor-based approximation
+└ @ Main.RDKitBridge ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/utils/visualization/python/rdkit_bridge.jl:76
+[ Info: Docking tools not available (optional): meeko/vina not installed
+[ Info: RDKitBridge initialized successfully
+ERROR: LoadError: FieldError: type TerminateMolAction has no field `fragment_id`; TerminateMolAction has no fields at all.
+Stacktrace:
+  [1] getproperty
+    @ ./Base_compiler.jl:54 [inlined]
+  [2] _mol_transitions(state::MolState, actions::Vector{AbstractAction})
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_molbreak.jl:59
+  [3] _mol_moves(state::MolState, actions::Vector{AbstractAction})
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/applications/molecular_generation.jl:755
+  [4] get_advancing_actions(s::MolState, actions::Vector{AbstractAction})
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/applications/molecular_generation.jl:769
+  [5] _sample_forward_trajectory(choose_action::GFlowNet.var"#206#207"{SamplingConfig, GFlowNetModel}, model::GFlowNetModel, config::SamplingConfig, state::MolState)
+    @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/core/interface.jl:504
+  [6] _sample_forward_trajectory(choose_action::Function, model::GFlowNetModel, config::SamplingConfig)
+    @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/core/interface.jl:499
+  [7] #sample_trajectory#204
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/core/interface.jl:493 [inlined]
+  [8] sample_trajectory
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/core/interface.jl:482 [inlined]
+  [9] #main##0
+    @ ./none:-1 [inlined]
+ [10] iterate
+    @ ./generator.jl:48 [inlined]
+ [11] collect
+    @ ./array.jl:790 [inlined]
+ [12] main(iters::Int64, batch::Int64)
+    @ Main ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_molbreak.jl:88
+ [13] top-level scope
+    @ ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_molbreak.jl:157
+ [14] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [15] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [16] _start()
+    @ Base ./client.jl:550
+in expression starting at /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fixscripts/rev4_molbreak.jl:157
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run/src/GFlowNet.jl
+exit=1 END 2026-12-10 03:31:23

@@ -1,0 +1,28 @@
+server pid 33168 started 2026-12-10 02:38:40
+health after about 18 s: ok=1
+session: {'error': None, 'status': 'started', 'objective': 'MULTI_OBJECTIVE_TB'}
+--- generate-pareto, dashboard keys, 100% SA
+  error: None | preferences_used: {'mw_score': 0.0, 'sa_norm': 1.0, 'logp_score': 0.0, 'qed': 0.0}
+  molecules: 8 | pareto_front: 7 | hypervolume: 0.7682297327241003
+    N#Cc1cccc(C(=O)O)c1 {'mw_score': 0.4007, 'sa_norm': 0.92, 'logp_score': 0.8836, 'qed': 0.6499} pareto: True
+    CS(=O)(=O)COc1ccc2ccccc2c1C=O {'mw_score': 0.8494, 'sa_norm': 0.8489, 'logp_score': 0.9827, 'qed': 0.7927} pareto: True
+    O=C(Nc1ccccc1-c1ccc2ccccc2c1)c1ccccn1 {'mw_score': 0.9855, 'sa_norm': 0.7222, 'logp_score': 0.5692, 'qed': 0.5658} pareto: True
+--- generate-pareto, dashboard keys, 100% QED
+  error: None | preferences_used: {'mw_score': 0.0, 'sa_norm': 0.0, 'logp_score': 0.0, 'qed': 1.0}
+  molecules: 8 | pareto_front: 8 | hypervolume: 0.7148140565243504
+    O=CNc1c(-c2ccc(C=O)cc2)ccc2ccccc12 {'mw_score': 0.8834, 'sa_norm': 0.7867, 'logp_score': 0.8572, 'qed': 0.7342} pareto: True
+    OC1CCC(N2CCOCC2)CC1 {'mw_score': 0.5471, 'sa_norm': 0.86, 'logp_score': 0.7542, 'qed': 0.6499} pareto: True
+    COC(=O)C1CCC(C=O)CC1 {'mw_score': 0.4876, 'sa_norm': 0.9178, 'logp_score': 0.8671, 'qed': 0.4612} pareto: True
+--- generate-pareto, server keys, 100% SA (sa_norm)
+  error: None | preferences_used: {'mw_score': 0.0, 'sa_norm': 1.0, 'logp_score': 0.0, 'qed': 0.0}
+  molecules: 8 | pareto_front: 8 | hypervolume: 0.7291203698458865
+    c1ccc(CSCNc2ccccn2)nc1 {'mw_score': 0.7313, 'sa_norm': 0.8533, 'logp_score': 0.9938, 'qed': 0.634} pareto: True
+    O=[N+]([O-])c1ccc(C2CCCO2)cc1 {'mw_score': 0.5791, 'sa_norm': 0.8578, 'logp_score': 0.9998, 'qed': 0.5351} pareto: True
+    c1ccc(-c2cccc(N3CCOCC3)n2)cc1 {'mw_score': 0.7654, 'sa_norm': 0.7933, 'logp_score': 0.9994, 'qed': 0.8064} pareto: True
+--- GET /api/v2/molecular/pareto-front
+  keys: ['hypervolume', 'hypervolume_axes', 'hypervolume_reference', 'objective_names', 'objective_ranges', 'points', 'preference_conditioned', 'session_id']
+  points: 40 | hypervolume: 0.8257598484481644 | objective_names: ['qed', 'sa_norm', 'logp_score', 'mw_score']
+    CN(C)c1ccccc1C(F)(F)F {'mw_score': 0.5629, 'sa_norm': 0.9156, 'logp_score': 0.9941, 'qed': 0.6562} pareto: True
+    FC(F)(F)c1ccc(Cl)cc1 {'mw_score': 0.5283, 'sa_norm': 0.92, 'logp_score': 0.9427, 'qed': 0.5744} pareto: True
+    CN(C)CCCc1ncco1 {'mw_score': 0.4266, 'sa_norm': 0.92, 'logp_score': 0.8678, 'qed': 0.6516} pareto: True
+server stopped 02:39:30; still listening on the port: 0

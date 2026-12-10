@@ -1,0 +1,12 @@
+included: 2755 files, 352.3 MB
+excluded: 18341 files, 1110.0 MB
+  byte-identical to a tracked file of the repository       17621 files   1000.6 MB
+  git directory                                              552 files    104.6 MB
+  built documentation output                                  67 files      4.1 MB
+  binary asset or build output                                19 files      0.6 MB
+  empty file                                                  82 files      0.0 MB
+largest included: fix_evidence/reaudit_ci_final8_rdkit/test.log (17.6 MB), fix_evidence/reaudit_ci_final9_rdkit/test.log (17.6 MB), fix_evidence/reaudit_script_final11/script.log (17.5 MB), fix_evidence/reaudit/frag/test_law_scratch.log (16.6 MB), fix_evidence/reaudit/frag2/wt/full_suite_final3.log (15.4 MB), fix_evidence/reaudit/frag/law_probe.log (15.3 MB), fix_evidence/reaudit_ci_final3_rdkit/test.log (15.3 MB), fix_evidence/review4/full_suite_candidate_run.log (11.9 MB)
+copied to /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/evidence_build_20261210b
+numbers indexed: 165; in no evidence file: 0
+assembled /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/evidence_build_20261210b: 2755 files, 352.3 MB of evidence; README written
+assemble exit=0 2026-12-10 03:54:31

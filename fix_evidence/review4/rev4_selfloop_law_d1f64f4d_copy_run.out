@@ -1,0 +1,76 @@
+log: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review4/rev4_selfloop_law_copy_1,7.log
+START 2026-12-10 02:26:29  script: fixscripts/rev4_selfloop_law.jl 1,7  project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+┌ Warning: Using legacy non-differentiable SubTB. For training, use sub_trajectory_balance_loss(model, traj, params; ...)
+└ @ GFlowNet ~/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/core/balance.jl:254
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/fix_evidence/review2/copy/src/GFlowNet.jl
+
+===== A / B  variant s1 (Stay applicable at s1) =====
+-- A: self-loop logits +5, correct moving policy, log Z = log 2
+   P_F on s0->x1, s0->s1, s1->x2 = [0.5, 0.5, 0.006693]; P_B = [1.0, 1.0, 1.0]; R(x)/Z for x1, x2 = [0.5, 0.5]
+   law by enumeration from the reported probabilities: x1 = 0.5, x2 = 0.500002; probability on Stay: s0 0.0, s1 0.993307
+   losses: training entry SubTB = 8.356; training entry DB = 8.356; training entry FM = 6.267; FM at s0 = error: ArgumentError: cyclic state graph: R4State(:s1, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) = sum_c
+FAIL  s1 A: self-loop logits +5: every loss finite: non-numeric: FM at s0, DB s0->x1, DB s0->s1, DB s1->x2, FM at s1, SubTB s0->s1->x2, SubTB s0->x1
+FAIL  s1 A: self-loop logits +5: every loss below 1e-9: largest absolute loss n/a
+PASS  s1 A: self-loop logits +5: share of x1 in 200000 draws within 0.5 +/- 0.00368: x1 = 100219, x2 = 99781, share 0.50109, z = 0.98
+-- B: self-loop logits -30, correct moving policy, log Z = log 2
+   P_F on s0->x1, s0->s1, s1->x2 = [0.5, 0.5, 1.0]; P_B = [1.0, 1.0, 1.0]; R(x)/Z for x1, x2 = [0.5, 0.5]
+   law by enumeration from the reported probabilities: x1 = 0.5, x2 = 0.5; probability on Stay: s0 0.0, s1 0.0
+   losses: training entry SubTB = 0.0; training entry DB = 2.418e-18; training entry FM = 1.814e-18; FM at s0 = error: ArgumentError: cyclic state graph: R4State(:s1, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) =
+FAIL  s1 B: self-loop logits -30: every loss finite: non-numeric: FM at s0, DB s0->x1, DB s0->s1, DB s1->x2, FM at s1, SubTB s0->s1->x2, SubTB s0->x1
+FAIL  s1 B: self-loop logits -30: every loss below 1e-9: largest absolute loss n/a
+PASS  s1 B: self-loop logits -30: share of x1 in 200000 draws within 0.5 +/- 0.00368: x1 = 100090, x2 = 99910, share 0.50045, z = 0.4
+
+===== A / B  variant s01 (Stay applicable at s1 and at s0) =====
+-- A: self-loop logits +5, correct moving policy, log Z = log 2
+   P_F on s0->x1, s0->s1, s1->x2 = [0.003346, 0.003346, 0.006693]; P_B = [1.0, 1.0, 1.0]; R(x)/Z for x1, x2 = [0.5, 0.5]
+   law by enumeration from the reported probabilities: x1 = 0.500002, x2 = 0.500004; probability on Stay: s0 0.993307, s1 0.993307
+   losses: training entry SubTB = 37.6; training entry DB = 25.07; training entry FM = 18.8; FM at s0 = error: ArgumentError: cyclic state graph: R4State(:s0, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) = sum_chi
+FAIL  s01 A: self-loop logits +5: every loss finite: non-numeric: FM at s0, DB s0->x1, DB s0->s1, DB s1->x2, FM at s1, SubTB s0->s1->x2, SubTB s0->x1
+FAIL  s01 A: self-loop logits +5: every loss below 1e-9: largest absolute loss n/a
+PASS  s01 A: self-loop logits +5: share of x1 in 200000 draws within 0.5 +/- 0.00368: x1 = 100353, x2 = 99647, share 0.50176, z = 1.58
+-- B: self-loop logits -30, correct moving policy, log Z = log 2
+   P_F on s0->x1, s0->s1, s1->x2 = [0.5, 0.5, 1.0]; P_B = [1.0, 1.0, 1.0]; R(x)/Z for x1, x2 = [0.5, 0.5]
+   law by enumeration from the reported probabilities: x1 = 0.5, x2 = 0.5; probability on Stay: s0 0.0, s1 0.0
+   losses: training entry SubTB = 0.0; training entry DB = 2.418e-18; training entry FM = 1.814e-18; FM at s0 = error: ArgumentError: cyclic state graph: R4State(:s0, false) was reached again on its own path, so the backward chain is not absorbed at the initial state and no finite F satisfies F(s) =
+FAIL  s01 B: self-loop logits -30: every loss finite: non-numeric: FM at s0, DB s0->x1, DB s0->s1, DB s1->x2, FM at s1, SubTB s0->s1->x2, SubTB s0->x1
+FAIL  s01 B: self-loop logits -30: every loss below 1e-9: largest absolute loss n/a
+PASS  s01 B: self-loop logits -30: share of x1 in 200000 draws within 0.5 +/- 0.00368: x1 = 100090, x2 = 99910, share 0.50045, z = 0.4
+
+===== C  variant s1: known wrong policies =====
+   C1: among the actions that reach a terminal x1 with 1/3, x2 with 2/3; log Z = log 3: TB loss 3.553e-15, 8.882e-16; sampler law x1 = 0.3333, x2 = 0.6667
+FAIL  s1 C1: among the actions that reach a terminal x1 with 1/3, x2 with 2/3; log Z = log 3: trajectory balance loss is non-zero: largest of the two losses 3.553e-15
+   C2: x1 with 1/3, x2 with 2/3, no self-loop mass; log Z = log 2: TB loss 0.1644, 0.08276; sampler law x1 = 0.3333, x2 = 0.6667
+PASS  s1 C2: x1 with 1/3, x2 with 2/3, no self-loop mass; log Z = log 2: trajectory balance loss is non-zero: largest of the two losses 0.1644
+   C3: the correct moving policy but log Z = log 3: TB loss 0.1644, 0.1644; sampler law x1 = 0.5, x2 = 0.5
+PASS  s1 C3: the correct moving policy but log Z = log 3: trajectory balance loss is non-zero: largest of the two losses 0.1644
+
+===== C  variant s01: known wrong policies =====
+   C1: among the actions that reach a terminal x1 with 1/3, x2 with 2/3; log Z = log 4: TB loss 0.0, 0.0; sampler law x1 = 0.3333, x2 = 0.6667
+FAIL  s01 C1: among the actions that reach a terminal x1 with 1/3, x2 with 2/3; log Z = log 4: trajectory balance loss is non-zero: largest of the two losses 0.0
+   C2: x1 with 1/3, x2 with 2/3, no self-loop mass; log Z = log 2: TB loss 0.1644, 0.08276; sampler law x1 = 0.3333, x2 = 0.6667
+PASS  s01 C2: x1 with 1/3, x2 with 2/3, no self-loop mass; log Z = log 2: trajectory balance loss is non-zero: largest of the two losses 0.1644
+   C3: the correct moving policy but log Z = log 3: TB loss 0.1644, 0.1644; sampler law x1 = 0.5, x2 = 0.5
+PASS  s01 C3: the correct moving policy but log Z = log 3: trajectory balance loss is non-zero: largest of the two losses 0.1644
+
+===== D  training from the package defaults, variant s1, 3000 iterations of 64 trajectories, 8 seeds' configuration =====
+   seed 1: finite losses 3000/3000; learned Z 2.380890733; law by enumeration x1 = 0.419559; 1000000 draws x1 = 419992 (share 0.41999, z = -160.02)
+FAIL  D seed 1: learned Z within 0.1 % of 2 and share of x1 in 1000000 draws within 0.5 +/- 0.00165: Z 2.380890733, share 0.41999
+   seed 7: finite losses 3000/3000; learned Z 2.565225385; law by enumeration x1 = 0.389954; 1000000 draws x1 = 389651 (share 0.38965, z = -220.7)
+FAIL  D seed 7: learned Z within 0.1 % of 2 and share of x1 in 1000000 draws within 0.5 +/- 0.00165: Z 2.565225385, share 0.38965
+
+CHECKS FAILED: 12 -- s1 A: self-loop logits +5: every loss finite | s1 A: self-loop logits +5: every loss below 1e-9 | s1 B: self-loop logits -30: every loss finite | s1 B: self-loop logits -30: every loss below 1e-9 | s01 A: self-loop logits +5: every loss finite | s01 A: self-loop logits +5: every
+exit=1 END 2026-12-10 02:30:57

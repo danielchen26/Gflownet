@@ -1,0 +1,8 @@
+START 2026-12-10 02:36:27  script: fixscripts/rev2_grid.jl   project: /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+GFlowNet loaded from /Users/tianchichen/.zcode/workspace/draft-6fb65e24-fe65-4a68-ab83-68443eda834e/gpt_snapshot/candidate_run
+1. after creating A (3x3, reward 17 at (3,3)): reward(3,3 terminal) = 17.0 | MoveRight applicable at (3,3) = false | features(3,3) = Float32[1.0, 1.0, 0.0]
+   2000 draws from A: distinct terminals = 8, largest x = 3, terminals outside the 3x3 grid = 0
+2. after creating B (5x5, rewards (3,3)=>2, (5,5)=>50); A itself was not touched: reward(3,3 terminal) = 17.0 | MoveRight applicable at (3,3) = false | features(3,3) = Float32[1.0, 1.0, 0.0]
+   the same seeded 2000 draws from A: distinct terminals = 8, largest x = 3, terminals outside the 3x3 grid = 0
+DONE
+exit=0 END 2026-12-10 02:36:33
