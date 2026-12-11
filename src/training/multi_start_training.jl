@@ -36,7 +36,10 @@ function compute_trajectory_loss_multi_start(
         for (traj, idx) in trajectories_with_idx
             checkbounds(Bool, model.initial_states, idx) || throw(ArgumentError(
                 "trajectory start index $idx is outside the model's initial states"))
-            is_complete_trajectory(traj, model.initial_states[idx], model.all_actions) || continue
+            if !is_complete_trajectory(traj, model.initial_states[idx], model.all_actions)
+                GFlowNet._say_dropped_trajectory(model, traj, model.initial_states[idx], "Inf")
+                continue
+            end
             for i in eachindex(traj.actions)
                 record_transition(model, traj.states[i], traj.states[i+1], traj.actions[i])
             end

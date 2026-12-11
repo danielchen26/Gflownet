@@ -34,20 +34,67 @@ end
 
 """True when a recorded trajectory replays legally from the specified source to a terminal."""
 function is_complete_trajectory(traj::Trajectory, initial_state, all_actions)
-    is_valid_trajectory(traj) || return false
-    same_trajectory_state(first(traj.states), initial_state) || return false
+    return _trajectory_defect(traj, initial_state, all_actions) === nothing
+end
+
+"""
+    _trajectory_defect(traj::Trajectory, initial_state, all_actions) -> Union{Nothing,String}
+
+Why `traj` does not replay legally from `initial_state` under `all_actions`, in words, or
+`nothing` when it does. This is the one copy of the rules: `is_complete_trajectory` is this
+function's answer, so what the loss checks and what the warning says cannot drift apart.
+Nothing is allocated for a trajectory that replays.
+"""
+function _trajectory_defect(traj::Trajectory, initial_state, all_actions)
+    isempty(traj.states) && return "it has no states"
+    length(traj.states) != length(traj.actions) + 1 &&
+        return "it has $(length(traj.states)) states for $(length(traj.actions)) actions"
+    is_terminal_state(traj.states[end]) || return "it does not end in a terminal state"
+    same_trajectory_state(first(traj.states), initial_state) ||
+        return "its first state, $(first(traj.states)), is not the initial state, $(initial_state)"
     for (i, action) in enumerate(traj.actions)
         state, child = traj.states[i], traj.states[i + 1]
-        is_terminal_state(state) && return false
-        action in all_actions && is_applicable(action, state) || return false
-        transition_matches(state, action, child, all_actions) || return false
-        child != state || is_terminal_state(child) || return false
+        is_terminal_state(state) && return "step $i leaves the terminal state $(state)"
+        action in all_actions || return "the action of step $i is not in the model's action list"
+        is_applicable(action, state) || return "the action of step $i is not applicable in $(state)"
+        transition_matches(state, action, child, all_actions) ||
+            return "step $i does not replay: its action applied to $(state) gives another state than $(child)"
+        child != state || is_terminal_state(child) || return "step $i does not advance"
     end
-    return true
+    return nothing
+end
+
+# The models whose loss already said that it left a trajectory out: `objectid` of the model
+# to the model itself, held weakly so that the table keeps no model alive.
+const _DROPPED_TRAJECTORY_SAID = Dict{UInt,WeakRef}()
+
+"""
+    _say_dropped_trajectory(model, trajectory, initial_state, empty_loss)
+
+Warn, once per model, that the loss left `trajectory` out, and why. `compute_trajectory_loss`
+and `compute_weighted_trajectory_loss` leave out a trajectory that does not replay from the
+model's initial state, and so does the multi-start loss from the initial state its index
+names; nothing else announces it, and a batch in which none is left gives `empty_loss`, a
+number like any other in a loss history. Called outside the gradient, as the filtering is.
+"""
+function _say_dropped_trajectory(model, trajectory, initial_state, empty_loss::AbstractString)
+    key = objectid(model)
+    said = get(_DROPPED_TRAJECTORY_SAID, key, nothing)
+    said !== nothing && said.value === model && return nothing
+    filter!(kv -> kv.second.value !== nothing, _DROPPED_TRAJECTORY_SAID)
+    _DROPPED_TRAJECTORY_SAID[key] = WeakRef(model)
+    defect = _trajectory_defect(trajectory, initial_state, model.all_actions)
+    @warn "A trajectory was left out of the loss: it does not replay from the model's " *
+          "initial state ($defect). A batch in which no trajectory is left has the loss " *
+          "$empty_loss. Said once for this model." initial_state = initial_state defect = defect
+    return nothing
 end
 
 function _record_complete_trajectory(model, trajectory)
-    is_complete_trajectory(trajectory, model.initial_state, model.all_actions) || return false
+    if !is_complete_trajectory(trajectory, model.initial_state, model.all_actions)
+        _say_dropped_trajectory(model, trajectory, model.initial_state, "0.0")
+        return false
+    end
     for (i, action) in enumerate(trajectory.actions)
         record_transition(model, trajectory.states[i], trajectory.states[i + 1], action)
     end

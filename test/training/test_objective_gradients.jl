@@ -345,3 +345,78 @@ GFlowNet.reward(s::ObjgradCounter, w::Vector{Float64}) = s.done ? w[1] * s.count
     @test all(isfinite, Vector(gradients)) && objgrad_scale(gradients) > 0
     @test Vector(gradients) == Vector(reference)
 end
+
+@testset "the loss entry says once when it leaves a trajectory out" begin
+    # Contract (src/training/utils.jl): compute_trajectory_loss and
+    # compute_weighted_trajectory_loss leave out a trajectory that does not replay from the
+    # model's initial state, and say so once per model, naming the defect. Until 2026-12-11
+    # they said nothing, and a batch with nothing left gave 0.0, a number like any other in
+    # a loss history. The multi-start loss does the same from the initial state its index
+    # names, with Inf for an empty batch.
+    model = create_grid_world_gflownet(grid_size = 2, hidden_dim = 4)
+    s0 = model.initial_state
+    s1 = GFlowNet.apply_action(MoveRight(), s0)
+    done = GFlowNet.apply_action(Terminate(), s1)
+    valid = Trajectory([s0, s1, done], AbstractAction[MoveRight(), Terminate()])
+    cfg = TrainingConfig(objective = TRAJECTORY_BALANCE, entropy_weight = 0.0)
+    loss(trajs, m) = GFlowNet.compute_trajectory_loss(m, Trajectory[trajs...], m.parameters, cfg)
+    wloss(trajs, m) = GFlowNet.compute_weighted_trajectory_loss(
+        m, Trajectory[trajs...], ones(length(trajs)), m.parameters, cfg)
+
+    clean = loss([valid], model)
+    @test isfinite(clean) && clean >= 0
+    @test_logs loss([valid], model)                    # a batch that replays is silent
+
+    foreign_start = Trajectory([GridState(2, 2, false), s1, done], valid.actions)
+    forged = Trajectory([s0, GridState(1, 2, false), done],
+                        AbstractAction[MoveRight(), Terminate()])
+    early = Trajectory([s0, s1], AbstractAction[MoveRight()])
+    inapplicable = Trajectory([s0, done], AbstractAction[Terminate()])
+    not_owned = Trajectory([s0, s1, done], AbstractAction[MoveRight(), MoveDown()])
+    defects = [foreign_start => "is not the initial state", forged => "does not replay",
+               early => "does not end in a terminal state", inapplicable => "is not applicable",
+               not_owned => "is not in the model's action list"]
+    # Each defect is refused by the check, and named by the warning.
+    for (bad, text) in defects
+        @test !GFlowNet.is_complete_trajectory(bad, s0, model.all_actions)
+        logs, value = Test.collect_test_logs() do
+            loss([bad], deepcopy(model))                 # a model that has not been told yet
+        end
+        @test value == 0.0
+        @test count(l -> l.level == Base.CoreLogging.Warn, logs) == 1
+        @test occursin(text, logs[1].kwargs[:defect])
+    end
+
+    # Once per model: the first trajectory left out is reported, later ones are not, and a
+    # trajectory that replays is never reported. What is left is still scored.
+    told = deepcopy(model)
+    @test (@test_logs (:warn, r"left out of the loss") loss([foreign_start], told)) == 0.0
+    @test_logs loss([forged], told)
+    @test_logs loss([valid], told)
+    @test loss([foreign_start, valid], told) ≈ clean
+    other = deepcopy(model)
+    @test_logs (:warn, r"left out of the loss") loss([early], other)
+    # With weights.
+    fresh = deepcopy(model)
+    @test (@test_logs (:warn, r"left out of the loss") wloss([foreign_start], fresh)) == 0.0
+    @test_logs wloss([forged], fresh)
+    @test wloss([foreign_start, valid], fresh) == wloss([valid], fresh)
+
+    # The multi-start loss.
+    multi = create_multi_start_gflownet([s0], model.all_actions; state_dim = 3, hidden_dim = 4)
+    msloss(trajs) = GFlowNet.compute_trajectory_loss_multi_start(
+        multi, [(t, 1) for t in trajs], multi.parameters, cfg)
+    @test (@test_logs (:warn, r"has the loss Inf") msloss([foreign_start])) == Inf
+    @test_logs msloss([forged])
+
+    # A model that is told inside the differentiated call still differentiates: the warning
+    # sits with the filtering, outside the gradient. A logging macro in differentiated code
+    # is what crashed the compiler once (see the head of this file).
+    untold = deepcopy(model)
+    logs, grads = Test.collect_test_logs() do
+        Zygote.gradient(ps -> GFlowNet.compute_trajectory_loss(
+            untold, Trajectory[foreign_start, valid], ps, cfg), untold.parameters)[1]
+    end
+    @test count(l -> l.level == Base.CoreLogging.Warn, logs) == 1
+    @test all(isfinite, Vector(grads))
+end
