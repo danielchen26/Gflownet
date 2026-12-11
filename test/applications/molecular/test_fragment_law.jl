@@ -20,6 +20,9 @@
 # WHAT IS ASSERTED, and what was measured when this was written (learning rate 0.001,
 # batch 16, hidden 32, Trajectory Balance with a learnable Z; see the constants):
 #
+#   the instance itself, before any training
+#       sum of the rewards and TV of the path-count law from R/Z    28.4957 and 0.1965
+#       (exactly, when no sascorer is installed; bounds otherwise)
 #   exact parent table, 500 iterations, seeds 7 / 11 / 20260828
 #       exact law TV from R/Z                                  below LAW_TV_EXACT_TOL
 #       learned Z                     within LAW_Z_REL_TOL of the exhaustively summed terminal rewards
@@ -42,6 +45,23 @@ using Random
 using Statistics
 
 include(joinpath(@__DIR__, "test_setup.jl"))
+
+# Loaded only when RDKit is available: without a Julia python `using PythonCall` itself
+# fails, and a file that loads it unconditionally cannot be included at all. It is named
+# only by _law_sascorer_installed, which the RDKit branch alone calls.
+if RDKIT_AVAILABLE
+    using PythonCall
+end
+
+# The SA score enters every reward, and RDKitBridge approximates it with descriptors when
+# rdkit's sascorer is not installed. The two numbers below that do not depend on training --
+# the sum of the rewards over the enumerated instance and the distance of the path-count law
+# from R/Z -- are therefore pinned to their measured values only where that approximation is
+# in use. 28.4957 and 0.1965 are what the exhaustive enumeration gave at d1f64f4d on this
+# instance; with a sascorer installed the test keeps the bounds instead.
+const LAW_Z_TRUE_NO_SASCORER = 28.4957
+const LAW_TV_PB1_NO_SASCORER = 0.1965
+const LAW_EXACT_ATOL = 1e-3
 
 const LAW_FRAGMENT_IDS = [1, 2, 5, 41, 42, 43, 44, 45]
 # Pyrrole and indole: `join_fragment` fails for these from all ten starters (measured,
@@ -79,6 +99,12 @@ const LAW_N_SAMPLES = 8000
 const LAW_TV_NONE_MIN = 0.10
 
 _law_root() = MolState("", Int[], Int[], 0, false, zeros(Float32, FINGERPRINT_DIM))
+
+"Whether rdkit's sascorer answered at initialisation (false: the descriptor approximation)."
+function _law_sascorer_installed()
+    scorer = Base.invokelatest(() -> Main.RDKitBridge.sascorer_mod[])
+    return !PythonCall.pyis(scorer, PythonCall.pybuiltins.None)
+end
 
 _law_actions(ids) =
     AbstractAction[FragmentAction[FRAGMENT_LIBRARY[i] for i in ids]..., TerminateMolAction()]
@@ -261,7 +287,17 @@ _law_hooks = isdefined(GFlowNet, :enumerated_parents) && isdefined(Main, :enable
         @test noncanonical == 0            # terminal states are keyed by canonical SMILES
         @test all(r -> isfinite(r) && 0 < r <= 1, values(rewards))
         law_pb1 = _law_path_count_law(dag, rewards)
-        @test 0.15 < _law_tv(law_pb1, target) < 0.25
+        tv_pb1 = _law_tv(law_pb1, target)
+        sascorer = _law_sascorer_installed()
+        @info "instance" states = length(dag.order) terminals = length(rewards) z_true = z_true tv_path_count_law = tv_pb1 sascorer = sascorer
+        if sascorer
+            # The rewards move with the scorer: only bounds are asserted.
+            @test 0.15 < tv_pb1 < 0.25
+        else
+            # The rewards are fixed numbers here, so the sum and the distance are too.
+            @test z_true ≈ LAW_Z_TRUE_NO_SASCORER atol = LAW_EXACT_ATOL
+            @test tv_pb1 ≈ LAW_TV_PB1_NO_SASCORER atol = LAW_EXACT_ATOL
+        end
 
         @testset "exact parent table" begin
             if !_law_hooks
