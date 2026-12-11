@@ -154,10 +154,16 @@ end
 # =============================================================================
 
 """
-    detailed_balance_objective(model::GFlowNetModel, state_pairs::Vector{Tuple{S,S}};
-                              config::ObjectiveConfig = ObjectiveConfig())::Float64 where {S<:AbstractState}
+    detailed_balance_objective(model::GFlowNetModel, state_pairs::AbstractVector;
+                              config::ObjectiveConfig = ObjectiveConfig())::Float64
 
 Mean detailed balance loss over a batch of state pairs.
+
+`state_pairs` is any vector of pairs of states, whatever the element type of the vector:
+a vector of the concrete state type, or `Vector{AbstractState}`, which is what the
+sampler's trajectories carry (`trajectory.states`). The three functions of this file,
+`detailed_balance_objective`, `flow_matching_objective` and `combined_objective`, used to
+take `Vector{S}` with one concrete `S`, and refused the second kind with a MethodError.
 
 # Mathematical Foundation
 The detailed balance objective enforces flow conservation on each edge:
@@ -168,7 +174,7 @@ where (s,s') are connected state pairs in the DAG.
 
 # Arguments
 - `model::GFlowNetModel`: Model with backward policy
-- `state_pairs::Vector{Tuple{S,S}}`: Connected state pairs
+- `state_pairs`: Connected state pairs
 - `config::ObjectiveConfig`: Accepted for a uniform signature; not read
 
 # Returns
@@ -196,8 +202,9 @@ estimator and `log_Z`. The flows themselves move with the backward policy, so th
 backward-policy entries are the gradient at the flows as they stand, not the full gradient
 of the value.
 """
-function detailed_balance_objective(model::GFlowNetModel, state_pairs::Vector{Tuple{S,S}};
-    config::ObjectiveConfig=ObjectiveConfig())::Float64 where {S<:AbstractState}
+function detailed_balance_objective(model::GFlowNetModel,
+    state_pairs::AbstractVector{<:Tuple{<:AbstractState,<:AbstractState}};
+    config::ObjectiveConfig=ObjectiveConfig())::Float64
     if isnothing(model.backward_policy)
         throw(ArgumentError("Detailed balance objective requires backward policy"))
     end
@@ -214,8 +221,8 @@ end
 # =============================================================================
 
 """
-    flow_matching_objective(model::GFlowNetModel, states::Vector{S};
-                           config::ObjectiveConfig = ObjectiveConfig())::Float64 where {S<:AbstractState}
+    flow_matching_objective(model::GFlowNetModel, states::AbstractVector{<:AbstractState};
+                           config::ObjectiveConfig = ObjectiveConfig())::Float64
 
 Mean squared log flow-conservation residual over the supplied states. Each
 non-source state compares `Σₚ F(p) P_F(s|p)` with its learned flow, or its
@@ -225,8 +232,8 @@ cannot be computed are omitted with a warning. An empty batch returns zero.
 The gradient reaches the forward policy and the flow estimator. Training on
 `FLOW_MATCHING` uses the same residual on each distinct visited state.
 """
-function flow_matching_objective(model::GFlowNetModel, states::Vector{S};
-    config::ObjectiveConfig=ObjectiveConfig())::Float64 where {S<:AbstractState}
+function flow_matching_objective(model::GFlowNetModel, states::AbstractVector{<:AbstractState};
+    config::ObjectiveConfig=ObjectiveConfig())::Float64
     if isnothing(model.flow_estimator)
         throw(ArgumentError("Flow matching objective requires flow estimator"))
     end
@@ -244,10 +251,13 @@ end
 
 """
     combined_objective(model::GFlowNetModel, trajectories::Vector{Trajectory},
-                      state_pairs::Vector{Tuple{S,S}}, states::Vector{S};
-                      config::ObjectiveConfig = ObjectiveConfig())::Float64 where {S<:AbstractState}
+                      state_pairs::AbstractVector, states::AbstractVector;
+                      config::ObjectiveConfig = ObjectiveConfig())::Float64
 
 Compute combined training objective using multiple balance conditions.
+
+`state_pairs` and `states` are any vectors of state pairs and of states: of the concrete
+state type, or of `AbstractState` as the sampler's trajectories carry them.
 
 # Mathematical Foundation
 Combines multiple objectives with configurable weights:
@@ -264,8 +274,8 @@ where:
 # Arguments
 - `model::GFlowNetModel`: Complete model
 - `trajectories::Vector{Trajectory}`: Training trajectories
-- `state_pairs::Vector{Tuple{S,S}}`: State pairs for detailed balance
-- `states::Vector{S}`: States for flow matching
+- `state_pairs`: State pairs for detailed balance, each a pair of states
+- `states`: States for flow matching
 - `config::ObjectiveConfig`: Objective weights and configuration
 
 # Returns
@@ -283,8 +293,9 @@ model)` works. Its trajectory balance, flow matching, entropy and regularization
 full gradients. The detailed balance component holds recursive flows fixed.
 """
 function combined_objective(model::GFlowNetModel, trajectories::Vector{Trajectory},
-    state_pairs::Vector{Tuple{S,S}}, states::Vector{S};
-    config::ObjectiveConfig=ObjectiveConfig())::Float64 where {S<:AbstractState}
+    state_pairs::AbstractVector{<:Tuple{<:AbstractState,<:AbstractState}},
+    states::AbstractVector{<:AbstractState};
+    config::ObjectiveConfig=ObjectiveConfig())::Float64
     total_loss = 0.0
 
     # Trajectory Balance component

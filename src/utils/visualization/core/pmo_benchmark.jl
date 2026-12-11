@@ -43,13 +43,27 @@ end
     PMOBenchmarkReport
 
 Report from running the full PMO benchmark (or subset).
+
+- `task_results`: the last run of every task;
+- `total_score`: the sum over the tasks of the mean AUC top-10 over the runs;
+- `n_runs`, `budget_per_task`: as given to `run_pmo_benchmark`;
+- `runs`: every run of every task, in the order they were run. It is empty for the
+  four-argument form. `run_pmo_benchmark` builds the report with five arguments and
+  `benchmark_results_to_dict` reads this field, so a report without it made the benchmark
+  throw on its last line, after every task had run.
 """
 struct PMOBenchmarkReport
     task_results::Vector{PMOResult}
-    total_score::Float64     # Sum of AUC top-10 across all tasks
+    total_score::Float64     # Sum over tasks of the mean AUC top-10 over the runs
     n_runs::Int              # Number of independent runs per task
     budget_per_task::Int     # Oracle budget per task
+    runs::Vector{PMOResult}  # Every run of every task, in the order they were run
 end
+
+"The report of a benchmark that kept no per-run results."
+PMOBenchmarkReport(task_results::Vector{PMOResult}, total_score::Float64, n_runs::Int,
+                   budget_per_task::Int) =
+    PMOBenchmarkReport(task_results, total_score, n_runs, budget_per_task, PMOResult[])
 
 """
     run_pmo_task(task_name; budget=10000, hidden_dim=256, learning_rate=0.001,

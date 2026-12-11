@@ -73,6 +73,27 @@ end
             @test report.n_runs == 5
             @test report.budget_per_task == 10000
             @test length(report.task_results) == 2
+            @test isempty(report.runs)
+
+            # The two forms the package uses: four arguments by hand, five in
+            # `run_pmo_benchmark`. (The report had four fields while its driver built it with
+            # five arguments and its serialiser read `runs`: the benchmark threw on its last
+            # line, after every task had run. The suite of 2026-12-10 found it.)
+            @test hasmethod(PMOBenchmarkReport,
+                            Tuple{Vector{PMOResult}, Float64, Int, Int})
+            @test hasmethod(PMOBenchmarkReport,
+                            Tuple{Vector{PMOResult}, Float64, Int, Int, Vector{PMOResult}})
+
+            # The form `run_pmo_benchmark` builds: every run of every task is kept, and the
+            # task's figures in the dictionary are the means over its runs.
+            runs = [PMOResult("drd2", 0.70, 0.90, 0.80, 0.60, 10000, 4000),
+                    PMOResult("drd2", 0.80, 0.95, 0.88, 0.65, 10000, 5000)]
+            full = PMOBenchmarkReport([last(runs)], 0.75, 2, 10000, runs)
+            @test length(full.runs) == 2
+            full_dict = benchmark_results_to_dict(full)
+            @test length(full_dict["tasks"][1]["runs"]) == 2
+            @test full_dict["tasks"][1]["auc_top10"] ≈ 0.75
+            @test full_dict["tasks"][1]["auc_top10_std"] ≈ 0.05 * sqrt(2)
         end
 
         @testset "benchmark_results_to_dict" begin
