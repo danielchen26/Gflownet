@@ -124,7 +124,7 @@ end
 
 start_and_inspect("2. molecule + one oracle, default objective, replay buffer on (the dashboard's default form)",
                   merge(copy(base_cfg), Dict{String,Any}("domain_type" => "molecule", "use_replay_buffer" => true,
-                                                         "oracles" => [Dict{String,Any}("name" => "qed", "weight" => 1.0)])))
+                                                         "oracles" => [Dict{String,Any}("name" => "fixture", "weight" => 1.0)])))
 
 start_and_inspect("3. molecule + objective MULTI_OBJECTIVE_TB",
                   merge(copy(base_cfg), Dict{String,Any}("domain_type" => "molecule", "objective" => "MULTI_OBJECTIVE_TB")))

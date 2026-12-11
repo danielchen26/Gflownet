@@ -17,13 +17,13 @@ Returns a Dict with reward metrics, diversity metrics, and model metrics.
 # Returns
 - `Dict`: Metrics including mean_reward, diversity_ratio, unique_terminals, etc.
 """
-function compute_gflownet_metrics(model::GFlowNetModel, trajectories::Vector{Trajectory})::Dict
+function compute_gflownet_metrics(model::GFlowNetModel, trajectories::Vector{Trajectory}; realized_rewards=nothing)::Dict
     if isempty(trajectories)
         return Dict("error" => "No trajectories")
     end
 
     terminals = [t.states[end] for t in trajectories]
-    rewards   = Float64[reward(s) for s in terminals]
+    rewards = isnothing(realized_rewards) ? Float64[reward(s) for s in terminals] : realized_rewards
     unique_count = length(unique(terminals))
     lengths = [length(t.actions) for t in trajectories]
 

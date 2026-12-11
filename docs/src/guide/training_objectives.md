@@ -8,7 +8,7 @@ GFlowNets can be trained using several different objectives, each with unique pr
 
 At a high level, all GFlowNet training objectives aim to ensure that the network satisfies the flow consistency conditions:
 
-1. **Flow Conservation**: For all non-terminal states, the incoming flow equals the outgoing flow
+1. **Flow Conservation**: For all interior states, the incoming flow equals the outgoing flow
 2. **Terminal State Flow**: The flow at terminal states is proportional to their rewards
 3. **Total Flow**: The total flow through the network equals the sum of all terminal rewards
 
@@ -34,20 +34,11 @@ Flow Matching is one of the most direct training objectives for GFlowNets. It ex
 
 ### Mathematical Formulation
 
-The Flow Matching objective minimizes the squared difference between the neural network flow estimate and the true flow computed recursively:
-
-$$\mathcal{L}_{FM}(s) = (Z(s) - F(s))^2$$
-
-where:
-- $Z(s)$ is the neural network's flow estimate for state $s$
-- $F(s)$ is the true flow computed as:
-  - $F(s) = R(s)$ for terminal states
-  - $F(s) = \sum_{s'} P_F(s'|s) \cdot F(s')$ for non-terminal states
-
-### In the package
-
-`flow_matching_loss(model, state)` computes it; the model needs a flow estimator, which
-`create_gflownet` adds with `include_flow_estimator=true`.
+For each sampled non-source state, compare the log of the total incoming
+flow $\sum_p F(p)P_F(s\mid p)$ with $\log F(s)$, using the terminal
+boundary $F(x)=R(x)$. The training objective uses squared log residuals.
+The state-flow network is enabled by `include_flow_estimator=true`. The
+small-DAG recursive alternative uses $F(s)=\sum_c P_B(s\mid c)F(c)$.
 
 ### Advantages and Limitations
 

@@ -113,7 +113,7 @@ function db_create_session!(session_id::String, domain_type::String, config::Dic
 end
 
 """Update session completion status."""
-function db_complete_session!(session_id::String, final_loss::Float64, molecule_count::Int)
+function db_complete_session!(session_id::String, final_loss::Union{Float64,Missing}, molecule_count::Int)
     db_execute() do db
         SQLite.execute(db,
             "UPDATE training_sessions SET completed_at = ?, final_loss = ?, molecule_count = ? WHERE id = ?",

@@ -237,8 +237,14 @@ state_dim = length(state_to_features(model.initial_state))
 save_checkpoint("checkpoint.bin", model, Dict("objective" => "TRAJECTORY_BALANCE");
                 state_dim=state_dim)
 checkpoint = load_checkpoint("checkpoint.bin", state_dim)
-model.parameters = checkpoint.params
+restore_checkpoint!(model, checkpoint)
 ```
+
+`restore_checkpoint!` makes the saved partition function and multi-start sampling probabilities
+available immediately. It starts fresh optimiser moments with the destination model’s rule.
+Rebuild the same domain, action order and initial-state order before restoring. To grow the
+state features, pass the new width to `load_checkpoint`; new columns start at zero and
+existing preference weights are preserved, including those written by older releases.
 
 ## See Also
 - [Training Objectives](objectives.md) - Detailed objective descriptions

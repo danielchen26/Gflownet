@@ -11,6 +11,8 @@ visualization-friendly formats. All domain adapters must implement this.
 """
 abstract type AbstractDomainAdapter end
 
+adapter_preference_reward(::AbstractDomainAdapter) = nothing
+
 # ============================================
 # Required Interface Methods
 # ============================================

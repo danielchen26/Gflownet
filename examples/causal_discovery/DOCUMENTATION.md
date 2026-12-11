@@ -152,12 +152,11 @@ For the data the script generates (seed 42), measured on this run's library vers
 | Probability of the generating graph | 0.1519 |
 | Probability of its equivalence class (2 graphs) | 0.3038 |
 | Probability of the third most probable graph (another class) | 0.0563 |
-| Probability of the complete graph | 2.5e-8 |
+| Probability of any complete DAG (120 total orders) | 3.0047e-6 |
 | Probability of the empty graph | 2.9e-188 |
 | Mean number of edges | 5.5186 (6.02 for a graph drawn uniformly from all DAGs) |
 
-The posterior is concentrated: two graphs hold 30% of the mass, and the complete graph,
-15.6 nats below the most probable one, holds almost none.
+The posterior is concentrated: two graphs hold 30% of the mass, and all 120 complete DAGs together hold about three parts per million.
 
 ## What the run checks, and what it finds
 
@@ -169,14 +168,14 @@ measured on twelve of them.
 ### Without the replay buffer the sampler collapses
 
 The first training run uses 300 iterations and no replay buffer. It puts every one of
-2000 drawn graphs on the complete graph: 0.0000 of the draws in the true class, against
+2000 drawn graphs on complete DAGs: 0.0000 of the draws in the true class, against
 0.3038 exactly. Its training objective falls from about `9e4` to 2.1, the mean over its last
 ten iterations, and does not show that anything is wrong.
 
 On-policy Trajectory Balance has this degenerate optimum: a policy that always takes the
 same trajectory satisfies it exactly, whatever that trajectory's reward, because `Z` is
 free to take the value that closes the balance. Over six seeds trained the same way for
-3000 iterations at learning rate 0.001, four collapsed onto the complete graph the same
+3000 iterations at learning rate 0.001, four collapsed onto complete DAGs the same
 way.
 
 ### With the buffer it matches three statistics of the posterior

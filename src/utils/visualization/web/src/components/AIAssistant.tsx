@@ -100,7 +100,7 @@ const VIEW_HELP: Record<ViewId, { title: string; explanation: string; tips: stri
       'Run a molecular training session first to populate diversity and docking data',
       'Fragment Browser works without training — explore the building blocks anytime',
       'Use Pareto tab to balance QED, SA, LogP, and docking objectives simultaneously',
-      'Synthesis routes ensure generated molecules are practically synthesizable',
+      'Template matches suggest routes that require experimental validation',
       'Use the Oracles tab to evaluate molecules against TDC bioactivity oracles',
     ],
     nextStep: { label: 'Inspect structures', view: 'structure' },

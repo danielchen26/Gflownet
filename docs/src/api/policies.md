@@ -20,10 +20,16 @@ Filter = t -> t in (SamplingConfig, create_default_sampling_config, create_explo
 
 ## Backward parents and parallel edges
 
+Forward policies normalize their logits over actions whose execution advances the state
+or terminates the trajectory. Actions that leave a nonterminal state unchanged receive
+zero probability. The same support is used for sampling, training, and state-transition
+probabilities. Temperature and ε change the exploration distribution during sampling.
+
 Every objective that reads a backward probability needs the parent set of a state, and
 `P_B` is a distribution over parent STATES. `GFlowNet.backward_parent_states` returns that
-set. It asks the domain through `enumerated_parents`, then through the per-action query
-`find_parent_for_action`, and an empty answer is read as one parent, i.e. `P_B = 1`. That
+set. It reads `enumerated_parents` or the distinct parents in `enumerated_in_edges`,
+then falls back to the per-action query `find_parent_for_action`. If the domain provides
+no parent enumeration, a replayable edge uses the tree convention `P_B = 1`. That
 reading is right only where no state has several parents. Where one does, an objective
 without its `log P_B` term converges to a law proportional to `n(x) R(x)`, with `n(x)` the
 number of action orders that reach `x`. On the 3x3 grid the law tests use, with its one cell of

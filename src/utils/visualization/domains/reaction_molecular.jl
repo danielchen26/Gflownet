@@ -1,8 +1,7 @@
 # Reaction-Based Molecular Domain Adapter (Gap 4)
 #
-# A separate domain adapter that generates synthesizable molecules
-# via reaction templates instead of fragment-based construction.
-# Every generated molecule has a valid synthesis route.
+# A reaction-template adapter. Matching a template records a candidate route;
+# experimental synthesis and yields require independent observations.
 #
 # Based on: RGFN (NeurIPS 2024), RxnFlow (ICLR 2025)
 #
@@ -23,6 +22,11 @@ const N_REACTIONS = 17
 # the arithmetic (1024 FP + 17 rxn one-hot + 8 scalars) only in a comment.
 const REACTION_STATE_DIM = reaction_state_dim(; n_reactions = N_REACTIONS)
 
+struct ReactionEnvironment
+    max_steps::Int
+    templates::Vector{Dict{String,Any}}
+end
+
 """State for reaction-based molecular generation."""
 mutable struct ReactionMolState <: AbstractState
     intermediates::Vector{String}       # Current molecules (SMILES)
@@ -30,7 +34,14 @@ mutable struct ReactionMolState <: AbstractState
     n_steps::Int
     is_terminated::Bool
     fingerprint::Vector{Float32}        # Morgan FP of primary intermediate
+    environment::Union{Nothing,ReactionEnvironment}
 end
+
+ReactionMolState(intermediates, history, n, done, fp) =
+    ReactionMolState(intermediates, history, n, done, fp, nothing)
+reaction_templates(s::ReactionMolState) = s.environment === nothing ?
+    RDKitBridge.get_reaction_templates() : s.environment.templates
+reaction_limit(s::ReactionMolState) = s.environment === nothing ? MAX_REACTION_STEPS : s.environment.max_steps
 
 """Construct an empty initial state."""
 function create_initial_reaction_state()
@@ -51,8 +62,13 @@ const TERMINATE_REACTION = ReactionAction(0, "", "")
 Base.:(==)(a::ReactionAction, b::ReactionAction) = a.reaction_id == b.reaction_id && a.reactant1_smiles == b.reactant1_smiles && a.reactant2_smiles == b.reactant2_smiles
 Base.hash(a::ReactionAction, h::UInt) = hash(a.reaction_id, hash(a.reactant1_smiles, hash(a.reactant2_smiles, h)))
 
-Base.:(==)(a::ReactionMolState, b::ReactionMolState) = a.intermediates == b.intermediates && a.n_steps == b.n_steps && a.is_terminated == b.is_terminated
-Base.hash(s::ReactionMolState, h::UInt) = hash(s.intermediates, hash(s.n_steps, h))
+function Base.:(==)(a::ReactionMolState, b::ReactionMolState)
+    return a.environment === b.environment && a.n_steps == b.n_steps && a.is_terminated == b.is_terminated &&
+           a.intermediates == b.intermediates && a.reaction_history == b.reaction_history &&
+           a.fingerprint == b.fingerprint
+end
+Base.hash(s::ReactionMolState, h::UInt) =
+    hash((s.environment, s.n_steps, s.is_terminated, s.intermediates, s.reaction_history, s.fingerprint), h)
 
 # ============================================
 # GFlowNet Interface Implementation
@@ -74,7 +90,7 @@ function GFlowNet.state_to_features(state::ReactionMolState)::Vector{Float32}
 
     # 8 scalar features
     offset = 1024 + N_REACTIONS
-    features[offset + 1] = Float32(state.n_steps / MAX_REACTION_STEPS)  # Progress
+    features[offset + 1] = Float32(state.n_steps / reaction_limit(state))  # Progress
     features[offset + 2] = Float32(length(state.intermediates))          # N intermediates
     features[offset + 3] = Float32(state.is_terminated)                 # Terminal flag
     # Remaining 5 slots reserved for functional group indicators
@@ -115,7 +131,7 @@ function GFlowNet.reward(state::ReactionMolState)::Float64
 
     # Bonus for estimated yield
     yield_bonus = 1.0
-    templates = RDKitBridge.get_reaction_templates()
+    templates = reaction_templates(state)
     for rxn_id in state.reaction_history
         for t in templates
             if t["id"] == rxn_id
@@ -131,6 +147,7 @@ end
 
 """Execute a reaction and return the new state."""
 function apply_reaction(state::ReactionMolState, action::ReactionAction)::ReactionMolState
+    state.is_terminated && return state
     if action.reaction_id == 0
         # Terminate
         return ReactionMolState(
@@ -138,11 +155,12 @@ function apply_reaction(state::ReactionMolState, action::ReactionAction)::Reacti
             copy(state.reaction_history),
             state.n_steps,
             true,
-            copy(state.fingerprint),
+            copy(state.fingerprint), state.environment,
         )
     end
 
-    templates = RDKitBridge.get_reaction_templates()
+    state.n_steps >= reaction_limit(state) && return state
+    templates = reaction_templates(state)
     template = nothing
     for t in templates
         if t["id"] == action.reaction_id
@@ -159,6 +177,9 @@ function apply_reaction(state::ReactionMolState, action::ReactionAction)::Reacti
         push!(reactants, action.reactant2_smiles)
     end
 
+    if !isempty(state.intermediates) && last(state.intermediates) ∉ reactants
+        return state
+    end
     result = RDKitBridge.execute_reaction(template["smarts"], reactants)
     if !result.valid
         return state  # Reaction failed, state unchanged
@@ -174,8 +195,29 @@ function apply_reaction(state::ReactionMolState, action::ReactionAction)::Reacti
         [state.reaction_history; action.reaction_id],
         state.n_steps + 1,
         false,
-        new_fp,
+        new_fp, state.environment,
     )
+end
+
+GFlowNet.apply_action(a::ReactionAction, s::ReactionMolState) = apply_reaction(s, a)
+function GFlowNet.is_applicable(a::ReactionAction, s::ReactionMolState)
+    s.is_terminated && return false
+    a.reaction_id == 0 && return !isempty(s.intermediates)
+    return s.n_steps < reaction_limit(s) && (isempty(s.intermediates) ||
+           last(s.intermediates) in (a.reactant1_smiles, a.reactant2_smiles))
+end
+
+function GFlowNet.find_parent_for_action(s::ReactionMolState, a::ReactionAction)
+    if a.reaction_id == 0
+        s.is_terminated && !isempty(s.intermediates) || return nothing
+        return ReactionMolState(s.intermediates, s.reaction_history, s.n_steps, false,
+                                s.fingerprint, s.environment)
+    end
+    (s.is_terminated || isempty(s.reaction_history) || last(s.reaction_history) != a.reaction_id) && return nothing
+    precursors = s.intermediates[1:end-1]
+    fp = isempty(precursors) ? zeros(Float32, 1024) : RDKitBridge.compute_fingerprint(last(precursors))
+    parent = ReactionMolState(precursors, s.reaction_history[1:end-1], s.n_steps-1, false, fp, s.environment)
+    return GFlowNet.is_applicable(a, parent) && apply_reaction(parent, a) == s ? parent : nothing
 end
 
 # ============================================
@@ -397,29 +439,25 @@ end
 get_domain_id(::ReactionMolecularAdapter) = "reaction_molecule"
 
 get_domain_description(::ReactionMolecularAdapter) =
-    "Reaction-based molecular generation with GFlowNet. Builds synthesizable molecules " *
-    "via validated reaction templates (Suzuki, amide formation, etc.) ensuring every " *
-    "generated molecule has a valid synthesis route. Not trainable in this build (see " *
-    "`unavailableReason`)."
+    "Enumerates candidate routes with installed reaction templates and configured reactants. " *
+    "Template scores are heuristic estimates."
 
-# Registered and listed, but a training session cannot run here. Measured through
-# unified_server.jl before this verdict existed: POST /api/v2/training/start for this domain
-# answered "started", every recorded loss was non-finite (the history came back empty), and
-# GET /api/v2/trajectories answered 500. The cause is the model: the server called
-# create_reaction_gflownet with no reaction state and no action set, and the factory built a
-# placeholder whose state was a grid cell and whose only action was Terminate. Nothing was
-# sampled, nothing was learned, and the API said training had started.
-domain_availability(::ReactionMolecularAdapter) =
-    (false,
-     "The reaction_molecule domain cannot train in this build: its model factory has no " *
-     "reaction state and action set to build from, so a session would start on a placeholder " *
-     "and never take a real step. Use the molecule domain (fragment-based).")
+function domain_availability(::ReactionMolecularAdapter)
+    if !isdefined(@__MODULE__, :RDKitBridge) || !RDKitBridge._initialized[]
+        return (false, "Install RDKit to evaluate reaction templates.")
+    end
+    isempty(RDKitBridge.get_reaction_templates()) &&
+        return (false, "Install data/reactions/reaction_templates.json and supply reaction_actions with reactant SMILES.")
+    return (true, nothing)
+end
 
 function get_config_schema(::ReactionMolecularAdapter)::Dict
     return Dict(
         "type" => "object",
         "properties" => Dict(
             "max_steps"     => Dict("type" => "integer", "default" => 5, "minimum" => 1, "maximum" => 10),
+            "reaction_actions" => Dict("type" => "array", "description" =>
+                "Template id and reactant1_smiles, plus reactant2_smiles for bimolecular reactions"),
             "hidden_dim"    => Dict("type" => "integer", "default" => 256),
             "learning_rate" => Dict("type" => "number", "default" => 0.001),
         ),

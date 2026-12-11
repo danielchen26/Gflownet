@@ -140,8 +140,8 @@ end
     lp = Float32[log(0.1), log(0.2), log(0.3), log(0.4)]
     @test GFlowNet.transition_log_probability(lp, [1, 2, 3, 4], TOYPAR_ACTIONS, TOYPAR_S0, TOYPAR_MID) ≈ log(0.6)
     @test GFlowNet.transition_log_probability(lp, [1, 2, 3, 4], TOYPAR_ACTIONS, TOYPAR_S0, TOYPAR_T_LOW) ≈ log(0.4)
-    # The action a trajectory took is always part of the sum: here End, on top of the three Gos.
-    @test GFlowNet.transition_log_probability(lp, [1, 2, 3, 4], TOYPAR_ACTIONS, TOYPAR_S0, TOYPAR_MID; taken = 4) ≈ log(1.0)
+    # End leads to T_LOW: a recorded End cannot represent a transition to MID.
+    @test GFlowNet.transition_log_probability(lp, [1, 2, 3, 4], TOYPAR_ACTIONS, TOYPAR_S0, TOYPAR_MID; taken = 4) == -Inf
     # No action makes the transition.
     @test GFlowNet.transition_log_probability(lp, [1, 2, 3, 4], TOYPAR_ACTIONS, TOYPAR_S0, TOYPAR_T_HIGH) == -Inf
 

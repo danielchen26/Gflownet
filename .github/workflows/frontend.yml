@@ -38,3 +38,8 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Verify Pareto dashboard workflows
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e

@@ -1,5 +1,7 @@
 # Feature Acquisition Benchmark Analysis Report
 
+Historical output of the earlier simulated benchmark. Its GFlowNet learning curve and derived rankings are synthetic. The current [benchmark](../README.md) writes only measured trials from three policies with matched access to observations.
+
 ## 📊 Executive Summary
 
 This report presents a comprehensive analysis of feature acquisition strategies comparing GFlowNet against baseline methods.

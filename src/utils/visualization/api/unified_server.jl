@@ -15,6 +15,7 @@ include("../core/domain_registry.jl")
 include("../core/metrics.jl")
 include("../core/training_session.jl")
 include("../domains/grid_world.jl")
+include("../domains/discrete.jl")
 
 # Include molecular domain modules
 include("../python/rdkit_bridge.jl")
@@ -59,6 +60,7 @@ end
 # Initialize RDKit bridge (must be called explicitly since include() doesn't trigger __init__)
 try
     RDKitBridge.init_rdkit!()
+    RDKitBridge.load_reaction_templates!()
     validate_fragment_library!()
     RDKIT_AVAILABLE[] = true
     @info "RDKit initialized successfully — molecular domain available"
@@ -72,6 +74,9 @@ end
 
 # Register built-in domains with the registry
 function register_builtin_domains!()
+    register_domain!("dag", DAGAdapter)
+    register_domain!("sequence", SequenceAdapter)
+    register_domain!("custom", WeightedChoiceAdapter)
     register_domain!("grid_world", GridWorldAdapter)
     register_domain!("molecule", MolecularAdapter)
     register_domain!("reaction_molecule", ReactionMolecularAdapter)
@@ -92,7 +97,7 @@ const TRAINING_TASK   = Ref{Union{Task, Nothing}}(nothing)
     create_model_and_adapter(domain_type::String, config::Dict)
 
 Create model and adapter based on domain type.
-Currently supports "grid_world" only.
+Registered adapters can supply a model via `create_model_for_adapter`.
 
 # Arguments
 - `domain_type::String`: Domain type (e.g., "grid_world")
@@ -109,7 +114,10 @@ function create_model_and_adapter(domain_type::String, config::Dict)
     elseif domain_type == "reaction_molecule"
         return create_reaction_molecule_model_and_adapter(config)
     else
-        error("Unsupported domain type: $domain_type. Available: grid_world, molecule, reaction_molecule")
+        options = get(config, "domain_config", Dict())
+        options isa AbstractDict || throw(ArgumentError("domain_config must be an object"))
+        adapter = create_domain(domain_type, Dict(options))
+        return create_model_for_adapter(adapter, config), adapter
     end
 end
 
@@ -177,10 +185,10 @@ function create_grid_world_model_and_adapter(config::Dict)
     end
 
     # Determine if backward policy / flow estimator is needed
-    objective_str = get(config, "objective", "TRAJECTORY_BALANCE")
+    objective = parse_objective(get(config, "objective", "TRAJECTORY_BALANCE"))
     # TLM requires backward policy to learn path counts (ICLR 2025)
-    needs_backward = objective_str == "DETAILED_BALANCE" || objective_str == "TRAJECTORY_LIKELIHOOD_MAXIMIZATION"
-    needs_flow_est = objective_str == "FLOW_MATCHING" || objective_str == "DIRECT_FLOW_OBJECTIVE"
+    needs_backward = objective in (DETAILED_BALANCE, SUB_TRAJECTORY_BALANCE, TRAJECTORY_LIKELIHOOD_MAXIMIZATION)
+    needs_flow_est = objective in (FLOW_MATCHING, SUB_TRAJECTORY_BALANCE, DIRECT_FLOW_OBJECTIVE)
 
     # Create the real GFlowNet model using high-level API
     # CRITICAL: Use LEARNABLE_ESTIMATION for proper TB training
@@ -211,13 +219,28 @@ Create a Molecular GFlowNet model and MolecularAdapter.
 Supports oracle configuration for target-specific optimization and MOGFN activation.
 """
 function create_molecule_model_and_adapter(config::Dict)
-    hidden_dim = get(config, "hidden_dim", 256)
-    learning_rate = Float64(get(config, "learning_rate", 0.001))
-    max_fragments = Int(get(config, "max_fragments", 8))
+    nested = get(config, "domain_config", Dict())
+    nested isa AbstractDict || throw(ArgumentError("domain_config must be an object"))
+    options = merge(Dict(k => config[k] for k in (MOLECULAR_OPTIONS..., UNAVAILABLE_MOLECULAR_OPTIONS...) if haskey(config, k)),
+                    nested)
+    valid, reason = validate_molecular_options(options)
+    valid || throw(ArgumentError(reason))
+    hidden_dim = get(options, "hidden_dim", 256)
+    learning_rate = Float64(get(options, "learning_rate", 0.001))
+    max_fragments = get(options, "max_fragments", 8)
+    mol_config = Dict{String,Any}("max_fragments" => max_fragments, "use_brics_labels" => get(options, "use_brics_labels", false))
 
-    objective_str = get(config, "objective", "TRAJECTORY_BALANCE")
-    needs_backward = objective_str in ("DETAILED_BALANCE", "TRAJECTORY_LIKELIHOOD_MAXIMIZATION")
-    needs_flow_est = objective_str in ("FLOW_MATCHING", "DIRECT_FLOW_OBJECTIVE")
+    objective = parse_objective(get(config, "objective", "TRAJECTORY_BALANCE"))
+    if get(options, "scoring_function", nothing) == "multi_objective"
+        if haskey(config, "objective") && objective != MULTI_OBJECTIVE_TB
+            throw(ArgumentError("multi_objective scoring requires MULTI_OBJECTIVE_TB"))
+        end
+        objective = MULTI_OBJECTIVE_TB
+    elseif get(options, "scoring_function", nothing) == "combined" && objective == MULTI_OBJECTIVE_TB
+        throw(ArgumentError("combined scoring cannot be used with MULTI_OBJECTIVE_TB"))
+    end
+    needs_backward = objective in (DETAILED_BALANCE, SUB_TRAJECTORY_BALANCE, TRAJECTORY_LIKELIHOOD_MAXIMIZATION)
+    needs_flow_est = objective in (FLOW_MATCHING, SUB_TRAJECTORY_BALANCE, DIRECT_FLOW_OBJECTIVE)
 
     # Oracle configuration
     oracle_config_raw = get(config, "oracles", nothing)
@@ -225,42 +248,34 @@ function create_molecule_model_and_adapter(config::Dict)
     oracle_budget = Int(get(config, "oracle_budget", 10000))
 
     oracle_mgr = if oracle_config_raw !== nothing && !isempty(oracle_config_raw)
-        oracle_names = [String(o["name"]) for o in oracle_config_raw]
-        try
-            OracleBridge.init_oracles!(oracle_names;
-                cache_dir=joinpath(@__DIR__, "..", "..", "..", "..", "data", "tdc_cache"))
-        catch e
-            @warn "Oracle initialization failed" exception=e
-        end
-
         configs = [OracleConfig(String(o["name"]), Float64(get(o, "weight", 1.0)))
                    for o in oracle_config_raw]
         OracleManager(configs, oracle_budget, 0,
-                      Dict{String,Dict{String,Float64}}(), benchmark_mode)
+                      Dict{String,Dict{String,Float64}}(), benchmark_mode; canonicalize=RDKitBridge.canonicalize_smiles)
     else
         nothing
     end
 
-    # Compute total objectives for MOGFN
-    n_objectives = if benchmark_mode && oracle_mgr !== nothing
-        length(oracle_mgr.configs)  # benchmark: oracle-only
-    else
-        4 + (oracle_mgr !== nothing ? length(oracle_mgr.configs) : 0)  # QED+SA+logP+MW+oracles
+    benchmark_mode && oracle_mgr === nothing && throw(ArgumentError("benchmark_mode requires at least one oracle"))
+    adapter = MolecularAdapter(max_fragments, FRAGMENT_LIBRARY, Dict[], oracle_mgr)
+    if oracle_mgr !== nothing
+        OracleBridge.init_oracles!(get_objective_names(oracle_mgr);
+            cache_dir=joinpath(@__DIR__, "..", "..", "..", "..", "data", "tdc_cache"))
     end
-
-    # Activate MOGFN when oracles are configured or MULTI_OBJECTIVE_TB requested
-    use_mogfn = objective_str == "MULTI_OBJECTIVE_TB" || oracle_mgr !== nothing
+    use_mogfn = objective == MULTI_OBJECTIVE_TB || oracle_mgr !== nothing
 
     model = if use_mogfn
         create_mogfn_molecular_gflownet(
-            n_objectives = n_objectives,
+            n_objectives = length(adapter.objective_names),
             hidden_dim = hidden_dim,
+            mol_config = mol_config,
             learning_rate = learning_rate,
             include_backward = needs_backward,
         )
     else
         create_molecular_gflownet(
             hidden_dim = hidden_dim,
+            mol_config = mol_config,
             learning_rate = learning_rate,
             include_backward = needs_backward,
             include_flow_estimator = needs_flow_est,
@@ -272,7 +287,6 @@ function create_molecule_model_and_adapter(config::Dict)
     # it is shows up in the session's notices and responses.
     enable_molecular_parents!(model)
 
-    adapter = MolecularAdapter(max_fragments, FRAGMENT_LIBRARY, Dict[], oracle_mgr)
     return model, adapter
 end
 
@@ -286,20 +300,31 @@ function create_reaction_molecule_model_and_adapter(config::Dict)
     learning_rate = Float64(get(config, "learning_rate", 0.001))
     max_steps = Int(get(config, "max_steps", MAX_REACTION_STEPS))
 
-    # Initialize reaction engine if not already done
-    if !RDKitBridge._reaction_engine_available[]
-        try
-            RDKitBridge.load_reaction_templates!()
-            RDKitBridge.init_reaction_engine!()
-        catch e
-            @warn "Reaction engine initialization failed" exception=e
-        end
+    1 <= max_steps <= 10 || throw(ArgumentError("max_steps must be in 1:10"))
+    available, reason = domain_availability(ReactionMolecularAdapter(max_steps, Dict[]))
+    available || throw(ArgumentError(reason))
+    RDKitBridge._reaction_engine_available[] || RDKitBridge.init_reaction_engine!()
+    templates = deepcopy(RDKitBridge.get_reaction_templates())
+    by_id = Dict(t["id"] => t for t in templates)
+    actions = ReactionAction[]
+    for row in get(config, "reaction_actions", [])
+        id = Int(row["reaction_id"])
+        haskey(by_id, id) && 1 <= id <= N_REACTIONS || throw(ArgumentError("unknown reaction_id $id"))
+        r1 = String(row["reactant1_smiles"])
+        r2 = String(get(row, "reactant2_smiles", ""))
+        !isempty(r1) && (isempty(r2) ? 1 : 2) == by_id[id]["n_reactants"] ||
+            throw(ArgumentError("wrong number of reactants for template $id"))
+        push!(actions, ReactionAction(id, r1, r2))
     end
-
-    model = create_reaction_gflownet(
-        hidden_dim = hidden_dim,
-        learning_rate = learning_rate,
-    )
+    unique!(actions)
+    isempty(actions) && throw(ArgumentError("provide reaction_actions with reactants for the installed templates"))
+    env = ReactionEnvironment(max_steps, templates)
+    root = ReactionMolState(String[], Int[], 0, false, zeros(Float32,1024), env)
+    any(a -> apply_reaction(root, a) != root, actions) ||
+        throw(ArgumentError("no template produces a valid first intermediate from the supplied reactants"))
+    push!(actions, TERMINATE_REACTION)
+    model = create_reaction_gflownet(; hidden_dim, learning_rate, initial_state=root, all_actions=actions,
+        state_dim=REACTION_STATE_DIM, n_reactions=max(N_REACTIONS, length(actions)-1))
 
     adapter = ReactionMolecularAdapter(max_steps, Dict[])
     return model, adapter
@@ -464,7 +489,22 @@ end
 # ============================================
 
 @post "/api/v2/training/start" function(req)
-    config = JSON3.read(String(req.body), Dict)
+    return start_dashboard_training(JSON3.read(String(req.body), Dict))
+end
+
+function record_session_completion(session)
+    isnothing(MOL_DB[]) && return
+    try
+        final_index = findlast(isfinite, session.losses)
+        final_loss = isnothing(final_index) ? missing : session.losses[final_index]
+        count = hasproperty(session.adapter, :generated_molecules) ? length(session.adapter.generated_molecules) : 0
+        db_complete_session!(session.id, final_loss, count)
+    catch e
+        @warn "Failed to record session completion" exception=e
+    end
+end
+
+function start_dashboard_training(config::Dict)
 
     # Refuse a registered domain that cannot train, with the adapter's own reason: the molecule
     # domain when RDKit is unavailable, and the reaction domain, which used to answer "started"
@@ -480,7 +520,7 @@ end
     end
 
     session = try
-        create_session(config)
+        create_session(config; model_factory=create_model_and_adapter)
     catch e
         @error "Failed to create training session" exception=e
         return safe_json(Dict(
@@ -535,6 +575,7 @@ end
     end
     if get(first_step, "status", "ok") == "error"
         session.is_training = false
+        record_session_completion(session)
         return safe_json(Dict(
             "error" => "The first training step failed: $(get(first_step, "error", "unknown error"))",
             "domain_type" => domain_type,
@@ -590,17 +631,7 @@ end
         finally
             # Always mark training as stopped when loop exits
             session.is_training = false
-            # Record session completion in database
-            if MOL_DB[] !== nothing
-                try
-                    valid_losses = filter(!isnan, session.losses)
-                    final_loss = isempty(valid_losses) ? 0.0 : valid_losses[end]
-                    mol_count = hasproperty(session.adapter, :generated_molecules) ? length(session.adapter.generated_molecules) : 0
-                    db_complete_session!(session.id, final_loss, mol_count)
-                catch e
-                    @warn "Failed to record session completion" exception=e
-                end
-            end
+            record_session_completion(session)
         end
     end
 
@@ -616,6 +647,7 @@ end
         "objective"        => string(session.config.objective),
         "use_replay_buffer" => session.config.use_replay_buffer,
         "preference_conditioned" => !isnothing(session.model.preference_encoder),
+        "objective_names" => session.adapter isa MolecularAdapter ? session.adapter.objective_names : String[],
         # What the domain can say about backward parents: exact, discovered, none, default.
         "parent_enumeration_mode" => string(GFlowNet.parent_enumeration_mode(session.model)),
         "notices"          => session.notices
@@ -732,7 +764,7 @@ end
     end
 
     recent = session.trajectory_buffer
-    universal_metrics = isempty(recent) ? Dict() : compute_gflownet_metrics(session.model, recent)
+    universal_metrics = isempty(recent) ? Dict() : compute_gflownet_metrics(session.model, recent; realized_rewards=session.trajectory_rewards)
     domain_metrics    = isempty(recent) ? Dict() : compute_domain_metrics(session.adapter, session.model, recent)
 
     # Compute current epsilon (annealed if epsilon_decay is true)
@@ -786,6 +818,8 @@ end
 
     return safe_json(Dict(
         "has_session"          => true,
+        "domain"               => get_domain_config(session.adapter),
+        "session_id"           => session.id,
         "is_training"          => session.is_training,
         "is_paused"            => session.is_paused,
         "is_real_training"     => true,
@@ -807,6 +841,7 @@ end
         "objective"            => string(session.config.objective),
         "use_replay_buffer"    => session.config.use_replay_buffer,
         "preference_conditioned" => !isnothing(session.model.preference_encoder),
+        "objective_names" => session.adapter isa MolecularAdapter ? session.adapter.objective_names : String[],
         "parent_enumeration_mode" => string(GFlowNet.parent_enumeration_mode(session.model)),
         "notices"              => session.notices,
         # Computed metrics
@@ -818,7 +853,7 @@ end
             "mean_log_Z"             => get(universal_metrics, "mean_log_Z", 0.0),
             "mean_reward"            => get(universal_metrics, "mean_reward", 0.0),
             "progress"               => session.current_iteration / max(session.total_iterations, 1),
-            "mean_trajectory_length" => get(universal_metrics, "mean_trajectory_length", 0.0)
+            "mean_trajectory_length" => get(universal_metrics, "mean_length", 0.0)
         ),
         # Error info
         "last_error"           => session.last_error,
@@ -849,7 +884,9 @@ end
         return safe_json(Dict("trajectories" => [], "domain" => nothing))
     end
     viz_trajectories = [
-        trajectory_to_viz_data(session.adapter, traj, "traj_$i")
+        (session.adapter isa MolecularAdapter ?
+            trajectory_to_viz_data(session.adapter, traj, "traj_$i"; realized_reward=session.trajectory_rewards[i]) :
+            trajectory_to_viz_data(session.adapter, traj, "traj_$i"))
         for (i, traj) in enumerate(session.trajectory_buffer)
     ]
     return safe_json(Dict(
@@ -862,6 +899,22 @@ end
 # ============================================
 # API v2 Endpoints — Analysis
 # ============================================
+
+@post "/api/v2/discrete/generate" function(req)
+    session = CURRENT_SESSION[]
+    if session === nothing || !(session.adapter isa FiniteDomainAdapter)
+        return safe_json(Dict("error" => "Start a discrete domain session first"); status=400)
+    end
+    body = isempty(req.body) ? Dict() : JSON3.read(String(req.body), Dict)
+    if get(body, "session_id", session.id) != session.id
+        return safe_json(Dict("error" => "The training session changed. Reload the session."); status=409)
+    end
+    count = get(body, "count", 64)
+    if !(count isa Integer) || count isa Bool || !(1 <= count <= 1000)
+        return safe_json(Dict("error" => "count must be an integer from 1 to 1000"); status=400)
+    end
+    return safe_json(generate_discrete_batch(session, Int(count)))
+end
 
 @get "/api/v2/analysis/flow" function(req)
     session = CURRENT_SESSION[]
@@ -1188,47 +1241,9 @@ end
 end
 
 @post "/api/v2/molecular/generate" function(req)
-    # Check RDKit readiness
-    if !RDKIT_AVAILABLE[]
-        return safe_json(Dict(
-            "error" => "Molecular domain unavailable: RDKit failed to initialize.",
-            "rdkit_available" => false
-        ), status=503)
-    end
-
-    body = JSON3.read(String(req.body), Dict)
-    body["domain_type"] = "molecule"
-
-    # Stop existing training if any
-    if CURRENT_SESSION[] !== nothing && CURRENT_SESSION[].is_training
-        CURRENT_SESSION[].is_training = false
-        sleep(0.1)
-    end
-
-    session = create_session(body)
-    CURRENT_SESSION[] = session
-    session.is_training = true
-    session.start_time = now()
-
-    TRAINING_TASK[] = @async begin
-        try
-            while session.is_training && session.current_iteration < session.total_iterations
-                !session.is_paused && step!(session)
-                sleep(0.05)
-            end
-        catch e
-            @error "Molecular training loop error" exception=e
-            session.last_error = sprint(showerror, e)
-        finally
-            session.is_training = false
-        end
-    end
-
-    return safe_json(Dict(
-        "status"     => "started",
-        "session_id" => session.id,
-        "domain"     => get_domain_config(session.adapter),
-    ))
+    config = JSON3.read(String(req.body), Dict)
+    config["domain_type"] = "molecule"
+    return start_dashboard_training(config)
 end
 
 @post "/api/v2/molecular/retrain" function(req)
@@ -1398,237 +1413,109 @@ end
 # Gap 5: MOGFN Pareto Optimization Endpoints
 # ============================================
 
+function stored_pareto_point(adapter::MolecularAdapter, mol)
+    state = MolState(mol["smiles"], Int[], 0, true, Float32[])
+    objectives = get(mol, "objectives") do
+        Dict(zip(adapter.objective_names, molecular_scores(adapter, state)))
+    end
+    return Dict{String,Any}("id" => mol["id"], "smiles" => state.smiles,
+                            "objectives" => objectives,
+                            "reward" => mol["reward"], "is_pareto_optimal" => false)
+end
+
 @get "/api/v2/molecular/pareto-front" function(req)
     session = CURRENT_SESSION[]
-
-    # Return empty Pareto front if no session or not molecular
     if session === nothing || !(session.adapter isa MolecularAdapter)
-        return safe_json(Dict(
-            "points" => [],
-            "hypervolume" => 0.0,
-            "objective_names" => ["qed", "sa_norm", "logp_score", "mw_score"],
-            "objective_ranges" => Dict(),
-        ))
+        return safe_json(merge(pareto_summary!(Dict[], String[]), Dict("session_id" => nothing, "preference_conditioned" => false)))
     end
-
-    # Get all molecules from the current session
-    molecules = session.adapter.generated_molecules
-
-    if isempty(molecules)
-        return safe_json(Dict(
-            "points" => [],
-            "hypervolume" => 0.0,
-            "objective_names" => ["qed", "sa_norm", "logp_score", "mw_score"],
-            "objective_ranges" => Dict(),
-        ))
-    end
-
-    # Compute objectives for all molecules
-    objective_names = ["qed", "sa_norm", "logp_score", "mw_score"]
-    points = []
-
-    for mol in molecules
-        smiles = mol isa Dict ? get(mol, "smiles", "") : ""
-        if isempty(smiles)
-            continue
-        end
-
-        # Create a terminal MolState to compute objectives
-        try
-            fp = RDKitBridge.compute_fingerprint(smiles)
-            state = MolState(smiles, Int[], 0, true, fp)
-            oracle_mgr = _get_oracle_manager()
-            objs = compute_all_objectives(state; oracle_mgr=oracle_mgr)
-
-            if !isempty(objs)
-                push!(points, Dict(
-                    "id" => get(mol, "id", string(UUIDs.uuid4())),
-                    "smiles" => smiles,
-                    "objectives" => Dict(zip(objective_names, objs)),
-                    "reward" => GFlowNet.reward(state),
-                    "is_pareto_optimal" => false,  # Computed below
-                ))
-            end
-        catch
-            continue
-        end
-    end
-
-    # Compute Pareto optimality
-    if !isempty(points)
-        for i in 1:length(points)
-            is_dominated = false
-            objs_i = [points[i]["objectives"][n] for n in objective_names]
-            for j in 1:length(points)
-                i == j && continue
-                objs_j = [points[j]["objectives"][n] for n in objective_names]
-                # j dominates i if all objectives of j >= i and at least one strictly >
-                if all(objs_j .>= objs_i) && any(objs_j .> objs_i)
-                    is_dominated = true
-                    break
-                end
-            end
-            points[i]["is_pareto_optimal"] = !is_dominated
-        end
-    end
-
-    # Compute objective ranges
-    obj_ranges = Dict()
-    for name in objective_names
-        vals = [p["objectives"][name] for p in points if haskey(p["objectives"], name)]
-        if !isempty(vals)
-            obj_ranges[name] = [minimum(vals), maximum(vals)]
-        end
-    end
-
-    # Compute hypervolume indicator (2D approximation using first two objectives)
-    pareto_pts = filter(p -> p["is_pareto_optimal"], points)
-    hypervolume = if length(pareto_pts) >= 2 && length(objective_names) >= 2
-        # Simple 2D hypervolume with reference point [0, 0]
-        sorted_pts = sort(pareto_pts, by=p -> p["objectives"][objective_names[1]])
-        hv = 0.0
-        for k in 1:length(sorted_pts)
-            x = sorted_pts[k]["objectives"][objective_names[1]]
-            y = sorted_pts[k]["objectives"][objective_names[2]]
-            if k < length(sorted_pts)
-                next_x = sorted_pts[k+1]["objectives"][objective_names[1]]
-                hv += (next_x - x) * y
-            else
-                hv += (1.0 - x) * y  # reference point at x=1
-            end
-        end
-        hv
-    else
-        0.0
-    end
-
-    return safe_json(Dict(
-        "points" => points,
-        "hypervolume" => hypervolume,
-        "objective_names" => objective_names,
-        "objective_ranges" => obj_ranges,
-    ))
+    adapter = session.adapter
+    points = [stored_pareto_point(adapter, mol) for mol in adapter.generated_molecules]
+    return safe_json(merge(pareto_summary!(points, adapter.objective_names),
+                           Dict("session_id" => session.id,
+                                "preference_conditioned" => session.model.preference_encoder !== nothing)))
 end
 
 @get "/api/v2/molecular/molecules/{id}/objectives" function(req, id::String)
-    # Compute objectives for a specific molecule
     session = CURRENT_SESSION[]
-    if session === nothing
-        return safe_json(Dict("error" => "No active training session"); status=400)
+    if session === nothing || !(session.adapter isa MolecularAdapter)
+        return safe_json(Dict("error" => "No active molecular session"); status=400)
     end
-
-    # Find the molecule by ID
-    molecules = if session.adapter isa MolecularAdapter
-        session.adapter.generated_molecules
-    else
-        return safe_json(Dict("error" => "Not a molecular session"); status=400)
-    end
-
-    mol = nothing
-    for m in molecules
-        if m isa Dict && get(m, "id", "") == id
-            mol = m
-            break
-        end
-    end
-
-    if mol === nothing
-        return safe_json(Dict("error" => "Molecule not found: $id"); status=404)
-    end
-
-    smiles = get(mol, "smiles", "")
-    objective_names = ["qed", "sa_norm", "logp_score", "mw_score"]
-
-    try
-        fp = RDKitBridge.compute_fingerprint(smiles)
-        state = MolState(smiles, Int[], 0, true, fp)
-        oracle_mgr = _get_oracle_manager()
-        objs = compute_all_objectives(state; oracle_mgr=oracle_mgr)
-
-        return safe_json(Dict(
-            "molecule_id" => id,
-            "objectives" => Dict(zip(objective_names, objs)),
-            "objective_names" => objective_names,
-        ))
-    catch e
-        return safe_json(Dict("error" => "Failed to compute objectives: $e"); status=500)
-    end
+    adapter = session.adapter
+    index = findfirst(m -> get(m, "id", "") == id, adapter.generated_molecules)
+    index === nothing && return safe_json(Dict("error" => "Molecule not found: $id"); status=404)
+    point = stored_pareto_point(adapter, adapter.generated_molecules[index])
+    return safe_json(Dict("molecule_id" => id, "objective_names" => adapter.objective_names,
+                          "objectives" => point["objectives"]))
 end
 
 @post "/api/v2/molecular/generate-pareto" function(req)
-    # Generate molecules with a specific preference weighting
-    body = try
-        JSON3.read(String(req.body))
-    catch
-        return safe_json(Dict("error" => "Invalid JSON body"); status=400)
-    end
-
-    preferences = get(body, :preferences, nothing)
-    n_molecules = get(body, :n_molecules, 100)
-
-    if preferences === nothing
-        return safe_json(Dict("error" => "preferences field required"); status=400)
-    end
-
     session = CURRENT_SESSION[]
-    if session === nothing || session.model === nothing
-        return safe_json(Dict("error" => "No active MOGFN training session"); status=400)
+    if isnothing(session) || !(session.adapter isa MolecularAdapter) || isnothing(session.model.preference_encoder)
+        return safe_json(Dict("error" => "Start a preference-conditioned molecular session first"); status=400)
+    end
+    adapter = session.adapter
+    names = adapter.objective_names
+    body = try
+        JSON3.read(String(req.body), Dict{String,Any})
+    catch
+        return safe_json(Dict("error" => "Expected a JSON object"); status=400)
+    end
+    get(body, "session_id", session.id) == session.id ||
+        return safe_json(Dict("error" => "The training session changed. Refresh the objective list."); status=409)
+    n = get(body, "n_molecules", 100)
+    n isa Integer && !(n isa Bool) && n > 0 ||
+        return safe_json(Dict("error" => "n_molecules must be a positive integer"); status=400)
+    weights = try
+        pareto_weights(get(body, "preferences", nothing), names)
+    catch e
+        e isa ArgumentError || rethrow()
+        return safe_json(Dict("error" => sprint(showerror, e)); status=400)
     end
 
-    # Check if model has MOGFN components
-    if isnothing(session.model.preference_encoder)
-        return safe_json(Dict("error" => "Model is not MOGFN-PC. Train with MULTI_OBJECTIVE_TB objective."); status=400)
-    end
-
-    # Convert preferences dict to vector
-    objective_names = ["qed", "sa_norm", "logp_score", "mw_score"]
-    w = Float64[get(preferences, Symbol(name), 0.25) for name in objective_names]
-    w_sum = sum(w)
-    if w_sum > 0
-        w = w ./ w_sum  # Normalize to simplex
-    else
-        w = fill(1.0 / length(objective_names), length(objective_names))
-    end
-
-    # Generate molecules using MOGFN sampling
-    molecules = []
-    sampling_config = GFlowNet.SamplingConfig(
-        strategy = GFlowNet.STOCHASTIC_SAMPLING,
-        temperature = 1.0,
-        epsilon = 0.0,
-        max_trajectory_length = 100
-    )
-
-    for _ in 1:n_molecules
+    points = Dict{String,Any}[]
+    failures = Dict{String,Int}()
+    sampling = GFlowNet.SamplingConfig(epsilon=0.0, temperature=1.0, max_trajectory_length=100)
+    for _ in 1:n
         try
-            traj = GFlowNet.sample_mogfn_trajectory(session.model, w; config=sampling_config)
-            terminal = traj.states[end]
-            if GFlowNet.is_terminal_state(terminal) && !isempty(terminal.smiles)
-                fp = terminal.fingerprint
-                state = MolState(terminal.smiles, Int[], 0, true, fp)
-                oracle_mgr = _get_oracle_manager()
-                objs = compute_all_objectives(state; oracle_mgr=oracle_mgr)
-                if !isempty(objs)
-                    push!(molecules, Dict(
-                        "id" => string(UUIDs.uuid4()),
-                        "smiles" => terminal.smiles,
-                        "objectives" => Dict(zip(objective_names, objs)),
-                        "reward" => GFlowNet.reward(state, w),
-                        "is_pareto_optimal" => false,
-                    ))
-                end
+            trajectory = GFlowNet.sample_mogfn_trajectory(session.model, weights; config=sampling)
+            terminal = last(trajectory.states)
+            if !GFlowNet.is_terminal_state(terminal) || isempty(terminal.smiles)
+                failures["Incomplete trajectory"] = get(failures, "Incomplete trajectory", 0) + 1
+                continue
             end
-        catch
-            continue
+            if adapter.oracle_manager !== nothing
+                evaluate_molecules!(adapter.oracle_manager, [terminal.smiles])
+            end
+            scores = molecular_scores(adapter, terminal)
+            push!(points, Dict("id" => string(uuid4()), "smiles" => terminal.smiles,
+                               "objectives" => Dict(zip(names, scores)),
+                               "reward" => max(sum(weights .* scores), 1e-4),
+                               "is_pareto_optimal" => false))
+        catch e
+            e isa InterruptException && rethrow()
+            reason = sprint(showerror, e)
+            failures[reason] = get(failures, reason, 0) + 1
+            # A configuration, scorer, or model exception requires intervention.
+            # Preserve completed samples and avoid repeating a deterministic failure.
+            break
         end
     end
-
-    return safe_json(Dict(
-        "molecules" => molecules,
-        "pareto_front" => filter(m -> m["is_pareto_optimal"], molecules),
-        "hypervolume" => 0.0,  # TODO: compute when pymoo available
-        "preferences_used" => Dict(zip(objective_names, w)),
-    ))
+    result = pareto_summary!(points, names)
+    result["session_id"] = session.id
+    result["molecules"] = pop!(result, "points")
+    result["pareto_front"] = filter(p -> p["is_pareto_optimal"], points)
+    result["preferences_used"] = Dict(zip(names, weights))
+    result["requested"] = n
+    result["generated"] = length(points)
+    result["failures"] = failures
+    result["unattempted"] = n - length(points) - sum(values(failures); init=0)
+    if isempty(points)
+        result["status"] = "failed"
+        result["error"] = "Generation failed: " * join(keys(failures), "; ")
+        return safe_json(result; status=500)
+    end
+    result["status"] = length(points) == n ? "complete" : "partial"
+    return safe_json(result)
 end
 
 # ============================================
@@ -1649,87 +1536,65 @@ end
         "targets" => target_list,
         "active_target" => RDKitBridge.get_docking_target(),
         "docking_available" => RDKitBridge.is_docking_available(),
-        "proxy_available" => RDKitBridge.is_proxy_available(),
+        "proxy_available" => RDKitBridge.has_docking_target() && RDKitBridge.is_proxy_available(),
+        "proxy_target" => RDKitBridge.proxy_target(),
     ))
+end
+
+function docking_score(smiles, target, method)
+    !isempty(smiles) || return 400, Dict("error" => "Missing SMILES")
+    !isempty(target) || return 422, Dict("error" => "No docking target configured")
+    if method == "proxy"
+        RDKitBridge.is_proxy_available(target) || return 503, Dict("error" => "No trained proxy for target '$target'")
+        score = try
+            RDKitBridge.proxy_dock(smiles, target)
+        catch e
+            e isa InterruptException && rethrow()
+            return 422, Dict("error" => sprint(showerror, e))
+        end
+        return 200, Dict("smiles" => smiles, "method" => method, "target" => target,
+                         "proxy_generation" => RDKitBridge.proxy_generation(), "normalized_score" => score)
+    elseif method == "vina"
+        RDKitBridge.is_docking_available() || return 503, Dict("error" => "AutoDock Vina and Meeko are unavailable")
+        result = RDKitBridge.dock_molecule(smiles, target)
+        isempty(result.error) || return 422, Dict("error" => result.error)
+        isfinite(result.affinity_kcal) && result.n_poses > 0 || return 422, Dict("error" => "No finite docking pose")
+        return 200, Dict("smiles" => smiles, "method" => method, "target" => target,
+                         "affinity_kcal" => result.affinity_kcal, "n_poses" => result.n_poses,
+                         "normalized_score" => RDKitBridge.sigmoid_normalize(result.affinity_kcal),
+                         "runtime_ms" => result.runtime_ms)
+    end
+    return 400, Dict("error" => "Unknown docking method: $method")
 end
 
 @post "/api/v2/molecular/dock" function(req)
     body = JSON3.read(String(req.body), Dict)
-
-    smiles = get(body, "smiles", "")
-    isempty(smiles) && return safe_json(Dict("error" => "Missing 'smiles' field"))
-
-    target = get(body, "target", RDKitBridge.get_docking_target())
-    method = get(body, "method", "proxy")
-
-    if method == "proxy"
-        if !RDKitBridge.is_proxy_available()
-            return safe_json(Dict("error" => "Proxy model not trained. Use method='vina' or train proxy first."))
-        end
-        score = RDKitBridge.proxy_dock(smiles, target)
-        return safe_json(Dict(
-            "smiles" => smiles,
-            "method" => "proxy",
-            "normalized_score" => score,
-            "target" => target,
-        ))
-    elseif method == "vina"
-        if !RDKitBridge.is_docking_available()
-            return safe_json(Dict("error" => "AutoDock Vina not available. Install meeko and vina."))
-        end
-        result = RDKitBridge.dock_molecule(smiles, target)
-        if !isempty(result.error)
-            return safe_json(Dict("error" => result.error))
-        end
-        return safe_json(Dict(
-            "smiles" => result.smiles,
-            "method" => "vina",
-            "affinity_kcal" => result.affinity_kcal,
-            "normalized_score" => RDKitBridge.sigmoid_normalize(result.affinity_kcal),
-            "n_poses" => result.n_poses,
-            "runtime_ms" => result.runtime_ms,
-            "target" => target,
-        ))
-    else
-        return safe_json(Dict("error" => "Unknown method: $method. Use 'proxy' or 'vina'."))
-    end
+    status, result = docking_score(get(body, "smiles", ""), get(body, "target", RDKitBridge.get_docking_target()),
+                                   get(body, "method", "proxy"))
+    return safe_json(result; status)
 end
 
 @post "/api/v2/molecular/dock-batch" function(req)
     body = JSON3.read(String(req.body), Dict)
-
-    ids = get(body, "ids", String[])
+    ids = get(body, "ids", nothing)
+    ids isa AbstractVector && !isempty(ids) || return safe_json(Dict("error" => "Provide molecule IDs"); status=400)
     target = get(body, "target", RDKitBridge.get_docking_target())
-
+    method = get(body, "method", RDKitBridge.is_proxy_available(target) ? "proxy" : "vina")
     session = CURRENT_SESSION[]
-    session === nothing && return safe_json(Dict("error" => "No active training session"))
-
-    results = Dict[]
-    for id in ids
-        # Look up molecule SMILES from the session's molecule store
-        mol = get(session.molecules, string(id), nothing)
-        if mol !== nothing && haskey(mol, "smiles")
-            smiles = mol["smiles"]
-            if RDKitBridge.is_proxy_available()
-                score = RDKitBridge.proxy_dock(smiles, target)
-                push!(results, Dict("id" => id, "smiles" => smiles, "normalized_score" => score, "method" => "proxy"))
-            elseif RDKitBridge.is_docking_available()
-                dock_result = RDKitBridge.dock_molecule(smiles, target)
-                push!(results, Dict(
-                    "id" => id, "smiles" => smiles,
-                    "affinity_kcal" => dock_result.affinity_kcal,
-                    "normalized_score" => RDKitBridge.sigmoid_normalize(dock_result.affinity_kcal),
-                    "method" => "vina",
-                ))
-            end
-        end
+    if isnothing(session) || !hasproperty(session.adapter, :generated_molecules)
+        return safe_json(Dict("error" => "No active molecular session"); status=400)
     end
-
-    return safe_json(Dict(
-        "results" => results,
-        "target" => target,
-        "n_docked" => length(results),
-    ))
+    by_id = Dict(m["id"] => m for m in session.adapter.generated_molecules)
+    results, failures = Dict[], Dict[]
+    for id in ids
+        molecule = get(by_id, string(id), nothing)
+        status, result = isnothing(molecule) ? (404, Dict("error" => "Unknown molecule ID")) :
+            docking_score(molecule["smiles"], target, method)
+        entry = merge(result, Dict("id" => id))
+        push!(status == 200 ? results : failures, entry)
+    end
+    return safe_json(Dict("results" => results, "failures" => failures, "target" => target,
+                          "n_docked" => length(results)); status=isempty(results) ? 422 : 200)
 end
 
 @post "/api/v2/molecular/docking/set-target" function(req)

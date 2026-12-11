@@ -246,7 +246,7 @@ function reward(state::ExperimentState, experiment_features::Matrix{Float64}, ex
     # Reward components:
     # 1. Information gain (simplified as variance of selected experiments)
     selected_values = experiment_values[state.experiments]
-    value_variance = var(selected_values)
+    value_variance = length(selected_values) > 1 ? var(selected_values) : 0.0
 
     # 2. Diversity of selected experiments (average pairwise distance)
     selected_features = experiment_features[state.experiments, :]

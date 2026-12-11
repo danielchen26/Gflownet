@@ -318,6 +318,10 @@ export function DomainConfigPanel({
     Object.entries(schema.properties).forEach(([field, fieldSchema]) => {
       const value = localConfig[field]
       if (value !== undefined && value !== null) {
+        if (domain.id === 'sequence' && field === 'target' &&
+            (typeof value !== 'string' || !/^[AB]{1,5}$/.test(value))) {
+          errors[field] = 'Use 1 to 5 symbols, each A or B'
+        }
         if (fieldSchema.type === 'integer' || fieldSchema.type === 'number') {
           const numVal = Number(value)
           if (fieldSchema.minimum !== undefined && numVal < fieldSchema.minimum) {
@@ -336,7 +340,7 @@ export function DomainConfigPanel({
     onValidationChange?.(valid)
 
     return valid
-  }, [localConfig, domain.configSchema, onValidationChange])
+  }, [localConfig, domain, onValidationChange])
 
   // Validate on config change
   useEffect(() => {

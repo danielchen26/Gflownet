@@ -326,7 +326,8 @@ AI agent system files:
 using GFlowNet
 
 # High-level API is automatically available
-model = GFlowNet.create_gflownet(...)
+model = GFlowNet.create_grid_world_gflownet(grid_size=3)
+config = GFlowNet.TrainingConfig(n_iterations=10, batch_size=4)
 history = GFlowNet.train_gflownet(model, config)
 ```
 
@@ -353,7 +354,7 @@ function GFlowNet.apply_action(action::MyAction, state::MyState)
 end
 
 # Use high-level API
-model = GFlowNet.create_gflownet(initial_state, actions; ...)
+model = GFlowNet.create_gflownet(initial_state, actions; state_dim=length(GFlowNet.state_to_features(initial_state)))
 ```
 
 ## Configuration Files

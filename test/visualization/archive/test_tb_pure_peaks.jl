@@ -1,18 +1,14 @@
-# Test TB convergence with ONLY two reward peaks (no exploration rewards)
-# This isolates the exploration problem from reward function complexity
-
 using Test
 using GFlowNet
 using Statistics
 
 println("=" ^ 60)
-println("Testing TB with PURE Two-Peak Rewards (No Exploration Rewards)")
+println("Testing TB with Two Peaks with Distance-Based Background Rewards")
 println("=" ^ 60)
 
 @testset "TB Pure Two-Peak Convergence" begin
 
-    # Create model with ONLY two peak rewards
-    # No distance-based exploration rewards
+    # Five unmarked cells have reward 1 and seventeen have reward 2.
     model = GFlowNet.create_grid_world_gflownet(
         grid_size = 5,
         reward_positions = Dict(
@@ -23,15 +19,16 @@ println("=" ^ 60)
         hidden_dim = 64
     )
 
-    # Override the reward function to return 0.01 for non-peak terminals
-    # (minimal reward to keep them valid terminals)
+    z = sum(GFlowNet.reward(GridState(model.initial_state, x, y, true))
+            for x in 1:5 for y in 1:5 if (x,y) != (1,1))
+    @test z == 57
 
     println("\n📊 Reward Setup:")
     println("   Peak 1 at (5,5): R = 10.0")
     println("   Peak 2 at (1,5): R = 8.0")
     println("   Expected ratio: 10/8 = 1.25")
-    println("   Expected P(5,5): 10/18 = 55.6%")
-    println("   Expected P(1,5): 8/18 = 44.4%")
+    println("   Expected P(5,5): 10/57 = 17.54%")
+    println("   Expected P(1,5): 8/57 = 14.04%")
 
     # Train with high temperature for exploration
     config = GFlowNet.TrainingConfig(
@@ -66,7 +63,7 @@ println("=" ^ 60)
 
         history = GFlowNet.train_gflownet(model, partial_config; verbose=false)
 
-        # Sample with default (greedy-ish) sampling after training
+        # Sample with default stochastic sampling after training
         trajectories = [GFlowNet.sample_trajectory(model) for _ in 1:1000]
 
         # Count terminal positions

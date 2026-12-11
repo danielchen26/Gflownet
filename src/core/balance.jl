@@ -15,9 +15,9 @@ Enumeration of GFlowNet balance conditions.
 
 # Mathematical Foundation
 Different balance conditions define different ways to enforce flow conservation:
-- Trajectory Balance (TB): ∏P_F(s'|s) * Z(s₀) = R(sₜ)
+- Trajectory Balance (TB): Z(s₀) ∏P_F(s'|s) = R(sₜ) ∏P_B(s|s')
 - Detailed Balance (DB): P_F(s'|s) * F(s) = P_B(s|s') * F(s')
-- Flow Matching (FM): F(s) = Σ_{s'} P_F(s'|s) * F(s')
+- Flow Matching (FM): F(s) = Σ_{p ∈ parents(s)} F(p) P_F(s|p)
 """
 @enum BalanceCondition begin
     TRAJECTORY_BALANCE_CONDITION
@@ -55,7 +55,7 @@ end
 # =============================================================================
 
 # Import necessary functions for on-demand computation
-using ..GFlowNet: state_to_features, get_applicable_actions, apply_action, is_terminal_state
+using ..GFlowNet: state_to_features, get_advancing_actions, apply_action, is_terminal_state, uniform_backward_probability
 
 """
     logsumexp_stb(x)
@@ -314,24 +314,10 @@ function _compute_sub_trajectory_loss_differentiable(
         logits, _ = model.forward_policy.model(features, params.forward, model.states.forward)
 
         # Get applicable actions (discrete logic - non-differentiable)
-        applicable_actions = ChainRulesCore.@ignore_derivatives get_applicable_actions(source_state, model.all_actions)
+        applicable_actions = ChainRulesCore.@ignore_derivatives get_advancing_actions(source_state, model.all_actions)
         applicable_indices = ChainRulesCore.@ignore_derivatives [idx for (idx, a) in enumerate(model.all_actions) if a in applicable_actions]
 
         if isempty(applicable_indices)
-            return Inf
-        end
-
-        # Whether any applicable action leads source_state -> target_state (discrete logic)
-        target_action_idx = ChainRulesCore.@ignore_derivatives begin
-            for (idx, action) in enumerate(model.all_actions)
-                if action in applicable_actions && apply_action(action, source_state) == target_state
-                    return idx
-                end
-            end
-            return nothing
-        end
-
-        if isnothing(target_action_idx)
             return Inf
         end
 
@@ -339,19 +325,12 @@ function _compute_sub_trajectory_loss_differentiable(
         applicable_logits = logits[applicable_indices]
         log_probs = applicable_logits .- logsumexp_stb(applicable_logits)
 
-        # Find position of target action in applicable actions
-        action_pos = ChainRulesCore.@ignore_derivatives findfirst(==(target_action_idx), applicable_indices)
-
-        if isnothing(action_pos)
-            return Inf
-        end
-
         # The probability of the TRANSITION source -> target: the sum over the actions that
         # make it (see `parallel_actions`). A sub-trajectory is a sequence of STATES and its
         # balance condition is over state transitions; reading one action's probability, as
         # this did, over-determines the problem wherever two actions lead to the same state.
         log_forward_prob += transition_log_probability(log_probs, applicable_indices, model.all_actions,
-                                                       source_state, target_state; taken = action_pos)
+                                                       source_state, target_state)
 
         # P_B(source | target) for this same transition. Same repair as the TB path: falling
         # through with log P_B = 0 means P_B == 1 unnormalised, valid only if every state has a
@@ -365,8 +344,7 @@ function _compute_sub_trajectory_loss_differentiable(
         # backward policy, so only a direct call of this loss ever reached it
         # (test/core/test_subtb_logflow.jl, which found it).
         if isnothing(model.backward_policy)
-            parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, model.all_actions)
-            isempty(parents) || (log_backward_prob += -log(length(parents)))
+            log_backward_prob += log(max(uniform_backward_probability(target_state, source_state, model.all_actions), 1e-8))
         else
             log_backward_prob += log(max(
                 compute_backward_probability(
@@ -677,9 +655,7 @@ function _standard_trajectory_balance_loss(model::GFlowNetModel, trajectory::Tra
             # The parent set follows from the domain, not from the parameters, and building
             # it pushes into a vector. Unignored, Zygote refused the gradient of this loss
             # with "Mutating arrays is not supported"; every other call site ignores it.
-            parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, model.all_actions)
-            isempty(parents) && continue          # log P_B = log 1 = 0
-            log_backward_prob_sum += -log(length(parents))
+            log_backward_prob_sum += log(max(uniform_backward_probability(target_state, source_state, model.all_actions), 1e-8))
         else
             # Try to compute backward probability
             try
@@ -779,17 +755,8 @@ function detailed_balance_loss(model::GFlowNetModel, source_state, target_state)
         throw(ArgumentError("Detailed balance requires backward policy"))
     end
 
-    # Validate states are connected by checking if any action can transition between them
-    # This replaces the old DAG-based validation
-    applicable_actions = get_applicable_actions(source_state, model.all_actions)
-    can_transition = false
-    for action in applicable_actions
-        if apply_action(action, source_state) == target_state
-            can_transition = true
-            break
-        end
-    end
-    
+    can_transition = ChainRulesCore.@ignore_derivatives !isempty(
+        parallel_actions(source_state, target_state, model.all_actions))
     if !can_transition
         throw(ArgumentError("Target state $target_state not reachable from source state $source_state"))
     end
@@ -876,88 +843,43 @@ end
 # Flow Matching - Mathematical Foundation
 # =============================================================================
 
+function _fm_log_flow(model, state, params, recursive_flows)
+    if ChainRulesCore.@ignore_derivatives(is_terminal_state(state))
+        r = ChainRulesCore.@ignore_derivatives reward(state)
+        isfinite(r) && r >= 0 || throw(ArgumentError("Flow matching requires a nonnegative finite terminal reward, got $r"))
+        return log(max(r, 1e-8))
+    elseif !isnothing(model.flow_estimator) && haskey(params, :flow)
+        features = ChainRulesCore.@ignore_derivatives state_to_features(state)
+        logits, _ = compute_flow_logits(model.flow_estimator, features, params.flow, model.states.flow)
+        return Float64(only(logits))
+    else
+        return log(ChainRulesCore.@ignore_derivatives _memoized_flow(model, state, recursive_flows))
+    end
+end
+
+function _flow_matching_loss(model, state, params, recursive_flows)
+    # The external source supplies flow to the root.
+    (ChainRulesCore.@ignore_derivatives same_trajectory_state(state, model.initial_state)) && return 0.0
+    parents = ChainRulesCore.@ignore_derivatives backward_parent_states(state, model.all_actions)
+    isempty(parents) && throw(ArgumentError("Flow matching requires parents for non-source state $state"))
+    contributions = map(parents) do parent
+        _fm_log_flow(model, parent, params, recursive_flows) + _forward_transition_logprob(model, parent, state, params)
+    end
+    return abs2(logsumexp(contributions) - _fm_log_flow(model, state, params, recursive_flows))
+end
+
 """
     flow_matching_loss(model::GFlowNetModel, state)::Float64
 
-Compute flow matching loss for a single state.
-
-# Mathematical Foundation
-Flow Matching enforces the flow conservation equation directly:
-
-F(s) = Σ_{s'∈children(s)} P_F(s'|s) * F(s')
-
-The loss is the squared difference between estimated flow and computed flow:
-L_FM(s) = (Z(s) - Σ_{s'} P_F(s'|s) * F(s'))²
-
-where Z(s) is the direct flow estimate and the sum represents recursive flow.
-
-# Arguments
-- `model::GFlowNetModel`: Model with flow estimator
-- `state`: State to compute flow matching for
-
-# Returns
-- `Float64`: Flow matching loss L_FM(s)
-
-# Requirements
-- Model must have flow estimator: model.flow_estimator ≠ nothing
-- State should not be terminal (terminal states satisfy conservation trivially)
+Squared log residual between incoming flow `Σₚ F(p) P_F(state|p)` and the
+state's learned flow, or its terminal reward floored at `1e-8`. The policy mass includes
+every action connecting each parent to the state. The source has zero residual
+because it receives flow externally. Requires a flow estimator and enumerable
+parents for non-source states.
 """
 function flow_matching_loss(model::GFlowNetModel, state)::Float64
-
-    # Validate that flow estimator exists
-    if isnothing(model.flow_estimator)
-        throw(ArgumentError("Flow matching requires flow estimator"))
-    end
-
-    # Skip terminal states (they satisfy conservation by definition)
-    if is_terminal_state(state)
-        return 0.0
-    end
-
-    # Get the flow estimate from the neural network Z(s)
-    features = state_to_features(state)
-    estimated_flow = flow_estimate(
-        model.flow_estimator, state,
-        model.parameters.flow, model.states.flow
-    )
-    
-    # Compute the true flow using recursive computation
-    # F(s) = Σ_{s'} P_F(s'|s) * F(s')
-    applicable_actions = get_applicable_actions(state, model.all_actions)
-    
-    if isempty(applicable_actions)
-        # No outgoing transitions, flow should be 0
-        return (estimated_flow - 0.0)^2
-    end
-    
-    # Compute expected flow by summing over all possible next states
-    expected_flow = 0.0
-    
-    # Get forward policy probabilities for all actions
-    action_probs = forward_action_probabilities(
-        model.forward_policy, state, model.all_actions,
-        model.parameters.forward, model.states.forward
-    )
-    
-    # Sum over all applicable actions
-    for (action_idx, action) in enumerate(model.all_actions)
-        if action in applicable_actions
-            # Get next state
-            next_state = apply_action(action, state)
-            
-            # Get transition probability P_F(s'|s)
-            transition_prob = action_probs[action_idx]
-            
-            # Get flow of next state F(s')
-            next_flow = flow(model, next_state)
-            
-            # Add contribution to expected flow
-            expected_flow += transition_prob * next_flow
-        end
-    end
-    
-    # Flow matching loss: (Z(s) - F(s))²
-    return (estimated_flow - expected_flow)^2
+    isnothing(model.flow_estimator) && throw(ArgumentError("Flow matching requires flow estimator"))
+    return _flow_matching_loss(model, state, model.parameters, nothing)
 end
 
 """
@@ -978,11 +900,10 @@ function flow_matching_loss_batch(model::GFlowNetModel, states)::Float64
     end
 
     # Which states contribute is decided outside the gradient, as in
-    # detailed_balance_loss_batch: terminal states are skipped, and a state whose loss
+    # detailed_balance_loss_batch: a state whose loss
     # throws is dropped with a warning. The states that pass are evaluated a second time,
     # inside the gradient, in their original order.
     usable = ChainRulesCore.@ignore_derivatives map(states) do state
-        is_terminal_state(state) && return false
         try
             flow_matching_loss(model, state)
             true
@@ -1047,7 +968,7 @@ function compute_balance_loss(condition::BalanceCondition, model::GFlowNetModel,
         if data isa AbstractState
             return flow_matching_loss(model, data)
         elseif data isa Vector{<:AbstractState}
-            return mean([flow_matching_loss(model, state) for state in data])
+            return isempty(data) ? 0.0 : mean([flow_matching_loss(model, state) for state in data])
         else
             throw(ArgumentError("Flow matching requires AbstractState or Vector{AbstractState} data"))
         end
@@ -1112,24 +1033,11 @@ function validate_balance_conditions(model::GFlowNetModel;
             is_valid_trajectory(traj) || continue
             for i in 1:length(traj.states)-1
                 s, sp = traj.states[i], traj.states[i+1]
-                probs = forward_action_probabilities(model.forward_policy, s,
-                            model.all_actions, model.parameters.forward, model.states.forward)
-                applicable = get_applicable_actions(s, model.all_actions)
-                # Every action that takes s -> sp: P_F(sp | s) is the probability of the
-                # TRANSITION, the sum over the parallel edges (see `parallel_actions`).
-                idxs = [i for (i, a) in enumerate(model.all_actions)
-                        if a in applicable && apply_action(a, s) == sp]
-                isempty(idxs) && continue
-                pb = if isnothing(model.backward_policy)
-                    parents = backward_parent_states(sp, model.all_actions)
-                    isempty(parents) ? 1.0 : 1.0 / length(parents)
-                else
-                    compute_backward_probability(model.backward_policy, sp, s,
-                        model.parameters.backward, model.states.backward, model.all_actions)
-                end
+                log_pf = _forward_transition_logprob(model, s, sp, model.parameters)
+                pb = backward_transition_probability(model, sp, s)
                 fs  = is_terminal_state(s)  ? reward(s)  : flow(model, s)
                 fsp = is_terminal_state(sp) ? reward(sp) : flow(model, sp)
-                push!(residuals, abs((log(max(sum(probs[idxs]),1e-12)) + log(max(fs,1e-12))) -
+                push!(residuals, abs((log_pf + log(max(fs,1e-12))) -
                                      (log(max(pb,1e-12))           + log(max(fsp,1e-12)))))
             end
         end
@@ -1150,25 +1058,12 @@ function validate_balance_conditions(model::GFlowNetModel;
             traj = sample_trajectory(model)
             is_valid_trajectory(traj) || continue
             for s in traj.states
-                s in seen && continue
-                push!(seen, s)
-                parents = backward_parent_states(s, model.all_actions)
-                isempty(parents) && continue
-                inflow = 0.0
-                for p in parents
-                    probs = forward_action_probabilities(model.forward_policy, p,
-                                model.all_actions, model.parameters.forward, model.states.forward)
-                    applicable = get_applicable_actions(p, model.all_actions)
-                    # The flow entering from p is F(p) times the probability of the
-                    # TRANSITION, summed over the parallel edges.
-                    idxs = [i for (i, a) in enumerate(model.all_actions)
-                            if a in applicable && apply_action(a, p) == s]
-                    isempty(idxs) && continue
-                    fp = is_terminal_state(p) ? reward(p) : flow(model, p)
-                    inflow += fp * sum(probs[idxs])
-                end
-                fs = is_terminal_state(s) ? reward(s) : flow(model, s)
-                push!(residuals, abs(log(max(inflow,1e-12)) - log(max(fs,1e-12))))
+                key = (s, is_terminal_state(s))
+                key in seen && continue
+                push!(seen, key)
+                same_trajectory_state(s, model.initial_state) && continue
+                cache = Dict{Any,Float64}()
+                push!(residuals, sqrt(_flow_matching_loss(model, s, model.parameters, cache)))
             end
         end
         isempty(residuals) ? nothing :
@@ -1250,28 +1145,8 @@ Computes log P_F(τ) = Σ_{t=0}^{T-1} log P_F(s_{t+1}|s_t)
 - `Float64`: Log forward probability
 """
 function compute_log_forward_probability(model::GFlowNetModel, trajectory::Trajectory)::Float64
-    if length(trajectory.states) < 2
-        return 0.0
-    end
-    
-    log_prob_sum = 0.0
-    
-    for i in 1:(length(trajectory.states)-1)
-        source_state = trajectory.states[i]
-        target_state = trajectory.states[i+1]
-        
-        # Compute transition probability
-        trans_prob = forward_transition_probability(model, source_state, target_state)
-        
-        if trans_prob <= 0
-            @warn "Non-positive transition probability: $trans_prob"
-            return -Inf
-        end
-        
-        log_prob_sum += log(trans_prob)
-    end
-    
-    return log_prob_sum
+    return sum((_forward_transition_logprob(model, trajectory.states[i], trajectory.states[i+1],
+                                      model.parameters) for i in 1:(length(trajectory.states)-1)); init=0.0)
 end
 
 """

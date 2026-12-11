@@ -27,7 +27,7 @@ const DOMAIN_CARDS = [
   {
     id: 'dag',
     name: 'DAG / Graph',
-    description: 'Directed acyclic graph traversal with customizable topology and node rewards.',
+    description: 'Follow a diamond graph with two routes to X and one route to Y.',
     icon: Share2,
     color: '#00D9FF',
     tags: ['Graph', 'Network'],
@@ -35,7 +35,7 @@ const DOMAIN_CARDS = [
   {
     id: 'sequence',
     name: 'Sequence Generation',
-    description: 'Token-by-token sequence building with vocabulary constraints and target matching.',
+    description: 'Build sequences of A and B with a reward for the target sequence.',
     icon: Type,
     color: '#F59E0B',
     tags: ['NLP', 'Text'],
@@ -43,7 +43,7 @@ const DOMAIN_CARDS = [
   {
     id: 'molecule',
     name: 'Molecular Design',
-    description: 'Atom-by-atom molecule construction with property optimization and ADMET filters.',
+    description: 'Generate molecules from fragments with combined or preference-conditioned rewards.',
     icon: Atom,
     color: '#00FF88',
     tags: ['Chemistry', 'Drug Discovery'],
@@ -51,7 +51,7 @@ const DOMAIN_CARDS = [
   {
     id: 'custom',
     name: 'Custom Domain',
-    description: 'Define your own state/action space with custom reward functions.',
+    description: 'Train the registered weighted-choice adapter with configurable rewards.',
     icon: Settings,
     color: '#FF6B6B',
     tags: ['Advanced', 'Flexible'],
@@ -381,7 +381,7 @@ export function Home({ onNavigate, onDomainSelect }: HomeProps) {
             { label: 'Diversity Analysis', desc: 'Tanimoto similarity, scaffold diversity, nearest-neighbor metrics', color: '#00D9FF', badge: 'Gap 1' },
             { label: 'Docking Reward', desc: 'AutoDock Vina binding affinity with proxy MLP for fast scoring', color: '#BD00FF', badge: 'Gap 2' },
             { label: 'Fragment Library', desc: '50 BRICS fragments with category metadata and compatibility rules', color: '#F59E0B', badge: 'Gap 3' },
-            { label: 'Synthesis Routes', desc: '17 reaction templates ensuring synthesizable molecule designs', color: '#00FF88', badge: 'Gap 4' },
+            { label: 'Synthesis Routes', desc: 'Candidate routes from configured reaction templates and reactants', color: '#00FF88', badge: 'Gap 4' },
             { label: 'Multi-Objective', desc: 'MOGFN Pareto-front exploration with preference-conditioned sampling', color: '#FF6B6B', badge: 'Gap 5' },
           ].map((cap) => (
             <button

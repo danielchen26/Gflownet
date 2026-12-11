@@ -16,10 +16,13 @@
 #   julia --project experiments/objective_comparison_drd2.jl [--budget 10000] [--runs 3] [--quick]
 
 using Pkg
-Pkg.activate(".")
+if abspath(PROGRAM_FILE) == @__FILE__
+    Pkg.activate(joinpath(@__DIR__, ".."))
+end
 
 using Random
 using Statistics: mean, std
+using JSON3
 using Dates
 using Printf
 using GFlowNet
@@ -52,7 +55,7 @@ const ORACLE_NAME = "drd2"
 # Objectives to compare
 const OBJECTIVES = [
     (name = "TB",  objective = GFlowNet.TRAJECTORY_BALANCE,                include_backward = false, include_flow = false, is_mogfn = false),
-    (name = "DB",  objective = GFlowNet.DETAILED_BALANCE,                  include_backward = true,  include_flow = false, is_mogfn = false),
+    (name = "DB",  objective = GFlowNet.DETAILED_BALANCE,                  include_backward = true,  include_flow = true,  is_mogfn = false),
     (name = "STB", objective = GFlowNet.SUB_TRAJECTORY_BALANCE,            include_backward = false, include_flow = true,  is_mogfn = false),
     (name = "FM",  objective = GFlowNet.FLOW_MATCHING,                     include_backward = false, include_flow = true,  is_mogfn = false),
     (name = "TLM", objective = GFlowNet.TRAJECTORY_LIKELIHOOD_MAXIMIZATION, include_backward = true,  include_flow = false, is_mogfn = false),
@@ -79,24 +82,25 @@ end
 # Core Experiment: Run one objective
 # ============================================================
 
-function run_single_experiment(obj_config; budget::Int, run_id::Int)
+function run_single_experiment(obj_config; budget::Int, run_id::Int, scorer=nothing, max_stalled_batches::Int=100,
+                               hidden_dim::Int=HIDDEN_DIM, batch_size::Int=BATCH_SIZE)
     @info "═══ $(obj_config.name) Run $run_id ═══" budget=budget
 
     t_start = time()
 
     # Create oracle manager in benchmark_mode (oracle-only reward)
     oracle_mgr = OracleManager(
-        [OracleConfig(ORACLE_NAME, 1.0)],
+        [OracleConfig(ORACLE_NAME, 1.0, scorer)],
         budget,
         0,
         Dict{String,Dict{String,Float64}}(),
-        true  # benchmark_mode
+        true; canonicalize=RDKitBridge.canonicalize_smiles
     )
 
     # Create model with appropriate components for the objective
     if obj_config.is_mogfn
         model = create_mogfn_molecular_gflownet(
-            hidden_dim = HIDDEN_DIM,
+            hidden_dim = hidden_dim,
             learning_rate = LR,
             n_objectives = 1,  # Single-objective DRD2
             preference_dim = 64,
@@ -104,7 +108,7 @@ function run_single_experiment(obj_config; budget::Int, run_id::Int)
         )
     else
         model = create_molecular_gflownet(
-            hidden_dim = HIDDEN_DIM,
+            hidden_dim = hidden_dim,
             learning_rate = LR,
             include_backward = obj_config.include_backward,
             include_flow_estimator = obj_config.include_flow,
@@ -124,7 +128,7 @@ function run_single_experiment(obj_config; budget::Int, run_id::Int)
     training_config = GFlowNet.TrainingConfig(
         objective = obj_config.objective,
         n_iterations = budget,
-        batch_size = BATCH_SIZE,
+        batch_size = batch_size,
         learning_rate = LR,
         temperature = 1.0,
         epsilon = 0.1,
@@ -146,21 +150,16 @@ function run_single_experiment(obj_config; budget::Int, run_id::Int)
     all_smiles = Set{String}()
     loss_history = Float64[]
     iteration = 0
+    stalled = 0
+    oracle_reward(state) = oracle_mgr.cache[state.smiles][ORACLE_NAME]
 
     while !budget_exhausted(oracle_mgr)
         iteration += 1
+        calls_before = oracle_mgr.calls_used
 
         # Sample trajectories
-        trajectories = Trajectory[]
-        for _ in 1:BATCH_SIZE
-            try
-                traj = GFlowNet.sample_trajectory(model; config=sampling_config)
-                push!(trajectories, traj)
-            catch
-                continue
-            end
-        end
-        isempty(trajectories) && continue
+        trajectories = [GFlowNet.sample_trajectory(model; config=sampling_config)
+                        for _ in 1:batch_size]
 
         # Collect terminal SMILES
         terminal_smiles = String[]
@@ -178,18 +177,16 @@ function run_single_experiment(obj_config; budget::Int, run_id::Int)
         end
         budget_exhausted(oracle_mgr) && break
 
-        # Train step
-        try
-            GFlowNet.train_step!(model, trajectories, training_config)
-            # Record loss (approximate from reward signal)
-            if !isempty(terminal_smiles)
-                avg_score = mean([lookup_score(oracle_mgr, s, ORACLE_NAME) for s in terminal_smiles])
-                push!(loss_history, avg_score)
-            end
-        catch e
-            @warn "Train step failed" iteration=iteration exception=e
-            continue
+        stalled = oracle_mgr.calls_used == calls_before ? stalled + 1 : 0
+        stalled < max_stalled_batches || error("Oracle budget stalled after $stalled batches")
+        scored = Trajectory[t for t in trajectories if GFlowNet.is_terminal_state(t.states[end]) &&
+                            haskey(oracle_mgr.cache, t.states[end].smiles)]
+        isempty(scored) && continue
+        loss, _ = Base.ScopedValues.with(MOLECULAR_REWARD => oracle_reward) do
+            GFlowNet.train_step!(model, scored, training_config)
         end
+        isfinite(loss) || error("Nonfinite training loss at iteration $iteration")
+        push!(loss_history, loss)
 
         # Progress logging every 50 iterations
         if iteration % 50 == 0
@@ -303,33 +300,8 @@ end
 function save_results(results::Vector{RunResult}, path::String)
     data = results_to_dict(results)
 
-    # Manual JSON serialization (avoid JSON3 dependency)
-    function to_json(x, indent=0)
-        pad = "  " ^ indent
-        if x isa Dict
-            items = ["$pad  \"$(k)\": $(to_json(v, indent+1))" for (k,v) in sort(collect(x), by=first)]
-            return "{\n$(join(items, ",\n"))\n$pad}"
-        elseif x isa Vector
-            if isempty(x)
-                return "[]"
-            end
-            items = ["$pad  $(to_json(v, indent+1))" for v in x]
-            return "[\n$(join(items, ",\n"))\n$pad]"
-        elseif x isa AbstractString
-            return "\"$(escape_string(x))\""
-        elseif x isa Number
-            isnan(x) && return "null"
-            isinf(x) && return "null"
-            return string(round(x, digits=6))
-        elseif x isa Bool
-            return string(x)
-        else
-            return "\"$(string(x))\""
-        end
-    end
-
     mkpath(dirname(path))
-    write(path, to_json(data))
+    open(io -> JSON3.write(io, data), path, "w")
     @info "Results saved" path=path
 end
 
@@ -411,7 +383,7 @@ function main()
     for obj_config in OBJECTIVES
         for run_id in 1:N_RUNS
             # Set different random seed per run
-            Random.seed!(42 + run_id * 1000 + hash(obj_config.name))
+            Random.seed!(42 + run_id * 1000)
 
             result = run_single_experiment(obj_config; budget=BUDGET, run_id=run_id)
             push!(all_results, result)
@@ -429,5 +401,6 @@ function main()
     return all_results
 end
 
-# Run!
-results = main()
+if abspath(PROGRAM_FILE) == @__FILE__
+    main()
+end

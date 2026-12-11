@@ -68,15 +68,15 @@ importance sampling: draw `n_backward` walks from `x` back to
 What it estimates: the terminal law the forward policy itself induces, summed
 over the trajectories that end at `x` (see the module comment for the identity
 that makes the expectation exact). When the trajectory-balance residuals are
-near zero this equals `log R(x) - log Z`.
+zero, the true terminal law equals `R(x)/Z`. The finite-sample log estimate
+can still fluctuate when the trained backward policy differs from the proposal.
 
 What it needs: a domain that names the parents of a state, through
 `enumerated_parents` or `find_parent_for_action`; without them the walk cannot
 leave `x` and the call throws.
 
 Conventions:
-- returns `-Inf` when `reward(x) == 0` (the reward-proportional law puts no
-  mass there);
+- terminal mass depends on the forward policy and includes reachable zero-reward states;
 - throws an `ArgumentError` naming `find_parent_for_action` when a walk
   reaches a non-initial state whose parent set is empty, because no backward
   enumeration exists for that domain;
@@ -87,7 +87,7 @@ function estimate_log_terminal_probability(model::GFlowNetModel, x;
                                            n_backward::Int = 20,
                                            rng = Random.default_rng())::Float64
     n_backward > 0 || throw(ArgumentError("n_backward must be positive, got $n_backward"))
-    reward(x) == 0 && return -Inf
+    is_terminal_state(x) || throw(ArgumentError("terminal probability requires a terminal endpoint"))
 
     # The forward policy is evaluated at most once per (parent, child) edge per
     # call; the grid has ~30 distinct edges, so this turns n_backward * path
@@ -98,7 +98,11 @@ function estimate_log_terminal_probability(model::GFlowNetModel, x;
     for j in 1:n_backward
         log_w = 0.0
         child = x
-        while child != model.initial_state
+        visited = Set{Any}()
+        while !same_trajectory_state(child, model.initial_state)
+            key = (child, is_terminal_state(child))
+            key in visited && throw(ArgumentError("terminal probability estimation needs an acyclic parent graph"))
+            push!(visited, key)
             parents = backward_parent_states(child, model.all_actions)
             if isempty(parents)
                 throw(ArgumentError(
@@ -117,44 +121,21 @@ function estimate_log_terminal_probability(model::GFlowNetModel, x;
     end
 
     m = maximum(log_weights)
+    m == -Inf && return -Inf
     return m + log(mean(exp.(log_weights .- m)))
 end
 
 """
 Log-probability the SAMPLER assigns to stepping s -> s_next: the forward
-softmax renormalised over the applicable actions that actually move the state,
-which is what `sample_trajectory` implements by resampling detected self-loops.
+softmax renormalised over advancing actions, including termination.
 Memoised per (s, s_next) in `cache`, so a call draws at most one network
 evaluation per distinct edge regardless of `n_backward`; the cache is a local
 argument, so the model itself is never mutated.
 """
 function _sampler_forward_logprob(model::GFlowNetModel, s, s_next, cache::Dict)
-    key = (s, s_next)
+    key = ((s, is_terminal_state(s)), (s_next, is_terminal_state(s_next)))
     haskey(cache, key) && return cache[key]
-    logits, _ = model.forward_policy.model(state_to_features(s),
-                                           model.parameters.forward, model.states.forward)
-    applicable = get_applicable_actions(s, model.all_actions)
-    idx = Int[]
-    for a in applicable
-        ns = apply_action(a, s)
-        if ns != s || is_terminal_state(ns)
-            i = findfirst(==(a), model.all_actions)
-            i !== nothing && push!(idx, i)
-        end
-    end
-    lp = -Inf  # the sampler cannot leave s at all
-    if !isempty(idx)
-        l = logits[idx]
-        mx = maximum(l)
-        ex = exp.(l .- mx)
-        total = sum(ex)
-        w = 0.0
-        for (i, e) in zip(idx, ex)
-            a = model.all_actions[i]
-            apply_action(a, s) == s_next && (w += e / total)
-        end
-        w > 0 && (lp = log(w))
-    end
+    lp = _forward_transition_logprob(model, s, s_next, model.parameters)
     cache[key] = lp
     return lp
 end
@@ -168,32 +149,25 @@ model actually samples: draw `n_samples` trajectories with
 `sample_trajectory`, keep terminal endpoints, and average
 `-estimate_log_terminal_probability(x; n_backward)` over them.
 
-The estimator is the log of an importance-sampling mean (see
-`estimate_log_terminal_probability`), so it inherits a small downward Jensen
-bias per sample; at the defaults (1000 samples, 20 walks) it measured +0.002 +/- 0.005 nats
+The log of an importance-sampling mean (see `estimate_log_terminal_probability`)
+has downward Jensen bias. Negating it gives an upward bias in estimated entropy; at the defaults (1000 samples, 20 walks) it measured +0.002 +/- 0.005 nats
 against the exact entropy over five TB-trained models.
 
-Samples whose terminal state has zero reward are skipped -- they would
-contribute `-Inf` -- and one warning is emitted per call if any were skipped.
-Returns `NaN` if no usable sample remains. Requires a domain that enumerates
-parents (`find_parent_for_action`).
+Every reached terminal contributes, including those assigned zero reward by the
+training objective. Returns `NaN` if no trajectory reaches a terminal.
 """
 function entropy_estimator(model::GFlowNetModel, n_samples::Int = 1000;
                            n_backward::Int = 20)
     total = 0.0
     used = 0
-    skipped = 0
     for _ in 1:n_samples
         traj = sample_trajectory(model)
         x = traj.states[end]
         is_terminal_state(x) || continue
-        reward(x) == 0 && (skipped += 1; continue)
         total += estimate_log_terminal_probability(model, x; n_backward = n_backward)
         used += 1
     end
     used == 0 && return NaN
-    skipped > 0 && @warn "entropy_estimator skipped $skipped of $n_samples samples " *
-                         "whose terminal state has zero reward (-Inf log-probability)"
     return -total / used
 end
 
@@ -202,39 +176,31 @@ end
                   n_backward::Int = 20)
 
 Estimate `KL(p_theta || q)` where `p_theta` is the model's terminal law and
-`q` is given by `target_function(x) > 0`:
+`q` is given by `target_function(x)`:
 `mean over samples of log p_hat(x) - log(target_function(x))`, with `log p_hat`
-from `estimate_log_terminal_probability`. When the TB residuals are near zero,
-`log p_hat = log R - log Z` and this reduces to the KL of the reward-
-proportional law against `q`.
+from `estimate_log_terminal_probability`. At exact trajectory balance the true
+terminal law is reward-proportional. The finite-sample log estimate can still
+have bias when the backward policy differs from the uniform proposal.
 
-Throws an `ArgumentError` if `target_function(x) <= 0` on a sampled state:
-the model put mass there, so `KL` is infinite and the mean would silently
-poison every other sample. Zero-reward terminals are skipped with the same
-one-warning-per-call convention as `entropy_estimator`. Returns `NaN` if no
-usable sample remains. Requires parent enumeration (`find_parent_for_action`).
+The caller supplies a normalized discrete target distribution. A sampled terminal
+with `q(x) == 0` implies `KL(p_theta || q) = Inf`. Nonfinite probabilities or
+values outside [0, 1] raise an `ArgumentError`. Returns `NaN` if no terminal is reached.
 """
 function kl_divergence(model::GFlowNetModel, target_function, n_samples::Int = 1000;
                        n_backward::Int = 20)
     total = 0.0
     used = 0
-    skipped = 0
     for _ in 1:n_samples
         traj = sample_trajectory(model)
         x = traj.states[end]
         is_terminal_state(x) || continue
         q = target_function(x)
-        if !(q > 0)
-            throw(ArgumentError("target_function returned $(q) at $(x): " *
-                                "KL(p||q) is +Inf there, refusing to average"))
-        end
-        reward(x) == 0 && (skipped += 1; continue)
+        isfinite(q) && 0 <= q <= 1 || throw(ArgumentError("invalid target probability $q at $x"))
+        iszero(q) && return Inf
         total += estimate_log_terminal_probability(model, x; n_backward = n_backward) - log(q)
         used += 1
     end
     used == 0 && return NaN
-    skipped > 0 && @warn "kl_divergence skipped $skipped of $n_samples samples " *
-                         "whose terminal state has zero reward (-Inf log-probability)"
     return total / used
 end
 
@@ -253,13 +219,9 @@ categories directly; otherwise each dimension is cut into `MI_N_BINS` equal-
 width bins over the range OBSERVED in the sample (the previous code binned
 `floor(x * n_bins)`, which is only correct when features lie in [0, 1)).
 
-BIAS. The plug-in estimator of MI from N samples is biased UPWARD by about
-`(r-1)(c-1)/(2N)` nats for an r x c table of observed categories (Miller and
-Madow's correction for entropy applied to `I = H(X) + H(Y) - H(X,Y)`, with
-r = distinct observed X categories and c = distinct observed Y). With
-`bias_correction = true` that amount is subtracted; the corrected value is NOT
-clamped, so on independent slices it can come out slightly negative -- the
-plug-in part itself is never negative.
+With `bias_correction=true`, apply the Miller–Madow correction separately to
+H(X), H(Y) and H(X,Y). Writing their observed support sizes as r, c and k,
+the resulting adjustment to the plug-in MI is (r + c - k - 1)/(2N) nats.
 """
 function mutual_information(model::GFlowNetModel, variable_indices1, variable_indices2,
                             n_samples::Int = 1000; bias_correction::Bool = false)
@@ -298,7 +260,7 @@ function mutual_information(model::GFlowNetModel, variable_indices1, variable_in
     bias_correction || return mi
     r = length(n_x)
     c = length(n_y)
-    return mi - (r - 1) * (c - 1) / (2N)
+    return mi + (r + c - length(n_xy) - 1) / (2N)
 end
 
 """

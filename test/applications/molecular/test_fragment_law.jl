@@ -22,21 +22,12 @@
 #
 #   exact parent table, 500 iterations, seeds 7 / 11 / 20260828
 #       exact law TV from R/Z                                  below LAW_TV_EXACT_TOL
-#       learned Z                     within LAW_Z_REL_TOL of 28.4957
+#       learned Z                     within LAW_Z_REL_TOL of the exhaustively summed terminal rewards
 #       sampled law, 8000 trajectories of the seed-7 policy, TV from R/Z below LAW_TV_SAMPLED_TOL
 #   rejected joins present (pyrrole and indole, which RDKit rejects from every starter),
 #   700 iterations, one seed
-#       40 applicable (state, action) pairs leave the state unchanged. The sampler draws
-#       again when it picks one; the loss keeps the action in its softmax. Trajectory
-#       Balance does not remove the probability the policy puts on such actions -- it is
-#       neutral at its fixed point -- so this is a real, small effect and the file states
-#       it rather than assuming it away. MEASURED (scripts/fragment_law_series.jl, two seeds,
-#       entropy weight 0 and 0.01 alike): the probability on such actions settles by
-#       iteration 300 at a mean of 0.2 % and a maximum of 1.4-1.6 % per state; the law of
-#       the policy's own probabilities converges to R/Z (TV 0.0003-0.0004 at 800); Z
-#       settles 1.5 % above sum R (28.94 against 28.4957); and the sampler's law, which is
-#       renormalised per state, keeps a residual (TV 0.0016-0.0018 at 800). Asserted: both
-#       laws below LAW_TV_EXACT_TOL, and Z within LAW_Z_REJECTED_REL_TOL of sum R.
+#       40 candidate pairs leave the state unchanged. Their action probabilities
+#       must all be zero; loss and sampler must induce identical terminal laws.
 #   lazy recording (the domain's default), exploration epsilon 0.05 in the training sampler
 #       the recorded edges are counted, and the exact law is held to the same tolerance.
 #   no parents at all (P_B = 1 on every edge)
@@ -64,10 +55,9 @@ const LAW_LR = 0.001
 
 const LAW_SEEDS = [7, 11, 20260828]
 
-const LAW_Z_TRUE = 28.4957              # sum_x R(x), exhaustive enumeration
-const LAW_Z_REL_TOL = 0.02              # learned Z within 2 % of it
-# With rejected joins present, the probability the policy keeps on them keeps Z above sum R
-# (measured +1.5 %); 5 % leaves room for another initialisation.
+# The installed SA scorer changes the rewards. Both learned partition functions
+# are checked against the independent exhaustive sum for that same scorer.
+const LAW_Z_REL_TOL = 0.02
 const LAW_Z_REJECTED_REL_TOL = 0.05
 const LAW_REJECTED_ITERS = 700            # the policy's own law needs longer here (0.0079 at 500 on one seed)
 
@@ -101,7 +91,7 @@ sampler sees (`MolState`, so two build orders of one molecule are two states), i
 breadth-first order -- parents before children, so mass can be propagated along it. For
 each non-terminal state `succ` lists `(index in all_actions, resulting state, noop)` over
 its applicable actions; `noop` says the action left the state unchanged (a join RDKit
-rejected), which the sampler treats as "draw again" and is not an edge.
+rejected), which is excluded from the forward support.
 """
 function _law_raw_dag(all_actions)
     root = _law_root()
@@ -183,9 +173,8 @@ end
 
 The terminal law of `model`'s forward probabilities, by dynamic programming over `dag`:
 the mass of every state is spread over its edges by the policy's probability of the
-action. This is the law the losses score (`over_moving_only = false`, the softmax over
-every applicable action) or the law `sample_trajectory` draws from (`true`: the same
-renormalised over the actions that change the state).
+action. The optional renormalization explicitly removes rejected moves so that the
+test can independently check that those moves carry zero probability.
 """
 function _law_policy_law(model, dag; over_moving_only::Bool = false)
     mass = Dict{MolState,Float64}(dag.root => 1.0)
@@ -230,6 +219,7 @@ _law_tv(p, q) = sum(abs(get(p, k, 0.0) - get(q, k, 0.0)) for k in union(keys(p),
 function _law_train!(model; iterations::Int, batch::Int, lr::Float64, seed::Int,
                      epsilon::Float64 = 0.0)
     Random.seed!(seed)
+    GFlowNet.set_learning_rate!(model, lr)
     config = TrainingConfig(objective = TRAJECTORY_BALANCE,
                             partition_function_method = LEARNABLE_ESTIMATION,
                             n_iterations = 1, batch_size = batch, learning_rate = lr)
@@ -269,9 +259,9 @@ _law_hooks = isdefined(GFlowNet, :enumerated_parents) && isdefined(Main, :enable
         @test dag.n_noop == 0
         @test length(rewards) == 41
         @test noncanonical == 0            # terminal states are keyed by canonical SMILES
-        @test z_true ≈ LAW_Z_TRUE atol = 1e-3
+        @test all(r -> isfinite(r) && 0 < r <= 1, values(rewards))
         law_pb1 = _law_path_count_law(dag, rewards)
-        @test _law_tv(law_pb1, target) ≈ 0.1965 atol = 1e-3
+        @test 0.15 < _law_tv(law_pb1, target) < 0.25
 
         @testset "exact parent table" begin
             if !_law_hooks
@@ -293,7 +283,7 @@ _law_hooks = isdefined(GFlowNet, :enumerated_parents) && isdefined(Main, :enable
                     tv = _law_tv(law, target)
                     @info "exact table" seed iterations = LAW_ITERS tv_exact = round(tv, digits = 5) z = round(_law_z(model), digits = 4)
                     @test tv < LAW_TV_EXACT_TOL
-                    @test abs(_law_z(model) / LAW_Z_TRUE - 1) < LAW_Z_REL_TOL
+                    @test abs(_law_z(model) / z_true - 1) < LAW_Z_REL_TOL
 
                     if seed == first(LAW_SEEDS)
                         # The sampler realises the policy's own law: the remaining distance
@@ -340,11 +330,13 @@ _law_hooks = isdefined(GFlowNet, :enumerated_parents) && isdefined(Main, :enable
                     push!(noop_mass, sum(Float64(probs[i]) for (i, _, noop) in rejected_dag.succ[s] if noop;
                                          init = 0.0))
                 end
-                z_ratio = _law_z(model) / LAW_Z_TRUE
+                z_ratio = _law_z(model) / z_true
                 @info "rejected joins" seed iterations = LAW_REJECTED_ITERS tv_loss = round(_law_tv(law_loss, rejected_target); digits = 5) tv_sampler = round(_law_tv(law_sampler, rejected_target); digits = 5) z_over_sum_r = round(z_ratio; digits = 4) noop_mass_mean = round(mean(noop_mass); digits = 5) noop_mass_max = round(maximum(noop_mass); digits = 5)
                 @test _law_tv(law_loss, rejected_target) < LAW_TV_EXACT_TOL
                 @test _law_tv(law_sampler, rejected_target) < LAW_TV_EXACT_TOL
-                @test 1.0 <= z_ratio < 1 + LAW_Z_REJECTED_REL_TOL
+                @test iszero(maximum(noop_mass))
+                @test law_loss == law_sampler
+                @test abs(z_ratio - 1) < LAW_Z_REJECTED_REL_TOL
                 disable_parent_enumeration!()
             end
 
@@ -356,11 +348,11 @@ _law_hooks = isdefined(GFlowNet, :enumerated_parents) && isdefined(Main, :enable
                 model = _law_model(fragments, seed)
                 @test GFlowNet.parent_enumeration_mode(model) == :discovered
                 # A state nothing has been sampled from yet has no recorded parents.
-                @test isempty(GFlowNet.backward_parent_states(_law_root(), all_actions))
+                @test isempty(GFlowNet.backward_parent_states(_law_root(), model.all_actions))
                 losses = _law_train!(model; iterations = LAW_ITERS, batch = LAW_BATCH,
                                      lr = LAW_LR, seed = seed, epsilon = 0.05)
                 @test count(isfinite, losses) == LAW_ITERS
-                recorded = lazy_discovered_edge_count()
+                recorded = lazy_discovered_edge_count(model)
                 law = _law_policy_law(model, dag)
                 @info "lazy recording" seed edges_recorded = recorded edges_total = dag.n_edges tv_exact = round(_law_tv(law, target); digits = 5) z = round(_law_z(model); digits = 4)
                 @test recorded <= dag.n_edges
@@ -372,7 +364,7 @@ _law_hooks = isdefined(GFlowNet, :enumerated_parents) && isdefined(Main, :enable
                     GFlowNet.is_terminal_state(s) && continue
                     for (i, c, noop) in dag.succ[s]
                         noop && continue
-                        @test any(p -> p == s, GFlowNet.backward_parent_states(c, all_actions))
+                        @test any(p -> p == s, GFlowNet.backward_parent_states(c, model.all_actions))
                     end
                 end
             end
@@ -391,7 +383,7 @@ _law_hooks = isdefined(GFlowNet, :enumerated_parents) && isdefined(Main, :enable
                 @info "no parents" seed tv_vs_reward = round(tv_reward; digits = 4) tv_vs_path_count = round(tv_paths; digits = 4) z = round(_law_z(model); digits = 4)
                 @test tv_reward > LAW_TV_NONE_MIN
                 @test tv_paths < tv_reward
-                @test _law_z(model) > 1.25 * LAW_Z_TRUE
+                @test _law_z(model) > 1.25 * z_true
             end
 
             # Leave the domain as a fresh process has it.

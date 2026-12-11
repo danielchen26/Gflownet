@@ -14,7 +14,7 @@ probability of the Markov equivalence class of the graph that generated the data
 number of edges, and the partition function.
 
 Two settings decide whether the sampler collapses, and the run shows why. Trained without
-the replay buffer it puts every draw on the complete graph, while its loss falls and shows
+the replay buffer it puts every draw on a complete DAG, while its loss falls and shows
 nothing wrong; that is run first as a control. The learning rate matters as much: at 0.001
 the sampler collapses on most seeds even with the buffer on.
 """
@@ -57,7 +57,7 @@ const N_ITERATIONS = 3000
 const CONTROL_ITERATIONS = 300      # the run without the replay buffer
 const BATCH_SIZE = 16
 # 0.005, not the 0.001 this example used to ship with. At 3000 iterations, with the replay
-# buffer on in every run, the sampler collapsed onto the complete graph on 4 of 6 network
+# buffer on in every run, the sampler sampled only complete DAGs on 4 of 6 network
 # seeds at 0.001 and missed the true class on 1 of 6 at 0.002. At 0.005 none of 24 seeds
 # did. A collapsed run does not show in its loss: the mean loss over the last ten
 # iterations was 1.0-1.2 on the runs that collapsed at 0.001.
@@ -181,7 +181,7 @@ function exact_posterior(true_graph::AbstractMatrix{Bool})
         p_true_class = sum(probability[class]),
         class_size = sum(class),
         p_empty = probability[findfirst(g -> !any(g), dags)],
-        p_complete = probability[findfirst(g -> sum(g) == COMPLETE_EDGES, dags)],
+        p_complete = sum(probability[n_edges .== COMPLETE_EDGES]),
         mean_edges = sum(probability .* n_edges),
         mean_edges_uniform = sum(n_edges) / length(dags),
         edge_marginals = [sum(probability[map(g -> g[i, j], dags)]) for (i, j) in ORDERED_PAIRS],
@@ -321,7 +321,7 @@ function report(ev, law)
     @printf("%-44s %8.4f  %8.4f\n", "P(its Markov equivalence class, $(law.class_size) graphs)",
             ev.p_true_class, law.p_true_class)
     @printf("%-44s %8.4f  %8.4f\n", "Mean number of edges", ev.mean_edges, law.mean_edges)
-    @printf("%-44s %8.4f  %8.1e\n", "P(complete graph)", ev.p_complete, law.p_complete)
+    @printf("%-44s %8.4f  %8.1e\n", "P(any complete DAG)", ev.p_complete, law.p_complete)
     @printf("%-44s %8.4f  %8.4f\n", "Largest edge marginal", maximum(ev.edge_frequencies),
             maximum(law.edge_marginals))
     return nothing
@@ -338,6 +338,7 @@ function main()
 
     data, generating_adjacency = generate_causal_data(N_SAMPLES, N_VARIABLES)
     DATA[] = data
+    empty!(BIC_CACHE)  # Cached scores belong to the previous data set.
     # The generator stores adjacency[i, j] = 1 for X_j -> X_i; the library's convention for
     # DAGState is adjacency[i, j] = 1 for X_i -> X_j.
     true_graph = Matrix{Bool}(transpose(generating_adjacency .!= 0))
@@ -367,7 +368,7 @@ function main()
     assert_finite_iterations(control_history, CONTROL_ITERATIONS, "model without the replay buffer")
     control = evaluate(draw_graphs(control_model, N_CONTROL_EVALUATION), true_graph, law)
     # `@printf` needs one literal format string: no interpolation and no concatenation.
-    @printf("   %d draws: %.4f in the true class, %.4f in the complete graph, mean edges %.3f, mean loss over the last 10 iterations %.4f\n",
+    @printf("   %d draws: %.4f in the true class, %.4f in complete DAGs, mean edges %.3f, mean loss over the last 10 iterations %.4f\n",
             control.n, control.p_true_class, control.p_complete, control.mean_edges,
             mean(@view control_history.losses[end-9:end]))
     # On-policy trajectory balance has a degenerate optimum: a policy that always takes

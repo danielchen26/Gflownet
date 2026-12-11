@@ -39,6 +39,7 @@ Two limits of this domain are properties of this representation and remain after
 struct MoleculeState <: AbstractState
     data::MoleculeData
     complete::Bool
+    limits::@NamedTuple{max_atoms::Int,max_bonds::Int}
 end
 
 """
@@ -73,13 +74,7 @@ struct TerminateMoleculeAction <: AbstractAction end
 # Environment configuration
 # =============================================================================
 
-# Size limits are properties of the environment, not of a state or an action, so
-# `is_applicable` has nowhere else to read them from. Same mechanism as
-# `GRID_CONFIG` in grid_world.jl:176.
-#
-# Before this existed, `create_molecular_design_model`'s `max_atoms` only sized the
-# bond-action enumeration and `max_bonds` was accepted and then never read, while
-# `is_applicable(::AddAtomAction, …)` hardcoded a cap of 20 atoms.
+# Default for constructing standalone states. Models retain their own limits.
 const MOLECULE_CONFIG = Ref{NamedTuple}()
 
 const DEFAULT_MOLECULE_LIMITS = (max_atoms = 10, max_bonds = 15)
@@ -91,6 +86,11 @@ Active `(max_atoms, max_bonds)` limits, or `DEFAULT_MOLECULE_LIMITS` when
 `create_molecular_design_model` has not been called in this session.
 """
 molecule_limits() = isassigned(MOLECULE_CONFIG) ? MOLECULE_CONFIG[] : DEFAULT_MOLECULE_LIMITS
+
+function MoleculeState(data::MoleculeData, complete::Bool)
+    limits = molecule_limits()
+    return MoleculeState(data, complete, (max_atoms=limits.max_atoms, max_bonds=limits.max_bonds))
+end
 
 # Element channels of the feature vector. Fixed and ordered: it defines the input
 # layout the policy network is built against.
@@ -174,7 +174,7 @@ function is_applicable(action::AddAtomAction, state::MoleculeState)
     end
 
     # Limit the total number of atoms
-    if length(state.data.atoms) >= molecule_limits().max_atoms
+    if length(state.data.atoms) >= state.limits.max_atoms
         return false
     end
 
@@ -198,7 +198,7 @@ function is_applicable(action::AddBondAction, state::MoleculeState)
     end
 
     # Limit the total number of bonds
-    if length(state.data.bonds) >= molecule_limits().max_bonds
+    if length(state.data.bonds) >= state.limits.max_bonds
         return false
     end
 
@@ -262,7 +262,7 @@ function apply_action(action::AddAtomAction, state::MoleculeState)
         copy(state.data.bonds)
     )
 
-    return MoleculeState(new_data, false)
+    return MoleculeState(new_data, false, state.limits)
 end
 
 """
@@ -280,7 +280,7 @@ function apply_action(action::AddBondAction, state::MoleculeState)
         new_bonds
     )
 
-    return MoleculeState(new_data, false)
+    return MoleculeState(new_data, false, state.limits)
 end
 
 """
@@ -292,7 +292,7 @@ function apply_action(action::TerminateMoleculeAction, state::MoleculeState)
     # Create a new state marked as complete
     return MoleculeState(
         MoleculeData(copy(state.data.atoms), copy(state.data.bonds)),
-        true
+        true, state.limits
     )
 end
 
@@ -340,7 +340,7 @@ function GFlowNet.find_parent_for_action(target_state::MoleculeState, action::Ad
     end
     return MoleculeState(
         MoleculeData(target_state.data.atoms[1:n-1], copy(target_state.data.bonds)),
-        false
+        false, target_state.limits
     )
 end
 
@@ -361,7 +361,7 @@ function GFlowNet.find_parent_for_action(target_state::MoleculeState, action::Ad
     last(bonds) == (action.atom1_idx, action.atom2_idx, action.bond_type) || return nothing
     return MoleculeState(
         MoleculeData(copy(target_state.data.atoms), bonds[1:end-1]),
-        false
+        false, target_state.limits
     )
 end
 
@@ -382,7 +382,7 @@ function GFlowNet.find_parent_for_action(target_state::MoleculeState, action::Te
     target_state.complete || return nothing
     return MoleculeState(
         MoleculeData(copy(target_state.data.atoms), copy(target_state.data.bonds)),
-        false
+        false, target_state.limits
     )
 end
 
@@ -490,7 +490,8 @@ function create_molecular_design_model(;
     # Set global configuration for domain functions
     MOLECULE_CONFIG[] = (atom_types = atom_types, max_atoms = max_atoms, max_bonds = max_bonds)
 
-    initial_state = create_initial_molecule_state()
+    initial_state = MoleculeState(MoleculeData(Symbol[], Tuple{Int,Int,Int}[]), false,
+                                  (max_atoms=max_atoms, max_bonds=max_bonds))
 
     actions = AbstractAction[]
 
@@ -547,7 +548,7 @@ end
 import Base: ==
 
 function ==(a::MoleculeState, b::MoleculeState)
-    return a.complete == b.complete &&
+    return a.limits == b.limits && a.complete == b.complete &&
            length(a.data.atoms) == length(b.data.atoms) &&
            all(a.data.atoms .== b.data.atoms) &&
            length(a.data.bonds) == length(b.data.bonds) &&
@@ -580,7 +581,7 @@ import Base: hash
 
 function hash(state::MoleculeState, h::UInt)
     h = hash(:MoleculeState, h)
-    h = hash(state.complete, h)
+    h = hash((state.complete, state.limits), h)
     for atom in state.data.atoms
         h = hash(atom, h)
     end

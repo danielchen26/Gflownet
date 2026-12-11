@@ -134,8 +134,8 @@ keeping live in the package itself (`summarize_performance`).
 using GFlowNet
 
 # All exported functions available
-model = create_grid_world_gflownet(...)
-config = TrainingConfig(...)
+model = create_grid_world_gflownet(grid_size=3)
+config = TrainingConfig(n_iterations=10, batch_size=4)
 history = train_gflownet(model, config)
 ```
 

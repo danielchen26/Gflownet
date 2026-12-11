@@ -271,23 +271,23 @@ trajectory.rewards   # Reward at terminal state
 
 ### Trajectory Balance Loss
 
-```julia
+```text
 # MSE-based loss
-loss = (log(Z) + Σ log P_F(a_i|s_i) - log R(s_T))²
+loss = (log(Z) + Σ log P_F(sᵢ₊₁|sᵢ) - log R(s_T) - Σ log P_B(sᵢ|sᵢ₊₁))²
 ```
 
 ### Detailed Balance Loss
 
-```julia
+```text
 # Sum over edges
 loss = Σ_{(s,s')} (log P_F(s'|s) + log F(s) - log P_B(s|s') - log F(s'))²
 ```
 
 ### Flow Matching Loss
 
-```julia
+```text
 # Per-state flow estimation
-loss = Σ_s (Z(s) - F(s))²
+loss = mean_s (log(sum_p F(p) P_F(s|p)) - log F(s))²    # non-source states
 ```
 
 ## Type System

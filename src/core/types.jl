@@ -145,6 +145,9 @@ end
 # GFlowNet Model - Standard On-Demand Approach
 # =============================================================================
 
+# Domains with model-specific graph data can keep it alive for the model's lifetime.
+initialize_domain_context!(initial_state, owned_actions) = nothing
+
 """
     GFlowNetModel
 
@@ -187,6 +190,8 @@ mutable struct GFlowNetModel
     preference_encoder   # Union{Nothing, Any} — maps w ∈ R^K → R^d (shared encoder)
     z_network            # Union{Nothing, Any} — maps w_embed → log Z(w) (scalar)
 
+    domain_context
+
     # Full constructor with MOGFN fields (backward-compatible: defaults to nothing)
     function GFlowNetModel(
         initial_state::AbstractState,
@@ -199,14 +204,23 @@ mutable struct GFlowNetModel
         optimizer,
         states::NamedTuple,
         preference_encoder=nothing,
-        z_network=nothing
+        z_network=nothing;
+        domain_owner=nothing
     )
         if isempty(all_actions)
             throw(ArgumentError("all_actions cannot be empty"))
         end
-        new(initial_state, all_actions, forward_policy, backward_policy, flow_estimator,
+        owned_actions, context = ChainRulesCore.@ignore_derivatives begin
+            if domain_owner === nothing
+                actions = copy(all_actions)
+                (actions, initialize_domain_context!(initial_state, actions))
+            else
+                (domain_owner.all_actions, domain_owner.domain_context)
+            end
+        end
+        new(initial_state, owned_actions, forward_policy, backward_policy, flow_estimator,
             log_partition_function, parameters, optimizer, states,
-            preference_encoder, z_network)
+            preference_encoder, z_network, context)
     end
 end
 

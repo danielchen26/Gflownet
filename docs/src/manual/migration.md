@@ -215,10 +215,8 @@ GFlowNet.apply_action(::MyAction, ::MyState)::MyState
 ### Step 4: Create High-Level Constructor
 
 ```julia
-function create_my_domain_gflownet(; kwargs...)
+function create_my_domain_gflownet(initial_state, all_actions; kwargs...)
     # Initialize
-    initial_state = ...
-    all_actions = ...
     state_dim = length(state_to_features(initial_state))
     
     # Use standard creator
@@ -272,7 +270,7 @@ next_states = [apply_action(a, state) for a in applicable_actions]
 # Remove manual updates like:
 # model.partition_function = estimate_partition_function(model)
 
-# The framework assumes Z=1 for fixed initial states
+# The default learns log Z; use fixed Z=1 only for normalized terminal rewards
 ```
 
 ### Issue 3: Gradient Computation

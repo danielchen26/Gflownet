@@ -3,12 +3,14 @@ import { Sliders, RotateCcw, Loader2 } from 'lucide-react'
 import { molecularApi, ParetoGenerateResponse } from '../services/api'
 
 interface PreferenceSlidersProps {
-  objectives?: string[]
-  onGenerate?: (molecules: ParetoGenerateResponse) => void
+  objectives: string[]
+  sessionId: string
+  onGenerate: (batch: ParetoGenerateResponse | null) => void
   compact?: boolean
 }
 
-const DEFAULT_OBJECTIVES = ['QED', 'SA', 'LogP', 'MW']
+const STANDARD_OBJECTIVES = ['qed', 'sa_norm', 'logp_score', 'mw_score']
+const LABELS: Record<string, string> = { qed: 'QED', sa_norm: 'SA', logp_score: 'LogP', mw_score: 'MW' }
 
 const PRESETS: Record<string, { label: string; weights: number[]; color: string }> = {
   uniform: { label: 'Balanced', weights: [0.25, 0.25, 0.25, 0.25], color: '#8B5CF6' },
@@ -19,14 +21,15 @@ const PRESETS: Record<string, { label: string; weights: number[]; color: string 
 }
 
 const OBJECTIVE_COLORS: Record<string, string> = {
-  QED: '#10B981',
-  SA: '#3B82F6',
-  LogP: '#F59E0B',
-  MW: '#EC4899',
+  qed: '#10B981',
+  sa_norm: '#3B82F6',
+  logp_score: '#F59E0B',
+  mw_score: '#EC4899',
 }
 
 export default function PreferenceSliders({
-  objectives = DEFAULT_OBJECTIVES,
+  objectives,
+  sessionId,
   onGenerate,
   compact = false,
 }: PreferenceSlidersProps) {
@@ -37,6 +40,9 @@ export default function PreferenceSliders({
   const [generating, setGenerating] = useState(false)
   const [nMolecules, setNMolecules] = useState(20)
   const [error, setError] = useState<string | null>(null)
+
+  const hasStandardObjectives = objectives.length === STANDARD_OBJECTIVES.length &&
+    STANDARD_OBJECTIVES.every((name, index) => name === objectives[index])
 
   // Reset weights when objectives change
   useEffect(() => {
@@ -62,6 +68,12 @@ export default function PreferenceSliders({
             updated[i] = Math.max(0, updated[i] - (delta * (prev[i] / othersSum)))
           }
         }
+      } else if (updated.length > 1) {
+        for (let i = 0; i < updated.length; i++) {
+          if (i !== index) updated[i] = (1 - clampedNew) / (updated.length - 1)
+        }
+      } else {
+        updated[0] = 1
       }
 
       // Normalize to ensure sum = 1
@@ -79,28 +91,27 @@ export default function PreferenceSliders({
   const applyPreset = useCallback((presetKey: string) => {
     const preset = PRESETS[presetKey]
     if (!preset) return
-    // Adapt preset weights to match objective count
-    const adapted = objectives.map((_, i) => preset.weights[i] ?? (1 / objectives.length))
-    const sum = adapted.reduce((s, w) => s + w, 0)
-    setWeights(adapted.map(w => w / sum))
+    setWeights(presetKey === 'uniform' ? Array(objectives.length).fill(1 / objectives.length) : [...preset.weights])
   }, [objectives])
 
   const handleGenerate = async () => {
     setGenerating(true)
     setError(null)
+    onGenerate(null)
     try {
       const prefs: Record<string, number> = {}
       objectives.forEach((obj, i) => {
-        prefs[obj.toLowerCase()] = weights[i]
+        prefs[obj] = weights[i]
       })
       const result = await molecularApi.generatePareto({
+        session_id: sessionId,
         preferences: prefs,
         n_molecules: nMolecules,
       })
       if (result.error) {
         setError(result.error)
       } else {
-        onGenerate?.(result)
+        onGenerate(result)
       }
     } catch (err: any) {
       const msg = err?.response?.data?.error || 'Pareto generation failed. Start a MOGFN training session first.'
@@ -138,7 +149,7 @@ export default function PreferenceSliders({
 
       {/* Preset buttons */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '12px' }}>
-        {Object.entries(PRESETS).map(([key, preset]) => (
+        {Object.entries(PRESETS).filter(([key]) => key === 'uniform' || hasStandardObjectives).map(([key, preset]) => (
           <button
             key={key}
             onClick={() => applyPreset(key)}
@@ -164,7 +175,7 @@ export default function PreferenceSliders({
           return (
             <div key={obj}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' }}>
-                <span style={{ fontSize: '11px', color: '#9CA3AF', fontWeight: 500 }}>{obj}</span>
+                <span style={{ fontSize: '11px', color: '#9CA3AF', fontWeight: 500 }}>{LABELS[obj] || obj}</span>
                 <span style={{ fontSize: '11px', fontFamily: 'monospace', color, fontWeight: 600 }}>{pct}%</span>
               </div>
               <div style={{ position: 'relative', height: '20px' }}>
@@ -180,6 +191,7 @@ export default function PreferenceSliders({
                   transition: 'width 0.1s ease',
                 }} />
                 <input
+                  aria-label={LABELS[obj] || obj}
                   type="range"
                   min={0} max={1} step={0.01}
                   value={weights[idx]}
@@ -250,7 +262,7 @@ export default function PreferenceSliders({
 
       {/* Error message */}
       {error && (
-        <div style={{
+        <div role="alert" style={{
           marginTop: '8px', padding: '6px 10px', fontSize: '11px',
           background: '#EF444415', color: '#EF4444', borderRadius: '6px',
           border: '1px solid #EF444430',

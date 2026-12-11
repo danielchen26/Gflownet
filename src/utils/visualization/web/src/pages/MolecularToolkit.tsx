@@ -10,8 +10,7 @@ import DiversityMatrix from '../components/DiversityMatrix'
 import DockingPanel from '../components/DockingPanel'
 import FragmentBrowser from '../components/FragmentBrowser'
 import SynthesisRoute from '../components/SynthesisRoute'
-import ParetoFrontExplorer from '../components/ParetoFrontExplorer'
-import PreferenceSliders from '../components/PreferenceSliders'
+import ParetoPanel from '../components/ParetoPanel'
 import OraclePanel from '../components/OraclePanel'
 
 const TABS = [
@@ -49,7 +48,7 @@ const TABS = [
     icon: FlaskConical,
     color: '#8B5CF6',
     gap: 4,
-    description: 'Reaction-based molecular generation with synthesis route guarantees',
+    description: 'Candidate routes from configured reaction templates and reactants',
   },
   {
     id: 'pareto',
@@ -83,7 +82,7 @@ export function MolecularToolkit() {
       <div>
         <h1 className="text-2xl font-bold gradient-text">Molecular Toolkit</h1>
         <p className="text-xs text-muted-foreground mt-1">
-          Six integrated capabilities for production-grade molecular design
+          Explore molecular samples and available scoring tools
         </p>
       </div>
 
@@ -198,14 +197,7 @@ export function MolecularToolkit() {
         )}
 
         {activeTab === 'pareto' && (
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: '400px' }}>
-            <div style={{ borderRight: '1px solid #1F2937' }}>
-              <PreferenceSliders />
-            </div>
-            <div>
-              <ParetoFrontExplorer autoRefresh refreshInterval={15000} />
-            </div>
-          </div>
+          <ParetoPanel />
         )}
 
         {activeTab === 'oracles' && (

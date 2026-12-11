@@ -31,16 +31,21 @@ function compute_trajectory_loss_multi_start(
     params,
     config::TrainingConfig
 )
+    valid_data = ChainRulesCore.@ignore_derivatives begin
+        complete = Tuple{Trajectory,Int}[]
+        for (traj, idx) in trajectories_with_idx
+            checkbounds(Bool, model.initial_states, idx) || throw(ArgumentError(
+                "trajectory start index $idx is outside the model's initial states"))
+            is_complete_trajectory(traj, model.initial_states[idx], model.all_actions) || continue
+            for i in eachindex(traj.actions)
+                record_transition(model, traj.states[i], traj.states[i+1], traj.actions[i])
+            end
+            push!(complete, (traj, idx))
+        end
+        complete
+    end
+    isempty(valid_data) && return Inf
     if config.objective == TRAJECTORY_BALANCE
-        # Filter valid trajectories
-        valid_data = ChainRulesCore.@ignore_derivatives begin
-            [(traj, idx) for (traj, idx) in trajectories_with_idx if is_valid_trajectory(traj)]
-        end
-
-        if isempty(valid_data)
-            return 0.0
-        end
-
         # Compute losses with correct log Z for each trajectory
         losses = [compute_single_trajectory_loss_multi_start(model, traj, idx, params)
                  for (traj, idx) in valid_data]
@@ -62,8 +67,7 @@ function compute_trajectory_loss_multi_start(
         # reports a full history of NaN. The TB branch above already does this.
         state_pairs = ChainRulesCore.@ignore_derivatives begin
             pairs = Tuple{AbstractState, AbstractState}[]
-            for (traj, _) in trajectories_with_idx
-                is_valid_trajectory(traj) || continue
+            for (traj, _) in valid_data
                 for i in 1:(length(traj.states)-1)
                     push!(pairs, (traj.states[i], traj.states[i+1]))
                 end
@@ -74,8 +78,7 @@ function compute_trajectory_loss_multi_start(
         # The DISTINCT starts visited in the batch, for the start-edge residuals.
         starts_visited = ChainRulesCore.@ignore_derivatives begin
             sts = Int[]
-            for (traj, idx) in trajectories_with_idx
-                is_valid_trajectory(traj) || continue
+            for (traj, idx) in valid_data
                 idx in sts || push!(sts, idx)
             end
             sts
@@ -93,13 +96,12 @@ function compute_trajectory_loss_multi_start(
         # objective, exactly as in the single-start FM loss (losses.jl).
         states = ChainRulesCore.@ignore_derivatives begin
             acc = AbstractState[]
-            for (traj, _) in trajectories_with_idx
-                is_valid_trajectory(traj) || continue
+            for (traj, _) in valid_data
                 for state in traj.states
                     push!(acc, state)
                 end
             end
-            unique(acc)
+            unique(s -> (s, is_terminal_state(s)), acc)
         end
 
         if isempty(states)
@@ -171,7 +173,7 @@ function compute_single_trajectory_loss_multi_start(
         logits_vec, _ = model.forward_policy.model(features, params.forward, model.states.forward)
 
         # Get applicable actions
-        applicable_actions = ChainRulesCore.@ignore_derivatives get_applicable_actions(state, model.all_actions)
+        applicable_actions = ChainRulesCore.@ignore_derivatives get_advancing_actions(state, model.all_actions)
 
         if isempty(applicable_actions)
             return Inf
@@ -237,12 +239,10 @@ end
 
 Train multi-start GFlowNet on the union DAG of its start cones.
 
-The objective whitelist is TB, DB and FM. TRAJECTORY_BALANCE deliberately keeps
-training on a cyclic state graph: its partition function is a learned parameter, the
-cycles are absorbed into log_Z, and there is no analytic ground truth for the sampled
-law on such a graph -- none is claimed. DETAILED_BALANCE and FLOW_MATCHING are refused
-up front on a cyclic graph because their flows come from the conservation recursion,
-which has no solution on a cycle.
+TB uses the per-start learnable partition functions. DB and FM are supported
+on acyclic reachable state graphs. The configured learning rate and sampling
+temperature/exploration apply for this training run. A direct call to
+`train_step_multi_start!` uses the learning rate already on the model.
 """
 function train_gflownet(
     model::MultiStartGFlowNetModel,
@@ -261,44 +261,16 @@ function train_gflownet(
             "entry and reports the run as complete."))
     end
 
-    # Reachability is a function of the initial states, the action set and the domain's
-    # applicability rules -- never of parameters -- so it is computed once per run and reused
-    # across iterations. It is NOT safe across runs: grid world installs a global GRID_CONFIG
-    # at model construction, so a model built after another of a different size would inherit
-    # a stale union. Cleared here rather than never.
-    GFlowNet.clear_reachability_cache!()
-
-    # DETAILED_BALANCE and FLOW_MATCHING need a finite F(s), which they get from the
-    # conservation recursion on the union DAG -- and that recursion has no solution on a
-    # cyclic state graph: the backward transfer matrix has spectral radius exactly 1,
-    # sigma_min(I - W') is 1.5e-16, and the partial sums for sum_tau P_B(tau|x) diverge as
-    # 2.0/12.0/49.5/249.5 at horizons 10/50/200/1000 where the value must be 1.
-    #
-    # `compute_recursive_flow` detects the cycle and throws. Probe it HERE, once, rather than
-    # letting it throw on iteration 1: the loop below catches everything and pushes NaN, so a
-    # throw from inside is invisible and the run reports as complete with a full history of
-    # NaN. That is the same failure mode this whole function has been repaired for twice.
-    #
-    # TRAJECTORY_BALANCE is deliberately NOT probed. It carries Z as a learned parameter, so
-    # cycles are absorbed into log_Z and it trains -- it simply has no analytic ground truth
-    # there, which is documented at the docstring above rather than refused.
-    #
-    # The probe also warms the union cache: the BFS in reachable_union is the first thing
-    # the losses touch, and its max_states refusal must reach the CALLER as an
-    # ArgumentError, not dissolve into a history of NaN.
-    if config.objective in (DETAILED_BALANCE, FLOW_MATCHING)
-        try
-            compute_recursive_flow(model, model.initial_states[1])
-        catch e
-            e isa ArgumentError || rethrow()
-            throw(ArgumentError(
-                "$(config.objective) cannot be trained on this model: " * e.msg))
-        end
-    else
-        # TB: no flow recursion to probe, but the union itself must be enumerable -- say
-        # so here, where it is visible, not per-iteration inside the loss.
-        GFlowNet.reachable_union(model)
+    # Refresh structural reachability for mutable domain configurations. The
+    # preflight never evaluates rewards or enumerates paths through shared states.
+    delete!(REACHABILITY_CACHE, model)
+    _, acyclic = _reachable_graph(model, 200_000)
+    if config.objective in (DETAILED_BALANCE, FLOW_MATCHING) && !acyclic
+        throw(ArgumentError("$(config.objective) requires an acyclic state graph; " *
+                            "a cycle is reachable from the model's initial states"))
     end
+    # Keep Adam's accumulated moment buffers when applying the per-run rate.
+    model.optimizer = Optimisers.adjust(model.optimizer, config.learning_rate)
 
     history = GFlowNet.TrainingHistory()
 
@@ -318,9 +290,11 @@ function train_gflownet(
     for iteration in 1:config.n_iterations
         start_time = time()
 
+        local loss_val, gradient_norm
         try
             # Sample trajectories with initial state tracking
-            trajectories_with_idx = [sample_trajectory(model) for _ in 1:config.batch_size]
+            sampling = _training_sampling_config(config, iteration)
+            trajectories_with_idx = [sample_trajectory(model; config=sampling) for _ in 1:config.batch_size]
 
             # Update statistics
             for (traj, idx) in trajectories_with_idx
@@ -334,39 +308,45 @@ function train_gflownet(
             # Compute loss and gradients
             loss_val, gradient_norm = train_step_multi_start!(model, trajectories_with_idx, config)
 
-            # Record metrics
-            push!(history.losses, loss_val)
-            push!(history.gradient_norms, gradient_norm)
-            push!(history.iteration_times, time() - start_time)
-
-            # Verbose output
-            if verbose && (iteration % config.validation_frequency == 0)
-                println("\n   Iteration $iteration:")
-                println("     - Loss: $(round(loss_val, digits=4))")
-                println("     - Gradient norm: $(round(gradient_norm, digits=4))")
-
-                # Show initial state distribution
-                probs = get_initial_state_distribution(model)
-                println("     - Initial state distribution:")
-                for (i, p) in enumerate(probs)
-                    count = initial_state_counts[i]
-                    avg_reward = isempty(initial_state_rewards[i]) ? 0.0 : mean(initial_state_rewards[i])
-                    println("       State $i: P=$(round(p, digits=3)), Count=$count, Avg R=$(round(avg_reward, digits=3))")
-                end
-            end
-
-            # Callback
-            if !isnothing(callback)
-                callback(model, history, iteration)
-            end
-
         catch e
+            e isa InterruptException && rethrow()
             push!(history.losses, NaN)
             push!(history.gradient_norms, NaN)
             push!(history.iteration_times, time() - start_time)
 
             if verbose
                 println("   ⚠️  Training error at iteration $iteration: $e")
+            end
+            continue
+        end
+
+        # Record metrics
+        push!(history.losses, loss_val)
+        push!(history.gradient_norms, gradient_norm)
+        push!(history.iteration_times, time() - start_time)
+
+        # Verbose output
+        if verbose && (iteration % config.validation_frequency == 0)
+            println("\n   Iteration $iteration:")
+            println("     - Loss: $(round(loss_val, digits=4))")
+            println("     - Gradient norm: $(round(gradient_norm, digits=4))")
+
+            # Show initial state distribution
+            probs = get_initial_state_distribution(model)
+            println("     - Initial state distribution:")
+            for (i, p) in enumerate(probs)
+                count = initial_state_counts[i]
+                avg_reward = isempty(initial_state_rewards[i]) ? 0.0 : mean(initial_state_rewards[i])
+                println("       State $i: P=$(round(p, digits=3)), Count=$count, Avg R=$(round(avg_reward, digits=3))")
+            end
+        end
+
+        if callback !== nothing
+            try
+                callback(model, history, iteration)
+            catch err
+                err isa InterruptException && rethrow()
+                @warn "Multi-start training callback failed" iteration exception=(err, catch_backtrace())
             end
         end
     end
@@ -407,7 +387,7 @@ function train_step_multi_start!(
     loss_val, grads = Zygote.withgradient(loss_function, model.parameters)
 
     # Check for valid gradients
-    if grads[1] === nothing || any_invalid(grads[1])
+    if !isfinite(loss_val) || grads[1] === nothing || any_invalid(grads[1])
         return Inf, 0.0
     end
 
@@ -415,6 +395,7 @@ function train_step_multi_start!(
     gradient_norm = compute_gradient_norm(grads[1])
 
     # Update parameters
+    config.gradient_clip_norm > 0 && clip_gradients!(grads[1], config.gradient_clip_norm)
     optimizer_state, parameters = Optimisers.update(model.optimizer, model.parameters, grads[1])
 
     # Update model
@@ -487,7 +468,7 @@ function compute_detailed_balance_loss_batch(model::MultiStartGFlowNetModel, sta
             # as the single-start DB loss does -- two distinct actions can produce the
             # same child, and each carries part of the probability mass.
             valid_actions = ChainRulesCore.@ignore_derivatives begin
-                [action for action in get_applicable_actions(source, model.all_actions)
+                [action for action in get_advancing_actions(source, model.all_actions)
                  if apply_action(action, source) == target]
             end
             if isempty(valid_actions)
@@ -534,83 +515,27 @@ function compute_detailed_balance_loss_batch(model::MultiStartGFlowNetModel, sta
 end
 
 function compute_flow_matching_loss_batch(model::MultiStartGFlowNetModel, states, params)
-    # Flow conservation on the union DAG, in log space, per visited state s with a
-    # non-empty A(s):
-    #
-    #     (logsumexp over p in A(s) of [log F(p) + log P_F(s|p)] - log F(s))^2
-    #
-    # with the single-start code's terminal boundary F(x) = R(x) and its handling of
-    # states without parents (A(s) empty: conservation is vacuous, contribute 0.0).
-    # The ⊥ term for a start s₀ⁱ is log_Z[i] itself: it is the log of
-    # F(⊥) P_F(s₀ⁱ|⊥) = Z softmax(log_Z)[i] = exp(log_Z[i]), differentiable through
-    # log_Z -- this is the only place FLOW_MATCHING trains the start distribution.
-    #
-    # WHY IT IS REWRITTEN. The previous version was the old defective single-start form:
-    # the difference taken in RAW flow space, so the loss scaled as O(R^2), and the
-    # expected-flow side -- policy included -- wrapped in @ignore_derivatives, so the
-    # forward parameters received no gradient at all and the objective trained nothing
-    # but the flow network toward a frozen expectation. It also summed over CHILDREN
-    # with in-flows absent, so no reward entered. None of its numbers ever obeyed a
-    # law; the union-DAG form below does, and its optimum has the sampled terminal law
-    # = R(x)/Z over the union, same as TB and DB.
     isempty(states) && return 0.0
-
-    fm_has_flow_net = !isnothing(model.flow_estimator) && haskey(params, :flow)
-
-    # log F(s), applying the terminal boundary.
-    log_flow_of(s) = if ChainRulesCore.@ignore_derivatives(is_terminal_state(s))
-        log(max(ChainRulesCore.@ignore_derivatives(reward(s)), 1e-8))
-    elseif fm_has_flow_net
-        log(max(flow_estimate(model.flow_estimator, s, params.flow, model.states.flow), 1e-12))
-    else
-        log(max(ChainRulesCore.@ignore_derivatives(flow(model, s)), 1e-12))
-    end
-
-    losses = [
-        begin
-            A = ChainRulesCore.@ignore_derivatives union_parent_set(model, state)
-            if isempty(A)
-                # No parent enumeration on this domain; conservation is vacuous here.
-                0.0
+    cache = ChainRulesCore.@ignore_derivatives Dict{Any,Float64}()
+    losses = map(states) do state
+        parents = ChainRulesCore.@ignore_derivatives union_parent_set(model, state)
+        isempty(parents) && throw(ArgumentError("Flow matching requires parents for union state $state"))
+        contributions = map(parents) do parent
+            if parent === SUPER_SOURCE
+                # External flow contributed specifically to this start.
+                i = ChainRulesCore.@ignore_derivatives findfirst(
+                    s -> same_trajectory_state(s, state), model.initial_states)
+                params.log_Z[i]
             else
-                log_terms = map(A) do p
-                    if p === SUPER_SOURCE
-                        # start edge: F(⊥) P_F(s₀ⁱ|⊥) = exp(log_Z[i])
-                        i = ChainRulesCore.@ignore_derivatives begin
-                            findfirst(s -> s == state, model.initial_states)
-                        end
-                        params.log_Z[i]
-                    else
-                        # Every action that takes p -> state: the flow entering from p is
-                        # F(p) times the probability of the TRANSITION, summed over
-                        # parallel edges, as in the single-start flow matching loss.
-                        idxs = ChainRulesCore.@ignore_derivatives begin
-                            applicable = get_applicable_actions(p, model.all_actions)
-                            [i for (i, a) in enumerate(model.all_actions)
-                             if a in applicable && apply_action(a, p) == state]
-                        end
-                        if isempty(idxs)
-                            -Inf
-                        else
-                            probs = forward_action_probabilities(
-                                model.forward_policy, p, model.all_actions,
-                                params.forward, model.states.forward
-                            )
-                            log_flow_of(p) + log(max(sum(probs[idxs]), 1e-12))
-                        end
-                    end
-                end
-                finite_terms = filter(!isinf, log_terms)
-                if isempty(finite_terms)
-                    0.0
-                else
-                    (logsumexp(finite_terms) - log_flow_of(state))^2
-                end
+                _fm_log_flow(model, parent, params, cache) + _forward_transition_logprob(model, parent, state, params)
             end
         end
-        for state in states
-    ]
-
-    finite_losses = filter(!isinf, losses)
-    isempty(finite_losses) ? Inf : mean(finite_losses)
+        abs2(logsumexp(contributions) - _fm_log_flow(model, state, params, cache))
+    end
+    return mean(losses)
 end
+
+# A model constructed without an estimator uses its union-DAG recursive flow.
+# Reuse only the values from this evaluation of the objective.
+_memoized_flow(model::MultiStartGFlowNetModel, state::AbstractState, cache::Dict{Any,Float64}) =
+    _union_flow(model, state, Set{Any}(), cache)

@@ -137,7 +137,7 @@ State space graphs are built lazily during sampling, not pre-computed:
 
 Every GFlowNet domain **must** implement these 5 functions:
 
-```julia
+```text
 # 1. Convert state to neural network features
 function state_to_features(state::YourState)
     return Float32[...]  # Must return Vector{Float32}
@@ -230,7 +230,7 @@ model = create_gflownet(
 )
 
 # Training
-config = TrainingConfig(objective, n_iterations, batch_size, ...)
+config = TrainingConfig(; objective, n_iterations, batch_size)
 history = train_gflownet(model, config)
 
 # Sampling

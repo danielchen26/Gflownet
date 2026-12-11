@@ -23,7 +23,7 @@ GFlowNets are generative models that learn a stochastic policy for constructing 
 - Flow is conserved throughout the network
 - Terminal states have flows proportional to their rewards
 
-Formally, for a state $s$, the flow $F(s)$ must satisfy:
+Formally, for a non-source state $s$, the flow $F(s)$ must satisfy:
 
 $$F(s) = \sum_{s' \in \text{Parents}(s)} F(s') \cdot P_F(s | s')$$
 
@@ -33,11 +33,11 @@ where $P_F(s | s')$ is the forward transition probability from state $s'$ to sta
 
 Our implementation uses the Trajectory Balance objective, which aligns the product of forward probabilities along a trajectory with the reward of the terminal state:
 
-$$\prod_{t=0}^{T-1} P_F(s_{t+1} | s_t) \propto R(s_T)$$
+$$\prod_{t=0}^{T-1} P_F(s_{t+1} | s_t) = R(s_T) P_B(\tau\mid s_T) / Z$$
 
 Taking the logarithm, we aim to minimize:
 
-$$\mathcal{L}_{\text{TB}} = \left( \sum_{t=0}^{T-1} \log P_F(s_{t+1} | s_t) - \log R(s_T) + \log Z \right)^2$$
+$$\mathcal{L}_{\text{TB}} = \left( \sum_{t=0}^{T-1} \log P_F(s_{t+1} | s_t) - \sum_{t=0}^{T-1} \log P_B(s_t | s_{t+1}) - \log R(s_T) + \log Z \right)^2$$
 
 where $Z$ is the partition function (sum of all rewards).
 
@@ -102,7 +102,7 @@ end
 
 To run the grid world example:
 
-```julia
+```sh
 julia examples/grid_world/grid_world.jl
 ```
 

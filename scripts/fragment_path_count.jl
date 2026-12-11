@@ -21,14 +21,15 @@ include(joinpath(root_pkg, "src", "applications", "molecular_generation.jl"))
 tv(p, q) = sum(abs(get(p, k, 0.0) - get(q, k, 0.0)) for k in union(keys(p), keys(q))) / 2
 
 function main()
-    all_actions = AbstractAction[FragmentAction[FRAGMENT_LIBRARY[i] for i in [1, 2, 5, 41, 42, 43, 44, 45]]...,
-                                 TerminateMolAction()]
-    stats = enable_parent_enumeration!(all_actions)
+    fragments = FRAGMENT_LIBRARY[[1, 2, 5, 41, 42, 43, 44, 45]]
+    model = create_molecular_gflownet(fragment_library=fragments, hidden_dim=4)
+    all_actions = model.all_actions
+    stats = enable_parent_enumeration!(model)
     println("exact table: $(stats.nodes) states, $(stats.edges) edges, $(stats.apply_action_calls) apply_action calls")
 
     # children of every state, as (child, action) pairs; edges only (a rejected join returns
     # the state itself and is skipped)
-    root = mol_initial_state()
+    root = model.initial_state
     children = Dict{MolState,Vector{Tuple{MolState,AbstractAction}}}()
     nodes = MolState[root]
     i = 1

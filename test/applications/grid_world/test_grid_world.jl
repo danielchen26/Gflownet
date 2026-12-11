@@ -8,6 +8,7 @@ using Random
 @testset "Grid World Tests" begin
     @testset "Grid State and Actions" begin
         # Create a simple grid state
+        GFlowNet.GRID_CONFIG[] = (grid_size=5, reward_positions=Dict{Tuple{Int,Int},Float64}())
         state = GridState(2, 3, false)
         
         @test state.x == 2
@@ -190,4 +191,19 @@ using Random
         @test MoveUp() != MoveDown()
         @test Terminate() == Terminate()
     end
+end
+@testset "Grid environments survive interleaved model creation" begin
+    rewards = Dict((3, 3) => 17.0)
+    a = create_grid_world_gflownet(grid_size=3, reward_positions=rewards)
+    b = create_grid_world_gflownet(grid_size=5)
+    rewards[(3, 3)] = 0.5
+    edge = GridState(a.initial_state, 3, 3, false)
+    @test !GFlowNet.is_applicable(MoveRight(), edge)
+    @test GFlowNet.is_applicable(MoveRight(), GridState(b.initial_state, 3, 3, false))
+    terminal = GFlowNet.apply_action(Terminate(), edge)
+    @test GFlowNet.reward(terminal) == 17.0
+    @test GFlowNet.state_to_features(edge) == [1,1,0]
+    @test GFlowNet.find_parent_for_action(terminal, Terminate()) == edge
+    @test analyze_state_space(a.initial_state, a.all_actions).terminal_states == 8
+    @test analyze_state_space(b.initial_state, b.all_actions).terminal_states == 24
 end

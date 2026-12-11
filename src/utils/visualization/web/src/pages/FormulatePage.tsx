@@ -24,7 +24,7 @@ const FRAMEWORK_PILLARS = [
     examples: [
       { domain: 'Grid World', detail: 'All (x, y) positions on an N×N grid' },
       { domain: 'Molecular', detail: 'All partial molecules built from fragment library' },
-      { domain: 'DAG', detail: 'All sub-graphs of the target DAG' },
+      { domain: 'DAG', detail: 'Five nodes with two terminal outcomes' },
       { domain: 'Sequence', detail: 'All prefixes of length ≤ L over vocabulary V' },
     ],
   },
@@ -37,7 +37,7 @@ const FRAMEWORK_PILLARS = [
     examples: [
       { domain: 'Grid World', detail: 'Move right or down on the grid' },
       { domain: 'Molecular', detail: 'Attach fragment at available bond site' },
-      { domain: 'DAG', detail: 'Add an edge to the current sub-graph' },
+      { domain: 'DAG', detail: 'Follow an outgoing edge' },
       { domain: 'Sequence', detail: 'Append next token from vocabulary' },
     ],
   },
@@ -50,8 +50,8 @@ const FRAMEWORK_PILLARS = [
     examples: [
       { domain: 'Grid World', detail: 'Multi-modal peaks at configurable positions' },
       { domain: 'Molecular', detail: 'QED × SA score × property constraints' },
-      { domain: 'DAG', detail: 'Bayesian posterior or graph score' },
-      { domain: 'Sequence', detail: 'Target similarity or language model score' },
+      { domain: 'DAG', detail: 'Configured reward at X or Y' },
+      { domain: 'Sequence', detail: 'Reward for an exact target match' },
     ],
   },
   {
@@ -98,10 +98,10 @@ const DOMAIN_TEMPLATES = [
     name: 'DAG / Graph',
     icon: Share2,
     color: '#00D9FF',
-    tagline: 'Directed acyclic graph construction',
-    stateSpace: 'Sub-graphs of target topology',
-    actionSpace: 'Add edge to current graph',
-    reward: 'Bayesian score / posterior',
+    tagline: 'Diamond graph traversal',
+    stateSpace: 'Five nodes ending at X or Y',
+    actionSpace: 'Follow an outgoing edge',
+    reward: 'Reward at X or Y',
     recommended: 'DB or FM objective',
   },
   {
@@ -112,7 +112,7 @@ const DOMAIN_TEMPLATES = [
     tagline: 'Token-by-token generation',
     stateSpace: 'Prefixes of length ≤ L',
     actionSpace: 'Append token from vocabulary',
-    reward: 'Target similarity / LM score',
+    reward: 'Reward for an exact match',
     recommended: 'TB or STB objective',
   },
   {
@@ -120,11 +120,11 @@ const DOMAIN_TEMPLATES = [
     name: 'Custom Domain',
     icon: Settings,
     color: '#FF6B6B',
-    tagline: 'Define your own problem',
-    stateSpace: 'Your custom state representation',
-    actionSpace: 'Your custom transitions',
-    reward: 'Your custom reward function',
-    recommended: 'Depends on problem structure',
+    tagline: 'Registered weighted-choice adapter',
+    stateSpace: 'Start, amber and blue',
+    actionSpace: 'Choose a terminal color',
+    reward: 'Configurable blue reward',
+    recommended: 'Trajectory Balance',
   },
 ]
 

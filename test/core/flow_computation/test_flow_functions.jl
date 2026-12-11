@@ -23,6 +23,25 @@ GFlowNet.apply_action(action::IncrementAction, state::TestState)::TestState = Te
 Base.:(==)(s1::TestState, s2::TestState) = s1.value == s2.value && s1.is_terminal == s2.is_terminal
 Base.hash(s::TestState, h::UInt) = hash((s.value, s.is_terminal), h)
 
+# A root splits into two unit-reward leaves. Both backward probabilities are 1.
+struct UnitFlowState <: AbstractState
+    index::Int
+end
+# Leaf 1 is an immediate stop at the root's physical configuration.
+unit_flow_position(s::UnitFlowState) = s.index == 1 ? 0 : s.index
+Base.:(==)(a::UnitFlowState, b::UnitFlowState) = unit_flow_position(a) == unit_flow_position(b)
+Base.hash(s::UnitFlowState, h::UInt) = hash(unit_flow_position(s), h)
+struct UnitFlowMove <: AbstractAction
+    child::Int
+end
+GFlowNet.state_to_features(s::UnitFlowState) = Float32[s.index]
+GFlowNet.is_terminal_state(s::UnitFlowState) = s.index != 0
+GFlowNet.reward(s::UnitFlowState) = Float64(s.index in (1, 2))
+GFlowNet.is_applicable(::UnitFlowMove, s::UnitFlowState) = s.index == 0
+GFlowNet.apply_action(a::UnitFlowMove, s::UnitFlowState) = UnitFlowState(a.child)
+GFlowNet.find_parent_for_action(s::UnitFlowState, a::UnitFlowMove) =
+    s.index == a.child ? UnitFlowState(0) : nothing
+
 @testset "Flow Functions" begin
     Random.seed!(42)
     
@@ -134,6 +153,65 @@ Base.hash(s::TestState, h::UInt) = hash((s.value, s.is_terminal), h)
         @test sum(analysis.transition_probs) ≈ 1.0 atol=1e-6
     end
     
+    @testset "edge balance cannot cancel between children" begin
+        root = UnitFlowState(0)
+        m = create_gflownet(root, [UnitFlowMove(1), UnitFlowMove(2)]; state_dim=1)
+        m.parameters.forward .= 0
+        uniform = flow_analysis(m, root)
+        @test uniform.flow_value ≈ 2
+        @test uniform.forward_flow ≈ 2
+        @test uniform.balance_error ≈ 0
+        m.parameters.forward.layer_3.bias[1] = log(3.0)
+        uneven = flow_analysis(m, root)
+        @test uneven.balance_error ≈ 1.0 atol=1e-6  # |1.5−1| + |0.5−1|
+        @test uneven.conservation_error ≈ 0
+        @test flow_analysis(m, UnitFlowState(1)).forward_flow == 0
+    end
+
+    @testset "public and training flow matching share the exact edge residual" begin
+        root, left, right = UnitFlowState.(0:2)
+        moves = [UnitFlowMove(1), UnitFlowMove(2)]
+        m = create_gflownet(root, moves; state_dim=1, include_flow_estimator=true)
+        m.parameters.forward .= 0
+        m.parameters.flow .= 0
+        m.parameters.flow.layer_3.bias[1] = log(2)
+        states = [root, left, right]
+        trajectories = [Trajectory([root, child], [move]) for (child, move) in zip((left, right), moves)]
+        config = TrainingConfig(objective=FLOW_MATCHING, entropy_weight=0.0)
+        @test flow_matching_loss_batch(m, states) ≈ 0 atol=1e-12
+
+        m.parameters.forward.layer_3.bias[1] = log(3)
+        # Edge flows 1.5 and 0.5 each have target 1. Source contributes zero.
+        a, b = log(1.5), log(0.5)
+        expected = (a^2 + b^2) / 3
+        @test GFlowNet.estimate_log_terminal_probability(m, left; n_backward=1) ≈ log(0.75) atol=1e-7
+        @test flow_matching_loss(m, left) ≈ a^2 atol=1e-7
+        @test flow_matching_loss_batch(m, states) ≈ expected atol=1e-7
+        @test GFlowNet.compute_trajectory_loss(m, trajectories, m.parameters, config) ≈ expected atol=1e-7
+        g = compute_gradients(model -> flow_matching_loss_batch(model, states), m)
+        @test g.forward.layer_3.bias[1] ≈ (2/3) * (0.25a - 0.75b) atol=1e-6
+        @test g.flow.layer_3.bias[1] ≈ (2/3) * (a + b) atol=1e-6
+        # With one start the union's extra source edge contributes zero at Z=2.
+        multi = create_multi_start_gflownet([root], moves; state_dim=1)
+        multi.parameters.forward .= 0
+        multi.parameters.forward.layer_3.bias[1] = log(3)
+        multi.parameters.flow .= 0
+        multi.parameters.flow.layer_3.bias[1] = log(2)
+        multi.parameters.log_Z .= log(2)
+        batch = [(t, 1) for t in trajectories]
+        @test GFlowNet.compute_trajectory_loss_multi_start(multi, batch, multi.parameters, config) ≈ expected atol=1e-7
+
+        m.parameters.forward.layer_3.bias[1] = -1000
+        @test flow_matching_loss(m, left) ≈ (log(2)-1000)^2
+
+        zero_leaf = UnitFlowState(3)
+        m0 = create_gflownet(root, [UnitFlowMove(3)]; state_dim=1, include_flow_estimator=true)
+        m0.parameters.flow .= 0
+        @test flow_matching_loss(m0, zero_leaf) ≈ log(1e-8)^2
+        @test GFlowNet.compute_trajectory_loss(m0, [Trajectory([root, zero_leaf], [UnitFlowMove(3)])],
+                                              m0.parameters, config) ≈ log(1e-8)^2 / 2
+    end
+
     @testset "Different Flow Methods" begin
         # Test recursive flow method
         state = TestState(2, false)

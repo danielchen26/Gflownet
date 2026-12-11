@@ -73,6 +73,7 @@ function create_gflownet(
     partition_function_method::PartitionFunctionMethod = LEARNABLE_ESTIMATION,
     rng = Random.default_rng()
 )
+    validate_partition_function_method(partition_function_method)
     n_actions = length(all_actions)
 
     # Create neural networks using official Lux patterns
@@ -449,6 +450,11 @@ function create_mogfn_gflownet(
     )
 end
 
+function validate_partition_function_method(method::PartitionFunctionMethod)
+    method in (SIMPLE_ESTIMATION, LEARNABLE_ESTIMATION) ||
+        throw(ArgumentError("unsupported partition function method: $method"))
+end
+
 """
     mogfn_n_objectives(model) -> Int
 
@@ -483,122 +489,36 @@ function sample_trajectory(model::GFlowNetModel; config = SamplingConfig())
             "sample_mogfn_trajectory(model, w) and give it a preference vector w."))
     end
 
-    # Handle both SamplingConfig and named tuple configs
-    if isa(config, NamedTuple)
-        # Convert named tuple to SamplingConfig
-        acyclic_rate = get(config, :acyclic_rate, 0.0)
-        strategy = get(config, :strategy, :stochastic)
-        temperature = get(config, :temperature, 1.0)
-
-        # Convert strategy symbol to enum
-        strategy_enum = if strategy == :stochastic
-            STOCHASTIC_SAMPLING
-        elseif strategy == :greedy
-            GREEDY_SAMPLING
-        elseif strategy == :temperature
-            TEMPERATURE_SAMPLING
-        else
-            STOCHASTIC_SAMPLING
-        end
-
-        config = SamplingConfig(
-            strategy=strategy_enum,
-            temperature=temperature,
-            acyclic_rate=acyclic_rate
-        )
-    elseif !isa(config, SamplingConfig)
-        config = SamplingConfig()
+    config = normalize_sampling_config(config)
+    return _sample_forward_trajectory(model, config) do state, actions
+        _draw_forward_action(model, state, actions, nothing, config)
     end
-    trajectory_states = [model.initial_state]
-    trajectory_actions = AbstractAction[]
+end
 
-    current_state = model.initial_state
-    steps = 0
-
-    # Simple acyclic control: track visited states if acyclic_rate > 0
-    visited_states = Set()
-    if config.acyclic_rate > 0.0
-        push!(visited_states, current_state)
-    end
-
-    while !is_terminal_state(current_state) && steps < config.max_trajectory_length
-        steps += 1
-
-        # Get applicable actions - computed fresh each time (on-demand approach)
-        applicable_actions = ChainRulesCore.@ignore_derivatives get_applicable_actions(current_state, model.all_actions)
-
-        # Apply simple acyclic control if enabled
-        if config.acyclic_rate > 0.0
-            # Filter out actions that would lead to visited states
-            applicable_actions = filter(applicable_actions) do action
-                next_state = compute_next_state(action, current_state)
-                next_state ∉ visited_states || rand() > config.acyclic_rate
+function _sample_forward_trajectory(choose_action, model, config, state = model.initial_state)
+    states = AbstractState[state]
+    actions = AbstractAction[]
+    visited = Set{AbstractState}()
+    for _ in 1:config.max_trajectory_length
+        is_terminal_state(state) && break
+        available = get_advancing_actions(state, model.all_actions)
+        if config.acyclic_rate > 0
+            push!(visited, state)
+            available = filter(available) do action
+                child = apply_action(action, state)
+                is_terminal_state(child) || child ∉ visited || rand() > config.acyclic_rate
             end
         end
-
-        if isempty(applicable_actions)
-            break
-        end
-
-        # Sample an action that ACTUALLY ADVANCES the state.
-        #
-        # An action leaving the state unchanged is not a DAG edge. A domain can
-        # approve an action in `is_applicable` and then fail to perform it, returning
-        # the state untouched -- the fragment domain does exactly that when RDKit
-        # rejects a join (molecular_generation.jl:545 and :552 both `return state`).
-        # Measured on the real fragment library with RDKit working: 57 of 1838
-        # applied actions, 3.1%, were silent self-loops.
-        #
-        # Recording one corrupts the structure Trajectory Balance depends on. The
-        # graph stops being acyclic; the trajectory gains a step that moved nowhere;
-        # and `is_valid_backward_transition(s, s)` becomes true, so the state becomes
-        # ITS OWN PARENT. That inflates the parent set P_B normalises over, feeding a
-        # wrong n(x) straight into the TB optimum -- the same path-count bias that was
-        # measured on the grid as Z = 78 instead of 19.
-        #
-        # Resampling only on a detected self-loop keeps the common path free: filtering
-        # upfront would need one compute_next_state for EVERY action every step, which
-        # in the molecular domain is 51 RDKit joins per step.
-        #
-        # Terminating actions are exempt: they legitimately produce a state that may
-        # compare equal on the fields `==` inspects.
-        action = nothing
-        next_state = current_state
-        candidates = applicable_actions
-        while true
-            candidate = sample_action_from_policy(model, current_state, candidates; config = config)
-            proposed = compute_next_state(candidate, current_state)
-            if proposed != current_state || is_terminal_state(proposed)
-                action = candidate
-                next_state = proposed
-                break
-            end
-            candidates = ChainRulesCore.@ignore_derivatives filter(a -> a != candidate, candidates)
-            isempty(candidates) && break
-        end
-
-        # Every applicable action was a self-loop; this state cannot advance.
-        action === nothing && break
-
-        # Hand the edge to the domain (`record_transition`; a no-op by default). A domain
-        # that discovers parents lazily builds the parent set of `next_state` from exactly
-        # these transitions. Guarded: a state that did not advance is not an edge.
-        next_state != current_state &&
-            ChainRulesCore.@ignore_derivatives record_transition(current_state, next_state, action)
-
-        # Update visited states for acyclic control
-        if config.acyclic_rate > 0.0
-            push!(visited_states, next_state)
-        end
-
-        # Update trajectory (non-mutating pattern for Zygote)
-        trajectory_actions = [trajectory_actions..., action]
-        trajectory_states = [trajectory_states..., next_state]
-
-        current_state = next_state
+        isempty(available) && break
+        action = choose_action(state, available)
+        child = compute_next_state(action, state)
+        config.validation_mode && validate_trajectory_step(state, action, child, available)
+        record_transition(model, state, child, action)
+        push!(actions, action)
+        push!(states, child)
+        state = child
     end
-
-    return Trajectory(trajectory_states, trajectory_actions)
+    return Trajectory(states, actions)
 end
 
 """
@@ -610,56 +530,8 @@ function sample_action_from_policy(model::GFlowNetModel, state::AbstractState,
                                   applicable_actions::Vector{<:AbstractAction};
                                   config::SamplingConfig = SamplingConfig())
 
-    # Get state features
-    features = state_to_features(state)
-
-    # Compute forward logits using proper Lux call
-    logits_vec, _ = model.forward_policy.model(features, model.parameters.forward, model.states.forward)
-
-    # Find applicable indices (discrete logic - non-differentiable)
-    applicable_indices = ChainRulesCore.@ignore_derivatives [i for (i, a) in enumerate(model.all_actions) if a in applicable_actions]
-
-    if isempty(applicable_indices)
-        # Fallback: return first applicable action
-        return applicable_actions[1]
-    end
-
-    # Extract logits for applicable actions
-    applicable_logits = logits_vec[applicable_indices]
-
-    # Apply temperature if needed
-    if config.strategy == TEMPERATURE_SAMPLING
-        applicable_logits = applicable_logits ./ config.temperature
-    end
-
-    # Convert to probabilities using numerically stable softmax
-    max_logit = maximum(applicable_logits)
-    exp_logits = exp.(applicable_logits .- max_logit)
-    probs = exp_logits ./ sum(exp_logits)
-
-    # ε-Uniform Exploration Mixing (Standard GFlowNet practice)
-    # P(a|s) = (1-ε) × P_F(a|s) + ε × Uniform(applicable_actions)
-    # Reference: Malkin et al. (2022), Shen et al. (ICML 2023)
-    if config.epsilon > 0.0
-        n_actions = length(probs)
-        uniform_prob = 1.0 / n_actions
-        probs = (1.0 - config.epsilon) .* probs .+ config.epsilon * uniform_prob
-    end
-
-    # Sample action based on strategy
-    if config.strategy == GREEDY_SAMPLING
-        action_idx = argmax(probs)
-    else
-        # Stochastic sampling
-        cumulative = cumsum(probs)
-        r = rand()
-        action_idx = findfirst(p -> p >= r, cumulative)
-        if isnothing(action_idx)
-            action_idx = length(probs)
-        end
-    end
-
-    return applicable_actions[action_idx]
+    support = intersect(get_advancing_actions(state, model.all_actions), applicable_actions)
+    return _draw_forward_action(model, state, support, nothing, config)
 end
 
 # =============================================================================
@@ -680,66 +552,21 @@ to state features at each step for the forward policy.
 - `w`: Preference vector (sums to ~1.0, length K)
 - `config`: Sampling configuration
 """
-function sample_mogfn_trajectory(model::GFlowNetModel, w::Vector{Float64};
+function sample_mogfn_trajectory(model::GFlowNetModel, w::AbstractVector{<:Real};
                                   config = SamplingConfig())
-    if isa(config, NamedTuple)
-        config = SamplingConfig(
-            strategy = get(config, :strategy, STOCHASTIC_SAMPLING),
-            temperature = get(config, :temperature, 1.0),
-            epsilon = get(config, :epsilon, 0.0),
-            max_trajectory_length = get(config, :max_trajectory_length, 100)
-        )
-    elseif !isa(config, SamplingConfig)
-        config = SamplingConfig()
+    config = normalize_sampling_config(config)
+    validate_mogfn_preference(model, w)
+    w_embed, _ = model.preference_encoder(Float32.(w), model.parameters.preference, model.states.preference)
+    return _sample_forward_trajectory(model, config) do state, actions
+        _draw_forward_action(model, state, actions, w_embed, config)
     end
+end
 
-    # Embed preference vector once (reused for all steps)
-    w_f32 = Float32.(w)
-    w_embed, _ = model.preference_encoder(w_f32, model.parameters.preference, model.states.preference)
-
-    trajectory_states = [model.initial_state]
-    trajectory_actions = AbstractAction[]
-    current_state = model.initial_state
-    steps = 0
-
-    while !is_terminal_state(current_state) && steps < config.max_trajectory_length
-        steps += 1
-
-        applicable_actions = get_applicable_actions(current_state, model.all_actions)
-        if isempty(applicable_actions)
-            break
-        end
-
-        # An action that leaves the state unchanged is not a DAG edge; resample over the actions
-        # that advance, exactly as `sample_trajectory(model::GFlowNetModel)` does and for the same
-        # reason (see the comment there). Without it the preference-conditioned sampler records
-        # self-loops that the loss, which renormalises over all applicable actions, does not expect.
-        action = nothing
-        next_state = current_state
-        candidates = applicable_actions
-        while true
-            candidate = sample_mogfn_action(model, current_state, candidates, w_embed; config=config)
-            proposed = compute_next_state(candidate, current_state)
-            if proposed != current_state || is_terminal_state(proposed)
-                action = candidate
-                next_state = proposed
-                break
-            end
-            candidates = ChainRulesCore.@ignore_derivatives filter(a -> a != candidate, candidates)
-            isempty(candidates) && break
-        end
-        action === nothing && break
-
-        # The same edge-recording hook as `sample_trajectory`, for the same reason.
-        next_state != current_state &&
-            ChainRulesCore.@ignore_derivatives record_transition(current_state, next_state, action)
-
-        trajectory_actions = [trajectory_actions..., action]
-        trajectory_states = [trajectory_states..., next_state]
-        current_state = next_state
-    end
-
-    return Trajectory(trajectory_states, trajectory_actions)
+function validate_mogfn_preference(model::GFlowNetModel, w)
+    w isa AbstractVector && length(w) == mogfn_n_objectives(model) ||
+        throw(ArgumentError("preference length must match the model's number of objectives"))
+    all(x -> x isa Real && isfinite(x) && x >= 0, w) && isapprox(sum(w), 1.0; atol=1e-6) ||
+        throw(ArgumentError("preference must be a finite, nonnegative vector summing to one"))
 end
 
 """
@@ -752,46 +579,31 @@ function sample_mogfn_action(model::GFlowNetModel, state::AbstractState,
                               w_embed::AbstractVector;
                               config::SamplingConfig = SamplingConfig())
 
+    support = intersect(get_advancing_actions(state, model.all_actions), applicable_actions)
+    return _draw_forward_action(model, state, support, w_embed, config)
+end
+
+function _draw_forward_action(model, state, support, w_embed, config)
+    indices = findall(in(support), model.all_actions)
+    isempty(indices) && throw(ArgumentError("no advancing action in the supplied action set"))
     features = state_to_features(state)
-    augmented_features = vcat(features, w_embed)
-
-    logits_vec, _ = model.forward_policy.model(augmented_features, model.parameters.forward, model.states.forward)
-
-    applicable_indices = [i for (i, a) in enumerate(model.all_actions) if a in applicable_actions]
-
-    if isempty(applicable_indices)
-        return applicable_actions[1]
-    end
-
-    applicable_logits = logits_vec[applicable_indices]
-
+    input = isnothing(w_embed) ? features : vcat(features, w_embed)
+    logits, _ = model.forward_policy.model(input, model.parameters.forward, model.states.forward)
+    scores = logits[indices]
     if config.strategy == TEMPERATURE_SAMPLING
-        applicable_logits = applicable_logits ./ config.temperature
+        scores = scores ./ config.temperature
     end
-
-    max_logit = maximum(applicable_logits)
-    exp_logits = exp.(applicable_logits .- max_logit)
-    probs = exp_logits ./ sum(exp_logits)
-
-    # ε-uniform exploration
-    if config.epsilon > 0.0
-        n_actions = length(probs)
-        uniform_prob = 1.0 / n_actions
-        probs = (1.0 - config.epsilon) .* probs .+ config.epsilon * uniform_prob
+    weights = exp.(scores .- maximum(scores))
+    probs = weights ./ sum(weights)
+    if config.epsilon > 0
+        probs = (1 - config.epsilon) .* probs .+ config.epsilon / length(probs)
     end
-
-    if config.strategy == GREEDY_SAMPLING
-        action_idx = argmax(probs)
+    i = if config.strategy == GREEDY_SAMPLING
+        argmax(probs)
     else
-        cumulative = cumsum(probs)
-        r = rand()
-        action_idx = findfirst(p -> p >= r, cumulative)
-        if isnothing(action_idx)
-            action_idx = length(probs)
-        end
+        min(searchsortedfirst(cumsum(probs), rand()), length(probs))
     end
-
-    return applicable_actions[action_idx]
+    return model.all_actions[indices[i]]
 end
 
 # =============================================================================
@@ -810,6 +622,8 @@ end
                                config::SamplingConfig = SamplingConfig())
 
 Sample a trajectory backwards from a terminal state to the initial state using the backward policy.
+A preference-conditioned policy accepts a preference vector as the keyword argument `preference`.
+An incomplete reverse walk raises an `ArgumentError`. The batch sampler discards incomplete walks.
 
 # Mathematical Foundation (TLM - ICLR 2025)
 The backward policy P_B(s|s') is trained to implicitly encode path counts:
@@ -830,22 +644,37 @@ By sampling backwards from terminal states (which are sampled ∝ R), we:
 `Trajectory` with states/actions from initial to terminal (forward direction)
 """
 function sample_backward_trajectory(model::GFlowNetModel, terminal_state::AbstractState;
-                                    config = SamplingConfig())
+                                    config = SamplingConfig(), preference = nothing)
 
     if isnothing(model.backward_policy)
         throw(ArgumentError("Backward trajectory sampling requires backward_policy. Use include_backward=true in create_gflownet"))
     end
 
+    is_terminal_state(terminal_state) || throw(ArgumentError("backward sampling requires a terminal endpoint"))
+    w_embed = _backward_preference_embedding(model, preference)
+    trajectory = _backward_walk(model, terminal_state, normalize_sampling_config(config), w_embed)
+    isnothing(trajectory) && throw(ArgumentError("backward trajectory did not reach the model's initial state"))
+    return trajectory
+end
+
+function _backward_preference_embedding(model, preference)
+    isnothing(preference) && return nothing
+    isnothing(model.preference_encoder) && throw(ArgumentError("this backward policy does not use a preference"))
+    validate_mogfn_preference(model, preference)
+    return first(model.preference_encoder(Float32.(preference), model.parameters.preference, model.states.preference))
+end
+
+function _backward_walk(model, terminal_state, config, w_embed)
     # Build trajectory in reverse order (terminal → initial), then reverse at end
     # Using push! + reverse! is O(n) vs pushfirst! which is O(n²)
-    reverse_states = [terminal_state]
+    reverse_states = AbstractState[terminal_state]
     reverse_actions = AbstractAction[]
 
     current_state = terminal_state
     steps = 0
     max_steps = config.max_trajectory_length
 
-    while current_state != model.initial_state && steps < max_steps
+    while !same_trajectory_state(current_state, model.initial_state) && steps < max_steps
         steps += 1
 
         # Find all parent states that can transition to current_state
@@ -858,7 +687,7 @@ function sample_backward_trajectory(model::GFlowNetModel, terminal_state::Abstra
 
         # Sample parent state using backward policy
         parent_state, action = sample_parent_from_backward_policy(
-            model, current_state, parent_candidates; config=config
+            model, current_state, parent_candidates; config, w_embed
         )
 
         # Add to trajectory (in reverse order)
@@ -868,10 +697,13 @@ function sample_backward_trajectory(model::GFlowNetModel, terminal_state::Abstra
         current_state = parent_state
     end
 
+    same_trajectory_state(current_state, model.initial_state) || return nothing
     # Reverse to get forward direction (initial → terminal)
     reverse!(reverse_states)
     reverse!(reverse_actions)
-
+    for i in eachindex(reverse_actions)
+        record_transition(model, reverse_states[i], reverse_states[i+1], reverse_actions[i])
+    end
     return Trajectory(reverse_states, reverse_actions)
 end
 
@@ -883,25 +715,19 @@ Find all states that can transition to target_state.
 Returns vector of (parent_state, action) tuples.
 """
 function find_parent_states(model::GFlowNetModel, target_state::AbstractState)
-    # This is a simple implementation that works for grid worlds
-    # For more complex domains, this would need domain-specific implementation
-
-    parents = Tuple{AbstractState, AbstractAction}[]
-
-    # Try each action from potential parent states
-    # For grid world: parent is one step behind in the direction of the action
-    for action in model.all_actions
-        # Try to find a parent state where applying action gives target
-        parent = find_parent_for_action(target_state, action)
-        if !isnothing(parent)
-            # Verify the transition is valid
-            if is_applicable(action, parent) && apply_action(action, parent) == target_state
-                push!(parents, (parent, action))
-            end
+    candidates = Tuple{AbstractState,AbstractAction}[]
+    for parent in backward_parent_states(target_state, model.all_actions)
+        is_terminal_state(parent) && continue
+        for action in parallel_actions(parent, target_state, model.all_actions)
+            # A parent-only hook can be used without an edge hook. Confirm replay
+            # before admitting the edge, including the child's terminal flag.
+            action in model.all_actions && is_applicable(action, parent) || continue
+            transition_matches(parent, action, target_state, model.all_actions) || continue
+            target_state != parent || is_terminal_state(target_state) || continue
+            push!(candidates, (parent, action))
         end
     end
-
-    return parents
+    return candidates
 end
 
 """
@@ -939,7 +765,7 @@ end
 Sample a parent state using the backward policy P_B(parent|target).
 """
 function sample_parent_from_backward_policy(model::GFlowNetModel, target_state::AbstractState,
-                                            parent_candidates::Vector{<:Tuple}; config = SamplingConfig())
+                                            parent_candidates::Vector{<:Tuple}; config = SamplingConfig(), w_embed = nothing)
 
     if isempty(parent_candidates)
         error("No parent candidates for backward sampling")
@@ -949,40 +775,35 @@ function sample_parent_from_backward_policy(model::GFlowNetModel, target_state::
         return parent_candidates[1]
     end
 
-    # Compute backward probabilities for each parent
-    probs = Float64[]
-    for (parent, action) in parent_candidates
-        prob = compute_backward_probability(
-            model.backward_policy, target_state, parent,
-            model.parameters.backward, model.states.backward,
-            model.all_actions
-        )
-        push!(probs, max(prob, 1e-8))
-    end
-
-    # Normalize
-    prob_sum = sum(probs)
-    if prob_sum > 1e-8
-        probs ./= prob_sum
+    parents = unique(first.(parent_candidates))
+    length(parents) == 1 && return rand(parent_candidates)
+    probabilities = if isnothing(model.preference_encoder)
+        [compute_backward_probability(model.backward_policy, target_state, parent,
+             model.parameters.backward, model.states.backward, model.all_actions) for parent in parents]
     else
-        probs = fill(1.0 / length(probs), length(probs))
+        isnothing(w_embed) && throw(ArgumentError(
+            "this backward policy is preference conditioned; pass preference=w to backward sampling"))
+        [_mogfn_backward_probability(model, target_state, parent, w_embed, model.parameters) for parent in parents]
     end
-
-    # Apply epsilon exploration if configured
-    if config.epsilon > 0.0
-        uniform_prob = 1.0 / length(probs)
-        probs = (1.0 - config.epsilon) .* probs .+ config.epsilon * uniform_prob
+    if config.strategy == TEMPERATURE_SAMPLING
+        logs = log.(probabilities)
+        probabilities = exp.((logs .- maximum(logs)) ./ config.temperature)
     end
-
-    # Sample
-    cumulative = cumsum(probs)
-    r = rand()
-    idx = findfirst(p -> p >= r, cumulative)
-    if isnothing(idx)
-        idx = length(probs)
+    total = sum(probabilities)
+    isfinite(total) && total > 0 || throw(ArgumentError("invalid backward distribution at $target_state"))
+    probabilities ./= total
+    if config.epsilon > 0
+        probabilities .= (1 - config.epsilon) .* probabilities .+ config.epsilon / length(parents)
     end
-
-    return parent_candidates[idx]
+    index = if config.strategy == GREEDY_SAMPLING
+        argmax(probabilities)
+    else
+        min(searchsortedfirst(cumsum(probabilities), rand()), length(parents))
+    end
+    # P_B selects a parent state. Any of its replayable actions encodes this
+    # state transition, independent of how many parallel actions it has.
+    connecting = filter(edge -> first(edge) == parents[index], parent_candidates)
+    return length(connecting) == 1 ? only(connecting) : rand(connecting)
 end
 
 """
@@ -1004,15 +825,18 @@ Vector of Trajectory objects
 function sample_backward_trajectories_from_terminals(model::GFlowNetModel,
                                                      terminal_states::Vector,
                                                      n_samples::Int;
-                                                     config = SamplingConfig())
+                                                     config = SamplingConfig(), preference = nothing)
 
     trajectories = Trajectory[]
-
+    isnothing(model.backward_policy) && throw(ArgumentError("backward sampling requires a backward policy"))
+    isempty(terminal_states) && return trajectories
+    config = normalize_sampling_config(config)
+    w_embed = _backward_preference_embedding(model, preference)
     for _ in 1:n_samples
-        # Randomly select a terminal state
-        terminal = terminal_states[rand(1:length(terminal_states))]
-        traj = sample_backward_trajectory(model, terminal; config=config)
-        push!(trajectories, traj)
+        terminal = rand(terminal_states)
+        is_terminal_state(terminal) || continue
+        traj = _backward_walk(model, terminal, config, w_embed)
+        isnothing(traj) || push!(trajectories, traj)
     end
 
     return trajectories
@@ -1082,6 +906,7 @@ function create_reaction_gflownet(;
     partition_function_method::PartitionFunctionMethod = LEARNABLE_ESTIMATION,
     rng = Random.default_rng()
 )
+    validate_partition_function_method(partition_function_method)
     # A domain is REQUIRED. GFlowNet.jl ships no reaction domain: the reaction
     # types (ReactionMolState etc.) live in the visualization server and carry no
     # action space or apply_action, so no default can be constructed here.

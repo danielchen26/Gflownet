@@ -39,17 +39,10 @@ parameters = ComponentArray(
 )
 ```
 
-### 3. Partition Function Z = 1
+### 3. Partition function
 
-**Decision**: Assume Z = 1 for trajectory balance training.
-
-**Rationale**:
-- **Mathematical Validity**: Correct for fixed initial state
-- **Simplicity**: No need for complex Z estimation
-- **Stability**: Avoids numerical issues with Z learning
-- **Sufficient**: Works well for single-start problems
-
-**Future**: Can add Z learning when needed for multi-start problems.
+Learn log Z by default. Fixing Z at 1 is exact for a normalized terminal reward.
+For example, a single source with two unit-reward terminals requires Z = 2.
 
 ### 4. Multiple Models vs Multi-Start Model
 
@@ -61,12 +54,9 @@ parameters = ComponentArray(
 
 **Approach 1: Independent Models**:
 ```julia
-# Train independent models (simple, good for distinct problems)
-model_A = create_gflownet(initial_state = StateA, ...)
-model_B = create_gflownet(initial_state = StateB, ...)
-
-# User manually selects which to use
-trajectory = sample_trajectory(model_A)  # or model_B
+model_A = create_grid_world_gflownet(grid_size=3)
+model_B = create_grid_world_gflownet(grid_size=5)
+trajectory = sample_trajectory(model_A)
 ```
 
 **Approach 2: Multi-Start Model (✅ Implemented)**:
@@ -303,7 +293,7 @@ utils/    - Supporting utilities
 
 ## Lessons Learned
 
-1. **Start Simple**: Z=1 works fine for most cases
+1. **Start Simple**: learn log Z for unnormalized rewards
 2. **Pure Functions**: Mutations cause subtle bugs
 3. **Clear Interfaces**: 5 functions is perfect
 4. **Config Objects**: Better than many parameters

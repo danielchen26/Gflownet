@@ -3,7 +3,7 @@
 
 using GFlowNet: AbstractState, GFlowNetModel, Trajectory
 using GFlowNet: GridState, GridAction, MoveRight, MoveUp, MoveLeft, MoveDown, Terminate
-using GFlowNet: forward_action_probabilities, flow, reward
+using GFlowNet: forward_action_probabilities, flow, reward, is_applicable
 using LinearAlgebra: norm
 
 """
@@ -155,7 +155,7 @@ function compute_flow_field(adapter::GridWorldAdapter, model::GFlowNetModel)::Di
     flow_data = []
 
     for x in 1:grid_size, y in 1:grid_size
-        state = GridState(x, y, false)
+        state = GridState(model.initial_state, x, y, false)
 
         # ---- CORRECTED SIGNATURE ----
         # Actual: forward_action_probabilities(policy, state, actions, parameters, states)
@@ -178,7 +178,7 @@ function compute_flow_field(adapter::GridWorldAdapter, model::GFlowNetModel)::Di
         end
 
         # Get reward at this position
-        reward_val = get(adapter.reward_positions, (x, y), 0.0)
+        reward_val = is_applicable(Terminate(), state) ? reward(GridState(state, x, y, true)) : 0.0
 
         push!(flow_data, Dict(
             "position"   => [x, y],
@@ -221,8 +221,8 @@ function compute_distribution_data(adapter::GridWorldAdapter, model::GFlowNetMod
     # Target distribution P(x) proportional to R(x)
     target = zeros(grid_size, grid_size)
     for x in 1:grid_size, y in 1:grid_size
-        state = GridState(x, y, true)
-        target[x, y] = reward(state)
+        state = GridState(model.initial_state, x, y, true)
+        target[x, y] = (x, y) == (1, 1) ? 0.0 : reward(state)
     end
     target_sum = sum(target)
     target = target_sum > 0 ? target ./ target_sum : target

@@ -12,7 +12,7 @@ Enumeration of GFlowNet training objectives.
 
 # Mathematical Foundation
 Different training objectives correspond to different ways of enforcing
-the fundamental flow conservation equation F(s) = Σ_{s'} P_F(s'|s) * F(s'):
+the fundamental flow conservation equation F(s) = Σ_{c∈children(s)} P_B(s|c) * F(c):
 
 - TRAJECTORY_BALANCE: Global balance via trajectory probabilities
 - DETAILED_BALANCE: Local balance via edge-wise flow conservation
@@ -38,7 +38,7 @@ Methods for estimating the partition function Z = F(s₀).
 
 # Mathematical Foundation
 The partition function appears in trajectory balance objectives:
-∏P_F(s'|s) * Z = R(s_T)
+∏P_F(s'|s) * Z = R(s_T) * ∏P_B(s|s')
 
 # Available Methods
 
@@ -420,7 +420,7 @@ struct TrainingConfig
         if mogfn_preference_dim <= 0
             throw(ArgumentError("mogfn_preference_dim must be positive"))
         end
-        if mogfn_dirichlet_alpha <= 0
+        if !isfinite(mogfn_dirichlet_alpha) || mogfn_dirichlet_alpha <= 0
             throw(ArgumentError("mogfn_dirichlet_alpha must be positive"))
         end
 
@@ -623,6 +623,10 @@ function validate_training_config(config::TrainingConfig, model::GFlowNetModel)
             "throw into a NaN entry and reports the run as complete."))
     end
 
+    if config.objective == MULTI_OBJECTIVE_TB &&
+       config.mogfn_n_objectives != mogfn_n_objectives(model)
+        throw(ArgumentError("mogfn_n_objectives must match the model preference encoder width ($(mogfn_n_objectives(model)))"))
+    end
     # MOGFN-PC also needs the DOMAIN to score a terminal state under a preference vector:
     # its loss calls reward(terminal_state, w::Vector{Float64}) with the batch's w. Only the
     # molecular domain defines that method. Measured on a model built by

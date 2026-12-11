@@ -12,7 +12,7 @@ We designate a special initial state $s_0$ and a set of terminal states $S_T$.
 
 ## Flow Conservation
 
-The key property of a flow network is flow conservation. For any state $s$ that is not a terminal state:
+The key property of a flow network is flow conservation. The source receives external flow $Z$ and each terminal absorbs $R(x)$. At every other state $s$:
 
 $$F(s) = \sum_{s': (s', s) \in A} F(s', s) = \sum_{s': (s, s') \in A} F(s, s')$$
 
@@ -50,3 +50,12 @@ GFlowNets have connections to several probabilistic models:
 - The probability of a terminal state $s_T$ under a GFlowNet is $P(s_T) = \frac{R(s_T)}{Z}$
 - $Z = \sum_{s_T \in S_T} R(s_T)$ is the normalization constant
 - This is equivalent to a Boltzmann distribution $P(s_T) = \frac{e^{-E(s_T)}}{Z}$ with energy $E(s_T) = -\log R(s_T)$
+
+## Two-spin Boltzmann example
+
+Take two spins σ₁, σ₂ ∈ {−1, +1}, energy H = −Jσ₁σ₂ and reward exp(−βH).
+Two aligned configurations have energy −J and two anti-aligned configurations
+have energy +J. Hence Z = 4 cosh(βJ) and the mean energy is −J tanh(βJ).
+At β = 0 all four states have probability 1/4. Adding a constant c to every
+energy shifts log Z by −βc and preserves every normalized probability.
+β has inverse-energy units so that βH is dimensionless.

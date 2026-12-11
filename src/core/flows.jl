@@ -14,7 +14,7 @@ Enumeration of methods for computing flows in GFlowNet.
 
 # Mathematical Foundation
 Different approaches to computing the flow F(s) through each state:
-- `:recursive`: F(s) = Σ_{s'} P_F(s'|s) * F(s') (recursive definition)
+- `:recursive`: F(s) = Σ_{s' ∈ children(s)} P_B(s|s') F(s')
 - `:direct`: F(s) = Z(s) (direct estimation via flow network)
 - `:mixed`: Combination of recursive and direct methods
 """
@@ -35,45 +35,12 @@ end
 # =============================================================================
 
 """
-Global flow cache for memoization of expensive flow computations.
-
-# Mathematical Foundation
-Caches computed flow values F(s) to avoid recomputation since:
-- Flow values are deterministic given model parameters
-- Recursive computation can be expensive for deep DAGs
-- Many training objectives require repeated flow queries
-"""
-# Use a more specific type for the cache to avoid type instability
-# Use a Ref to allow mutation of the cache container itself
-const FLOW_CACHE = Ref(Dict{Tuple{UInt64,Any}, Float64}())
-
-"""
     clear_flow_cache!()
 
-Clear the global flow cache.
-
-# Usage
-Should be called when model parameters change to ensure cache consistency.
+Compatibility entry point. Recursive flow queries release their memoized state
+values at the end of the query.
 """
-function clear_flow_cache!()
-    empty!(FLOW_CACHE[])
-    return nothing
-end
-
-"""
-    get_cache_key(model::GFlowNetModel, state::AbstractState)
-
-Generate a unique cache key for flow memoization.
-
-# Mathematical Foundation
-Creates a key that uniquely identifies the (model, state) pair for caching.
-Uses parameter hash to ensure cache invalidation when model changes.
-"""
-function get_cache_key(model::GFlowNetModel, state::AbstractState)
-    # Use hash of parameters to ensure cache invalidation on parameter changes
-    param_hash = hash(model.parameters)
-    return (param_hash, state)
-end
+clear_flow_cache!() = nothing
 
 # =============================================================================
 # Terminal State Flow - Mathematical Foundation
@@ -182,6 +149,7 @@ function compute_recursive_flow(all_actions, backward_policy, parameters, states
     # whenever include_flow_estimator=false (the default), so before this guard they crashed
     # with StackOverflowError on iteration 1 -- which train_gflownet then caught and recorded
     # as NaN, reporting the run as complete.
+    is_terminal_state(state) && return terminal_flow(state)
     seen = isnothing(in_progress) ? Set{Any}() : in_progress
     if state in seen
         throw(ArgumentError(
@@ -193,27 +161,22 @@ function compute_recursive_flow(all_actions, backward_policy, parameters, states
             "partition_function() as a ground truth there."))
     end
 
-    # Base case: terminal states
-    if is_terminal_state(state)
-        return terminal_flow(state)
-    end
-
-    applicable_actions = get_applicable_actions(state, all_actions)
+    applicable_actions = ChainRulesCore.@ignore_derivatives get_advancing_actions(state, all_actions)
     isempty(applicable_actions) && return 0.0
 
-    push!(seen, state)
+    ChainRulesCore.@ignore_derivatives push!(seen, state)
     total_flow = 0.0
     # Over the CHILDREN of `state`, each once -- not over its actions. Lattice molecular design
     # with lattice_size = 2 has eight actions per element that all lead to one state, and
     # summing over actions counted that state's flow eight times: `flow(model, s0)` of an
     # untrained model read 412,448 where the sum of the rewards is 148.
-    for next_state in distinct_children(state, applicable_actions, all_actions)
+    children = ChainRulesCore.@ignore_derivatives distinct_children(state, applicable_actions, all_actions)
+    for next_state in children
         # P_B(state | next_state). Uniform over the parents of next_state when there is
         # no backward policy -- a valid fixed P_B. P_B == 1 would NOT be: it is a
         # distribution only where every state has one parent.
         back_prob = if isnothing(backward_policy) || !haskey(parameters, :backward)
-            np = length(backward_parent_states(next_state, all_actions))
-            np == 0 ? 1.0 : 1.0 / np
+            uniform_backward_probability(next_state, state, all_actions)
         else
             compute_backward_probability(backward_policy, next_state, state,
                                          parameters.backward, states.backward, all_actions)
@@ -227,7 +190,7 @@ function compute_recursive_flow(all_actions, backward_policy, parameters, states
     # state reachable by two different paths is not a cycle, and keeping it in the set would
     # report a false one -- which is exactly the multi-parent structure this whole repair is
     # about.
-    delete!(seen, state)
+    ChainRulesCore.@ignore_derivatives delete!(seen, state)
     return total_flow
 end
 
@@ -248,7 +211,7 @@ function distinct_children(state, applicable_actions, all_actions)
     for action in all_actions
         action in applicable_actions || continue
         child = apply_action(action, state)
-        any(c -> c == child, children) || push!(children, child)
+        any(c -> same_trajectory_state(c, child), children) || push!(children, child)
     end
     return children
 end
@@ -256,46 +219,22 @@ end
 """
     compute_recursive_flow_memoized(model::GFlowNetModel, state::AbstractState)::Float64
 
-Compute recursive flow with REAL memoization over the whole recursion.
-
-# Why this was rewritten
-The previous version cached only the ROOT call and then delegated to
-`compute_recursive_flow`, whose internal recursive calls went to ITSELF rather
-than back through the memo. So every interior node was recomputed once per path
-reaching it, and the docstring's claim of "O(|S|) time complexity instead of
-potentially exponential" was false: it was exponential with exactly one cached
-entry. Measured on a 4x4 grid (16 states, hidden_dim 32), one call cost 47.1 ms
-and left the cache holding 0 entries.
-
-The cost was paid per call by every consumer of `flow()`: the DB and FM
-fallbacks, both flow validators, `compute_gflownet_metrics`, and the dashboard's
-`compute_flow_field`, which calls `flow()` once per grid cell -- 64 exponential
-recursions for one Flow-view request on an 8x8 grid.
-
-# Differentiability
-NON-DIFFERENTIABLE by design, which is why the memo is sound. A cache hit
-returns a plain Float64 carrying no tape, so memoizing a differentiable
-recursion would silently drop gradients. Verified that no caller differentiates
-through here: every loss-path use of `flow()` is already inside
-`ChainRulesCore.@ignore_derivatives` (losses.jl DB and FM fallbacks), and the validators, metrics and
-server paths run outside any gradient. `compute_recursive_flow` remains the
-exact, differentiable, unmemoized definition and is unchanged.
-
-# Cache key
-The parameter hash is computed ONCE per top-level call and threaded through the
-recursion. It used to be recomputed inside `get_cache_key` on every probe, at
-5.4 us per probe for a 2597-element parameter vector -- which would have become
-the dominant cost once the interior was actually memoized.
+Compute state flow once per reachable state in a single query. Parent discovery,
+model actions, and terminal rewards can change independently of network parameters,
+so cached values expire with the query. Training can share the same memo within one
+loss evaluation after it records the batch's transitions.
 """
 function compute_recursive_flow_memoized(model::GFlowNetModel, state::AbstractState)::Float64
-    return ChainRulesCore.@ignore_derivatives begin
-        param_hash = hash(model.parameters)
-        _memoized_flow(model, state, param_hash)
-    end
+    return ChainRulesCore.@ignore_derivatives _memoized_flow(model, state, Dict{Any,Float64}())
 end
 
 function _memoized_flow(model::GFlowNetModel, state::AbstractState,
-                        param_hash::UInt64; in_progress = nothing)::Float64
+                        cache::Dict{Any,Float64}; in_progress = nothing)::Float64
+    key = (state, is_terminal_state(state))
+    haskey(cache, key) && return cache[key]
+    if is_terminal_state(state)
+        return cache[key] = terminal_flow(state)
+    end
     # Cycle detection, same contract as compute_recursive_flow. It has to be HERE as well:
     # `flow` and `partition_function` reach the memoized variant, not the plain one, so
     # guarding only the plain recursion left both of them still throwing StackOverflowError
@@ -312,49 +251,38 @@ function _memoized_flow(model::GFlowNetModel, state::AbstractState,
             "partition_function() as a ground truth there."))
     end
 
-    cache = FLOW_CACHE[]
-    cache_key = (param_hash, state)
-
-    cached = get(cache, cache_key, nothing)
-    isnothing(cached) || return cached
-
     push!(seen, state)
 
-    value = if is_terminal_state(state)
-        terminal_flow(state)
+    applicable_actions = get_advancing_actions(state, model.all_actions)
+    value = if isempty(applicable_actions)
+        0.0
     else
-        applicable_actions = get_applicable_actions(state, model.all_actions)
-        if isempty(applicable_actions)
-            0.0
-        else
-            # Over the distinct children, each once: see `distinct_children`.
-            total = 0.0
-            for child in distinct_children(state, applicable_actions, model.all_actions)
-                # P_B(state | child), matching compute_recursive_flow exactly.
-                back_prob = if isnothing(model.backward_policy) ||
-                               !haskey(model.parameters, :backward)
-                    np = length(backward_parent_states(child, model.all_actions))
-                    np == 0 ? 1.0 : 1.0 / np
-                else
-                    compute_backward_probability(
-                        model.backward_policy, child, state,
-                        model.parameters.backward, model.states.backward,
-                        model.all_actions
-                    )
-                end
-
-                total += back_prob * _memoized_flow(model, child, param_hash;
-                                                    in_progress = seen)
+        # Over the distinct children, each once: see `distinct_children`.
+        total = 0.0
+        for child in distinct_children(state, applicable_actions, model.all_actions)
+            # P_B(state | child), matching compute_recursive_flow exactly.
+            back_prob = if isnothing(model.backward_policy) ||
+                           !haskey(model.parameters, :backward)
+                uniform_backward_probability(child, state, model.all_actions)
+            else
+                compute_backward_probability(
+                    model.backward_policy, child, state,
+                    model.parameters.backward, model.states.backward,
+                    model.all_actions
+                )
             end
-            total
+
+            total += back_prob * _memoized_flow(model, child, cache;
+                                                in_progress = seen)
         end
+        total
     end
 
     # Pop on the way out: `seen` is the current PATH, not every state visited. A state
     # reachable by two paths is not a cycle, and leaving it in would report a false one --
     # which is precisely the multi-parent structure this file exists to handle.
     delete!(seen, state)
-    cache[cache_key] = value
+    cache[key] = value
     return value
 end
 
@@ -485,22 +413,8 @@ This represents the amount of flow passing through the specific edge s→s'.
 - Zero if no valid transition exists
 """
 function edge_flow(model::GFlowNetModel, source_state::AbstractState, target_state::AbstractState)::Float64
-    # Check if transition is valid using on-demand computation
-    applicable_actions = get_applicable_actions(source_state, model.all_actions)
-    is_valid = false
-    for action in applicable_actions
-        if apply_action(action, source_state) == target_state
-            is_valid = true
-            break
-        end
-    end
-    
-    if !is_valid
-        return 0.0
-    end
-
-    # Compute transition probability P_F(s'|s)
     transition_prob = forward_transition_probability(model, source_state, target_state)
+    transition_prob == 0 && return 0.0
 
     # Compute source flow F(s)
     source_flow = flow(model, source_state)
@@ -561,8 +475,7 @@ whenever the DAG is a tree.
 """
 function _backward_probability(model::GFlowNetModel, state, child)::Float64
     if isnothing(model.backward_policy) || !haskey(model.parameters, :backward)
-        np = length(backward_parent_states(child, model.all_actions))
-        return np == 0 ? 1.0 : 1.0 / np
+        return uniform_backward_probability(child, state, model.all_actions)
     end
     return compute_backward_probability(model.backward_policy, child, state,
                                         model.parameters.backward, model.states.backward,
@@ -614,7 +527,7 @@ function validate_flow_conservation(model::GFlowNetModel, state::AbstractState; 
     # sum_x R(x). That is the same defect that made partition_function return
     # 2.2184 instead of 19.0 on the 3x3 grid. The conservation law that actually
     # holds for unnormalised flow is the P_B-weighted one.
-    applicable_actions = get_applicable_actions(state, model.all_actions)
+    applicable_actions = get_advancing_actions(state, model.all_actions)
     right_side = 0.0
 
     # Over the CHILDREN, each once -- the recursion `compute_recursive_flow` evaluates, which
@@ -689,7 +602,7 @@ function validate_flow_consistency(model::GFlowNetModel; sample_size::Int=50,
         is_valid_trajectory(traj) || continue
         for s in traj.states
             is_terminal_state(s) && continue
-            isempty(get_applicable_actions(s, model.all_actions)) && continue
+            isempty(get_advancing_actions(s, model.all_actions)) && continue
             push!(states, s)
         end
     end
@@ -734,10 +647,8 @@ Named tuple with flow analysis information:
 - `next_flows`: F(s') for each next state
 - `conservation_check`, `conservation_error`: whether `F(s) = sum_s' P_B(s|s') F(s')` holds,
   the law `validate_flow_conservation` checks
-- `forward_flow`, `balance_error`: the flow the forward policy sends out of `state`,
-  `sum_s' P_F(s'|s) F(s')`, and its distance from F(s). Equal to F(s) only where the policy
-  is in balance, so this is the number that is off on an untrained model. It used to be
-  reported as `conservation_error`, which called a conserved flow a violation.
+- `forward_flow`: total outgoing edge flow, ∑ F(s) P_F(c|s).
+- `balance_error`: sum of absolute edge residuals, ∑ |F(s) P_F(c|s) − F(c) P_B(s|c)|.
 
 Before the repair `next_states` listed a child once per parallel action and the transition
 probabilities summed to 7.6 on lattice molecular design with `lattice_size = 2`.
@@ -756,13 +667,13 @@ function flow_analysis(model::GFlowNetModel, state::AbstractState)
             next_flows = Float64[],
             conservation_check = true,
             conservation_error = 0.0,
-            forward_flow = flow_value,
+            forward_flow = 0.0,
             balance_error = 0.0
         )
     end
 
     # Each child once, with the probability of the TRANSITION to it.
-    applicable_actions = get_applicable_actions(state, model.all_actions)
+    applicable_actions = get_advancing_actions(state, model.all_actions)
     next_states = distinct_children(state, applicable_actions, model.all_actions)
     transition_probs = Float64[]
     backward_probs = Float64[]
@@ -777,8 +688,10 @@ function flow_analysis(model::GFlowNetModel, state::AbstractState)
     conservation_error = abs(flow_value - sum(backward_probs .* next_flows))
     conservation_check = conservation_error < 1e-6
 
-    forward_flow = sum(transition_probs .* next_flows)
-    balance_error = abs(flow_value - forward_flow)
+    forward_edges = flow_value .* transition_probs
+    backward_edges = next_flows .* backward_probs
+    forward_flow = sum(forward_edges)
+    balance_error = sum(abs, forward_edges .- backward_edges)
 
     return (
         flow_value = flow_value,

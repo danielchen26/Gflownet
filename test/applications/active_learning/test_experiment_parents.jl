@@ -107,3 +107,12 @@ using Random
         @test !any(occursin("cannot enumerate parents", message) for message in messages)
     end
 end
+
+@testset "Three-argument reward for small selections" begin
+    x = [0.0 1.0; 3.0 5.0]
+    v = [2.0, 4.0]
+    @test GFlowNet.reward(ExperimentState(Int[],2,true),x,v) == 0.1
+    @test GFlowNet.reward(ExperimentState([1],2,false),x,v) == 0
+    @test GFlowNet.reward(ExperimentState([1],2,true),x,v) == 0.1
+    @test GFlowNet.reward(ExperimentState([1,2],2,true),x,v) == 36.0
+end

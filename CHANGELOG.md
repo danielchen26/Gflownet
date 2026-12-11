@@ -7,7 +7,21 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-The logs, measurement outputs, helper scripts and intermediate trees behind this section
+### Theory and domain corrections after the December audit
+
+- Score effective state transitions after self-loop rejection and parallel-action aggregation.
+  Enumerate distinct parents for backward sampling. Use the same flows in public diagnostics
+  and training and retain model-specific state when two environments coexist.
+- Restore legacy preference-conditioned checkpoints across feature-width changes. Validate
+  replay boundaries, multi-start configuration, sparse preferences and callback accounting.
+- Use budget-normalized PMO trapezoids from zero. The Pareto API reports the returned
+  samples, the chosen objective axes and the dominated area for that projection.
+- Correct fixed-source normalization, distinguish terminal and trajectory probabilities,
+  and compare causal-discovery posterior events on the same set of DAGs.
+
+### Earlier audit at d1f64f4d
+
+The logs, measurement outputs, helper scripts and intermediate trees behind the earlier audit
 are on the branch
 [`evidence/reaudit-2026-12`](https://github.com/danielchen26/Gflownet/tree/evidence/reaudit-2026-12),
 which shares no history with `main`. Its `README.md` is the index, and its

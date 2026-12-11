@@ -17,7 +17,7 @@
 #   backward layer_1 input = [target_features | source_features]    (2*state_dim)
 #   preference-conditioned models append a trailing block, whose width
 #   save_checkpoint records in metadata as "trailing_block_width";
-#   old checkpoints without the key load as no trailing block.
+#   legacy checkpoints infer the preference block from the saved first layer.
 #
 # A migrated model must be functionally IDENTICAL to the one saved, on the old
 # states: the padded columns multiply zero features, so every logit matches to
@@ -28,6 +28,7 @@
 using Test
 using GFlowNet
 using Random
+using Serialization
 import ComponentArrays
 import Optimisers
 
@@ -159,11 +160,11 @@ ckpt_logits(policy_net, features, ps, st) = first(policy_net(features, ps, st))
         # The rebuilt array carries EXACTLY the axes of a freshly built model.
         @test ComponentArrays.getaxes(ckpt.params) == ComponentArrays.getaxes(new_model.parameters)
 
-        new_model.parameters = ckpt.params
-        # Optimiser re-setup after the dimension change: the moment buffers were
-        # captured for the old shapes, and updating resized weights with them
-        # throws DimensionMismatch (measured on the baseline probe).
-        new_model.optimizer = Optimisers.setup(Optimisers.Adam(1e-3), new_model.parameters)
+        original_rate = GFlowNet.optimizer_learning_rate(new_model)
+        restore_checkpoint!(new_model, ckpt)
+        @test GFlowNet.optimizer_learning_rate(new_model) == original_rate
+        @test new_model.log_partition_function == ckpt.params.log_Z
+        @test new_model.parameters !== ckpt.params
 
         # Forward logits identical on the old states (zero pad contributes 0).
         worst_forward = 0.0
@@ -292,8 +293,8 @@ ckpt_logits(policy_net, features, ps, st) = first(policy_net(features, ps, st))
         @info "mogfn migration max |backward logit diff|" worst_backward
         @test worst_backward <= 1e-6
 
-        mog_new.parameters = ckpt.params
-        mog_new.optimizer = Optimisers.setup(Optimisers.Adam(1e-3), mog_new.parameters)
+        restore_checkpoint!(mog_new, ckpt)
+        @test isnothing(mog_new.log_partition_function)
         step_cfg = TrainingConfig(objective = MULTI_OBJECTIVE_TB, mogfn_n_objectives = 2,
                                   n_iterations = 1, batch_size = 8, entropy_weight = 0.0,
                                   verbose = false)
@@ -302,6 +303,73 @@ ckpt_logits(policy_net, features, ps, st) = first(policy_net(features, ps, st))
             loss, _ = GFlowNet.train_step!(mog_new, trajectories, step_cfg)
             @test isfinite(loss)
         end
+    end
+
+    @testset "serialized legacy layout with and without a backward policy" begin
+        actions = AbstractAction[CkptMigInc(), CkptMigFinish()]
+        for condition in (false, true), backward in (false, true)
+            make_model(state, dim) = condition ?
+                create_mogfn_gflownet(state, actions; state_dim=dim, hidden_dim=8,
+                                     n_objectives=2, preference_dim=8, include_backward=backward) :
+                create_gflownet(state, actions; state_dim=dim, hidden_dim=8, include_backward=backward)
+            old = make_model(CkptMigCell(0, false), 2)
+            new = make_model(CkptMigPadCell(CkptMigCell(0, false), 1), 3)
+            # The original writer serialized exactly these ModelCheckpoint fields.
+            legacy = ModelCheckpoint(1, 2, old.parameters, Dict{String,Any}(),
+                                     Dict{String,Any}("saved_at"=>"fixture", "n_actions"=>2))
+            path = joinpath(ckpt_dir, "legacy_$(condition)_$(backward).bin")
+            serialize(path, legacy)
+            loaded = load_checkpoint(path, 3)
+            tail = condition ? 8 : 0
+            @test loaded.metadata["trailing_block_width"] == tail
+            @test size(loaded.params.forward.layer_1.weight, 2) == 3 + tail
+            backward && @test size(loaded.params.backward.layer_1.weight, 2) == 6 + tail
+            restore_checkpoint!(new, loaded)
+            embedding = ones(Float32, tail)
+            old_features = vcat(Float32[0.5, 0], embedding)
+            new_features = vcat(Float32[0.5, 0, 0], embedding)
+            old_logits = first(old.forward_policy.model(old_features, old.parameters.forward, old.states.forward))
+            new_logits = first(new.forward_policy.model(new_features, new.parameters.forward, new.states.forward))
+            @test new_logits ≈ old_logits
+            save_checkpoint(path, new, Dict(); state_dim=3)
+            roundtrip = load_checkpoint(path, 2)
+            @test roundtrip.params == old.parameters
+        end
+    end
+
+    @testset "restore updates sampled and reported partition functions immediately" begin
+        make_single() = create_grid_world_gflownet(grid_size=3, hidden_dim=8)
+        single, target = make_single(), make_single()
+        single.parameters.log_Z = log(10.0)
+        path = joinpath(ckpt_dir, "restore.bin")
+        save_checkpoint(path, single, Dict(); state_dim=3)
+        ck = load_checkpoint(path, 3)
+        restore_checkpoint!(target, ck)
+        @test exp(target.log_partition_function) ≈ 10.0 rtol=1e-6
+        starts = [GridState(1, 2, false), GridState(2, 1, false)]
+        actions = AbstractAction[MoveRight(), MoveUp(), Terminate()]
+        make_multi() = create_multi_start_gflownet(starts, actions; state_dim=3, hidden_dim=8)
+        multi, fresh = make_multi(), make_multi()
+        multi.parameters.log_Z .= [log(9), 0.0]
+        save_checkpoint(path, multi, Dict(); state_dim=3)
+        multi_ck = load_checkpoint(path, 3)
+        restore_checkpoint!(fresh, multi_ck)
+        @test get_initial_state_distribution(fresh) ≈ [0.9, 0.1]
+        @test exp(GFlowNet.log_partition_function(fresh)) ≈ 10.0
+        fixed = create_grid_world_gflownet(grid_size=3, hidden_dim=8, partition_function_method=SIMPLE_ESTIMATION)
+        save_checkpoint(path, fixed, Dict(); state_dim=3)
+        restore_checkpoint!(fixed, load_checkpoint(path, 3))
+        @test isnothing(fixed.log_partition_function)
+
+        p, opt, z = target.parameters, target.optimizer, target.log_partition_function
+        @test_throws ArgumentError restore_checkpoint!(target, multi_ck)
+        @test target.parameters === p && target.optimizer === opt && target.log_partition_function == z
+        bad = ModelCheckpoint(ck.version, 3, ck.params, ck.config,
+                              merge(ck.metadata, Dict("trailing_block_width"=>2)))
+        serialize(path, bad)
+        @test_throws ArgumentError load_checkpoint(path, 3)
+        @test_throws ArgumentError restore_checkpoint!(target, bad)
+        @test target.parameters === p && target.optimizer === opt && target.log_partition_function == z
     end
 
     @testset "truncation cuts and warns" begin

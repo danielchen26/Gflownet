@@ -22,6 +22,30 @@ struct ModelCheckpoint
     metadata::Dict{String,Any}     # Optional: timestamps, metrics, etc.
 end
 
+# All supported factories store the first Dense weights on layer_1.
+function _checkpoint_layout(params, state_dim, metadata)
+    state_dim > 0 || throw(ArgumentError("checkpoint state_dim must be positive"))
+    forward_width = size(params.forward.layer_1.weight, 2)
+    inferred = forward_width - state_dim
+    inferred >= 0 || throw(ArgumentError("state_dim exceeds the saved forward input width"))
+    tail = get(metadata, "trailing_block_width", inferred)
+    tail isa Integer && tail == inferred ||
+        throw(ArgumentError("preference width disagrees with the saved forward input width"))
+    if haskey(params, :preference)
+        size(params.preference.layer_2.weight, 1) == tail ||
+            throw(ArgumentError("preference encoder output width disagrees with the saved layout"))
+    elseif tail != 0
+        throw(ArgumentError("a model without a preference encoder must have forward input width state_dim"))
+    end
+    if haskey(params, :backward) && size(params.backward.layer_1.weight, 2) != 2 * state_dim + tail
+        throw(ArgumentError("backward input must hold two state blocks and the preference block"))
+    end
+    if haskey(params, :flow) && size(params.flow.layer_1.weight, 2) != state_dim
+        throw(ArgumentError("flow estimator input width disagrees with state_dim"))
+    end
+    return Int(tail)
+end
+
 """
     save_checkpoint(path::String, model, config::Dict;
                     state_dim::Int, version::Int=1)
@@ -41,38 +65,11 @@ model was built with. Measured layouts (src/core/interface.jl):
   `[target_features | source_features | preference_embedding]`, trailing width
   `preference_dim`.
 
-`load_checkpoint` reads the key to rebuild the layers with the same trailing
-block; checkpoints saved before the key existed load as trailing width 0, which
-is the correct layout for every pre-MOGFN checkpoint.
+`load_checkpoint` infers this width from the saved layers for older files.
 """
 function save_checkpoint(path::String, model, config::Dict;
                          state_dim::Int, version::Int=1)
-    # Trailing-block width from the forward first layer; the caller-declared
-    # state_dim is the split point, anything beyond it is the trailing block.
-    # A NEGATIVE result means the caller's state_dim exceeds the real input
-    # width, which would corrupt any migration -- warned loudly and clamped to 0
-    # rather than saved as a layout lie.
-    trailing_block_width = 0
-    if haskey(model.parameters, :forward) && haskey(model.parameters.forward, :layer_1) &&
-       haskey(model.parameters.forward.layer_1, :weight)
-        measured = size(model.parameters.forward.layer_1.weight, 2) - state_dim
-        if measured < 0
-            @warn "save_checkpoint: state_dim ($state_dim) exceeds the forward first-layer " *
-                  "input width $(size(model.parameters.forward.layer_1.weight, 2)); " *
-                  "recording trailing_block_width = 0"
-        else
-            trailing_block_width = measured
-        end
-    end
-    # Cross-check against the backward layer, whose main block is 2*state_dim
-    # wide; a mismatch means the caller's state_dim does not describe this model.
-    if haskey(model.parameters, :backward) && haskey(model.parameters.backward, :layer_1) &&
-       haskey(model.parameters.backward.layer_1, :weight)
-        implied = size(model.parameters.backward.layer_1.weight, 2) - 2 * state_dim - trailing_block_width
-        implied != 0 && @warn "save_checkpoint: backward first-layer width implies a " *
-                              "trailing block of $(implied + trailing_block_width), but the " *
-                              "forward layer implies $trailing_block_width; recording the forward value"
-    end
+    trailing_block_width = _checkpoint_layout(model.parameters, state_dim, Dict{String,Any}())
 
     ckpt = ModelCheckpoint(
         version,
@@ -114,14 +111,13 @@ checkpoint only relabelled `state_dim` and handed back the old parameters --
 putting them into a wider model threw a DimensionMismatch on the first forward
 pass.
 
-The returned parameters carry no optimiser state: after
-`model.parameters = ckpt.params`, re-setup the optimiser
-(`model.optimizer = Optimisers.setup(rule, model.parameters)`); the Adam moment
-buffers captured at setup are sized for the OLD shapes and an update against
-resized weights throws DimensionMismatch.
+Use `restore_checkpoint!(model, ckpt)` to install the migrated parameters,
+synchronise partition functions and set up a fresh optimiser.
 """
 function load_checkpoint(path::String, target_state_dim::Int)::ModelCheckpoint
+    target_state_dim > 0 || throw(ArgumentError("target_state_dim must be positive"))
     ckpt = open(deserialize, path)
+    trailing = _checkpoint_layout(ckpt.params, ckpt.state_dim, ckpt.metadata)
 
     if ckpt.state_dim == target_state_dim
         @info "Checkpoint loaded (state_dim matches)" path=path
@@ -133,10 +129,6 @@ function load_checkpoint(path::String, target_state_dim::Int)::ModelCheckpoint
     end
 
     @info "Migrating checkpoint" from_dim=ckpt.state_dim to_dim=target_state_dim
-
-    # Trailing preference block, recorded by save_checkpoint; absent (old file)
-    # means none.
-    trailing = Int(get(ckpt.metadata, "trailing_block_width", 0))
 
     # Zero-pad forward policy first layer ([state_features])
     new_params = _migrate_params(ckpt.params, :forward, ckpt.state_dim, target_state_dim, trailing)
@@ -159,6 +151,7 @@ function load_checkpoint(path::String, target_state_dim::Int)::ModelCheckpoint
         new_params,
         ckpt.config,
         merge(ckpt.metadata, Dict{String,Any}(
+            "trailing_block_width" => trailing,
             "migrated_from_dim" => ckpt.state_dim,
             "migrated_at" => string(now()),
         ))
@@ -255,4 +248,44 @@ function _migrate_params(params::ComponentArray, component::Symbol,
 
     @info "Migrated $(component).layer_1.weight: $(size(old_W)) → $(size(new_W))"
     return new_params
+end
+
+"""
+    restore_checkpoint!(model, ckpt::ModelCheckpoint; optimizer_rule=model.optimizer.rule)
+
+Install `load_checkpoint`'s parameters in a compatible model and reset its
+optimiser using the supplied rule or the destination model's current rule.
+Rebuild with the same domain, ordered actions, and ordered initial states as
+the writer. The checkpoint stores parameters and layout metadata. Optimiser
+moments, RNG state and domain semantics belong to the caller.
+"""
+function restore_checkpoint!(model::Union{GFlowNetModel,MultiStartGFlowNetModel},
+                             ckpt::ModelCheckpoint; optimizer_rule=model.optimizer.rule)
+    initial = model isa MultiStartGFlowNetModel ? first(model.initial_states) : model.initial_state
+    length(state_to_features(initial)) == ckpt.state_dim ||
+        throw(ArgumentError("checkpoint state_dim differs from the destination model"))
+    n_actions = get(ckpt.metadata, "n_actions", length(model.all_actions))
+    n_actions == length(model.all_actions) ||
+        throw(ArgumentError("checkpoint action count differs from the destination model"))
+    _checkpoint_layout(ckpt.params, ckpt.state_dim, ckpt.metadata)
+    ComponentArrays.getaxes(ckpt.params) == ComponentArrays.getaxes(model.parameters) ||
+        throw(ArgumentError("checkpoint parameter names or dimensions differ from the destination model"))
+
+    ps = copy(ckpt.params)
+    if model isa MultiStartGFlowNetModel
+        ps.log_Z isa AbstractVector && length(ps.log_Z) == length(model.initial_states) ||
+            throw(ArgumentError("checkpoint must have one log_Z per initial state"))
+        log_z = Vector{Float64}(ps.log_Z)
+    else
+        log_z = haskey(ps, :log_Z) ? Float64(ps.log_Z) : nothing
+    end
+    optimizer = Optimisers.setup(optimizer_rule, ps)
+    model.parameters = ps
+    model.optimizer = optimizer
+    if model isa MultiStartGFlowNetModel
+        model.log_partition_functions = log_z
+    else
+        model.log_partition_function = log_z
+    end
+    return model
 end

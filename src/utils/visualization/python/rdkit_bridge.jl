@@ -34,9 +34,12 @@ const _py_prepare_ligand  = Ref{Py}()
 const _py_dock_molecule   = Ref{Py}()
 const _py_dock_batch      = Ref{Py}()
 const _py_proxy_predict   = Ref{Py}()
+const _py_proxy_predict_batch = Ref{Py}()
 const _py_proxy_train     = Ref{Py}()
 const _docking_available  = Ref{Bool}(false)
 const _proxy_available    = Ref{Bool}(false)
+const _proxy_target = Ref("")
+const _proxy_generation = Ref(0)
 
 # Docking target configuration
 const _docking_target     = Ref{String}("")
@@ -893,7 +896,7 @@ end
 
 """Compile Python docking helper functions (meeko + vina)."""
 function _compile_docking_helpers!()
-    main_mod = pyimport("__main__")
+    main_mod = pyimport("types").ModuleType("gflownet_docking")
 
     pyexec("""
 import os, sys, json, time
@@ -965,22 +968,12 @@ def _dock_molecule(smiles, receptor_path, center, box_size, exhaustiveness=8, n_
         energies = v.energies(n_poses=n_poses)
         best_affinity = float(energies[0][0])  # kcal/mol, more negative = better
 
-        poses = []
-        for i, e in enumerate(energies):
-            poses.append({
-                'rank': i + 1,
-                'affinity_kcal': float(e[0]),
-                'rmsd_lb': float(e[1]) if len(e) > 1 else 0.0,
-                'rmsd_ub': float(e[2]) if len(e) > 2 else 0.0,
-            })
-
         elapsed_ms = int((time.time() - start_time) * 1000)
 
         return {
             'smiles': smiles,
             'affinity_kcal': best_affinity,
-            'poses': poses,
-            'n_poses': len(poses),
+            'n_poses': len(energies),
             'runtime_ms': elapsed_ms,
         }
     except Exception as e:
@@ -1028,30 +1021,32 @@ def _proxy_train(fingerprints, docking_scores, hidden_dims=(256, 128)):
     X = np.array(fingerprints)
     y = np.array(docking_scores)
 
-    _proxy_scaler = StandardScaler()
-    X_scaled = _proxy_scaler.fit_transform(X)
+    scaler = StandardScaler()
+    X_scaled = scaler.fit_transform(X)
 
     # Early stopping needs a validation slice. With validation_fraction = 0.1 scikit-learn 1.2.2
     # raises AttributeError from fit() for ten samples or fewer (measured), so it is used only
     # when there is enough data to spare a tenth.
-    _proxy_model = MLPRegressor(
+    model = MLPRegressor(
         hidden_layer_sizes=hidden_dims,
         max_iter=500,
         early_stopping=len(y) >= 20,
         validation_fraction=0.1,
         random_state=42,
     )
-    _proxy_model.fit(X_scaled, y)
+    model.fit(X_scaled, y)
 
     # Return training metrics
-    train_score = _proxy_model.score(X_scaled, y)
-    predictions = _proxy_model.predict(X_scaled)
+    train_score = model.score(X_scaled, y)
+    predictions = model.predict(X_scaled)
     rmse = float(np.sqrt(np.mean((predictions - y) ** 2)))
 
     # `best_loss_` exists as an attribute but is None unless early stopping recorded an
     # improvement: measured None after every fit with early_stopping=True on scikit-learn 1.2.2.
     # float(None) is what made this function throw at the very end of a completed training.
-    best_loss = getattr(_proxy_model, 'best_loss_', None)
+    best_loss = getattr(model, 'best_loss_', None)
+
+    _proxy_model, _proxy_scaler = model, scaler
 
     return {
         'r2_score': float(train_score),
@@ -1065,6 +1060,7 @@ def _proxy_train(fingerprints, docking_scores, hidden_dims=(256, 128)):
     _py_dock_molecule[]  = main_mod._dock_molecule
     _py_dock_batch[]     = main_mod._dock_batch
     _py_proxy_predict[]  = main_mod._proxy_predict_single
+    _py_proxy_predict_batch[] = main_mod._proxy_predict_batch
     _py_proxy_train[]    = main_mod._proxy_train
 
     # Verify docking tools are actually available
@@ -1080,7 +1076,10 @@ end
 is_docking_available() = _docking_available[]
 
 """Check if a proxy model is trained and ready."""
-is_proxy_available() = _proxy_available[]
+is_proxy_available(target_id::String=get_docking_target()) = _proxy_available[] && _proxy_target[] == target_id
+
+proxy_generation() = _proxy_generation[]
+proxy_target() = _proxy_available[] ? _proxy_target[] : nothing
 
 """Get current docking target ID."""
 get_docking_target() = _docking_target[]
@@ -1174,55 +1173,40 @@ end
 """
     proxy_dock(smiles, target_id) → Float64
 
-Predict docking score using the proxy model (~<1ms).
-Returns normalized score in [0, 1] for use as a reward objective.
-Falls back to 0.5 (neutral) if proxy is not trained.
+Predict a normalized score using the proxy fitted for the requested target.
+An empty target identifies a generic model trained on unlabelled scores.
 """
-function proxy_dock(smiles::String, target_id::String="")::Float64
+function proxy_dock(smiles::String, target_id::String=get_docking_target())::Float64
     _ensure_init()
-    !_proxy_available[] && return 0.5
+    is_proxy_available(target_id) || throw(ArgumentError("No trained proxy for target '$target_id'"))
+    !isempty(smiles) && validate_smiles(smiles) || throw(ArgumentError("Invalid molecule for proxy scoring"))
+    return proxy_dock_from_fp(compute_fingerprint(smiles), target_id)
+end
 
-    fp = compute_fingerprint(smiles)
-    result = _py_proxy_predict[](pylist(Float64.(fp)))
+"""Evaluate a batch with the same fitted model used for single predictions."""
+function proxy_dock_batch(fps::Vector{Vector{Float32}}, target_id::String=get_docking_target())::Vector{Float64}
+    isempty(fps) && return Float64[]
+    is_proxy_available(target_id) || throw(ArgumentError("No trained proxy for target '$target_id'"))
+    result = _py_proxy_predict_batch[](pylist([pylist(fp) for fp in fps]))
+    pyconvert(Bool, pycontains(result, "error")) && error(pyconvert(String, result["error"]))
+    scores = pyconvert(Vector{Float64}, result["predicted_affinities"])
+    length(scores) == length(fps) && all(isfinite, scores) || error("Invalid proxy predictions")
+    return sigmoid_normalize.(scores)
+end
 
-    if pyconvert(Bool, pycontains(result, "error"))
-        return 0.5
-    end
-
-    raw_score = pyconvert(Float64, result["predicted_affinity"])
-    return sigmoid_normalize(raw_score)
+function proxy_dock_from_fp(fp::Vector{Float32}, target_id::String=get_docking_target())::Float64
+    is_proxy_available(target_id) || throw(ArgumentError("No trained proxy for target '$target_id'"))
+    result = _py_proxy_predict[](pylist(fp))
+    pyconvert(Bool, pycontains(result, "error")) && error(pyconvert(String, result["error"]))
+    score = pyconvert(Float64, result["predicted_affinity"])
+    isfinite(score) || error("Non-finite proxy prediction")
+    return sigmoid_normalize(score)
 end
 
 """
-    proxy_dock_batch(fps) → Vector{Float64}
+    train_proxy!(fingerprints, docking_scores; target_id="") → Dict
 
-Predict docking scores for multiple fingerprints using proxy model.
-"""
-function proxy_dock_batch(fps::Vector{Vector{Float32}})::Vector{Float64}
-    _ensure_init()
-    !_proxy_available[] && return fill(0.5, length(fps))
-
-    py_fps = pylist([pylist(Float64.(fp)) for fp in fps])
-    result = _py_proxy_predict[](py_fps)  # Will error — use batch variant
-    # For now, use sequential
-    return [proxy_dock_from_fp(fp) for fp in fps]
-end
-
-"""Predict docking score from pre-computed fingerprint."""
-function proxy_dock_from_fp(fp::Vector{Float32})::Float64
-    !_proxy_available[] && return 0.5
-
-    result = _py_proxy_predict[](pylist(Float64.(fp)))
-    if pyconvert(Bool, pycontains(result, "error"))
-        return 0.5
-    end
-
-    raw_score = pyconvert(Float64, result["predicted_affinity"])
-    return sigmoid_normalize(raw_score)
-end
-
-"""
-    train_proxy!(fingerprints, docking_scores) → Dict
+Pass the target that produced the training labels. Unlabelled data fits a generic regression only.
 
 Train the proxy docking model on (fingerprint, score) pairs: a scikit-learn
 `MLPRegressor` on standardised fingerprints. Returns a `Dict` with `r2_score` and `rmse`,
@@ -1235,14 +1219,20 @@ neutral 0.5: the Python side applied `float()` to scikit-learn's `best_loss_`, w
 fewer. Early stopping is now used only from 20 samples.
 """
 function train_proxy!(fingerprints::Vector{Vector{Float32}},
-                      docking_scores::Vector{Float64})::Dict
+                      docking_scores::Vector{Float64}; target_id::String="")::Dict
     _ensure_init()
-    length(fingerprints) != length(docking_scores) && error("Mismatched lengths")
+    length(fingerprints) == length(docking_scores) >= 2 || throw(ArgumentError("Require at least two matched examples"))
+    all(isfinite, docking_scores) || throw(ArgumentError("Training scores must be finite"))
+    width = length(first(fingerprints))
+    width > 0 && all(fp -> length(fp) == width && all(isfinite, fp), fingerprints) ||
+        throw(ArgumentError("Fingerprint widths must match and values must be finite"))
 
     py_fps = pylist([pylist(Float64.(fp)) for fp in fingerprints])
     py_scores = pylist(docking_scores)
 
     result = _py_proxy_train[](py_fps, py_scores)
+    _proxy_target[] = target_id
+    _proxy_generation[] += 1
     _proxy_available[] = true
 
     return Dict(

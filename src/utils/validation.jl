@@ -316,7 +316,8 @@ function validate_z_gradients(model::GFlowNetModel, trajectories::Vector{Traject
             haskey(ps, :log_Z) ? Float64(ps.log_Z) : nothing,
             ps,
             model.optimizer,
-            model.states
+            model.states,
+            model.preference_encoder, model.z_network; domain_owner=model
         )
         
         # Compute loss using the same function as training
@@ -389,11 +390,12 @@ function validate_z_mathematical_properties(model::GFlowNetModel, trajectories::
             # Check balance for a few trajectories
             balance_errors = []
             for traj in trajectories[1:min(5, length(trajectories))]
-                if length(traj.states) >= 2
-                    # Compute log P_F(τ) + log Z - log R(s_T)
+                if is_complete_trajectory(traj, model.initial_state, model.all_actions)
                     log_prob = compute_trajectory_log_probability(model, traj)
+                    log_pb = sum((log(backward_transition_probability(model, traj.states[i+1],
+                                  traj.states[i])) for i in eachindex(traj.actions)); init=0.0)
                     terminal_reward = reward(traj.states[end])
-                    balance_error = log_Z + log_prob - log(max(terminal_reward, 1e-8))
+                    balance_error = log_Z + log_prob - log_pb - log(max(terminal_reward, 1e-8))
                     push!(balance_errors, abs(balance_error))
                 end
             end
@@ -432,49 +434,7 @@ Helper function to compute log probability of a trajectory.
 - `Float64` - Log probability of trajectory under forward policy
 """
 function compute_trajectory_log_probability(model::GFlowNetModel, trajectory::Trajectory)
-    # Use the same computation as in training for consistency
-    log_prob_sum = 0.0
-    
-    for i in 1:(length(trajectory.states)-1)
-        state = trajectory.states[i]
-        action = trajectory.actions[i]
-        
-        # Get state features
-        features = state_to_features(state)
-        
-        # Get forward policy logits using proper Lux interface
-        logits_vec, _ = model.forward_policy.model(features, model.parameters.forward, model.states.forward)
-        logits = logits_vec  # For compatibility
-        
-        # Get applicable actions and their indices
-        applicable_actions = get_applicable_actions(state, model.all_actions)
-        if isempty(applicable_actions)
-            return -Inf
-        end
-        
-        # Find action index in all_actions
-        action_idx = findfirst(==(action), model.all_actions)
-        if isnothing(action_idx)
-            return -Inf
-        end
-        
-        # Get indices of applicable actions
-        applicable_indices = [findfirst(==(a), model.all_actions) for a in applicable_actions]
-        applicable_logits = logits[applicable_indices]
-        
-        # Compute log probabilities using logsumexp for stability
-        log_probs = applicable_logits .- logsumexp(applicable_logits)
-        
-        # Find action position in applicable actions
-        action_pos = findfirst(==(action), applicable_actions)
-        if isnothing(action_pos)
-            return -Inf
-        end
-        
-        log_prob_sum += log_probs[action_pos]
-    end
-    
-    return log_prob_sum
+    return compute_log_forward_probability(model, trajectory)
 end
 
 # logsumexp is defined in core/interface.jl

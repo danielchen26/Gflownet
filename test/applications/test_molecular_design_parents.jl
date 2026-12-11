@@ -220,3 +220,17 @@ println("test_molecular_design_parents.jl wall time: $(round(time() - MDP_T0; di
         GFlowNet.MOLECULE_CONFIG[] = old_limits
     end
 end
+
+@testset "Interleaved lattice atom and bond limits" begin
+    a = create_molecular_design_model(atom_types=[:C], lattice_size=1, max_atoms=2, max_bonds=0)
+    add = first(filter(x -> x isa AddAtomAction, a.all_actions))
+    one = apply_action(add, a.initial_state)
+    two = apply_action(add, one)
+    b = create_molecular_design_model(atom_types=[:C], lattice_size=1, max_atoms=3, max_bonds=1)
+    @test !is_applicable(add, two)
+    @test !is_applicable(AddBondAction(1,2,1), two)
+    b_two = apply_action(add, apply_action(add, b.initial_state))
+    @test is_applicable(add, b_two)
+    @test is_applicable(AddBondAction(1,2,1), b_two)
+    @test GFlowNet.find_parent_for_action(two, add) == one
+end

@@ -16,7 +16,7 @@
 2. **Wrap non-differentiable operations**
    ```julia
    # Discrete operations
-   indices = ChainRulesCore.@ignore_derivatives findfirst(...)
+   indices = ChainRulesCore.@ignore_derivatives findfirst(==(action), model.all_actions)
    
    # Flow computations during gradients
    flow_val = ChainRulesCore.@ignore_derivatives flow(model, state)

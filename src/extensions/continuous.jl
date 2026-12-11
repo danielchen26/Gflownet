@@ -57,12 +57,32 @@ end
 """
     gaussian_log_prob(mean, log_std, action)
 
-Calculate the log probability of an action under a Gaussian distribution.
+Log density of an action under independent Gaussian coordinates with the given means
+and log standard deviations. All three inputs must have the same dimensions.
 """
 function gaussian_log_prob(mean, log_std, action)
-    variance = exp.(2 .* log_std)
-    log_prob = -0.5 * log.(2π * variance) - 0.5 * ((action - mean).^2) ./ variance
-    return sum(log_prob)
+    axes(mean) == axes(log_std) == axes(action) ||
+        throw(DimensionMismatch("mean, log_std and action must have matching dimensions"))
+    return sum(_normal_log_density.(mean, log_std, action))
+end
+
+function _normal_log_density(μ, logσ, x)
+    isfinite(μ) && isfinite(logσ) || throw(ArgumentError("Gaussian parameters must be finite"))
+    isnan(x) && throw(ArgumentError("Gaussian action contains NaN"))
+    isinf(x) && return -Inf
+    # Avoid forming σ²: at the mode even exp(2logσ) overflowing or underflowing
+    # must still give log p(μ) = −logσ − log(2π)/2.
+    delta = float(x) - float(μ)
+    peak = -log(2π) / 2 - logσ
+    if iszero(delta)
+        # Keep the differentiable zero in the score at the mode; the direct
+        # standardized distance also preserves curvature for representable scales.
+        precision_scale = exp(-logσ)
+        scale = isfinite(precision_scale) ? precision_scale : one(precision_scale)
+        return peak - abs2(delta * scale) / 2
+    end
+    log_distance = isfinite(delta) ? log(abs(delta)) : log(abs(x/2 - μ/2)) + log(2)
+    return peak - exp(2 * (log_distance - logσ) - log(2))
 end
 
 """

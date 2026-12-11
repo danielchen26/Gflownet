@@ -277,6 +277,7 @@ export const molecularApi = {
 
   // Gap 5: MOGFN Pareto Optimization
   async generatePareto(params: {
+    session_id: string
     preferences: Record<string, number>
     n_molecules?: number
   }) {
@@ -353,11 +354,30 @@ export const molecularApi = {
   },
 }
 
+export interface DiscreteBatch {
+  batch_id: string
+  session_id: string
+  domain: string
+  samples: Array<{ id: string; states: string[]; actions: number[]; terminal: string; total_reward: number }>
+  distribution: {
+    count: number
+    rows: Array<{ terminal: string; reward: number; count: number; frequency: number; target: number }>
+  }
+}
+
+const discreteApi = {
+  async generate(count: number, session_id: string): Promise<DiscreteBatch> {
+    const response = await axios.post(`${API_BASE_URL}/api/v2/discrete/generate`, { count, session_id })
+    return response.data
+  }
+}
+
 // Combined API object for convenience
 export const api = {
   training: trainingApi,
   trajectories: trajectoriesApi,
   analysis: analysisApi,
+  discrete: discreteApi,
   domain: domainApi,
   molecular: molecularApi,
 }
@@ -568,12 +588,26 @@ export interface ParetoPoint {
 
 export interface ParetoFrontResponse {
   points: ParetoPoint[]
-  hypervolume: number
+  session_id: string | null
+  preference_conditioned: boolean
+  hypervolume: number | null
+  hypervolume_axes: string[]
+  hypervolume_reference: number[]
   objective_names: string[]
   objective_ranges: Record<string, [number, number]>
 }
 
 export interface ParetoGenerateResponse {
+  session_id: string
+  status: 'complete' | 'partial'
+  requested: number
+  generated: number
+  failures: Record<string, number>
+  unattempted: number
+  objective_names: string[]
+  objective_ranges: Record<string, [number, number]>
+  hypervolume_axes: string[]
+  hypervolume_reference: number[]
   molecules: ParetoPoint[]
   pareto_front: ParetoPoint[]
   hypervolume: number
@@ -620,6 +654,7 @@ export interface DockingTargetsResponse {
   active_target: string
   docking_available: boolean
   proxy_available: boolean
+  proxy_target: string | null
 }
 
 export interface DockingResultResponse {
@@ -642,6 +677,7 @@ export interface DockingBatchResponse {
     method: string
   }>
   target: string
+  failures: Array<{ id: string; error: string }>
   n_docked: number
 }
 

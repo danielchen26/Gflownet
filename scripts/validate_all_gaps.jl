@@ -306,7 +306,7 @@ function validate_gap2(molecules::Vector{String})
         println("\n  [2.4] Proxy predictions on known molecules...")
         test_mols = ["c1ccccc1", "CC(=O)Oc1ccccc1C(=O)O", "c1ccncc1"]  # benzene, aspirin, pyridine
         for smi in test_mols
-            score = RDKitBridge.proxy_dock(smi)
+            score = RDKitBridge.proxy_dock(smi, "")
             println("    $(rpad(smi, 35)) → normalized: $(round(score, digits=4))")
         end
         gap2_results["proxy_predictions"] = true

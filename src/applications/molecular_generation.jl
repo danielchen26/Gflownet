@@ -18,6 +18,7 @@ using GFlowNet: ForwardPolicy, PartitionFunctionMethod, LEARNABLE_ESTIMATION
 # experiments/objective_comparison_drd2.jl) do not, so load_fragment_library
 # threw "UndefVarError: `JSON3` not defined" there.
 using JSON3
+import ChainRulesCore
 
 # ============================================
 # State Type
@@ -41,8 +42,18 @@ struct MolState <: AbstractState
     attachment_labels::Vector{Int}   # BRICS labels per attachment point (Gap 3)
     n_fragments::Int
     is_terminated::Bool
-    fingerprint::Vector{Float32}     # length = FINGERPRINT_DIM (1024)
+    fingerprint::Vector{Float32}     # length = FINGERPRINT_DIM (1024) or omitted from a cache
+    encode_brics::Bool               # fixed feature layout throughout a model's trajectories
+    max_fragments::Int               # model's generation bound
 end
+
+MolState(smiles::String, points::Vector{Int}, labels::Vector{Int}, count::Int,
+         terminal::Bool, fp::Vector{Float32}, encode_brics::Bool) =
+    MolState(smiles, points, labels, count, terminal, fp, encode_brics, MAX_FRAGMENTS)
+
+MolState(smiles::String, points::Vector{Int}, labels::Vector{Int}, count::Int,
+         terminal::Bool, fp::Vector{Float32}) =
+    MolState(smiles, points, labels, count, terminal, fp, !isempty(labels))
 
 # Backward-compatible 5-arg constructor (no attachment_labels)
 MolState(smiles::String, attachment_points::Vector{Int}, n_fragments::Int,
@@ -287,29 +298,39 @@ end
 # Equality & Hashing
 # ============================================
 
-# Include attachment_points in equality — same SMILES with different
-# available attachments represents different positions in the DAG.
-function Base.:(==)(a::MolState, b::MolState)
-    return a.smiles == b.smiles &&
-           a.is_terminated == b.is_terminated &&
-           a.attachment_points == b.attachment_points &&
-           a.attachment_labels == b.attachment_labels
+# Live states include generation depth because it changes the legal action mask.
+# A terminal represents the finalized molecule regardless of construction history.
+struct MolStateKey
+    smiles::String
+    terminal::Bool
+    count::Int
+    points::Tuple{Vararg{Int}}
+    labels::Tuple{Vararg{Int}}
+    encode_brics::Bool
+    max_fragments::Int
 end
 
-function Base.hash(s::MolState, h::UInt)
-    h = hash(s.smiles, h)
-    h = hash(s.is_terminated, h)
-    for ap in s.attachment_points
-        h = hash(ap, h)
-    end
-    for al in s.attachment_labels
-        h = hash(al, h)
-    end
-    return h
-end
+mol_key(s::MolState) = s.is_terminated ? MolStateKey(s.smiles, true, 0, (), (), s.encode_brics, MAX_FRAGMENTS) :
+    MolStateKey(s.smiles, false, s.n_fragments, Tuple(s.attachment_points), Tuple(s.attachment_labels), s.encode_brics, s.max_fragments)
+mol_state(k::MolStateKey) = MolState(k.smiles, Int[k.points...], Int[k.labels...], k.count, k.terminal, Float32[], k.encode_brics, k.max_fragments)
+_mol_fields(k::MolStateKey) = (k.smiles, k.terminal, k.count, k.points, k.labels, k.encode_brics, k.max_fragments)
+Base.:(==)(a::MolStateKey, b::MolStateKey) = _mol_fields(a) == _mol_fields(b)
+Base.hash(k::MolStateKey, h::UInt) = hash(_mol_fields(k), h)
+Base.:(==)(a::MolState, b::MolState) = mol_key(a) == mol_key(b)
+Base.hash(s::MolState, h::UInt) = hash(mol_key(s), h)
 
-Base.:(==)(a::FragmentAction, b::FragmentAction) = a.fragment_id == b.fragment_id
-Base.hash(a::FragmentAction, h::UInt) = hash((:FragmentAction, a.fragment_id), h)
+function Base.:(==)(a::FragmentAction, b::FragmentAction)
+    x, y = a.metadata, b.metadata
+    return a.fragment_id == b.fragment_id && a.fragment_smiles == b.fragment_smiles &&
+        a.fragment_name == b.fragment_name && x.brics_labels == y.brics_labels &&
+        x.n_attachments == y.n_attachments && x.heavy_atoms == y.heavy_atoms &&
+        x.category == y.category && x.is_starter == y.is_starter
+end
+function Base.hash(a::FragmentAction, h::UInt)
+    m = a.metadata
+    return hash((a.fragment_id, a.fragment_smiles, a.fragment_name, Tuple(m.brics_labels),
+                 m.n_attachments, m.heavy_atoms, m.category, m.is_starter), h)
+end
 
 Base.:(==)(::TerminateMolAction, ::TerminateMolAction) = true
 Base.hash(::TerminateMolAction, h::UInt) = hash(:TerminateMolAction, h)
@@ -320,7 +341,7 @@ Base.hash(::TerminateMolAction, h::UInt) = hash(:TerminateMolAction, h)
 
 """Convert MolState to feature vector for neural network input.
 Uses vcat (no mutation) for Zygote autodiff compatibility.
-When BRICS labels are present, appends a 16-dim label encoding."""
+The optional BRICS block has the same width at the root, live states and terminals."""
 function GFlowNet.state_to_features(state::MolState)::Vector{Float32}
     # A state stored by the parent tables carries no fingerprint (see "Backward parents"):
     # compute it from the SMILES. Same function and same input as `apply_action` used, so
@@ -328,19 +349,20 @@ function GFlowNet.state_to_features(state::MolState)::Vector{Float32}
     fingerprint = length(state.fingerprint) == FINGERPRINT_DIM ?
         state.fingerprint : RDKitBridge.compute_fingerprint(state.smiles)
     # [1025] Normalized attachment point count
-    attach_norm = Float32(length(state.attachment_points)) / Float32(MAX_ATTACHMENTS)
+    n_open = state.is_terminated ? 0 : length(state.attachment_points)
+    attach_norm = Float32(n_open) / Float32(MAX_ATTACHMENTS)
     # [1026] Normalized fragment count (progress)
-    frag_norm = Float32(state.n_fragments) / Float32(MAX_FRAGMENTS)
+    frag_norm = state.is_terminated ? 0f0 : Float32(state.n_fragments) / Float32(state.max_fragments)
     # [1027:1042] One-hot for available attachment slots
-    attach_onehot = Float32[i <= length(state.attachment_points) ? 1.0f0 : 0.0f0
+    attach_onehot = Float32[i <= n_open ? 1.0f0 : 0.0f0
                             for i in 1:MAX_ATTACHMENTS]
 
     base_features = vcat(fingerprint, Float32[attach_norm, frag_norm], attach_onehot)
 
     # Gap 3: BRICS label encoding (16 dims, normalized to [0,1])
-    if !isempty(state.attachment_labels)
+    if state.encode_brics
         brics_encoding = Float32[
-            i <= length(state.attachment_labels) ?
+            !state.is_terminated && i <= length(state.attachment_labels) ?
                 Float32(state.attachment_labels[i]) / 16.0f0 : 0.0f0
             for i in 1:MAX_ATTACHMENTS
         ]
@@ -355,6 +377,10 @@ function GFlowNet.is_terminal_state(state::MolState)::Bool
     return state.is_terminated
 end
 
+# A benchmark may supply a measured terminal reward for the duration of a
+# training step. Scoped values isolate simultaneous runs on different tasks.
+const MOLECULAR_REWARD = Base.ScopedValues.ScopedValue{Union{Nothing,Function}}(nothing)
+
 """
 Compute reward for a terminal molecule.
 Uses smooth Gaussian penalties instead of hard thresholds.
@@ -363,6 +389,9 @@ Returns > 0 always (required by TB loss for log computation).
 function GFlowNet.reward(state::MolState)::Float64
     !state.is_terminated && return 0.0
     isempty(state.smiles) && return 1e-4
+
+    override = MOLECULAR_REWARD[]
+    override === nothing || return override(state)
 
     props = RDKitBridge.compute_mol_properties(state.smiles)
     props === nothing && return 1e-4
@@ -394,7 +423,8 @@ When a docking target is configured: [qed, sa, logp, mw, dock_score].
 When oracles are configured: appends oracle scores from cache.
 In benchmark_mode: returns ONLY oracle scores (PMO-compliant).
 """
-function compute_all_objectives(state::MolState; oracle_mgr=nothing)::Vector{Float64}
+function compute_all_objectives(state::MolState; oracle_mgr=nothing,
+                                include_docking=nothing, docking_target=nothing)::Vector{Float64}
     !state.is_terminated && return Float64[]
     isempty(state.smiles) && return Float64[]
 
@@ -415,8 +445,10 @@ function compute_all_objectives(state::MolState; oracle_mgr=nothing)::Vector{Flo
     ]
 
     # Gap 2: Append docking score when a target is configured
-    if RDKitBridge.has_docking_target() && RDKitBridge.is_proxy_available()
-        dock_score = RDKitBridge.proxy_dock(state.smiles)
+    target = isnothing(docking_target) ? RDKitBridge.get_docking_target() : docking_target
+    use_docking = isnothing(include_docking) ? !isempty(target) && RDKitBridge.is_proxy_available(target) : include_docking
+    if use_docking
+        dock_score = RDKitBridge.proxy_dock(state.smiles, target)
         push!(objectives, dock_score)
     end
 
@@ -475,7 +507,7 @@ end
 Uses metadata-based starter check (Gap 3) with fallback to legacy id-based check."""
 function GFlowNet.is_applicable(action::FragmentAction, state::MolState)::Bool
     state.is_terminated && return false
-    state.n_fragments >= MAX_FRAGMENTS && return false
+    state.n_fragments >= state.max_fragments && return false
 
     # Determine if this fragment is a starter
     has_metadata = !isempty(action.metadata.category) && action.metadata.category != "unknown"
@@ -512,7 +544,13 @@ Returns a new MolState (pure functional — no mutation).
 Wrapped in try/catch with safe fallback on join failure.
 Propagates BRICS attachment labels when available (Gap 3).
 """
-function GFlowNet.apply_action(action::FragmentAction, state::MolState)::MolState
+GFlowNet.apply_action(a::Union{FragmentAction,TerminateMolAction}, s::MolState) =
+    GFlowNet.is_applicable(a, s) ? _mol_apply(a, s, true) : s
+
+# Enumerating transition support needs the structure only. Fingerprint the
+# actual sampled child once instead of every candidate joining to every state.
+_mol_apply(a, s, with_fingerprint) = GFlowNet.apply_action(a, s)
+function _mol_apply(action::FragmentAction, state::MolState, with_fingerprint::Bool)::MolState
     try
         if isempty(state.smiles)
             new_smiles, new_attachments = RDKitBridge.place_first_fragment(action.fragment_smiles)
@@ -547,7 +585,7 @@ function GFlowNet.apply_action(action::FragmentAction, state::MolState)::MolStat
         # Validate result. The Python helpers return ('', []) on EVERY failure
         # path (rdkit_bridge.jl _join_fragment/_place_fragment), so an empty
         # string is the failure signal; returning `state` makes the failed join a
-        # self-loop, which sample_trajectory's filter re-samples. A result
+        # self-loop, which is excluded from the forward policy's support. A result
         # IDENTICAL to the input molecule is rejected too: every fragment in the
         # library carries heavy atoms, so a successful join always changes the
         # SMILES -- without this clause a regression to the old (mol_smi, [])
@@ -565,302 +603,411 @@ function GFlowNet.apply_action(action::FragmentAction, state::MolState)::MolStat
             return state
         end
 
-        new_fp = RDKitBridge.compute_fingerprint(new_smiles)
-        return MolState(new_smiles, new_attachments, new_labels, state.n_fragments + 1, false, new_fp)
+        new_fp = with_fingerprint ? RDKitBridge.compute_fingerprint(new_smiles) : Float32[]
+        return MolState(new_smiles, new_attachments, new_labels, state.n_fragments + 1, false, new_fp, state.encode_brics, state.max_fragments)
     catch e
         @warn "apply_action failed" exception=e action=action.fragment_name smiles=state.smiles
         return state
     end
 end
 
-function GFlowNet.apply_action(action::TerminateMolAction, state::MolState)::MolState
+function _mol_apply(action::TerminateMolAction, state::MolState, with_fingerprint::Bool)::MolState
     final_smiles = RDKitBridge.finalize_smiles(state.smiles)
-    final_fp = RDKitBridge.compute_fingerprint(final_smiles)
-    return MolState(final_smiles, Int[], Int[], state.n_fragments, true, final_fp)
+    final_fp = with_fingerprint ? RDKitBridge.compute_fingerprint(final_smiles) : Float32[]
+    return MolState(final_smiles, Int[], Int[], state.n_fragments, true, final_fp, state.encode_brics, state.max_fragments)
 end
 
 # ============================================
 # Backward parents
 # ============================================
 #
-# `find_parent_for_action` stays `nothing` for every MolState, and it must not throw: it
-# is called from inside the loss, and the training loop records a thrown loss as NaN. (An
-# earlier version threw `MolecularBackwardUnavailable` from here; molecular TB went from
-# training to 0 of 5 finite losses, i.e. the refusal became the silent failure it was
-# meant to prevent.) The singular query has no answer for a MolState, which records its
-# molecule and its open attachment points but not the join that built it:
-#
-#   Terminate deletes the remaining dummy atoms: `c1ccccc1` has three parents here -- the
-#   states left by starters 41, 42 and 43 -- and records none of them.
-#   A state is its build order. Fragments are parsed as SMARTS, so joining 1 then 2 stores
-#   a different SMILES than 2 then 1 for the same molecule, and `==` compares SMILES.
-#
-# What P_B needs is the parent SET, and the domain supplies it through
-# `GFlowNet.enumerated_parents`:
-#
-#   Lazy recording -- ON by default, from the moment this file is loaded.
-#       `GFlowNet.record_transition` stores every transition the samplers and
-#       `compute_trajectory_loss` report, and P_B is uniform over the parents recorded so
-#       far. Trajectory Balance makes the sampled law proportional to R on the join orders
-#       seen so far. An order not sampled yet carries whatever probability the policy gives
-#       it; exploration in the training sampler (`epsilon` of `SamplingConfig`) is what
-#       finds such orders, and `lazy_discovered_edge_count()` says how many have been found.
-#
-#   Exact table -- `enable_parent_enumeration!(all_actions)`.
-#       A breadth-first search from the initial state over `is_applicable`/`apply_action`
-#       records every parent of every reachable state. Complete, so the law is exact, and
-#       feasible only for a library small enough to enumerate: the 8-fragment instance of
-#       test_fragment_law.jl takes 107 states and 130 `apply_action` calls.
-#
-# Both hold EDGES, as (parent, action) pairs, and serve them through
-# `GFlowNet.enumerated_in_edges`: the objectives read the probability of a TRANSITION, summed
-# over every action that makes it (`GFlowNet.parallel_actions`). This domain has no parallel
-# edges -- two different fragments never give the same state: counted, 0 of 130 edges on the
-# 8-fragment instance and 0 of 15,142 on the full library within three joins -- so each
-# transition's probability is its one action's. The pairs are kept so that the loss does not
-# have to find that out with an RDKit join per applicable action.
-#
-# `disable_parent_enumeration!()` switches recording off. P_B is then 1 on every edge,
-# which is right only where every state has one parent, and this DAG is not a tree.
-# Enumerated on the 8-fragment instance (scripts/fragment_path_count.jl): 19 of the 41
-# terminal molecules are reachable by more than one join order (up to 4), and the law
-# P_B = 1 trains toward is n(x) R(x) / Σ n R -- Σ n R = 45.4131 against Σ R = 28.4957,
-# TV 0.1965 from R / Σ R.
+# Finalization can merge multiple assembly histories. The singular inverse
+# cannot identify all predecessors. Models therefore serve directed edges
+# through enumerated_in_edges. Discovery contains only reachable edges observed
+# in this model. enable_parent_enumeration!(model) builds its complete graph.
+# parallel_actions returns all concrete actions that produce the same child.
+# Neither table retains fingerprints. Parent features are reconstructed on demand.
 
 GFlowNet.find_parent_for_action(state::MolState, action::FragmentAction) = nothing
 GFlowNet.find_parent_for_action(state::MolState, action::TerminateMolAction) = nothing
 
-# Whether transitions are recorded. On at load.
-const _MOL_RECORDING = Ref{Bool}(true)
-
-# Exact table of ONE action set: child => its incoming edges as (parent, action) pairs. Served
-# only to models whose action list equals `_MOL_EXACT_ACTIONS`. The pairs are what
-# `enumerated_in_edges` serves; `enumerated_parents` reduces them to the distinct parents.
-const _MOL_EXACT_EDGES = Dict{MolState, Vector{Tuple{MolState, GFlowNet.AbstractAction}}}()
-const _MOL_EXACT_ACTIONS = GFlowNet.AbstractAction[]
-
-# Recorded edges: child => [(parent, action), ...]. One table serves every library: an
-# edge is part of a model's DAG exactly when its action is in the model's action set, and
-# `enumerated_parents` filters on that.
-const _MOL_DISCOVERED = Dict{MolState, Vector{Tuple{MolState, GFlowNet.AbstractAction}}}()
-const _MOL_DISCOVERED_CAP = Ref{Int}(1_000_000)
-const _MOL_DISCOVERED_COUNT = Ref{Int}(0)
-const _MOL_DISCOVERED_FULL = Ref{Bool}(false)
-
-# Stored states carry no fingerprint: one is 1024 floats, 4 KB, and a long run visits
-# enough distinct states for that to matter. `state_to_features` computes it again from
-# the SMILES when a stored state is asked for its features. Equal states are stored once.
-const _MOL_STORED_STATES = Dict{MolState, MolState}()
-
-"""The initial state `create_molecular_gflownet` and the exact search both start from."""
-mol_initial_state() = MolState("", Int[], Int[], 0, false, zeros(Float32, FINGERPRINT_DIM))
-
-"The fingerprint-free copy of `state` that the tables hold, the same object for equal states."
-function _mol_store(state::MolState)
-    stored = get(_MOL_STORED_STATES, state, nothing)
-    stored === nothing || return stored
-    stored = MolState(state.smiles, state.attachment_points, state.attachment_labels,
-                      state.n_fragments, state.is_terminated, Float32[])
-    _MOL_STORED_STATES[state] = stored
-    return stored
+# The model owns its mutable discovery state. The weak identity index lets the
+# public action-list query hooks recover that owner without keeping a model alive.
+const _MolIncoming = Dict{MolStateKey,Vector{Tuple{MolStateKey,Int}}}
+const _MolOutgoing = Dict{MolStateKey,Vector{Tuple{Int,MolStateKey}}}
+struct MolExactGraph
+    incoming::_MolIncoming
+    outgoing::_MolOutgoing
 end
 
-function _mol_drop_tables!()
-    empty!(_MOL_EXACT_EDGES)
-    empty!(_MOL_EXACT_ACTIONS)
-    empty!(_MOL_DISCOVERED)
-    empty!(_MOL_STORED_STATES)
-    _MOL_DISCOVERED_COUNT[] = 0
-    _MOL_DISCOVERED_FULL[] = false
+mutable struct MolParentContext
+    owned_actions::Vector{<:GFlowNet.AbstractAction}
+    roots::Set{MolStateKey}
+    actions::Vector{GFlowNet.AbstractAction}
+    discovered::_MolIncoming
+    outgoing::_MolOutgoing
+    exact::Union{Nothing,MolExactGraph}
+    recording::Bool
+    allow_shared::Bool
+    cap::Int
+    count::Int
+    warned::Bool
+    generation::UInt
+end
+
+const _MOL_LOCK = ReentrantLock()
+const _MOL_OWNERS = Dict{UInt,WeakRef}()
+const _MOL_STANDALONE_VERSION = Ref(UInt(0))
+const _MOL_RECORDING_DEFAULT = Ref(true)
+const _MOL_CAP_DEFAULT = Ref(1_000_000)
+# An explicit call with just an action list can publish one immutable exact
+# graph for that full domain signature, including the set of starting states.
+const _MOL_STANDALONE = Ref{Union{Nothing,MolParentContext}}(nothing)
+
+function mol_initial_state(; encode_brics::Bool=false, max_fragments::Int=MAX_FRAGMENTS)
+    max_fragments > 0 || throw(ArgumentError("max_fragments must be positive"))
+    return MolState("", Int[], Int[], 0, false, zeros(Float32, FINGERPRINT_DIM), encode_brics, max_fragments)
+end
+
+function _mol_context(roots, actions)
+    allunique(actions) || throw(ArgumentError("A fragment library contains duplicate actions"))
+    all(s -> s isa MolState && s.encode_brics == first(roots).encode_brics, roots) ||
+        throw(ArgumentError("All molecular starting states must use the same feature layout"))
+    return MolParentContext(actions, Set(mol_key(s) for s in roots), deepcopy(GFlowNet.AbstractAction[actions...]),
+                            _MolIncoming(), _MolOutgoing(), nothing, _MOL_RECORDING_DEFAULT[],
+                            true, _MOL_CAP_DEFAULT[], 0, false, UInt(0))
+end
+
+function _mol_register!(ctx)
+    filter!(kv -> kv.second.value !== nothing, _MOL_OWNERS)
+    _MOL_OWNERS[objectid(ctx.owned_actions)] = WeakRef(ctx)
+    return ctx
+end
+
+_mol_register(roots, actions) = lock(() -> _mol_register!(_mol_context(roots, actions)), _MOL_LOCK)
+
+# A model copy has its own mutable discovery table and owned action vector. An
+# already published exact graph is read-only and can be retained by both copies.
+function Base.deepcopy_internal(ctx::MolParentContext, dict::IdDict)
+    haskey(dict, ctx) && return dict[ctx]
+    return lock(_MOL_LOCK) do
+        actions = Base.deepcopy_internal(ctx.owned_actions, dict)
+        snapshot = Base.deepcopy_internal(ctx.actions, dict)
+        copy_ctx = MolParentContext(actions, copy(ctx.roots), snapshot,
+            deepcopy(ctx.discovered), _MolOutgoing(), ctx.exact, ctx.recording,
+            ctx.allow_shared, ctx.cap, ctx.count, ctx.warned, ctx.generation)
+        dict[ctx] = copy_ctx
+        return _mol_register!(copy_ctx)
+    end
+end
+
+GFlowNet.initialize_domain_context!(s::MolState, actions) = _mol_register((s,), actions)
+GFlowNet.initialize_multistart_domain_context!(::MolState, starts, actions) = _mol_register(starts, actions)
+
+# Called while holding _MOL_LOCK. Vectors compare by content, so a WeakKeyDict
+# would incorrectly pool distinct models that happen to use equivalent vectors.
+function _mol_owner(actions)
+    ref = get(_MOL_OWNERS, objectid(actions), nothing)
+    ctx = ref === nothing ? nothing : ref.value
+    if ctx !== nothing && ctx.owned_actions === actions
+        ctx.actions == actions || throw(ArgumentError("The fragment actions changed after model creation; construct a new model for the new library"))
+        return ctx
+    end
     return nothing
 end
 
-function _mol_serves_exact_table(all_actions)
-    return !isempty(_MOL_EXACT_ACTIONS) &&
-           (all_actions === _MOL_EXACT_ACTIONS || all_actions == _MOL_EXACT_ACTIONS)
+function _mol_exact(ctx, actions)
+    ctx !== nothing && ctx.exact !== nothing && return ctx.exact
+    shared = _MOL_STANDALONE[]
+    if shared !== nothing
+        compatible = ctx === nothing ? shared.owned_actions === actions :
+            (ctx.allow_shared && ctx.roots == shared.roots)
+        if compatible && shared.actions == actions
+            return shared.exact
+        end
+    end
+    return nothing
+end
+
+function _mol_transitions(state, actions)
+    moves = Tuple{Int,MolStateKey}[]
+    for (i, a) in pairs(actions)
+        GFlowNet.is_applicable(a, state) || continue
+        child = _mol_apply(a, state, false)
+        child == state || push!(moves, (i, mol_key(child)))
+    end
+    return moves
+end
+
+function _mol_moves(state::MolState, actions)
+    key = mol_key(state)
+    ctx, generation, cached = lock(_MOL_LOCK) do
+        owner = _mol_owner(actions)
+        exact = _mol_exact(owner, actions)
+        cached = if exact !== nothing && haskey(exact.outgoing, key)
+            exact.outgoing[key]
+        elseif owner !== nothing
+            get(owner.outgoing, key, nothing)
+        end
+        return owner, isnothing(owner) ? UInt(0) : owner.generation, cached
+    end
+    cached !== nothing && return cached
+    moves = _mol_transitions(state, actions)
+    if ctx !== nothing
+        lock(_MOL_LOCK) do
+            # A full-library row can describe dozens of successors. Bound this
+            # accelerator separately from the learned graph and its probability law.
+            ctx.generation == generation || return
+            length(ctx.outgoing) >= 2048 && empty!(ctx.outgoing)
+            ctx.outgoing[key] = moves
+        end
+    end
+    return moves
+end
+
+function GFlowNet.get_advancing_actions(s::MolState, actions)
+    return [actions[i] for (i, _) in _mol_moves(s, actions)]
+end
+
+function GFlowNet.transition_matches(parent::MolState, action, child::MolState, actions)
+    index = findfirst(==(action), actions)
+    return index !== nothing && (index, mol_key(child)) in _mol_moves(parent, actions)
+end
+
+function GFlowNet.parallel_actions(parent::MolState, child::MolState, actions)
+    key = mol_key(child)
+    return GFlowNet.AbstractAction[actions[i] for (i, c) in _mol_moves(parent, actions) if c == key]
 end
 
 """
-    enable_parent_enumeration!(all_actions; budget = 2_000_000, initial_state = mol_initial_state()) -> NamedTuple
+    enable_parent_enumeration!(model; budget=2_000_000)
+    enable_parent_enumeration!(actions; budget=2_000_000, initial_state=mol_initial_state())
 
-Build the complete backward parent table of one fragment library, by breadth-first search
-from `initial_state` over `is_applicable`/`apply_action`, and serve it to every model whose
-action list equals `all_actions`. With the table served, P_B is uniform over the complete
-parent set of every reachable state and the objectives that need P_B are exact. Recording
-continues for models with other action lists.
+Enumerate all advancing transitions from the model's starts. Publish only once
+enumeration completes. A failed attempt leaves existing tables and counts intact.
 
-An action that RDKit rejects leaves the state unchanged; it is not an edge and is not
-recorded. The number of `apply_action` calls is capped at `budget`; exceeding it throws
-`ArgumentError` and leaves the previous table in place, because a partial table would pass
-every normalisation check while serving wrong parent sets. RDKit must be initialised: the
-check is a real join round trip, since without RDKit every join "fails" and the search
-would enable an empty table.
-
-Returns `(; nodes, edges, apply_action_calls)`.
+An unowned action vector publishes one read-only compatibility table. Query it
+with that vector or with a model whose roots and ordered action definitions
+match. Mutable discoveries are accessible only through the owning model's
+action vector. Use the model overload for independently managed sessions.
 """
-function enable_parent_enumeration!(all_actions::Vector{<:GFlowNet.AbstractAction};
-                                    budget::Int = 2_000_000,
-                                    initial_state::MolState = mol_initial_state())
-    RDKitBridge.validate_smiles("CCO") ||
-        throw(ArgumentError("enable_parent_enumeration! needs a working RDKit bridge"))
-
-    used = 0
-    table = Dict{MolState, Vector{Tuple{MolState, GFlowNet.AbstractAction}}}()
-    visited = Set{MolState}([initial_state])
-    queue = MolState[initial_state]
-    head = 1
+function enable_parent_enumeration!(actions::Vector{<:GFlowNet.AbstractAction};
+                                    budget::Int = 2_000_000, initial_state::Union{Nothing,MolState} = nothing)
+    budget >= 0 || throw(ArgumentError("budget must be nonnegative"))
+    RDKitBridge.validate_smiles("CCO") || throw(ArgumentError("Parent enumeration needs RDKit"))
+    ctx, standalone, generation = lock(_MOL_LOCK) do
+        owner = _mol_owner(actions)
+        if owner === nothing
+            root = isnothing(initial_state) ? mol_initial_state() : initial_state
+            return _mol_context((root,), actions), true, _MOL_STANDALONE_VERSION[]
+        end
+        if initial_state !== nothing && owner.roots != Set([mol_key(initial_state)])
+            throw(ArgumentError("Initial state does not match this model's roots"))
+        end
+        return owner, false, owner.generation
+    end
+    incoming, outgoing = _MolIncoming(), _MolOutgoing()
+    queue = collect(ctx.roots)
+    seen = copy(ctx.roots)
+    head, used = 1, 0
     while head <= length(queue)
-        s = queue[head]
+        p = queue[head]
         head += 1
-        for a in all_actions
-            GFlowNet.is_applicable(a, s) || continue
+        parent = mol_state(p)
+        moves = Tuple{Int,MolStateKey}[]
+        for (i, a) in pairs(ctx.actions)
+            GFlowNet.is_applicable(a, parent) || continue
             used += 1
-            if used > budget
-                throw(ArgumentError(
-                    "enable_parent_enumeration! exceeded its budget of $budget apply_action " *
-                    "calls after $(length(visited)) visited states. The library is too large " *
-                    "to enumerate: restrict `all_actions`, or rely on lazy recording " *
-                    "(the default; see `lazy_discovered_edge_count`)."))
-            end
-            child = GFlowNet.apply_action(a, s)
-            child == s && continue        # rejected by RDKit: not an edge
-            push!(get!(() -> Tuple{MolState, GFlowNet.AbstractAction}[], table, _mol_store(child)),
-                  (_mol_store(s), a))
-            if child ∉ visited
-                push!(visited, child)
+            used <= budget || throw(ArgumentError("Parent enumeration exceeded its budget of $budget apply_action calls after $(length(seen)) visited states"))
+            child = mol_key(_mol_apply(a, parent, false))
+            child == p && continue
+            push!(moves, (i, child))
+            push!(get!(() -> Tuple{MolStateKey,Int}[], incoming, child), (p, i))
+            if child ∉ seen
+                push!(seen, child)
                 push!(queue, child)
             end
         end
+        outgoing[p] = moves
     end
-
-    empty!(_MOL_EXACT_EDGES)
-    merge!(_MOL_EXACT_EDGES, table)
-    empty!(_MOL_EXACT_ACTIONS)
-    append!(_MOL_EXACT_ACTIONS, all_actions)
-    _MOL_RECORDING[] = true
-    return (; nodes = length(visited),
-              edges = sum(length(v) for v in values(table); init = 0),
-              apply_action_calls = used)
+    lock(_MOL_LOCK) do
+        current = standalone ? _MOL_STANDALONE_VERSION[] : ctx.generation
+        current == generation || throw(ArgumentError("Parent settings changed during enumeration"))
+        ctx.actions == actions || throw(ArgumentError("Fragment actions changed during enumeration"))
+        ctx.generation += 1
+        ctx.exact = MolExactGraph(incoming, outgoing)
+        empty!(ctx.outgoing)
+        ctx.recording = true
+        if standalone
+            _MOL_STANDALONE_VERSION[] += 1
+            _MOL_STANDALONE[] = ctx
+            _MOL_RECORDING_DEFAULT[] = true
+        end
+    end
+    return (; nodes = length(seen), edges = sum(length, values(incoming); init=0), apply_action_calls=used)
 end
 
-"""
-    enable_lazy_parent_discovery!(; max_edges = 1_000_000) -> Nothing
+enable_parent_enumeration!(model::Union{GFlowNetModel,GFlowNet.MultiStartGFlowNetModel}; kwargs...) =
+    enable_parent_enumeration!(model.all_actions; kwargs...)
 
-Record transitions and serve the recorded parents (this is the default). `max_edges` bounds
-the number of stored (parent, action, child) triples; a stored state costs a few hundred
-bytes. Recording is on from the moment the domain is loaded, so this is only needed to
-raise the bound or to undo `disable_parent_enumeration!`. Edges recorded earlier are kept:
-they are valid for every model whose action list contains their action.
-"""
-function enable_lazy_parent_discovery!(; max_edges::Int = 1_000_000)
-    max_edges >= 0 || throw(ArgumentError("max_edges must be >= 0, got $max_edges"))
-    _MOL_DISCOVERED_CAP[] = max_edges
-    _MOL_RECORDING[] = true
+function _mol_disable!(ctx; allow_shared=false)
+    ctx.allow_shared = allow_shared
+    ctx.recording = false
+    ctx.exact = nothing
+    empty!(ctx.discovered)
+    empty!(ctx.outgoing)
+    ctx.count = 0
+    ctx.warned = false
+    ctx.generation += 1
+end
+
+"""Reset the specified model. With no model, explicitly reset all fragment parent tables."""
+function disable_parent_enumeration!(model=nothing)
+    lock(_MOL_LOCK) do
+        if model !== nothing
+            _mol_disable!(model.domain_context)
+        else
+            _MOL_STANDALONE_VERSION[] += 1
+            _MOL_STANDALONE[] = nothing
+            _MOL_RECORDING_DEFAULT[] = false
+            for weak in values(_MOL_OWNERS)
+                ctx = weak.value
+                ctx === nothing || _mol_disable!(ctx; allow_shared=true)
+            end
+        end
+    end
     return nothing
 end
 
-"""
-    disable_parent_enumeration!() -> Nothing
+function _mol_enable!(ctx, cap)
+    ctx.recording = true
+    ctx.cap = cap
+    ctx.warned = false
+    ctx.generation += 1
+end
 
-Stop recording, drop the exact table and the recorded edges, and answer no parent query.
-P_B is then 1 on every edge, which is biased wherever a state has several parents (see
-the note above).
-"""
-function disable_parent_enumeration!()
-    _MOL_RECORDING[] = false
-    _mol_drop_tables!()
+"""Enable bounded lazy discovery on a model. With no model, update defaults and current models."""
+function enable_lazy_parent_discovery!(model=nothing; max_edges::Int = 1_000_000)
+    max_edges >= 0 || throw(ArgumentError("max_edges must be nonnegative"))
+    lock(_MOL_LOCK) do
+        if model === nothing
+            _MOL_STANDALONE_VERSION[] += 1
+            _MOL_CAP_DEFAULT[] = max_edges
+            _MOL_RECORDING_DEFAULT[] = true
+            for weak in values(_MOL_OWNERS)
+                ctx = weak.value
+                ctx === nothing || _mol_enable!(ctx, max_edges)
+            end
+        else
+            _mol_enable!(model.domain_context, max_edges)
+        end
+    end
     return nothing
 end
 
-"""Number of recorded edges. Saturates at the bound given to `enable_lazy_parent_discovery!`."""
-lazy_discovered_edge_count() = _MOL_DISCOVERED_COUNT[]
+"""Count discovered edges for this model (across live model contexts when omitted)."""
+function lazy_discovered_edge_count(model=nothing)
+    lock(_MOL_LOCK) do
+        model !== nothing && return model.domain_context.count
+        total = 0
+        for weak in values(_MOL_OWNERS)
+            ctx = weak.value
+            ctx === nothing || (total += ctx.count)
+        end
+        return total
+    end
+end
 
-"""
-    enable_molecular_parents!(model; budget = 300) -> Symbol
-
-Serve `model` the most exact backward parents its fragment library allows, and return the
-mode it got.
-
-`:exact` when the library is small enough to enumerate: `enable_parent_enumeration!` builds
-the complete parent table and P_B is exact. The shipped 50-fragment library is not -- its
-first two join levels are 400 states and one more level is 15,580 joins; a search allowed
-20,000 joins took 34 s and reached 17,216 states without finishing (measured,
-scripts/fragment_exact_table_budget.jl) -- so the search gives up after `budget` joins (under a
-second) and the model runs on `:discovered`, the default: every transition sampled is
-recorded, and P_B is uniform over the parents seen so far.
-"""
 function enable_molecular_parents!(model::GFlowNetModel; budget::Int = 300)
-    mode = try
-        enable_parent_enumeration!(model.all_actions; budget = budget)
-        :exact
+    try
+        enable_parent_enumeration!(model; budget)
+        return :exact
     catch e
-        e isa ArgumentError || rethrow()
-        enable_lazy_parent_discovery!()
-        :discovered
+        e isa ArgumentError && startswith(e.msg, "Parent enumeration exceeded its budget") || rethrow()
+        enable_lazy_parent_discovery!(model)
+        return GFlowNet.parent_enumeration_mode(model)
     end
-    return mode
 end
 
-function GFlowNet.enumerated_in_edges(child::MolState, all_actions)
-    _mol_serves_exact_table(all_actions) && return get(_MOL_EXACT_EDGES, child, nothing)
-    _MOL_RECORDING[] || return nothing
-    edges = get(_MOL_DISCOVERED, child, nothing)
-    edges === nothing && return nothing
-    served = Tuple{MolState, GFlowNet.AbstractAction}[]
-    for (p, a) in edges
-        a in all_actions || continue      # recorded for another library
-        push!(served, (p, a))
+function GFlowNet.enumerated_in_edges(child::MolState, actions)
+    lock(_MOL_LOCK) do
+        ctx = _mol_owner(actions)
+        exact = _mol_exact(ctx, actions)
+        table = if exact !== nothing
+            exact.incoming
+        elseif ctx !== nothing && ctx.recording
+            ctx.discovered
+        else
+            return nothing
+        end
+        edges = get(table, mol_key(child), nothing)
+        edges === nothing && return nothing
+        return Tuple{MolState,GFlowNet.AbstractAction}[(mol_state(p), actions[i]) for (p, i) in edges]
     end
-    return served
 end
 
-function GFlowNet.enumerated_parents(child::MolState, all_actions)
-    edges = GFlowNet.enumerated_in_edges(child, all_actions)
-    edges === nothing && return nothing
-    parents = MolState[]
-    for (p, _) in edges
-        p in parents || push!(parents, p) # two actions, same parent: one parent
+function GFlowNet.enumerated_parents(child::MolState, actions)
+    edges = GFlowNet.enumerated_in_edges(child, actions)
+    return isnothing(edges) ? nothing : unique(first.(edges))
+end
+
+function GFlowNet.record_transition(parent::MolState, child::MolState, action, actions)
+    p, c = mol_key(parent), mol_key(child)
+    p == c && return nothing
+    ctx = lock(_MOL_LOCK) do
+        owner = _mol_owner(actions)
+        if owner === nothing || !owner.recording || _mol_exact(owner, actions) !== nothing ||
+           (p ∉ owner.roots && !haskey(owner.discovered, p))
+            return nothing
+        end
+        return owner
     end
-    return parents
+    ctx === nothing && return nothing
+    i = findfirst(==(action), ctx.actions)
+    i === nothing && return nothing
+    (i, c) in _mol_moves(parent, actions) || return nothing
+    lock(_MOL_LOCK) do
+        if !ctx.recording || _mol_exact(ctx, actions) !== nothing || (p ∉ ctx.roots && !haskey(ctx.discovered, p))
+            return nothing
+        end
+        edges = get(ctx.discovered, c, nothing)
+        edges !== nothing && (p, i) in edges && return nothing
+        if ctx.count >= ctx.cap
+            if !ctx.warned
+                @warn "Fragment parent recording reached this model's edge limit; backward probabilities use the parents observed so far." max_edges=ctx.cap
+                ctx.warned = true
+            end
+            return nothing
+        end
+        push!(get!(() -> Tuple{MolStateKey,Int}[], ctx.discovered, c), (p, i))
+        ctx.count += 1
+    end
+    return nothing
 end
 
 function GFlowNet.record_transition(parent::MolState, child::MolState, action)
-    _MOL_RECORDING[] || return nothing
-    parent == child && return nothing     # an action that left the state unchanged
-    if _MOL_DISCOVERED_COUNT[] >= _MOL_DISCOVERED_CAP[]
-        if !_MOL_DISCOVERED_FULL[]
-            _MOL_DISCOVERED_FULL[] = true
-            @warn "Fragment parent recording has reached its bound and stores no further " *
-                  "edges. A state first seen from now on gets P_B = 1 and a state with " *
-                  "recorded parents keeps only those, so the sampled law drifts back " *
-                  "toward the path-count weighting. Raise the bound with " *
-                  "enable_lazy_parent_discovery!(; max_edges = ...) before training, or " *
-                  "restrict the fragment library so enable_parent_enumeration! can build " *
-                  "the exact table." max_edges = _MOL_DISCOVERED_CAP[]
-        end
-        return nothing
-    end
-    p = _mol_store(parent)
-    c = _mol_store(child)
-    edges = get(_MOL_DISCOVERED, c, nothing)
-    if edges === nothing
-        _MOL_DISCOVERED[c] = Tuple{MolState, GFlowNet.AbstractAction}[(p, action)]
-    else
-        for e in edges
-            if e[2] == action && e[1] == p
-                return nothing
-            end
-        end
-        push!(edges, (p, action))
-    end
-    _MOL_DISCOVERED_COUNT[] += 1
-    return nothing
+    throw(ArgumentError("Fragment transitions require an owner: call record_transition(model, parent, child, action)"))
 end
 
-function GFlowNet.parent_enumeration_mode(::MolState, all_actions)
-    _mol_serves_exact_table(all_actions) && return :exact
-    return _MOL_RECORDING[] ? :discovered : :none
+function GFlowNet.parent_enumeration_mode(::MolState, actions)
+    lock(_MOL_LOCK) do
+        ctx = _mol_owner(actions)
+        _mol_exact(ctx, actions) !== nothing && return :exact
+        return ctx !== nothing && ctx.recording ? :discovered : :none
+    end
 end
+
+
+# These hooks return combinatorial graph structure. None depends on policy
+# parameters. Do not trace registry locks or RDKit calls when a loss requests
+# the forward mask, a predecessor set or an action-to-successor mapping.
+ChainRulesCore.@non_differentiable _mol_moves(::MolState, ::Any)
+ChainRulesCore.@non_differentiable GFlowNet.get_advancing_actions(::MolState, ::Any)
+ChainRulesCore.@non_differentiable GFlowNet.parallel_actions(::MolState, ::MolState, ::Any)
+ChainRulesCore.@non_differentiable GFlowNet.transition_matches(::MolState, ::Any, ::MolState, ::Any)
+ChainRulesCore.@non_differentiable GFlowNet.enumerated_parents(::MolState, ::Any)
+ChainRulesCore.@non_differentiable GFlowNet.enumerated_in_edges(::MolState, ::Any)
+ChainRulesCore.@non_differentiable GFlowNet.parent_enumeration_mode(::MolState, ::Any)
 
 # ============================================
 # Model Factory
@@ -879,8 +1026,7 @@ Create a GFlowNet model configured for fragment-based molecular generation.
 - `partition_function_method`: How to handle Z (default: LEARNABLE_ESTIMATION)
 - `mol_config::Dict=Dict()`: Molecular config for dynamic state dim
   - `"use_brics_labels"`: Enable BRICS label features (+16 dims)
-  - `"use_preferences"`: Enable preference embedding (+64 dims)
-  - `"preference_embed_dim"`: Preference embedding size (default: 64)
+  - `"max_fragments"`: Positive generation bound (default 8)
 - `fragment_library`: Fragment library to use (default: FRAGMENT_LIBRARY)
 - `rng`: Random number generator
 """
@@ -894,10 +1040,13 @@ function create_molecular_gflownet(;
     fragment_library::Vector{FragmentAction} = FRAGMENT_LIBRARY,
     rng = Random.default_rng()
 )
-    initial_state = MolState("", Int[], 0, false, zeros(Float32, FINGERPRINT_DIM))
+    initial_state = mol_initial_state(encode_brics=get(mol_config, "use_brics_labels", false),
+                                      max_fragments=get(mol_config, "max_fragments", MAX_FRAGMENTS))
     all_actions = AbstractAction[fragment_library..., TerminateMolAction()]
 
-    state_dim = compute_state_dim(mol_config)
+    get(mol_config, "use_preferences", false) && throw(ArgumentError(
+        "Preference conditioning requires create_mogfn_molecular_gflownet"))
+    state_dim = length(GFlowNet.state_to_features(initial_state))
 
     return GFlowNet.create_gflownet(
         initial_state,
@@ -944,11 +1093,12 @@ function create_mogfn_molecular_gflownet(;
     fragment_library::Vector{FragmentAction} = FRAGMENT_LIBRARY,
     rng = Random.default_rng()
 )
-    initial_state = MolState("", Int[], 0, false, zeros(Float32, FINGERPRINT_DIM))
+    initial_state = mol_initial_state(encode_brics=get(mol_config, "use_brics_labels", false),
+                                      max_fragments=get(mol_config, "max_fragments", MAX_FRAGMENTS))
     all_actions = AbstractAction[fragment_library..., TerminateMolAction()]
 
     # Base state dim (without preference embedding — that's handled by create_mogfn_gflownet)
-    base_state_dim = compute_state_dim(mol_config)
+    base_state_dim = length(GFlowNet.state_to_features(initial_state))
 
     return GFlowNet.create_mogfn_gflownet(
         initial_state,

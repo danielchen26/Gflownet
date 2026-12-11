@@ -10,8 +10,7 @@
 - `grid_world`, `active_learning` and `causal_discovery` end by comparing the trained
   sampler with an exact law and exit with an error when it is off. Their READMEs record
   the numbers.
-- `feature_acquisition/main.jl` trains no model. Its `GFlowNet (simulated)` results are
-  computed from a formula.
+- `feature_acquisition/main.jl` measures three hand-written selection policies using only purchased observations.
 
 ## 📋 **Available Examples**
 
@@ -72,10 +71,7 @@ See [active_learning/README.md](active_learning/README.md).
 ```bash
 julia --project=. examples/feature_acquisition/main.jl
 ```
-**Trains no model.** The script runs three hand-written selection strategies on a
-simulated problem and writes reports. Its `GFlowNet (simulated)` row comes from a formula,
-and with its reward every run that spends the whole measurement budget scores 0. The README
-says what would be needed to make it a GFlowNet example.
+The script compares three hand-written selection policies on the same simulated problem. It reports actual trial rewards, top-experiment hit rates and measurement counts. Versioned training examples and their explicit terminal targets are described in the example README.
 
 See [feature_acquisition/README.md](feature_acquisition/README.md).
 
@@ -93,7 +89,7 @@ cd examples/causal_discovery && julia causal_discovery.jl
 - The run checks the sampler against it and fails when it is off
 
 **Why this configuration**: A graph can be built in many orders, and on-policy trajectory
-balance alone collapses onto the complete graph; training with a replay buffer keeps the
+balance alone collapses onto complete DAGs; training with a replay buffer keeps the
 sampler near the posterior. The graph rewards do not sum to 1, so `Z` has to be learned.
 
 See [causal_discovery/README.md](causal_discovery/README.md).

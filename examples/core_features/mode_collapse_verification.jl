@@ -1,11 +1,9 @@
 # Mode Collapse Verification Script
-# Proves that exploration improvements (entropy, ε-uniform) solve the mode collapse problem
+# Compares two-peak coverage with and without additional exploration on one grid.
 #
 # Run with: julia --project=. examples/core_features/mode_collapse_verification.jl
 #
-# Expected output:
-#   - WITHOUT exploration: 1/2 modes discovered (mode collapse)
-#   - WITH exploration: 2/2 modes discovered (problem solved)
+# Report counts for both arms. The baseline can already discover both peaks.
 
 using Test
 using Statistics
@@ -235,11 +233,7 @@ function verify_mode_collapse_solved()
     println()
 
     if modes_with > modes_no
-        println("✅ SUCCESS: Exploration improvements SOLVE mode collapse!")
-        println()
-        println("The combination of ε-uniform exploration (Malkin et al. 2022)")
-        println("and entropy regularization (AISTATS 2024) enables discovery")
-        println("of all reward modes in the grid world problem.")
+        println("The exploration arm reached more peaks in this run.")
     elseif modes_with == modes_no && modes_with == 2
         println("✅ SUCCESS: Both methods discovered all modes!")
         println("(This can happen with favorable random initialization)")

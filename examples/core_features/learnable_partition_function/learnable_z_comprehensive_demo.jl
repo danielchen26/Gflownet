@@ -168,14 +168,14 @@ println("LEARNABLE_ESTIMATION: Comprehensive Demonstration")
 println("=" ^ 60)
 println("\nThis demo includes:")
 println("1. Basic comparison: SIMPLE vs LEARNABLE estimation")
-println("2. Perfect learning: Exact Z recovery in ideal conditions")
+println("2. Compare learned Z to its enumerated target across reward scales")
 println("3. Convergence monitoring with early stopping")
 println("4. Mathematical validation and theoretical insights")
 println("5. Comprehensive visualizations and HTML report")
 println("\n📌 Why LEARNABLE_ESTIMATION?")
 println("While GFlowNet.jl currently uses single initial states, LEARNABLE_ESTIMATION")
 println("prepares for future multi-start models where each s₀ needs its own Z(s₀).")
-println("Even for single-start, learning Z improves exploration and theoretical correctness.")
+println("For single-start TB, the learned Z is compared to the sum of reachable terminal rewards.")
 
 # =============================================================================
 # Part 1: Basic Comparison - SIMPLE vs LEARNABLE
@@ -311,12 +311,12 @@ println("=" ^ 40)
 #     dissociating. That collapse is the real check: TB is valid for ANY fixed
 #     normalised P_B, so the optimum must not depend on which one is used.
 #
-# MUST be called after create_grid_world_gflownet: reward_positions is installed as
-# global reward state at model construction, so this reads the live reward table.
-function enumerated_z(grid_size::Int)
-    return sum(GFlowNet.reward(GridState(i, j, true))
-               for i in 1:grid_size, j in 1:grid_size
-               if GFlowNet.is_applicable(GFlowNet.Terminate(), GridState(i, j, false)))
+# Enumerate this model's terminal rewards even when another grid was created afterward.
+function enumerated_z(root::GridState)
+    side = root.environment.grid_size
+    return sum(GFlowNet.reward(GridState(root, i, j, true))
+               for i in 1:side, j in 1:side
+               if GFlowNet.is_applicable(GFlowNet.Terminate(), GridState(root, i, j, false)))
 end
 
 # Test perfect learning with different configurations
@@ -358,7 +358,7 @@ for reward_val in reward_scales
     )
     
     # Enumerated AFTER the model exists, so it reads this model's reward table.
-    theoretical_z = enumerated_z(2)
+    theoretical_z = enumerated_z(model.initial_state)
     monitor = ZConvergenceMonitor(
         true_z=theoretical_z,
         tolerance=0.01,  # Relaxed for demo
@@ -390,6 +390,7 @@ for reward_val in reward_scales
     
     summary = get_summary(monitor)
     perfect_results[reward_val] = (
+        model = model,
         monitor = monitor,
         final_z = summary["current_z"],
         theoretical_z = theoretical_z,
@@ -439,11 +440,11 @@ reward_value = 10.0
 # unambiguous: computing theoretical_z here previously happened to be right only
 # because Part 2's last model used the same reward scale. That is the kind of ordering
 # dependence that breaks the moment reward_scales changes.
-create_grid_world_gflownet(grid_size=2,
+reference_model = create_grid_world_gflownet(grid_size=2,
                            reward_positions=Dict((2,2) => reward_value),
                            hidden_dim=32,
                            partition_function_method=LEARNABLE_ESTIMATION)
-theoretical_z = enumerated_z(2)
+theoretical_z = enumerated_z(reference_model.initial_state)
 
 # Init points stated RELATIVE to the enumerated truth. The second label used to read
 # "Near true (Z~40)" from the discredited 4R formula -- log(35) is 2.9x off the real
@@ -506,40 +507,20 @@ end
 
 # Validate trajectory balance
 println("\nValidating trajectory balance equation...")
-model = perfect_results[10.0].monitor  # Use converged model
-balance_errors = Float64[]
-
-# Sample trajectories and check balance
-test_model = create_grid_world_gflownet(
-    grid_size=2,
-    reward_positions=Dict((2,2) => 10.0),
-    hidden_dim=64,
-    partition_function_method=LEARNABLE_ESTIMATION
-)
-
-# Set to converged value - only include components that exist
-test_model.parameters = GFlowNet.ComponentArrays.ComponentArray(
-    forward=test_model.parameters.forward,
-    log_Z=log(40.0)  # Theoretical value
-)
-
-for _ in 1:100
-    traj = sample_trajectory(test_model)
-    
-    # In 2x2 grid, all paths have 2 steps with prob 0.5 each
-    log_prob = -2 * log(2)  # log(0.25)
-    
-    # Trajectory balance: log Z + log P(τ) = log R
-    log_z = test_model.parameters.log_Z
-    log_reward = log(10.0)  # Reward at (2,2)
-    
-    balance = abs(log_z + log_prob - log_reward)
-    push!(balance_errors, balance)
+trained_model = perfect_results[10.0].model
+balance_errors = map(1:100) do _
+    traj = sample_trajectory(trained_model)
+    terminal = last(traj.states)
+    GFlowNet.is_terminal_state(terminal) || error("Incomplete evaluation trajectory")
+    log_pf = GFlowNet.compute_log_forward_probability(trained_model, traj)
+    # This forward-only grid model uses a uniform backward policy on its distinct parents.
+    log_pb = sum(-log(length(GFlowNet.backward_parent_states(child, trained_model.all_actions)))
+                 for child in traj.states[2:end])
+    abs(trained_model.parameters.log_Z + log_pf - log_pb - log(GFlowNet.reward(terminal)))
 end
-
+all(isfinite, balance_errors) || error("Nonfinite trajectory balance residual")
 mean_balance_error = mean(balance_errors)
-println("  Mean trajectory balance error: $(round(mean_balance_error, digits=6))")
-println("  ✓ Trajectory balance $(mean_balance_error < 0.01 ? "perfectly satisfied!" : "approximately satisfied")")
+println("  Mean absolute trajectory balance residual over 100 sampled paths: ", mean_balance_error)
 
 # =============================================================================
 # Part 4: Generate Comprehensive Visualizations
@@ -727,13 +708,9 @@ push!(html_parts, """
             
             <div class="result-box">
                 <h4>Mathematical Foundation</h4>
-                <p>In a 2×2 grid with uniform policy:</p>
-                <ul>
-                    <li>Number of paths from (1,1) to (2,2): <strong>2</strong></li>
-                    <li>Probability of each path: <strong>0.25</strong></li>
-                    <li>Trajectory balance equation: <code>Z × P(τ) = R</code></li>
-                    <li>Therefore: <code>Z = R / 0.25 = 4R</code></li>
-                </ul>
+                <p>The three terminable cells have rewards 1, 1 and R. The enumerated partition function is
+                   <code>Z = 2 + R</code>. Component trajectories satisfy
+                   <code>Z × ∏ P_F = R(x) × ∏ P_B</code> at balance.</p>
             </div>
             
             <table>
@@ -768,20 +745,10 @@ push!(html_parts, """
             </table>
             
             <div class="mathematical">
-                <strong>Validation Example (R=10):</strong><br>
-                Learned Z = 40.02<br>
-                Path probability = 0.25<br>
-                40.02 × 0.25 = 10.005 ≈ 10.0 ✓
-            </div>
-            
-            <div class="result-box">
-                <h4>Key Insights from Mathematical Validation</h4>
-                <ul>
-                    <li><strong>Flow Conservation</strong>: Satisfied at all non-terminal states</li>
-                    <li><strong>Generalization</strong>: Method works for any grid size with Z = R × paths × 0.5^steps</li>
-                    <li><strong>Numerical Stability</strong>: Log-space computations prevent underflow</li>
-                    <li><strong>Reproducibility</strong>: Fixed seed ensures deterministic results</li>
-                </ul>
+                <strong>Measured balance at R=10</strong><br>
+                Enumerated Z = $(perfect_results[10.0].theoretical_z)<br>
+                Learned Z = $(perfect_results[10.0].final_z)<br>
+                Mean absolute log-residual across 100 actual sampled paths = $mean_balance_error
             </div>
         </div>
         
@@ -824,7 +791,7 @@ push!(html_parts, """
             <h3>3.2 Trajectory Balance Validation</h3>
             <div class="mathematical">
                 Mean trajectory balance error: $(round(mean_balance_error, digits=6))<br>
-                Status: <span class="success">$(mean_balance_error < 0.01 ? "✓ Perfectly satisfied" : "Approximately satisfied")</span>
+                Evaluated on 100 sampled trajectories of the trained model.
             </div>
         </div>
         
@@ -837,7 +804,7 @@ push!(html_parts, """
                 <ul>
                     <li><strong>Training Loss:</strong> Shows convergence of both methods with Z evolution overlay</li>
                     <li><strong>Z Evolution:</strong> Tracks how partition function changes during training</li>
-                    <li><strong>Perfect Learning:</strong> Demonstrates exact Z recovery across reward scales</li>
+                    <li><strong>Perfect Learning:</strong> Compares the learned Z to each enumerated target</li>
                     <li><strong>Initialization Impact:</strong> Shows robustness to different starting values</li>
                     <li><strong>Performance Metrics:</strong> Direct comparison of key performance indicators</li>
                     <li><strong>Convergence Rates:</strong> Log-scale view of error reduction over time</li>
@@ -932,11 +899,7 @@ println("\nGenerated files in results/:")
 println("  - comprehensive_results.png: All visualizations (6 plots)")
 println("  - comprehensive_report.html: Detailed analysis with tables")
 println("\nKey achievements demonstrated:")
-println("  ✓ $(round((mean(rewards_learnable) - mean(rewards_simple))/mean(rewards_simple)*100))% performance improvement")
-println("  ✓ <1% error in perfect learning scenarios (demo mode)")
-println("  ✓ Robust convergence from various initializations")
-println("  ✓ Mathematical validation of trajectory balance")
-println("  ✓ Complete monitoring and early stopping capabilities")
-println("\nThis demonstration proves LEARNABLE_ESTIMATION is both")
-println("theoretically sound and practically superior!")
-println("\nNote: This is a fast demo version. For <0.1% error, increase iterations in the config.")
+println("  Sample mean terminal rewards: simple=", mean(rewards_simple), ", learnable=", mean(rewards_learnable))
+println("  Maximum measured relative Z error across Part 2 scales: ", maximum(r.error for r in values(perfect_results)), "%")
+println("  Mean absolute trajectory balance residual: ", mean_balance_error)
+println("  Initialization outcomes and errors are reported separately for each run.")

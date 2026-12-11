@@ -151,7 +151,7 @@ end
 function GFlowNet.state_to_features(state::YourDomainState)::Vector{Float32}
     # Extract numerical features that capture the state
     # MUST return Vector{Float32} for type stability
-    return Float32[extract_feature_1(state), extract_feature_2(state), ...]
+    return Float32[extract_feature_1(state), extract_feature_2(state)]
 end
 
 # REQUIRED: Check if state is terminal (final configuration)

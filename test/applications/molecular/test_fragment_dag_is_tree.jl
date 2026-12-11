@@ -54,8 +54,7 @@ WHAT THIS FILE ASSERTS NOW
     is empty and the P_B = 1 fallback is warned about at training entry. With the
     exact table served, or with recording on, the query answers and the warning is
     gone. The exact table is served only to a model whose action list is the one it
-    was built for, and a recorded edge only to a model whose action list contains its
-    action.
+    was built for and whose roots agree. A recorded edge belongs to its sampling model.
 
  2. The DAG really is a lattice, at the measured multiplicity, compared by the
     CANONICAL form the reward path uses. This is what P_B = 1 costs, and it is what
@@ -222,7 +221,7 @@ histogram(xs) = (h = Dict{Int,Int}(); for x in xs; h[x] = get(h, x, 0) + 1; end;
 @testset "the parent set is served by the tables, and the fallback is warned about" begin
     small_actions = AbstractAction[FRAGMENT_LIBRARY[1], FRAGMENT_LIBRARY[41],
                                    TerminateMolAction()]
-    @test GFlowNet.parent_enumeration_mode(mol_initial_state(), small_actions) == :discovered
+    @test GFlowNet.parent_enumeration_mode(mol_initial_state(), small_actions) == :none
 
     # The singular query answers nothing and does not throw: it is called from inside the
     # loss, and a throw there becomes a NaN loss (measured: 0 of 5 finite losses).
@@ -299,46 +298,34 @@ histogram(xs) = (h = Dict{Int,Int}(); for x in xs; h[x] = get(h, x, 0) + 1; end;
         @test isempty(String(take!(buf)))
 
         # ...and to nobody else. A model with another action list is not served this
-        # table: its states are not in it, and its mode stays :discovered.
+        # table. A bare action list has no mutable discovery owner.
         other_actions = AbstractAction[FRAGMENT_LIBRARY[1], FRAGMENT_LIBRARY[42],
                                        TerminateMolAction()]
         s42 = GFlowNet.apply_action(FRAGMENT_LIBRARY[42], s_start)
-        @test GFlowNet.parent_enumeration_mode(mol_initial_state(), other_actions) == :discovered
+        @test GFlowNet.parent_enumeration_mode(mol_initial_state(), other_actions) == :none
         @test isempty(GFlowNet.backward_parent_states(s42, other_actions))
 
         # ---- recorded edges ----
-        # On by default, and still recording while an exact table is served. An edge is
-        # answered to a model only through an action list that contains its action.
-        # s42's finalize lands on the SAME terminal molecule as s41's (the measured
-        # in-degree-4 collapse), so the terminal below genuinely has two parents.
-        @test lazy_discovered_edge_count() == 0
+        # An owner can record only a reachable edge in its own library.
         term42 = GFlowNet.apply_action(TerminateMolAction(), s42)
         @test term42 == term41
-        GFlowNet.record_transition(s41, term41, TerminateMolAction())
-        recorded = lazy_discovered_edge_count()
-        @test recorded == 1
-        GFlowNet.record_transition(s41, term41, TerminateMolAction())     # twice: one edge
-        @test lazy_discovered_edge_count() == 1
-        GFlowNet.record_transition(s42, term42, TerminateMolAction())
-        @test lazy_discovered_edge_count() == 2
-        both = AbstractAction[FRAGMENT_LIBRARY[1], FRAGMENT_LIBRARY[41], FRAGMENT_LIBRARY[42],
-                              TerminateMolAction()]
-        term_parents = GFlowNet.backward_parent_states(term41, both)
-        @test length(term_parents) == 2
-        @test any(p -> p == s41, term_parents)
-        @test any(p -> p == s42, term_parents)
-        # With the exact table served (same action list as before), the table answers.
+        both_model = create_molecular_gflownet(fragment_library=FRAGMENT_LIBRARY[[1, 41, 42]],
+                                               hidden_dim=8)
+        both = both_model.all_actions
+        @test_throws ArgumentError GFlowNet.record_transition(s41, term41, TerminateMolAction())
+        GFlowNet.record_transition(both_model, s41, term41, TerminateMolAction())
+        @test lazy_discovered_edge_count(both_model) == 0
+        for (p, id) in ((s41, 41), (s42, 42))
+            GFlowNet.record_transition(both_model, s_start, p, FRAGMENT_LIBRARY[id])
+            GFlowNet.record_transition(both_model, p, term41, TerminateMolAction())
+        end
+        @test lazy_discovered_edge_count(both_model) == 4
+        @test Set(GFlowNet.backward_parent_states(term41, both)) == Set([s41, s42])
         @test GFlowNet.backward_parent_states(term41, small_actions) == [s41]
-        # Through a list without the terminating action, the recorded edge is not served.
-        @test isempty(GFlowNet.backward_parent_states(term41, both[1:3]))
-        # A transition that does not change the state is not an edge.
-        GFlowNet.record_transition(term41, term41, TerminateMolAction())
-        @test lazy_discovered_edge_count() == 2
+        GFlowNet.record_transition(both_model, s41, term41, TerminateMolAction())
+        GFlowNet.record_transition(both_model, term41, term41, TerminateMolAction())
+        @test lazy_discovered_edge_count(both_model) == 4
 
-        # A stored parent carries no fingerprint and computes the same features as the
-        # sampled state it equals.
-        GFlowNet.record_transition(s_start, s41, FRAGMENT_LIBRARY[41])
-        @test lazy_discovered_edge_count() == 3
         stored = only(GFlowNet.backward_parent_states(s41, both))
         @test stored == s_start
         @test isempty(stored.fingerprint)

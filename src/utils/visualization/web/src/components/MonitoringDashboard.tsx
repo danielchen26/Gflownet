@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Activity, Network, Maximize2, BarChart3, Settings, ChevronDown, ChevronUp, RotateCcw, Play, FastForward, Shield, Sparkles, Zap, Gauge, Database, Target, FlaskConical, TrendingUp, Fingerprint, Layers } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
+import { DiscreteResults } from '../pages/DiscreteResults'
 import { GFlowNet2DTrajectory } from '../visualizations/GFlowNet2DTrajectory'
 import { GFlowNetTrainingDashboard } from './GFlowNetTrainingDashboard'
 import { RealtimeMetrics } from './RealtimeMetrics'
@@ -9,8 +10,7 @@ import { ErrorPanel } from './ErrorPanel'
 import { TrainingControls } from './TrainingControls'
 import { MoleculeViewer2D } from './MoleculeViewer2D'
 import DiversityStats from './DiversityStats'
-import ParetoFrontExplorer from './ParetoFrontExplorer'
-import PreferenceSliders from './PreferenceSliders'
+import ParetoPanel from './ParetoPanel'
 import DockingPanel from './DockingPanel'
 import SynthesisRoute from './SynthesisRoute'
 import { api } from '../services/api'
@@ -85,7 +85,9 @@ export function MonitoringDashboard({ problemConfig, onRestart }: MonitoringDash
   const sessionNotices: string[] = Array.isArray(trainingState?.notices) ? trainingState.notices : []
 
   // Detect molecular domain
-  const isMolecularDomain = problemConfig?.domain_type === 'molecule' || problemConfig?.domain === 'molecule'
+  const domainType = trainingState?.domain?.domain_type ?? problemConfig?.domain_type ?? problemConfig?.domain
+  const isMolecularDomain = domainType === 'molecule'
+  const isDiscreteDomain = ['dag', 'sequence', 'custom'].includes(domainType)
   // Detect MOGFN multi-objective mode. The server knows whether the model is
   // preference-conditioned; the request only knows what was asked for.
   const isMOGFN = trainingState?.preference_conditioned ?? (requestedObjective === 'MULTI_OBJECTIVE_TB')
@@ -191,7 +193,7 @@ export function MonitoringDashboard({ problemConfig, onRestart }: MonitoringDash
               {/* problemConfig is null for a run started via the API or after a
                   page reload; these used to be unguarded dereferences and threw
                   "Cannot read properties of null (reading 'grid_size')". */}
-              Grid: {problemConfig?.grid_size ?? '—'}×{problemConfig?.grid_size ?? '—'}
+              {isDiscreteDomain ? domainType : `Grid: ${problemConfig?.grid_size ?? '—'}×${problemConfig?.grid_size ?? '—'}`}
             </span>
           )}
           {!layout.compact && (
@@ -619,6 +621,8 @@ export function MonitoringDashboard({ problemConfig, onRestart }: MonitoringDash
                         </div>
                       )}
                     </div>
+                  ) : isDiscreteDomain ? (
+                    <div className="overflow-auto h-full"><DiscreteResults key={trainingState?.session_id} sessionId={trainingState?.session_id} /></div>
                   ) : (
                     <GFlowNet2DTrajectory />
                   )}
@@ -676,7 +680,7 @@ export function MonitoringDashboard({ problemConfig, onRestart }: MonitoringDash
             </button>
             
             <div className="h-full">
-              <GFlowNet2DTrajectory />
+              {isDiscreteDomain ? <DiscreteResults key={trainingState?.session_id} sessionId={trainingState?.session_id} /> : <GFlowNet2DTrajectory />}
             </div>
           </motion.div>
         ) : (
@@ -748,6 +752,7 @@ function MoleculeFeedPanel({ molecules, layout, chartColors, isMOGFN }: {
       <div className={`w-64 flex-shrink-0 glass-dark rounded-lg ${layout.cardPad} flex flex-col items-center justify-center text-center`}>
         <FlaskConical className="w-8 h-8 text-muted-foreground/30 mb-2" />
         <span className={`${layout.labelSize} text-muted-foreground`}>Waiting for molecules...</span>
+        {isMOGFN && <ParetoPanel compact />}
       </div>
     )
   }
@@ -847,14 +852,7 @@ function MoleculeFeedPanel({ molecules, layout, chartColors, isMOGFN }: {
 
       {/* MOGFN Pareto Optimization (Gap 5) */}
       {isMOGFN && (
-        <>
-          <div className="border-t border-dark-border/30 mt-2">
-            <PreferenceSliders compact />
-          </div>
-          <div className="border-t border-dark-border/30 mt-2">
-            <ParetoFrontExplorer autoRefresh refreshInterval={15000} />
-          </div>
-        </>
+        <ParetoPanel compact />
       )}
     </motion.div>
   )

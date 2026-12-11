@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { GFlowNetDistribution3D } from './visualizations/GFlowNetDistribution3D'
 import { GFlowNetFlowField } from './visualizations/GFlowNetFlowField'
@@ -18,6 +18,7 @@ import { Home } from './pages/Home'
 import { FormulatePage } from './pages/FormulatePage'
 import { MolecularViewer3D } from './pages/MolecularViewer3D'
 import { ChemicalSpaceExplorer } from './pages/ChemicalSpaceExplorer'
+import { DiscreteResults } from './pages/DiscreteResults'
 import { ResultsHub } from './pages/ResultsHub'
 import { InterpretabilityPanel } from './pages/InterpretabilityPanel'
 import { MolecularToolkit } from './pages/MolecularToolkit'
@@ -29,6 +30,18 @@ function AppContent() {
   const [pendingDomainId, setPendingDomainId] = useState<string | null>(null)
   const { isConnected } = useBackendHealth()
   const layout = useThemeLayout()
+
+  const [resultSession, setResultSession] = useState<{ id: string; domain: string } | null>(null)
+  useEffect(() => {
+    if (activeView !== 'candidates') return
+    let current = true
+    setResultSession(null)
+    api.training.getState().then(state => {
+      if (current && state.has_session) setResultSession({ id: state.session_id, domain: state.domain.domain_type })
+    }).catch(() => {})
+    return () => { current = false }
+  }, [activeView])
+  const discrete = ['dag', 'sequence', 'custom'].includes(resultSession?.domain ?? problemConfig?.domain_type)
 
   const handleNavigate = useCallback((view: ViewId) => {
     setActiveView(view)
@@ -51,6 +64,7 @@ function AppContent() {
 
     // Navigate to train immediately — don't block on API response
     setProblemConfig(config)
+    setResultSession(null)
     setActiveView('train')
 
     // Fire API call in background
@@ -79,6 +93,7 @@ function AppContent() {
         // Domain-specific config
         ...(config.domain_config ? { domain_config: config.domain_config } : {}),
       })
+      setResultSession({ id: result.session_id, domain: config.domain_type })
       console.log('App: Training started successfully:', result)
     } catch (err: any) {
       console.error('App: Failed to start training:', err)
@@ -133,7 +148,9 @@ function AppContent() {
               )}
 
               {activeView === 'candidates' && (
-                <ResultsHub onNavigate={handleNavigate} problemConfig={problemConfig} />
+                discrete
+                  ? <DiscreteResults key={resultSession?.id} sessionId={resultSession?.id} />
+                  : <ResultsHub onNavigate={handleNavigate} problemConfig={problemConfig} />
               )}
 
               {activeView === 'toolkit' && (

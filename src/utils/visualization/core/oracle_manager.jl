@@ -49,7 +49,11 @@ mutable struct OracleManager
     benchmark_mode::Bool
     top_scores::Vector{Float64}  # Top-K scores seen so far (for AUC top-10)
     auc_checkpoints::Vector{Float64}  # Score sampled every 100 calls
+    canonicalize::Function
 end
+
+OracleManager(c, b, n, cache, mode, top, checkpoints) =
+    OracleManager(c, b, n, cache, mode, top, checkpoints, identity)
 
 """
     OracleManager(configs, budget, benchmark_mode)
@@ -59,8 +63,9 @@ Create a new OracleManager with empty cache.
 function OracleManager(configs::Vector{OracleConfig}, budget::Int=10000,
                        calls_used::Int=0,
                        cache::Dict{String,Dict{String,Float64}}=Dict{String,Dict{String,Float64}}(),
-                       benchmark_mode::Bool=false)
-    return OracleManager(configs, budget, calls_used, cache, benchmark_mode, Float64[], Float64[])
+                       benchmark_mode::Bool=false; canonicalize::Function=identity)
+    0 <= calls_used <= budget || throw(ArgumentError("used calls must lie within the budget"))
+    return OracleManager(configs, budget, calls_used, cache, benchmark_mode, Float64[], Float64[], canonicalize)
 end
 
 """
@@ -71,55 +76,30 @@ Only evaluates uncached SMILES. Updates cache in-place.
 Respects budget limits.
 """
 function evaluate_molecules!(mgr::OracleManager, smiles_list::Vector{String})
+    isempty(mgr.configs) && return
+    requested = unique(String[s for s in mgr.canonicalize.(smiles_list) if s !== nothing && !isempty(s)])
+    new_smiles = filter(s -> !haskey(mgr.cache, s), requested)
+    resize!(new_smiles, min(length(new_smiles), budget_remaining(mgr)))
+    accepted = Set(new_smiles)
+    batch = filter(s -> haskey(mgr.cache, s) || s in accepted, requested)
     for config in mgr.configs
-        # Filter to uncached SMILES for this oracle
-        uncached = String[]
-        for s in smiles_list
-            oracle_cache = get(mgr.cache, s, nothing)
-            if oracle_cache === nothing || !haskey(oracle_cache, config.name)
-                push!(uncached, s)
-            end
-        end
-        unique_uncached = unique(uncached)
-
-        if isempty(unique_uncached) || mgr.calls_used >= mgr.budget
-            continue
-        end
-
-        # Respect budget — only evaluate what we can afford
-        n_affordable = min(length(unique_uncached), mgr.budget - mgr.calls_used)
-        batch = unique_uncached[1:n_affordable]
-
-        # Single PythonCall crossing for entire batch, unless the config carries its own scorer
-        scores = try
-            if config.scorer === nothing
-                OracleBridge.evaluate_batch(batch, config.name)
-            else
-                Float64.(config.scorer(batch)::Vector{Float64})
-            end
-        catch e
-            @warn "Oracle evaluation failed for $(config.name)" exception=e
-            fill(0.5, length(batch))  # Neutral fallback
-        end
-
-        # Update cache
-        for (smi, score) in zip(batch, scores)
+        pending = filter(s -> !haskey(mgr.cache, s) || !haskey(mgr.cache[s], config.name), batch)
+        isempty(pending) && continue
+        scores = config.scorer === nothing ? OracleBridge.evaluate_batch(pending, config.name) :
+                                             config.scorer(pending)
+        scores = Float64.(scores)::Vector{Float64}
+        length(scores) == length(pending) || throw(DimensionMismatch("one oracle score per molecule is required"))
+        all(isfinite, scores) || throw(ArgumentError("oracle returned a nonfinite score"))
+        for (smi, score) in zip(pending, scores)
             if !haskey(mgr.cache, smi)
                 mgr.cache[smi] = Dict{String,Float64}()
+                mgr.calls_used += 1
+                if mgr.benchmark_mode
+                    _update_top_scores!(mgr, score)
+                    mgr.calls_used % 100 == 0 && _record_auc_checkpoint!(mgr)
+                end
             end
             mgr.cache[smi][config.name] = score
-        end
-        mgr.calls_used += length(batch)
-
-        # Track top scores for AUC computation (benchmark mode)
-        if mgr.benchmark_mode
-            for score in scores
-                _update_top_scores!(mgr, score)
-            end
-            # Checkpoint every 100 calls
-            if mgr.calls_used > 0 && mgr.calls_used % 100 < length(batch)
-                _record_auc_checkpoint!(mgr)
-            end
         end
     end
 end
@@ -131,6 +111,9 @@ Look up a cached oracle score. Returns 0.5 (neutral) if not cached.
 """
 function lookup_score(mgr::OracleManager, smiles::String, oracle_name::String)::Float64
     oracle_cache = get(mgr.cache, smiles, nothing)
+    if oracle_cache === nothing
+        oracle_cache = get(mgr.cache, mgr.canonicalize(smiles), nothing)
+    end
     oracle_cache === nothing && return 0.5
     return get(oracle_cache, oracle_name, 0.5)
 end
@@ -213,21 +196,24 @@ function _record_auc_checkpoint!(mgr::OracleManager)
 end
 
 """
-    compute_auc_top10(mgr) → Float64
+    compute_auc_top10(mgr; finish=false) → Float64
 
-Compute the AUC of top-10 average score curve.
-This is the primary PMO benchmark metric.
+Integrate from zero using the top-ten mean after every 100 distinct calls
+and after the final partial interval. Divide by the full oracle budget.
+With `finish=true`, extend the last observed mean through the remaining budget.
+Benchmark runs have a single scoring oracle.
 """
-function compute_auc_top10(mgr::OracleManager)::Float64
-    isempty(mgr.auc_checkpoints) && return 0.0
-    # Trapezoidal integration normalized by budget
-    n = length(mgr.auc_checkpoints)
-    if n == 1
-        return mgr.auc_checkpoints[1]
+function compute_auc_top10(mgr::OracleManager; finish::Bool=false)::Float64
+    (mgr.budget == 0 || isempty(mgr.top_scores)) && return 0.0
+    area = 0.0
+    previous = 0.0
+    for current in mgr.auc_checkpoints
+        area += 100 * (previous + current) / 2
+        previous = current
     end
-    auc = 0.0
-    for i in 1:(n-1)
-        auc += (mgr.auc_checkpoints[i] + mgr.auc_checkpoints[i+1]) / 2.0
-    end
-    return auc / n
+    current = sum(mgr.top_scores) / length(mgr.top_scores)
+    tail = mgr.calls_used % 100
+    area += tail * (previous + current) / 2
+    finish && (area += budget_remaining(mgr) * current)
+    return area / mgr.budget
 end

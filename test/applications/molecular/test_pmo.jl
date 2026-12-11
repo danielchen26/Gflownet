@@ -98,22 +98,30 @@ end
     end
 
     @testset "AUC top-10 computation edge cases" begin
-        # Empty manager
-        configs = [OracleConfig("test", 1.0)]
-        mgr = OracleManager(configs, 100, 0, Dict{String,Dict{String,Float64}}(), true)
-        @test compute_auc_top10(mgr) == 0.0
-
-        # Single checkpoint
-        _update_top_scores!(mgr, 0.9)
-        _record_auc_checkpoint!(mgr)
-        @test compute_auc_top10(mgr) == 0.9
-
-        # Multiple checkpoints — monotonically increasing
-        _update_top_scores!(mgr, 0.95)
-        _record_auc_checkpoint!(mgr)
-        auc = compute_auc_top10(mgr)
-        @test auc > 0.0
-        @test auc <= 1.0
+        score(xs) = Float64[parse(Int, x) > 100 for x in xs]
+        smiles = string.(1:200)
+        for batch in (1, 40, 75, 100, 200), budget in (200, 10_000)
+            mgr = OracleManager([OracleConfig("test", 1.0, score)], budget, 0,
+                                Dict{String,Dict{String,Float64}}(), true)
+            @test compute_auc_top10(mgr) == 0.0
+            for chunk in Iterators.partition(smiles, batch)
+                evaluate_molecules!(mgr, collect(chunk))
+            end
+            evaluate_molecules!(mgr, smiles)
+            @test mgr.calls_used == 200
+            @test compute_auc_top10(mgr) ≈ 50 / budget
+            @test compute_auc_top10(mgr; finish=true) ≈ (50 + budget - 200) / budget
+        end
+        mgr = OracleManager([OracleConfig("constant", 1.0, xs -> ones(length(xs)))],
+                            200, 0, Dict{String,Dict{String,Float64}}(), true)
+        evaluate_molecules!(mgr, smiles[1:50])
+        @test compute_auc_top10(mgr) == 0.125
+        @test compute_auc_top10(mgr; finish=true) == 0.875
+        normalized = OracleManager([OracleConfig("one", 1.0, xs -> ones(length(xs)))], 5,
+            0, Dict{String,Dict{String,Float64}}(), true; canonicalize=lowercase)
+        evaluate_molecules!(normalized, ["A", "a", "B"])
+        @test normalized.calls_used == 2
+        @test lookup_score(normalized, "A", "one") == 1.0
     end
 
     @testset "OracleConfig with its own scorer" begin

@@ -77,7 +77,7 @@ function run_pmo_task(task_name::String;
                       hidden_dim::Int=256,
                       learning_rate::Float64=0.001,
                       batch_size::Int=32,
-                      scorer=nothing)::PMOResult
+                      scorer=nothing, max_stalled_batches::Int=100)::PMOResult
     @info "PMO task: $task_name (budget=$budget)"
 
     # Create oracle manager in benchmark_mode. A `scorer` (see OracleConfig) stands in for the
@@ -87,7 +87,7 @@ function run_pmo_task(task_name::String;
         budget,
         0,
         Dict{String,Dict{String,Float64}}(),
-        true  # benchmark_mode
+        true; canonicalize=RDKitBridge.canonicalize_smiles
     )
 
     # Initialize oracle
@@ -133,8 +133,10 @@ function run_pmo_task(task_name::String;
     )
 
     iteration = 0
+    stalled = 0
     while !budget_exhausted(oracle_mgr)
         iteration += 1
+        calls_before = oracle_mgr.calls_used
 
         # Sample trajectories under the one preference, the same one they are trained under
         trajectories = [GFlowNet.sample_mogfn_trajectory(model, preference; config=sampling_config)
@@ -160,11 +162,14 @@ function run_pmo_task(task_name::String;
 
         # Train step, on the oracle scores cached above: every terminal state of this batch was
         # evaluated before the budget check, so none of them reads as the neutral 0.5.
-        try
-            GFlowNet.train_step!(model, trajectories, training_config;
-                                 preference = preference, preference_reward = on_oracle)
-        catch
-            continue  # Skip failed steps
+        stalled = calls_before == oracle_mgr.calls_used ? stalled + 1 : 0
+        stalled < max_stalled_batches || error("Oracle budget stalled after $stalled batches")
+        scored = GFlowNet.Trajectory[t for t in trajectories if GFlowNet.is_terminal_state(t.states[end]) &&
+                                     haskey(oracle_mgr.cache, t.states[end].smiles)]
+        if !isempty(scored)
+            loss, _ = GFlowNet.train_step!(model, scored, training_config;
+                                           preference, preference_reward=on_oracle)
+            isfinite(loss) || error("Nonfinite PMO loss at iteration $iteration")
         end
 
         # Progress logging every 100 iterations
@@ -227,7 +232,10 @@ function run_pmo_benchmark(;
 )::PMOBenchmarkReport
     @info "Starting PMO benchmark" n_tasks=length(tasks) n_runs=n_runs budget=budget
 
+    n_runs > 0 && !isempty(tasks) || throw(ArgumentError("provide at least one task and run"))
     all_results = PMOResult[]
+    runs = PMOResult[]
+    total_score = 0.0
 
     for task in tasks
         task_aucs = Float64[]
@@ -237,6 +245,7 @@ function run_pmo_benchmark(;
             result = run_pmo_task(task;
                 budget=budget, hidden_dim=hidden_dim, learning_rate=learning_rate)
             push!(task_aucs, result.auc_top10)
+            push!(runs, result)
 
             # Store last run result for detailed metrics
             if run == n_runs
@@ -245,19 +254,15 @@ function run_pmo_benchmark(;
         end
 
         mean_auc = mean(task_aucs)
+        total_score += mean_auc
         std_auc = n_runs > 1 ? std(task_aucs) : 0.0
         @info "  $task: AUC top-10 = $(round(mean_auc, digits=4)) ± $(round(std_auc, digits=4))"
     end
 
-    total_score = sum(r.auc_top10 for r in all_results)
 
-    report = PMOBenchmarkReport(all_results, total_score, n_runs, budget)
+    report = PMOBenchmarkReport(all_results, total_score, n_runs, budget, runs)
 
     @info "PMO Benchmark Complete" total_score=total_score
-    for (name, sota) in sort(collect(SOTA_SCORES), by=x->-x[2])
-        @info "  $name: $sota $(total_score > sota ? "✓ (beat)" : "")"
-    end
-
     return report
 end
 
@@ -267,15 +272,21 @@ end
 Convert benchmark report to a Dict for JSON serialization.
 """
 function benchmark_results_to_dict(report::PMOBenchmarkReport)::Dict
-    tasks = [Dict(
-        "task_name"        => r.task_name,
-        "auc_top10"        => r.auc_top10,
-        "top1"             => r.top1,
-        "top10_mean"       => r.top10_mean,
-        "diversity"        => r.diversity,
-        "n_oracle_calls"   => r.n_oracle_calls,
-        "unique_molecules" => r.unique_molecules,
-    ) for r in report.task_results]
+    result_dict(r) = Dict("task_name" => r.task_name, "auc_top10" => r.auc_top10,
+                          "top1" => r.top1, "top10_mean" => r.top10_mean, "diversity" => r.diversity,
+                          "n_oracle_calls" => r.n_oracle_calls, "unique_molecules" => r.unique_molecules)
+    tasks = map(report.task_results) do r
+        task = result_dict(r)
+        runs = filter(x -> x.task_name == r.task_name, report.runs)
+        if !isempty(runs)
+            for metric in (:auc_top10, :top1, :top10_mean, :diversity, :n_oracle_calls, :unique_molecules)
+                task[String(metric)] = mean(getproperty(x, metric) for x in runs)
+            end
+            task["auc_top10_std"] = length(runs) > 1 ? std(x.auc_top10 for x in runs) : 0.0
+            task["runs"] = result_dict.(runs)
+        end
+        task
+    end
 
     return Dict(
         "tasks"          => tasks,

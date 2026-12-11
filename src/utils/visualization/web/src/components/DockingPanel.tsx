@@ -44,6 +44,7 @@ export default function DockingPanel({ compact = false, onTargetChange }: Dockin
     if (!dockSmiles.trim()) return
     setDocking(true)
     setDockResult(null)
+    setError(null)
     try {
       const result = await molecularApi.dockMolecule({
         smiles: dockSmiles.trim(),
@@ -51,15 +52,17 @@ export default function DockingPanel({ compact = false, onTargetChange }: Dockin
       })
       if (result.error) {
         setError(result.error)
-      } else {
+      } else if (typeof result.normalized_score === 'number' && Number.isFinite(result.normalized_score)) {
         setDockResult({
-          score: result.normalized_score ?? 0,
+          score: result.normalized_score,
           method: result.method,
           runtime: result.runtime_ms,
         })
+      } else {
+        setError('Docking returned no finite score')
       }
-    } catch (err) {
-      setError('Docking failed')
+    } catch (err: any) {
+      setError(err?.response?.data?.error || 'Docking failed')
     } finally {
       setDocking(false)
     }
@@ -74,6 +77,13 @@ export default function DockingPanel({ compact = false, onTargetChange }: Dockin
     )
   }
 
+  const activeTarget = data?.targets?.find(target => target.id === data.active_target)
+  const canUseVina = Boolean(data?.docking_available && activeTarget?.has_receptor)
+  const canDock = Boolean(activeTarget && (data?.proxy_available || canUseVina))
+  const unavailable = !activeTarget
+    ? 'No docking target is configured.'
+    : 'This target needs a fitted proxy or Vina with a receptor file.'
+
   return (
     <div style={{ padding: compact ? '12px' : '16px' }}>
       {/* Header */}
@@ -81,13 +91,13 @@ export default function DockingPanel({ compact = false, onTargetChange }: Dockin
         <h3 style={{ margin: 0, fontSize: compact ? '13px' : '14px', fontWeight: 600, color: '#E5E7EB', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <Crosshair style={{ width: 14, height: 14, color: '#EF4444' }} />
           Docking
-          {data?.docking_available ? (
+          {canUseVina ? (
             <span style={{ fontSize: '9px', padding: '1px 5px', background: '#10B98120', color: '#10B981', borderRadius: '3px' }}>
               Vina
             </span>
           ) : (
             <span style={{ fontSize: '9px', padding: '1px 5px', background: '#F59E0B20', color: '#F59E0B', borderRadius: '3px' }}>
-              Proxy Only
+              {data?.proxy_available ? 'Proxy' : 'Unavailable'}
             </span>
           )}
         </h3>
@@ -158,7 +168,7 @@ export default function DockingPanel({ compact = false, onTargetChange }: Dockin
           />
           <button
             onClick={handleDock}
-            disabled={docking || !dockSmiles.trim()}
+            disabled={!canDock || docking || !dockSmiles.trim()}
             style={{
               padding: '4px 8px', fontSize: '10px', fontWeight: 600,
               background: docking ? '#374151' : '#EF444420',
@@ -202,6 +212,7 @@ export default function DockingPanel({ compact = false, onTargetChange }: Dockin
         </div>
       )}
 
+      {!canDock && <p className="text-xs text-muted-foreground">{unavailable}</p>}
       {/* Error */}
       {error && (
         <div style={{ fontSize: '10px', color: '#EF4444', display: 'flex', alignItems: 'center', gap: '4px' }}>

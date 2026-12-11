@@ -32,6 +32,28 @@ function is_valid_trajectory(trajectory::Trajectory)
            is_terminal_state(trajectory.states[end])
 end
 
+"""True when a recorded trajectory replays legally from the specified source to a terminal."""
+function is_complete_trajectory(traj::Trajectory, initial_state, all_actions)
+    is_valid_trajectory(traj) || return false
+    same_trajectory_state(first(traj.states), initial_state) || return false
+    for (i, action) in enumerate(traj.actions)
+        state, child = traj.states[i], traj.states[i + 1]
+        is_terminal_state(state) && return false
+        action in all_actions && is_applicable(action, state) || return false
+        transition_matches(state, action, child, all_actions) || return false
+        child != state || is_terminal_state(child) || return false
+    end
+    return true
+end
+
+function _record_complete_trajectory(model, trajectory)
+    is_complete_trajectory(trajectory, model.initial_state, model.all_actions) || return false
+    for (i, action) in enumerate(trajectory.actions)
+        record_transition(model, trajectory.states[i], trajectory.states[i + 1], action)
+    end
+    return true
+end
+
 # =============================================================================
 # Gradient Utilities
 # =============================================================================

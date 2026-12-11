@@ -239,36 +239,16 @@ using Optimisers
         end
         
         @testset "flow_matching_loss" begin
-            # Contract (src/core/balance.jl): requires a flow estimator, returns exactly
-            # 0.0 for a terminal state, and otherwise returns
-            # (F_hat(s) - sum over applicable actions of P_F(a|s) F(child))².
             @test_throws ArgumentError flow_matching_loss(model, GridState(1, 1, false))
-
-            fm_model = create_grid_world_gflownet(grid_size = 2, hidden_dim = 8,
-                                                  include_flow_estimator = true)
-
-            @test flow_matching_loss(fm_model, GridState(2, 2, true)) == 0.0
-
-            fm_state = GridState(1, 1, false)
-            loss = flow_matching_loss(fm_model, fm_state)
-            @test loss isa Float64
-            @test isfinite(loss)
-            @test loss >= 0.0
-
-            # The residual, recomputed from the pieces the loss is documented to use.
-            estimated = GFlowNet.flow_estimate(fm_model.flow_estimator, fm_state,
-                                               fm_model.parameters.flow, fm_model.states.flow)
-            probs = GFlowNet.forward_action_probabilities(
-                fm_model.forward_policy, fm_state, fm_model.all_actions,
-                fm_model.parameters.forward, fm_model.states.forward)
-            applicable = GFlowNet.get_applicable_actions(fm_state, fm_model.all_actions)
-            expected_flow = 0.0
-            for (i, action) in enumerate(fm_model.all_actions)
-                if action in applicable
-                    expected_flow += probs[i] * flow(fm_model, GFlowNet.apply_action(action, fm_state))
-                end
-            end
-            @test loss ≈ (estimated - expected_flow)^2 rtol = 1e-8
+            fm_model = create_grid_world_gflownet(grid_size=2, hidden_dim=8, include_flow_estimator=true)
+            @test flow_matching_loss(fm_model, fm_model.initial_state) == 0.0
+            terminal = GridState(2, 2, true)
+            parent = GridState(2, 2, false)
+            parent_flow = GFlowNet.flow_estimate(fm_model.flow_estimator, parent,
+                                                fm_model.parameters.flow, fm_model.states.flow)
+            exit_mass = forward_transition_probability(fm_model, parent, terminal)
+            @test flow_matching_loss(fm_model, terminal) ≈
+                log(parent_flow * exit_mass / max(GFlowNet.reward(terminal), 1e-8))^2 atol=1e-6
         end
         
         @testset "compute_balance_loss" begin

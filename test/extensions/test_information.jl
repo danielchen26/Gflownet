@@ -6,12 +6,8 @@
 # STRUCTURE. Four groups:
 #   1. a two-level binary tree domain where every state has exactly one parent:
 #      with the network parameters zeroed every branch action gets softmax
-#      probability exactly 0.5 and Terminate exactly 1.0, so each leaf's path
-#      probability is 0.25 in exact floating point; the leaf rewards are SET to
-#      those path probabilities (sum R = 1, Z = 1), which makes the model
-#      TB-consistent by construction and `estimate_log_terminal_probability`
-#      deterministic -- on a tree there is only one backward walk, so the
-#      (==) assertions below carry no Monte Carlo noise;
+#      probability exactly 0.5 and Terminate exactly 1.0. A zero-reward leaf
+#      remains reachable under this policy and has the same mass as other leaves.
 #   2. refusal on a domain that never implements `find_parent_for_action`;
 #   3. the trained-TB 3x3 grid: entropy, KL and MI estimates compared against
 #      the exact law of the trained policy, DP-computed by exact_forward_law
@@ -72,10 +68,13 @@ struct InfoBranchB <: GFlowNet.AbstractAction end
 struct InfoTreeTerminate <: GFlowNet.AbstractAction end
 
 Base.:(==)(a::InfoTreeState, b::InfoTreeState) =
-    a.depth == b.depth && a.path == b.path && a.is_terminal == b.is_terminal
-Base.hash(s::InfoTreeState, h::UInt) = hash((s.depth, s.path, s.is_terminal), h)
+    a.depth == b.depth && a.path == b.path
+Base.hash(s::InfoTreeState, h::UInt) = hash((s.depth, s.path), h)
 
-GFlowNet.state_to_features(s::InfoTreeState) = Float32[s.depth, s.path, s.is_terminal]
+function GFlowNet.state_to_features(s::InfoTreeState)
+    label = max(0, s.path - 1)
+    return Float32[s.depth, s.path, s.is_terminal, label % 2, label ÷ 2]
+end
 GFlowNet.is_terminal_state(s::InfoTreeState) = s.is_terminal
 
 function GFlowNet.is_applicable(a::GFlowNet.AbstractAction, s::InfoTreeState)
@@ -95,7 +94,7 @@ function GFlowNet.apply_action(a::GFlowNet.AbstractAction, s::InfoTreeState)
 end
 
 # Rewards equal the uniform policy's path probabilities (0.25 per leaf), except
-# leaf 4 which has zero reward to exercise the skip/-Inf conventions.
+# leaf 4 which has zero reward but is sampled with the same probability.
 const INFO_TREE_REWARDS = Dict(1 => 0.25, 2 => 0.25, 3 => 0.25, 4 => 0.0)
 
 function GFlowNet.reward(s::InfoTreeState)::Float64
@@ -123,7 +122,7 @@ function info_tree_model()
     Random.seed!(20260901)
     model = create_gflownet(InfoTreeState(0, 0, false),
                             GFlowNet.AbstractAction[InfoBranchA(), InfoBranchB(), InfoTreeTerminate()];
-                            state_dim = 3, hidden_dim = 8,
+                            state_dim = 5, hidden_dim = 8,
                             partition_function_method = GFlowNet.LEARNABLE_ESTIMATION)
     model.parameters.forward .= 0.0f0  # all logits zero => softmax exactly uniform
     return model
@@ -198,35 +197,43 @@ end
 
 @testset "information.jl estimators" begin
 
-    @testset "tree domain: estimate_log_terminal_probability == log(reward)" begin
+    @testset "tree probabilities include reachable zero-reward leaves" begin
         model = info_tree_model()
         for p in 1:4
             leaf = InfoTreeState(2, p, true)
-            # exact (==) by construction: one backward walk, every backward
-            # factor exactly 1, path probability exactly 0.25 == reward
-            # (leaf 4: reward 0 => -Inf == log(0.0), the documented convention)
-            @test GFlowNet.estimate_log_terminal_probability(model, leaf) == log(reward(leaf))
+            @test GFlowNet.estimate_log_terminal_probability(model, leaf) ≈ log(0.25)
         end
-        @test GFlowNet.estimate_log_terminal_probability(model, InfoTreeState(2, 4, true)) == -Inf
         @test_throws ArgumentError GFlowNet.estimate_log_terminal_probability(model,
             InfoTreeState(2, 1, true); n_backward = 0)
-    end
+        @test_throws ArgumentError GFlowNet.estimate_log_terminal_probability(model, model.initial_state)
+        @test GFlowNet.entropy_estimator(model, 32; n_backward = 1) ≈ log(4)
+        @test GFlowNet.kl_divergence(model, s -> 0.25, 32; n_backward = 1) ≈ 0.0 atol=1e-12
+        @test GFlowNet.kl_divergence(model, s -> 0.0, 8; n_backward = 1) == Inf
+        @test_throws ArgumentError GFlowNet.kl_divergence(model, s -> -0.1, 8; n_backward = 1)
 
-    @testset "tree domain: entropy and KL are exact" begin
-        model = info_tree_model()
-        # every positive-reward leaf contributes exactly log(0.25), so the
-        # entropy of this uniform 3/4-mass law is exactly -log(0.25) once the
-        # zero-reward leaf is skipped; with leaf probability 0.25 and 2000
-        # samples a skip is a certainty, so the one-per-call warning must fire
-        Random.seed!(20260902)
-        h = @test_logs (:warn, r"zero reward") GFlowNet.entropy_estimator(model, 2000; n_backward = 20)
-        @test h ≈ log(4.0) atol = 1e-12
-        # log p_hat - log(0.25) = 0 exactly on every kept sample
-        Random.seed!(20260903)
-        kl = GFlowNet.kl_divergence(model, s -> 0.25, 2000; n_backward = 20)
-        @test kl == 0.0
-        # q <= 0 on a sampled state must be refused
-        @test_throws ArgumentError GFlowNet.kl_divergence(model, s -> 0.0, 10; n_backward = 2)
+        # All four bit pairs occur with probability 1/4.
+        Random.seed!(17)
+        @test mutual_information(model, [4], [5], 4000) ≈ 0.0 atol=0.003
+        @test mutual_information(model, [4], [4], 4000) ≈ log(2) atol=0.003
+
+        # Splits are now (0.75, 0.25) at both levels. Each branch adds one
+        # Bernoulli entropy, including the zero-reward fourth leaf.
+        model.parameters.forward.layer_3.bias[1] = log(3.0)
+        hbit = -0.75 * log(0.75) - 0.25 * log(0.25)
+        Random.seed!(71)
+        @test GFlowNet.entropy_estimator(model, 4000; n_backward = 1) ≈ 2 * hbit atol=0.035
+        Random.seed!(71)
+        @test GFlowNet.kl_divergence(model, s -> 0.25, 4000; n_backward = 1) ≈
+              log(4) - 2 * hbit atol=0.035
+        @test GFlowNet.estimate_log_terminal_probability(model, InfoTreeState(2, 4, true)) ≈ log(0.25^2) atol=1e-7
+
+        # A copy of a four-valued variable occupies only four joint cells.
+        n = 500
+        Random.seed!(19)
+        duplicate_mi = GFlowNet.mutual_information(model, [2], [2], n)
+        Random.seed!(19)
+        corrected = GFlowNet.mutual_information(model, [2], [2], n; bias_correction=true)
+        @test corrected - duplicate_mi ≈ 3 / (2n)
     end
 
     @testset "refusal on a domain without parent enumeration" begin
@@ -299,7 +306,7 @@ end
                         "(corrected $(round(mi_corr, digits = 5))), exact $(round(mi_exact, digits = 5))")
                 flush(stdout)
                 @test abs(mi_hat - mi_exact) < MI_TOL
-                @test mi_corr <= mi_hat + 1e-12      # the correction only subtracts
+                @test abs(mi_corr - mi_hat) <= 9 / (2 * 10_000)   # at most 3×3 joint cells
                 @test mi_corr >= -MI_TOL             # never far below zero
 
                 # truly independent slices: the terminal flag is 1.0 on every

@@ -8,7 +8,7 @@ using ..GFlowNet: GFlowNetModel, Trajectory, TrainingConfig, TrainingObjective
 using ..GFlowNet: TRAJECTORY_BALANCE, DETAILED_BALANCE, FLOW_MATCHING, SUB_TRAJECTORY_BALANCE, DIRECT_FLOW_OBJECTIVE, TRAJECTORY_LIKELIHOOD_MAXIMIZATION, MULTI_OBJECTIVE_TB
 using ..GFlowNet: AbstractState, AbstractAction
 using ..GFlowNet: state_to_features, is_terminal_state, reward, is_applicable, apply_action
-using ..GFlowNet: get_applicable_actions, is_valid_trajectory, record_transition
+using ..GFlowNet: get_advancing_actions, is_valid_trajectory, record_transition
 using ..GFlowNet: transition_log_probability
 using ..GFlowNet: forward_action_probabilities, compute_backward_probability
 using ..GFlowNet: forward_transition_probability, backward_transition_probability
@@ -27,35 +27,23 @@ Compute loss based on the specified training objective.
 Supports:
 - TRAJECTORY_BALANCE: P_F(τ) ∝ R(s_T)
 - DETAILED_BALANCE: P_F(s→s') F(s) = P_B(s'→s) F(s')
-- FLOW_MATCHING: F(s) = Σ_{s'} P_F(s'|s) * F(s')
+- FLOW_MATCHING: F(s) = Σ_{c∈children(s)} P_B(s|c) * F(c)
 """
 function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Trajectory},
                                 params, config::TrainingConfig; preference = nothing,
                                 preference_reward = nothing)
 
-    # A trajectory handed to the loss must find its own edges in whatever parent table
-    # `backward_parent_states` reads. The samplers report each edge as they take it
-    # (`record_transition`); a trajectory built elsewhere -- by hand, or replayed from
-    # before a lazily built table existed -- did not, and would be scored as if its own
-    # step were not a parent. Discrete bookkeeping with no parameter dependence. Only
-    # structurally valid trajectories are reported: the loop indexes states by action.
-    ChainRulesCore.@ignore_derivatives for traj in trajectories
-        is_valid_trajectory(traj) || continue
-        for i in 1:length(traj.actions)
-            record_transition(traj.states[i], traj.states[i + 1], traj.actions[i])
-        end
+    trajectories = ChainRulesCore.@ignore_derivatives filter(trajectories) do trajectory
+        _record_complete_trajectory(model, trajectory)
     end
 
     if config.objective == TRAJECTORY_BALANCE
-        # Filter valid trajectories (discrete validation - non-differentiable)
-        valid_trajectories = ChainRulesCore.@ignore_derivatives [traj for traj in trajectories if is_valid_trajectory(traj)]
-
-        if isempty(valid_trajectories)
+        if isempty(trajectories)
             return 0.0
         end
 
         # Compute losses using Zygote-safe operations
-        losses = [compute_single_trajectory_loss(model, traj, params) for traj in valid_trajectories]
+        losses = [compute_single_trajectory_loss(model, traj, params) for traj in trajectories]
 
         # Filter out infinite losses
         finite_losses = filter(!isinf, losses)
@@ -69,89 +57,25 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
         # Add entropy regularization if configured (AISTATS 2024: GFlowNets as Entropy-Regularized RL)
         # This encourages exploration and prevents mode collapse
         if config.entropy_weight > 0.0
-            entropy_loss = compute_policy_entropy_loss(model, valid_trajectories, params)
+            entropy_loss = compute_policy_entropy_loss(model, trajectories, params)
             return base_loss + config.entropy_weight * entropy_loss
         end
 
         return base_loss
 
     elseif config.objective == DETAILED_BALANCE
-        # For detailed balance, we need pairs of states
-        # Extract state pairs from trajectories (done outside gradient computation)
-        state_pairs = ChainRulesCore.@ignore_derivatives begin
-            pairs = Tuple{AbstractState, AbstractState}[]
-            
-            for traj in trajectories
-                if !is_valid_trajectory(traj)
-                    continue
-                end
-                
-                # Extract consecutive state pairs from trajectory
-                for i in 1:(length(traj.states)-1)
-                    push!(pairs, (traj.states[i], traj.states[i+1]))
-                end
-            end
-            
-            pairs
-        end
-        
-        if isempty(state_pairs)
-            return 0.0
-        end
-        
-        # Compute detailed balance loss for each pair using array comprehension (Zygote-safe)
-        # Filter out invalid transitions using try-catch outside gradient computation
-        valid_pairs = ChainRulesCore.@ignore_derivatives begin
-            valid = Tuple{AbstractState, AbstractState}[]
-            for (source, target) in state_pairs
-                # Check if transition is valid
-                applicable_actions = get_applicable_actions(source, model.all_actions)
-                can_transition = false
-                for action in applicable_actions
-                    if apply_action(action, source) == target
-                        can_transition = true
-                        break
-                    end
-                end
-                if can_transition && !is_terminal_state(source)
-                    push!(valid, (source, target))
-                end
-            end
-            valid
-        end
-        
-        if isempty(valid_pairs)
-            return 0.0
-        end
-        
-        # Now compute losses only for valid pairs using array comprehension
-        # We need to compute the detailed balance loss with the current parameters
+        # Full replay has already checked every transition.
+        valid_pairs = ChainRulesCore.@ignore_derivatives [
+            (traj.states[i], traj.states[i+1]) for traj in trajectories for i in eachindex(traj.actions)]
+        isempty(valid_pairs) && return 0.0
+        recursive_flows = ChainRulesCore.@ignore_derivatives Dict{Any,Float64}()
         losses = [
             begin
                 source, target = pair
-                
-                # Compute probabilities with current parameters
-                # Forward probability
-                applicable_actions = get_applicable_actions(source, model.all_actions)
-                valid_actions = [action for action in applicable_actions 
-                               if apply_action(action, source) == target]
-                
-                if isempty(valid_actions)
-                    Inf  # Skip this pair
+                forward_prob = forward_transition_probability(model, source, target, params)
+                if forward_prob <= 0
+                    Inf
                 else
-                    # Get forward probabilities
-                    probs = forward_action_probabilities(
-                        model.forward_policy, source, model.all_actions,
-                        params.forward, model.states.forward
-                    )
-                    
-                    forward_prob = 0.0
-                    for (i, action) in enumerate(model.all_actions)
-                        if action in valid_actions
-                            forward_prob += probs[i]
-                        end
-                    end
-                    
                     # Backward probability. Uniform over parents, not 1.0: P_B == 1 is a
                     # distribution only where every state has a unique parent. This
                     # branch is normally unreachable because validate_training_config
@@ -159,8 +83,7 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
                     # compute_trajectory_loss is also called directly (utils/validation.jl)
                     # where that check has not run.
                     backward_prob = if isnothing(model.backward_policy)
-                        parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target, model.all_actions)
-                        isempty(parents) ? 1.0 : 1.0 / length(parents)
+                        uniform_backward_probability(target, source, model.all_actions)
                     else
                         compute_backward_probability(
                             model.backward_policy, target, source,
@@ -197,7 +120,7 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
                     elseif has_flow_net
                         flow_estimate(model.flow_estimator, s, params.flow, model.states.flow)
                     else
-                        ChainRulesCore.@ignore_derivatives(max(flow(model, s), 1e-8))
+                        ChainRulesCore.@ignore_derivatives(max(_memoized_flow(model, s, recursive_flows), 1e-8))
                     end
 
                     source_flow = flow_at(source)
@@ -223,11 +146,8 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
 
         # Add entropy regularization if configured
         if config.entropy_weight > 0.0
-            valid_trajs = ChainRulesCore.@ignore_derivatives [traj for traj in trajectories if is_valid_trajectory(traj)]
-            if !isempty(valid_trajs)
-                entropy_loss = compute_policy_entropy_loss(model, valid_trajs, params)
-                return base_loss + config.entropy_weight * entropy_loss
-            end
+            entropy_loss = compute_policy_entropy_loss(model, trajectories, params)
+            return base_loss + config.entropy_weight * entropy_loss
         end
 
         return base_loss
@@ -258,90 +178,28 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
         states = ChainRulesCore.@ignore_derivatives begin
             all_states = AbstractState[]
             for traj in trajectories
-                is_valid_trajectory(traj) || continue
                 # Terminal states are INCLUDED: F(x) = R(x) is where the reward
                 # enters the objective.
                 for state in traj.states
                     push!(all_states, state)
                 end
             end
-            unique(all_states)
+            unique(s -> (s, is_terminal_state(s)), all_states)
         end
 
         if isempty(states)
             return 0.0
         end
 
-        # A model with no flow estimator falls back to the recursive flow, so
-        # existing callers that omitted the estimator keep working. There is no
-        # flow network to train in that case, and the reward still enters
-        # through the terminal boundary.
-        fm_has_flow_net = !isnothing(model.flow_estimator) && haskey(params, :flow)
-
-        # log F(s), applying the terminal boundary.
-        log_flow_of(s) = if ChainRulesCore.@ignore_derivatives(is_terminal_state(s))
-            log(max(ChainRulesCore.@ignore_derivatives(reward(s)), 1e-8))
-        elseif fm_has_flow_net
-            log(max(flow_estimate(model.flow_estimator, s, params.flow, model.states.flow), 1e-12))
-        else
-            log(max(ChainRulesCore.@ignore_derivatives(flow(model, s)), 1e-12))
-        end
-
-        losses = [
-            begin
-                parents = ChainRulesCore.@ignore_derivatives backward_parent_states(state, model.all_actions)
-                if isempty(parents)
-                    # The initial state has no parents; conservation is vacuous there.
-                    0.0
-                else
-                    log_terms = map(parents) do p
-                        # Every action that takes p -> state. The flow entering from p is F(p)
-                        # times the probability of the TRANSITION, which is the sum over
-                        # parallel edges; reading the first matching action alone left the
-                        # others out of the conservation law (lattice molecular design with
-                        # lattice_size > 1 has eight per element).
-                        idxs = ChainRulesCore.@ignore_derivatives begin
-                            applicable = get_applicable_actions(p, model.all_actions)
-                            [i for (i, a) in enumerate(model.all_actions)
-                             if a in applicable && apply_action(a, p) == state]
-                        end
-                        if isempty(idxs)
-                            -Inf
-                        else
-                            probs = forward_action_probabilities(
-                                model.forward_policy, p, model.all_actions,
-                                params.forward, model.states.forward
-                            )
-                            log_flow_of(p) + log(max(sum(probs[idxs]), 1e-12))
-                        end
-                    end
-                    finite_terms = filter(!isinf, log_terms)
-                    if isempty(finite_terms)
-                        0.0
-                    else
-                        (logsumexp(finite_terms) - log_flow_of(state))^2
-                    end
-                end
-            end
-            for state in states
-        ]
-        
-        # Filter out infinite losses
-        finite_losses = filter(!isinf, losses)
-
-        if isempty(finite_losses)
-            return Inf
-        end
-
-        base_loss = mean(finite_losses)
+        # Share recursive-flow evaluations across states when training a model
+        # without a flow estimator. With an estimator, all state flows are learned.
+        cache = ChainRulesCore.@ignore_derivatives Dict{Any,Float64}()
+        base_loss = mean([_flow_matching_loss(model, state, params, cache) for state in states])
 
         # Add entropy regularization if configured
         if config.entropy_weight > 0.0
-            valid_trajs = ChainRulesCore.@ignore_derivatives [traj for traj in trajectories if is_valid_trajectory(traj)]
-            if !isempty(valid_trajs)
-                entropy_loss = compute_policy_entropy_loss(model, valid_trajs, params)
-                return base_loss + config.entropy_weight * entropy_loss
-            end
+            entropy_loss = compute_policy_entropy_loss(model, trajectories, params)
+            return base_loss + config.entropy_weight * entropy_loss
         end
 
         return base_loss
@@ -363,7 +221,7 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
         
     elseif config.objective == DIRECT_FLOW_OBJECTIVE
         # DELIBERATELY UNAVAILABLE. This branch called
-        # `direct_flow_loss_batch(model, valid_trajectories)` WITHOUT `params`, and
+        # `direct_flow_loss_batch(model, trajectories)` WITHOUT `params`, and
         # direct_flow_loss internally reads `model.parameters` and wraps log Z in
         # ChainRulesCore.@ignore_derivatives. The whole expression was therefore a constant with
         # respect to the differentiation variable: Zygote returned nothing, and
@@ -390,21 +248,18 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
         # Loss: L_TLM = L_forward + λ * L_backward
         # where L_forward is standard TB loss and L_backward = -Σ log P_B(s_{i-1}|s_i)
 
-        # Filter valid trajectories
-        valid_trajectories = ChainRulesCore.@ignore_derivatives [traj for traj in trajectories if is_valid_trajectory(traj)]
-
-        if isempty(valid_trajectories)
+        if isempty(trajectories)
             return 0.0
         end
 
         # Compute forward loss (standard TB loss)
-        forward_losses = [compute_single_trajectory_loss(model, traj, params) for traj in valid_trajectories]
+        forward_losses = [compute_single_trajectory_loss(model, traj, params) for traj in trajectories]
         finite_forward = filter(!isinf, forward_losses)
         forward_loss = isempty(finite_forward) ? Inf : mean(finite_forward)
 
         # Compute backward likelihood loss if backward policy exists
         backward_loss = if !isnothing(model.backward_policy) && haskey(params, :backward)
-            compute_tlm_backward_loss(model, valid_trajectories, params)
+            compute_tlm_backward_loss(model, trajectories, params)
         else
             0.0
         end
@@ -414,13 +269,13 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
 
         # Add entropy regularization if configured (for forward policy)
         if config.entropy_weight > 0.0
-            entropy_loss = compute_policy_entropy_loss(model, valid_trajectories, params)
+            entropy_loss = compute_policy_entropy_loss(model, trajectories, params)
             total_loss += config.entropy_weight * entropy_loss
         end
 
         # Add backward policy entropy if configured (encourages uniform backward exploration)
         if config.tlm_entropy_coeff > 0.0 && !isnothing(model.backward_policy)
-            backward_entropy_loss = compute_backward_policy_entropy_loss(model, valid_trajectories, params)
+            backward_entropy_loss = compute_backward_policy_entropy_loss(model, trajectories, params)
             total_loss += config.tlm_entropy_coeff * backward_entropy_loss
         end
 
@@ -429,16 +284,13 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
     elseif config.objective == MULTI_OBJECTIVE_TB
         # MOGFN-PC (Gap 5, ICML 2023): Preference-conditioned trajectory balance
         #
-        # L(τ, w) = (log Z(w) + Σ log P_F(aᵢ|sᵢ, w) - log R(s_T, w))²
+        # L(τ, w) = (log Z(w) + Σ log P_F(sᵢ₊₁|sᵢ,w) - Σ log P_B(sᵢ|sᵢ₊₁,w) - log R(s_T,w))²
         #
         # Each batch uses a freshly sampled preference vector w from Dirichlet(α).
         # The preference is embedded via shared encoder: w_embed = encode(w).
         # Forward policy sees [state_features; w_embed], Z is computed via Z network.
 
-        # Filter valid trajectories
-        valid_trajectories = ChainRulesCore.@ignore_derivatives [traj for traj in trajectories if is_valid_trajectory(traj)]
-
-        if isempty(valid_trajectories)
+        if isempty(trajectories)
             return 0.0
         end
 
@@ -459,10 +311,13 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
         # a vector is drawn here, which keeps the old behaviour for callers that sample and
         # score in separate calls.
         n_obj = config.mogfn_n_objectives
+        n_obj == mogfn_n_objectives(model) || throw(ArgumentError(
+            "mogfn_n_objectives must match the model's preference encoder width"))
         w = ChainRulesCore.@ignore_derivatives begin
             if preference !== nothing
                 length(preference) == n_obj ||
                     throw(ArgumentError("preference must have mogfn_n_objectives = $n_obj entries, got $(length(preference))"))
+                validate_mogfn_preference(model, preference)
                 Float64.(preference)
             else
                 sample_mogfn_preference(n_obj; alpha = config.mogfn_dirichlet_alpha)
@@ -476,7 +331,7 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
         # Compute losses for each trajectory with this preference
         losses = [compute_mogfn_single_trajectory_loss(model, traj, w, w_embed, params;
                                                        preference_reward = preference_reward)
-                  for traj in valid_trajectories]
+                  for traj in trajectories]
 
         finite_losses = filter(!isinf, losses)
         if isempty(finite_losses)
@@ -487,7 +342,7 @@ function compute_trajectory_loss(model::GFlowNetModel, trajectories::Vector{Traj
 
         # Add entropy regularization if configured
         if config.entropy_weight > 0.0
-            entropy_loss = compute_mogfn_entropy_loss(model, valid_trajectories, w_embed, params)
+            entropy_loss = compute_mogfn_entropy_loss(model, trajectories, w_embed, params)
             base_loss += config.entropy_weight * entropy_loss
         end
 
@@ -546,7 +401,7 @@ function compute_single_trajectory_loss(model::GFlowNetModel, trajectory::Trajec
         logits_vec, _ = model.forward_policy.model(features, params.forward, model.states.forward)
 
         # Get applicable actions on-demand (discrete logic - non-differentiable)
-        applicable_actions = ChainRulesCore.@ignore_derivatives get_applicable_actions(state, model.all_actions)
+        applicable_actions = ChainRulesCore.@ignore_derivatives get_advancing_actions(state, model.all_actions)
 
         if isempty(applicable_actions)
             return Inf  # Invalid trajectory
@@ -615,8 +470,8 @@ function compute_single_trajectory_loss(model::GFlowNetModel, trajectory::Trajec
             )
             log_backward_sum += log(max(pb, 1e-8))
         else
-            n_parents = ChainRulesCore.@ignore_derivatives length(backward_parent_states(child, model.all_actions))
-            n_parents > 1 && (log_backward_sum += -log(n_parents))
+            pb = uniform_backward_probability(child, state, model.all_actions)
+            log_backward_sum += log(max(pb, 1e-8))
         end
     end
 
@@ -692,7 +547,7 @@ function compute_policy_entropy_loss(model::GFlowNetModel, trajectories::Vector{
             # Get state features and applicable indices (non-differentiable)
             features = ChainRulesCore.@ignore_derivatives state_to_features(state)
             applicable_indices = ChainRulesCore.@ignore_derivatives begin
-                applicable = get_applicable_actions(state, model.all_actions)
+                applicable = get_advancing_actions(state, model.all_actions)
                 isempty(applicable) ? Int[] : [idx for (idx, a) in enumerate(model.all_actions) if a in applicable]
             end
 
@@ -769,7 +624,7 @@ function compute_weighted_trajectory_loss(model::GFlowNetModel,
 
     # Filter valid trajectories with their weights
     valid_data = ChainRulesCore.@ignore_derivatives begin
-        [(traj, w) for (traj, w) in zip(trajectories, weights) if is_valid_trajectory(traj)]
+        [(traj, w) for (traj, w) in zip(trajectories, weights) if _record_complete_trajectory(model, traj)]
     end
 
     if isempty(valid_data)
@@ -907,21 +762,7 @@ function compute_backward_policy_entropy_loss(model::GFlowNetModel, trajectories
             end
 
             # Get potential parent states (states that could transition to target)
-            parent_states = ChainRulesCore.@ignore_derivatives begin
-                parents = eltype(traj.states)[]
-                for state in traj.states[1:i-1]
-                    if !is_terminal_state(state)
-                        applicable = get_applicable_actions(state, model.all_actions)
-                        for action in applicable
-                            if apply_action(action, state) == target_state
-                                push!(parents, state)
-                                break
-                            end
-                        end
-                    end
-                end
-                unique(parents)
-            end
+            parent_states = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, model.all_actions)
 
             if isempty(parent_states)
                 continue
@@ -1009,7 +850,7 @@ function compute_mogfn_single_trajectory_loss(model::GFlowNetModel,
         logits_vec, _ = model.forward_policy.model(augmented_features, params.forward, model.states.forward)
 
         # Get applicable actions (non-differentiable)
-        applicable_actions = ChainRulesCore.@ignore_derivatives get_applicable_actions(state, model.all_actions)
+        applicable_actions = ChainRulesCore.@ignore_derivatives get_advancing_actions(state, model.all_actions)
 
         if isempty(applicable_actions)
             return Inf
@@ -1088,8 +929,8 @@ vectors only.
 function _mogfn_backward_probability(model::GFlowNetModel, target_state, source_state,
                                      w_embed::AbstractVector, params)
     parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, model.all_actions)
-    isempty(parents) && return 1.0
-    idx = ChainRulesCore.@ignore_derivatives findfirst(p -> p == source_state, parents)
+    isempty(parents) && return _empty_parent_probability(target_state, source_state, model.all_actions)
+    idx = ChainRulesCore.@ignore_derivatives findfirst(p -> same_trajectory_state(p, source_state), parents)
     idx === nothing && return 0.0
     length(parents) == 1 && return 1.0
     if isnothing(model.backward_policy) || !haskey(params, :backward)
@@ -1129,7 +970,7 @@ function compute_mogfn_entropy_loss(model::GFlowNetModel, trajectories::Vector{T
             augmented_features = vcat(features, w_embed)
 
             applicable_indices = ChainRulesCore.@ignore_derivatives begin
-                applicable = get_applicable_actions(state, model.all_actions)
+                applicable = get_advancing_actions(state, model.all_actions)
                 isempty(applicable) ? Int[] : [idx for (idx, a) in enumerate(model.all_actions) if a in applicable]
             end
 
@@ -1170,13 +1011,21 @@ to `train_step!(...; preference = w)`.
 """
 function sample_mogfn_preference(n_objectives::Int; alpha::Float64 = 1.0)
     n_objectives > 0 || throw(ArgumentError("n_objectives must be positive, got $n_objectives"))
-    alpha > 0 || throw(ArgumentError("alpha must be positive, got $alpha"))
-    gammas = if alpha == 1.0
-        [randexp() for _ in 1:n_objectives]
+    isfinite(alpha) && alpha > 0 || throw(ArgumentError("alpha must be finite and positive"))
+    # Preserve the exponential draws at alpha=1. For a sparse Dirichlet use
+    # log Gamma(alpha) = log Gamma(alpha+1) - Exp(1)/alpha. Center in scaled
+    # coordinates before dividing by alpha, including subnormal alpha.
+    if alpha < 1
+        scaled_logs = [alpha * log(_mogfn_sample_gamma(alpha + 1)) - randexp()
+                       for _ in 1:n_objectives]
+        weights = exp.((scaled_logs .- maximum(scaled_logs)) ./ alpha)
+    elseif alpha == 1
+        weights = [randexp() for _ in 1:n_objectives]
     else
-        Float64[_mogfn_sample_gamma(alpha) for _ in 1:n_objectives]
+        weights = [_mogfn_sample_gamma(alpha) for _ in 1:n_objectives]
+        weights ./= maximum(weights)
     end
-    return gammas ./ sum(gammas)
+    return weights ./ sum(weights)
 end
 
 """Helper: Sample from Gamma(alpha, 1) for non-unit Dirichlet (used in MOGFN loss)."""

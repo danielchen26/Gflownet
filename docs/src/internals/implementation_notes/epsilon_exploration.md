@@ -16,7 +16,7 @@ The model exhibited severe **mode collapse**: sampling ratio was ~80:1 instead o
    - Paths to (5,5): C(8,4) = 70 different routes
    - Paths to (1,5): Only 1 route (4 consecutive Down moves)
 
-3. **TB Loss Limitation**: TB loss `(log Z + log P_F(τ) - log R(s_T))²` can converge even when sampling is biased, because it optimizes only for visited trajectories.
+3. **TB Loss Limitation**: TB loss `(log Z + log P_F(τ) - log R(s_T) - log P_B(τ|s_T))²` can converge even when sampling is biased, because it optimizes only for visited trajectories.
 
 ## Solution: ε-Uniform Exploration
 
@@ -75,7 +75,7 @@ else
 end
 
 sampling_config = SamplingConfig(
-    strategy = ...,
+    strategy = STOCHASTIC_SAMPLING,
     temperature = config.temperature,
     epsilon = current_epsilon,
     max_trajectory_length = 100

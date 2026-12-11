@@ -76,7 +76,7 @@ where $w_i$ are weighting coefficients.
 
 To run the molecular design example:
 
-```julia
+```sh
 julia examples/molecule_design/molecule_example.jl
 ```
 
@@ -154,3 +154,18 @@ GFlowNets offer several advantages compared to other molecular generation approa
 ## Further Reading
 
 For a more detailed explanation of molecular design with GFlowNets, see the comprehensive documentation in the examples directory.
+
+## Template-based reaction sessions
+
+The server can construct a finite reaction domain using a locally installed
+`data/reactions/reaction_templates.json` catalog and a `reaction_actions`
+array in the training config. Each entry supplies `reaction_id`,
+`reactant1_smiles`, and (for a bimolecular template) `reactant2_smiles`.
+Template identifiers must fit the configured reaction feature channels.
+A step after the first uses the preceding product as a reactant. A history
+can terminate after its first valid product; `max_steps` caps its length.
+
+The catalog is an external input. The default checkout reports its absence.
+A path records template matches. Estimated yields, descriptor-based rewards
+and generated coordinates are model outputs. Experimental synthesis, yields
+or structures require independent measurements with provenance and units.

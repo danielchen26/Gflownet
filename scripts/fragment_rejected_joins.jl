@@ -3,9 +3,8 @@
 #   julia --project=<copy> fragment_rejected_joins.jl
 #
 # `is_applicable` approves a fragment from metadata alone; `apply_action` asks RDKit and, when
-# RDKit rejects the product, returns the state unchanged. The sampler draws again; the loss
-# keeps the rejected action in its softmax. This lists the rejected pairs so that a small
-# instance containing some of them can be enumerated, and the bias measured.
+# RDKit rejects the product, returns the state unchanged. Forward sampling and
+# objectives exclude these candidates. The list supplies a finite test fixture.
 
 using GFlowNet
 

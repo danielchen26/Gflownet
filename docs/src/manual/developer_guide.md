@@ -146,7 +146,7 @@ Required for states and actions:
 
 ```julia
 # State equality
-function Base.==(a::MyDomainState, b::MyDomainState)
+function Base.:(==)(a::MyDomainState, b::MyDomainState)
     return a.data == b.data && a.is_terminal == b.is_terminal
 end
 
@@ -156,7 +156,7 @@ function Base.hash(state::MyDomainState, h::UInt)
 end
 
 # Action equality
-function Base.==(a::ActionType1, b::ActionType1)
+function Base.:(==)(a::ActionType1, b::ActionType1)
     return a.parameter1 == b.parameter1
 end
 

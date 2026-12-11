@@ -19,13 +19,13 @@
 GFlowNets model the generative process as a **flow network** where:
 - **States** represent partial objects (e.g., partially built molecules)
 - **Actions** extend objects (e.g., add atoms)
-- **Flows** represent transition probabilities
+- **Edge flows** are nonnegative mass; dividing by the total outgoing flow gives transition probabilities
 - **Terminal rewards** define the target distribution
 
 The key insight: **flow conservation** ensures that the probability of generating an object equals its normalized reward:
 
 ```
-P_F(τ) ∝ R(s_terminal)
+P(X = x) = R(x) / Z,     Z = sum of rewards over reachable terminal states
 ```
 
 ### Why GFlowNets?

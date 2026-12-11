@@ -241,7 +241,7 @@ export create_optimizer, create_default_config, create_fast_config, create_robus
 export train_gflownet
 
 # Checkpoint versioning (Prerequisite D)
-export ModelCheckpoint, save_checkpoint, load_checkpoint
+export ModelCheckpoint, save_checkpoint, load_checkpoint, restore_checkpoint!
 
 # Sampling and trajectory generation
 export sample_trajectory, sample_trajectory_batch
@@ -392,10 +392,10 @@ unnormalized probability distributions by enforcing flow conservation:
 
 **Flow Conservation Equation:**
 ```
-F(s) = Σ_{s'} P_F(s'|s) * F(s')
+F(s) = Σ_{c∈children(s)} P_B(s|c) * F(c)
 ```
 
-where F(s) is the flow through state s, and P_F(s'|s) is the forward policy.
+where F(s) is the flow through a nonterminal state and P_B(s|c) allocates each child's flow among its parents.
 
 # Core Components
 
@@ -408,9 +408,9 @@ where F(s) is the flow through state s, and P_F(s'|s) is the forward policy.
 
 # Training Objectives
 
-- **Trajectory Balance (TB)**: ∏P_F(s'|s) * Z(s₀) = R(s_T)
+- **Trajectory Balance (TB)**: ∏P_F(s'|s) * Z(s₀) = R(s_T) * ∏P_B(s|s')
 - **Detailed Balance (DB)**: P_F(s'|s) * F(s) = P_B(s|s') * F(s')
-- **Flow Matching (FM)**: F(s) = Σ_{s'} P_F(s'|s) * F(s')
+- **Flow Matching (FM)**: F(s) = Σ_{c∈children(s)} P_B(s|c) * F(c)
 
 # Usage Example
 

@@ -25,11 +25,13 @@ flow_matching_results = @testset "Flow Matching Tests" begin
             include_backward = false
         )
         
-        # Test 1: Terminal states should have zero loss
         terminal_state = GridState(3, 3, true)
-        loss = flow_matching_loss(model, terminal_state)
-        @test loss ≈ 0.0 atol=1e-10
-        
+        parent = GridState(3, 3, false)
+        parent_flow = flow_estimate(model.flow_estimator, parent, model.parameters.flow, model.states.flow)
+        exit_mass = forward_transition_probability(model, parent, terminal_state)
+        @test flow_matching_loss(model, terminal_state) ≈
+            log(parent_flow * exit_mass / max(GFlowNet.reward(terminal_state), 1e-8))^2 atol=1e-6
+
         # Test 2: Non-terminal states should have non-negative loss
         non_terminal_state = GridState(1, 1, false)
         loss = flow_matching_loss(model, non_terminal_state)

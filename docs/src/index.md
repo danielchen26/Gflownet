@@ -4,7 +4,7 @@ A Julia implementation of Generative Flow Networks (GFlowNets).
 
 ## Introduction
 
-GFlowNets are a novel class of generative models designed to sample from complex probability distributions proportionally to an energy function or reward function. They are particularly well-suited for tasks where:
+GFlowNets are a novel class of generative models designed to sample terminal states with probabilities proportional to their nonnegative rewards. For energies H at inverse temperature β, the corresponding reward is exp(−βH). They are particularly well-suited for tasks where:
 
 1. The goal is to generate diverse samples from a complex distribution
 2. The samples are constructed through a sequential, step-by-step process

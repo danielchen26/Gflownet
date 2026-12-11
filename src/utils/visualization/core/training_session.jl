@@ -39,6 +39,7 @@ mutable struct TrainingSession
 
     # Trajectory buffer (recent trajectories for visualization)
     trajectory_buffer::Vector{Trajectory}
+    trajectory_rewards::Vector{Float64}
     max_buffer_size::Int
 
     # Experience replay buffer (JMLR 2023)
@@ -47,6 +48,7 @@ mutable struct TrainingSession
     # Error tracking
     last_error::Union{String, Nothing}
     error_count::Int
+    consecutive_errors::Int
 
     # Timing
     start_time::Union{DateTime, Nothing}
@@ -243,15 +245,10 @@ function create_session(config::Dict; model_factory=nothing)::TrainingSession
     # configured the model is built for 4 + n_oracles objectives while that method returns
     # 4 (measured: DimensionMismatch on a 5-entry preference), and the oracle-aware
     # `reward(state, w, manager)` was called by no training code.
-    preference_reward = if hasproperty(adapter, :oracle_manager) && adapter.oracle_manager !== nothing
-        manager = adapter.oracle_manager
-        (state, w) -> GFlowNet.reward(state, Float64.(w), manager)
-    else
-        nothing
-    end
+    preference_reward = adapter_preference_reward(adapter)
 
     # Initialize replay buffer if configured (JMLR 2023: Off-policy learning)
-    replay_buf = if training_config.use_replay_buffer
+    replay_buf = if training_config.use_replay_buffer && round(Int, training_config.batch_size * training_config.replay_ratio) > 0
         GFlowNet.ReplayBuffer(training_config.replay_buffer_size; alpha=training_config.replay_priority_alpha)
     else
         nothing
@@ -266,9 +263,9 @@ function create_session(config::Dict; model_factory=nothing)::TrainingSession
         false, false,                           # is_training, is_paused
         0, training_config.n_iterations,        # current_iteration, total_iterations
         Float64[], Float64[], Float64[],        # losses, gradient_norms, rewards
-        Trajectory[], 200,                      # trajectory_buffer, max_buffer_size (larger for better distribution)
+        Trajectory[], Float64[], 200,           # recent trajectories, realized rewards, capacity
         replay_buf,                             # replay_buffer (JMLR 2023)
-        nothing, 0,                             # last_error, error_count
+        nothing, 0, 0,                          # last error, total errors, consecutive errors
         nothing, Float64[],                     # start_time, iteration_times
         preference_reward,                      # R(x; w) with the oracle manager, when there is one
         notices                                 # what create_session changed, in words
@@ -313,20 +310,8 @@ function step!(session::TrainingSession)::Dict
     t0 = time()
 
     try
-        # ---- 1. Compute current epsilon with annealing ----
-        current_epsilon = if config.epsilon_decay
-            config.epsilon * (1.0 - session.current_iteration / session.total_iterations)
-        else
-            config.epsilon
-        end
-
-        # ---- 2. Sample fresh trajectories with ε-uniform exploration ----
-        sampling_config = GFlowNet.SamplingConfig(
-            strategy = config.temperature > 1.0 ? GFlowNet.TEMPERATURE_SAMPLING : GFlowNet.STOCHASTIC_SAMPLING,
-            temperature = config.temperature,
-            epsilon = current_epsilon,
-            max_trajectory_length = 100
-        )
+        sampling_config = GFlowNet._training_sampling_config(config, session.current_iteration + 1;
+                                                              total_iterations=session.total_iterations)
         # A preference-conditioned session draws one preference per batch, samples the batch with
         # `sample_mogfn_trajectory` under it, and scores it under the SAME one below (the reason
         # is on `batch_preference` in train_gflownet). It used to call `sample_trajectory` here,
@@ -367,6 +352,9 @@ function step!(session::TrainingSession)::Dict
                 fresh_trajectories = vcat(fresh_trajectories, backward_trajectories)
             end
         end
+
+        filter!(GFlowNet.is_valid_trajectory, fresh_trajectories)
+        isempty(fresh_trajectories) && error("No complete trajectories in the sampled batch")
 
         # ---- 4. Replay buffer mixing (JMLR 2023) ----
         # Never for a preference-conditioned session: create_session builds none, and the
@@ -448,6 +436,9 @@ function step!(session::TrainingSession)::Dict
                                  preference, preference_reward = session.preference_reward)
         end
 
+        isfinite(loss_val) && isfinite(grad_norm) || error("Training step returned a non-finite loss or gradient")
+        batch_rewards = Float64[session_reward(session, t.states[end], preference) for t in fresh_trajectories]
+        all(isfinite, batch_rewards) || error("Training step returned a non-finite reward")
         iteration_time = time() - t0
 
         # ---- 6. Update session state and metrics ----
@@ -457,25 +448,30 @@ function step!(session::TrainingSession)::Dict
         push!(session.iteration_times, iteration_time)
 
         # Update trajectory buffer (ring buffer for visualization)
-        for traj in fresh_trajectories
+        for (traj, realized_reward) in zip(fresh_trajectories, batch_rewards)
             push!(session.trajectory_buffer, traj)
+            push!(session.trajectory_rewards, realized_reward)
             if length(session.trajectory_buffer) > session.max_buffer_size
                 popfirst!(session.trajectory_buffer)
+                popfirst!(session.trajectory_rewards)
             end
         end
 
         # Store molecules if this is a molecular domain
         if hasproperty(session.adapter, :generated_molecules)
             try
-                store_molecules_from_trajectories!(session.adapter, fresh_trajectories, session.current_iteration; session_id=session.id)
+                if preference !== nothing && hasproperty(session.adapter, :objective_names)
+                    store_molecules_from_trajectories!(session.adapter, fresh_trajectories, session.current_iteration;
+                                                       session_id=session.id, batch_rewards=batch_rewards)
+                else
+                    store_molecules_from_trajectories!(session.adapter, fresh_trajectories, session.current_iteration; session_id=session.id)
+                end
             catch e
                 @warn "Molecule storage failed" exception=e
             end
         end
 
         # Compute rewards from terminal states, under the batch's preference when there is one
-        batch_rewards = Float64[session_reward(session, t.states[end], preference)
-                                for t in fresh_trajectories]
         push!(session.rewards, mean(batch_rewards))
 
         # Gap 1: Compute per-batch diversity from fingerprints
@@ -518,10 +514,12 @@ function step!(session::TrainingSession)::Dict
         if batch_diversity !== nothing
             result["batch_diversity"] = batch_diversity
         end
+        session.consecutive_errors = 0
         return result
 
     catch e
         session.error_count += 1
+        session.consecutive_errors += 1
         session.last_error = sprint(showerror, e)
         @error "Training step error" iteration=session.current_iteration exception=e
 
@@ -533,7 +531,7 @@ function step!(session::TrainingSession)::Dict
         session.current_iteration += 1
 
         # Stop after 10 consecutive errors
-        if session.error_count > 10
+        if session.consecutive_errors >= 10
             session.is_training = false
         end
 

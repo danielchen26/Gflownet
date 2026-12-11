@@ -14,7 +14,7 @@ interface ProblemConfig {
     position: [number, number]
     intensity: number
   }>
-  training_objective: 'TRAJECTORY_BALANCE' | 'SUB_TRAJECTORY_BALANCE' | 'DETAILED_BALANCE' | 'FLOW_MATCHING' | 'TRAJECTORY_LIKELIHOOD_MAXIMIZATION'
+  training_objective: 'TRAJECTORY_BALANCE' | 'SUB_TRAJECTORY_BALANCE' | 'DETAILED_BALANCE' | 'FLOW_MATCHING' | 'TRAJECTORY_LIKELIHOOD_MAXIMIZATION' | 'MULTI_OBJECTIVE_TB'
   n_episodes: number
   batch_size?: number
   learning_rate?: number
@@ -98,11 +98,18 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
 
   const handleDomainSelect = (domain: DomainOption) => {
     setSelectedDomain(domain)
+    const defaults = Object.fromEntries(Object.entries(domain.configSchema.properties)
+      .filter(([, field]) => field.default !== undefined).map(([key, field]) => [key, field.default]))
+    const nextDomainConfig = domain.id === 'molecule' || domain.id === 'grid_world' ? {} : defaults
+    setIsDomainConfigValid(true)
+    setDomainConfig(nextDomainConfig)
+    setConfig(prev => ({ ...prev, domain_config: nextDomainConfig }))
     if (domain.id === 'molecule') {
       // Molecular domain needs larger network (1042-dim input) and lower LR
       setConfig(prev => ({
         ...prev,
         domain_type: domain.id,
+        training_objective: 'TRAJECTORY_BALANCE',
         hidden_dim: 256,
         learning_rate: 0.001,
         n_episodes: 500,
@@ -115,6 +122,7 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
       setConfig(prev => ({
         ...prev,
         domain_type: domain.id,
+        training_objective: prev.training_objective === 'MULTI_OBJECTIVE_TB' ? 'TRAJECTORY_BALANCE' : prev.training_objective,
         hidden_dim: 64,
         learning_rate: 0.005,
         n_episodes: 1000,
@@ -123,7 +131,8 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
       }))
       setCurrentStep('train')
     } else {
-      setConfig(prev => ({ ...prev, domain_type: domain.id }))
+      setConfig(prev => ({ ...prev, domain_type: domain.id,
+        training_objective: prev.training_objective === 'MULTI_OBJECTIVE_TB' ? 'TRAJECTORY_BALANCE' : prev.training_objective }))
       setCurrentStep('configure')
     }
   }
@@ -134,7 +143,13 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
 
   const handleDomainConfigChange = (newConfig: Record<string, unknown>) => {
     setDomainConfig(newConfig)
-    setConfig(prev => ({ ...prev, domain_config: newConfig }))
+    setConfig(prev => ({
+      ...prev,
+      domain_config: newConfig,
+      training_objective: isMolecule && newConfig.scoring_function === 'multi_objective'
+        ? 'MULTI_OBJECTIVE_TB'
+        : prev.training_objective === 'MULTI_OBJECTIVE_TB' ? 'TRAJECTORY_BALANCE' : prev.training_objective,
+    }))
   }
 
   const handleCellClick = (x: number, y: number) => {
@@ -281,7 +296,6 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
           >
             {isMolecule ? (
               <MolecularConfigPanel
-                domain={selectedDomain}
                 config={domainConfig}
                 onConfigChange={handleDomainConfigChange}
                 onValidationChange={setIsDomainConfigValid}
@@ -1054,7 +1068,7 @@ export function ProblemSetup({ onStart, initialDomainId, onDomainConsumed }: Pro
                     z_learning_rate_multiplier: 10.0,
                     use_replay_buffer: true,
                     reward_shaping: false,
-                  }}
+                  })}
                   className="px-3 py-1.5 text-xs bg-neon-green/10 text-neon-green border border-neon-green/30 rounded-md hover:bg-neon-green/20 transition-colors"
                 >
                   Balanced (Default)

@@ -6,6 +6,11 @@ using Random
 using ComponentArrays
 using Optimisers
 
+# Legacy standalone constructors take the current default once. Every successor
+# and parent carries the same environment as the state from which it was built.
+const GridEnvironment = @NamedTuple{grid_size::Int, reward_positions::Dict{Tuple{Int,Int},Float64}}
+const GRID_CONFIG = Ref{GridEnvironment}((grid_size=5, reward_positions=Dict((3,3)=>10.0)))
+
 """
     GridState
 
@@ -20,10 +25,17 @@ struct GridState <: AbstractState
     x::Int
     y::Int
     is_terminal::Bool
+    environment::GridEnvironment
 end
 
+GridState(x::Int, y::Int, terminal::Bool) = GridState(x, y, terminal, GRID_CONFIG[])
+GridState(root::GridState, x::Int, y::Int, terminal::Bool) = GridState(x, y, terminal, root.environment)
+
+# Keep training diagnostics concise even for a large reward map.
+Base.show(io::IO, s::GridState) = print(io, "GridState(", s.x, ", ", s.y, ", ", s.is_terminal, ")")
+
 # Essential for Set operations in DAG construction
-Base.:(==)(a::GridState, b::GridState) = a.x == b.x && a.y == b.y && a.is_terminal == b.is_terminal
+Base.:(==)(a::GridState, b::GridState) = a.x == b.x && a.y == b.y && a.is_terminal == b.is_terminal && a.environment == b.environment
 Base.hash(state::GridState, h::UInt) = hash((state.x, state.y, state.is_terminal), h)
 
 """
@@ -87,7 +99,7 @@ Convert grid state to feature vector for neural network input.
 Returns normalized coordinates and terminal flag.
 """
 function GFlowNet.state_to_features(state::GridState)::Vector{Float32}
-    grid_size = isassigned(GRID_CONFIG) ? GRID_CONFIG[].grid_size : 5
+    grid_size = state.environment.grid_size
     x_norm = Float32((state.x - 1) / (grid_size - 1))
     y_norm = Float32((state.y - 1) / (grid_size - 1))
     terminal_flag = state.is_terminal ? Float32(1.0) : Float32(0.0)
@@ -100,7 +112,7 @@ end
 Check if an action is applicable from the given state.
 """
 function GFlowNet.is_applicable(action::GridAction, state::GridState)::Bool
-    grid_size = isassigned(GRID_CONFIG) ? GRID_CONFIG[].grid_size : 5
+    grid_size = state.environment.grid_size
     state.is_terminal && return false
 
     # Allow termination from any non-starting position
@@ -122,7 +134,7 @@ Apply an action to a state, returning the new state.
 Uses mutation-free functional approach for AD compatibility.
 """
 function GFlowNet.apply_action(action::GridAction, state::GridState)::GridState
-    isa(action, Terminate) && return GridState(state.x, state.y, true)
+    isa(action, Terminate) && return GridState(state, state.x, state.y, true)
 
     # Use conditional expressions (mutation-free for Zygote compatibility)
     x = isa(action, MoveRight) ? state.x + 1 :
@@ -130,7 +142,7 @@ function GFlowNet.apply_action(action::GridAction, state::GridState)::GridState
     y = isa(action, MoveUp) ? state.y + 1 :
         isa(action, MoveDown) ? state.y - 1 : state.y
 
-    return GridState(x, y, false)
+    return GridState(state, x, y, false)
 end
 
 """
@@ -148,13 +160,11 @@ Compute reward for a terminal state.
 function GFlowNet.reward(state::GridState)::Float64
     !state.is_terminal && return 0.0
 
-    reward_positions = isassigned(GRID_CONFIG) ? GRID_CONFIG[].reward_positions : Dict((3,3)=>10.0)
+    reward_positions = state.environment.reward_positions
 
     # Check for special reward positions
-    position_reward = get(reward_positions, (state.x, state.y), 0.0)
-    if position_reward > 0.0
-        return position_reward
-    end
+    position = (state.x, state.y)
+    haskey(reward_positions, position) && return reward_positions[position]
 
     # Distance-based exploration reward
     distance_from_start = abs(state.x - 1) + abs(state.y - 1)
@@ -172,8 +182,6 @@ end
 # High-Level Creation Functions
 # =============================================================================
 
-# Store configuration for domain functions
-const GRID_CONFIG = Ref{NamedTuple}()
 
 """
     create_grid_world_gflownet(;
@@ -255,11 +263,13 @@ function create_grid_world_gflownet(;
     hidden_dim > 0 || throw(ArgumentError("hidden_dim must be positive"))
     0 < learning_rate < 1 || throw(ArgumentError("learning_rate must be in (0,1)"))
 
-    # Set global configuration for domain functions
-    GRID_CONFIG[] = (grid_size=grid_size, reward_positions=reward_positions)
+    all(r -> isfinite(r) && r >= 0, values(reward_positions)) ||
+        throw(ArgumentError("grid rewards must be finite and nonnegative"))
+    environment = (grid_size=grid_size, reward_positions=copy(reward_positions))
+    GRID_CONFIG[] = environment  # default for new standalone GridState(x,y,terminal)
 
     # Create initial state and actions
-    initial_state = GridState(1, 1, false)
+    initial_state = GridState(1, 1, false, environment)
 
     if allow_all_moves
         actions = GridAction[MoveRight(), MoveLeft(), MoveUp(), MoveDown(), Terminate()]
@@ -339,7 +349,7 @@ function analyze_grid_world_results(trajectories::Vector, grid_size::Int=5)
     println("  Top positions:")
     for ((x, y), count) in sort(collect(position_counts), by=x->x[2], rev=true)[1:min(5, end)]
         percentage = round(count / length(valid_trajectories) * 100, digits=1)
-        test_state = GridState(x, y, true)
+        test_state = GridState(first(valid_trajectories).states[1], x, y, true)
         reward_val = reward(test_state)
         println("    ($x, $y): $count trajectories ($percentage%) [reward: $(round(reward_val, digits=1))]")
     end
@@ -438,7 +448,7 @@ function GFlowNet.find_parent_for_action(target_state::GridState, action::MoveRi
     if target_state.x <= 1
         return nothing  # Can't have moved right to reach x=1
     end
-    return GridState(target_state.x - 1, target_state.y, false)
+    return GridState(target_state, target_state.x - 1, target_state.y, false)
 end
 
 """
@@ -454,7 +464,7 @@ function GFlowNet.find_parent_for_action(target_state::GridState, action::MoveUp
     if target_state.y <= 1
         return nothing  # Can't have moved up to reach y=1
     end
-    return GridState(target_state.x, target_state.y - 1, false)
+    return GridState(target_state, target_state.x, target_state.y - 1, false)
 end
 
 """
@@ -467,16 +477,11 @@ function GFlowNet.find_parent_for_action(target_state::GridState, action::MoveLe
     if target_state.is_terminal
         return nothing
     end
-    # Guarded, like is_applicable at line 90 and reward at line 151. These two parent
-    # helpers read GRID_CONFIG[] bare, which throws UndefRefError whenever the Ref has
-    # not been assigned -- and create_multi_start_gflownet never assigns it, so any
-    # backward_parent_states call on a multi-start grid model crashed. Three sites in
-    # this file guarded and two did not; the default matches the guarded ones.
-    grid_size = isassigned(GRID_CONFIG) ? GRID_CONFIG[].grid_size : 5
+    grid_size = target_state.environment.grid_size
     if target_state.x >= grid_size
         return nothing  # Can't have moved left to reach max x
     end
-    return GridState(target_state.x + 1, target_state.y, false)
+    return GridState(target_state, target_state.x + 1, target_state.y, false)
 end
 
 """
@@ -489,11 +494,11 @@ function GFlowNet.find_parent_for_action(target_state::GridState, action::MoveDo
     if target_state.is_terminal
         return nothing
     end
-    grid_size = isassigned(GRID_CONFIG) ? GRID_CONFIG[].grid_size : 5   # see MoveLeft above
+    grid_size = target_state.environment.grid_size
     if target_state.y >= grid_size
         return nothing  # Can't have moved down to reach max y
     end
-    return GridState(target_state.x, target_state.y + 1, false)
+    return GridState(target_state, target_state.x, target_state.y + 1, false)
 end
 
 """
@@ -503,30 +508,37 @@ Find parent state for Terminate action.
 If target is terminal at (x, y), parent was non-terminal at same position.
 """
 function GFlowNet.find_parent_for_action(target_state::GridState, action::Terminate)
-    if !target_state.is_terminal
+    if !target_state.is_terminal || (target_state.x == 1 && target_state.y == 1)
         return nothing  # Terminate only leads to terminal states
     end
-    return GridState(target_state.x, target_state.y, false)
+    return GridState(target_state, target_state.x, target_state.y, false)
 end
 
 """
     get_terminal_states_for_backward_sampling(grid_size::Int, reward_positions::Dict)
 
-Get list of terminal states for backward sampling, each weighted by reward.
+Build a proposal list for backward exploration from explicitly named, reachable
+positive-reward cells. Multiplicities are rounded to integers relative to the
+largest named reward. This proposal omits background cells.
 
 # Returns
-Vector of terminal states, repeated proportionally to their rewards for weighted sampling.
+Vector of named terminal states, with integer proposal weights.
 """
 function get_terminal_states_for_backward_sampling(grid_size::Int, reward_positions::Dict)
-    # Get reward scale for normalization
-    max_reward = maximum(values(reward_positions))
+    environment = (grid_size=grid_size, reward_positions=copy(reward_positions))
+    candidates = filter(reward_positions) do entry
+        (x, y), r = entry
+        return 1 <= x <= grid_size && 1 <= y <= grid_size && (x,y) != (1,1) && isfinite(r) && r > 0
+    end
+    isempty(candidates) && return GridState[]
+    max_reward = maximum(values(candidates))
 
     terminals = GridState[]
-    for ((x, y), r) in reward_positions
+    for ((x, y), r) in candidates
         # Add terminal states proportionally to reward (integer approximation)
         n_copies = max(1, round(Int, 10 * r / max_reward))  # Scale to get reasonable counts
         for _ in 1:n_copies
-            push!(terminals, GridState(x, y, true))
+            push!(terminals, GridState(x, y, true, environment))
         end
     end
 

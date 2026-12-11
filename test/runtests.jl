@@ -24,6 +24,7 @@ test_groups = [
     # sampled distribution was wrong.
     ("Mathematical Correctness", [
         "theory/test_reward_proportionality.jl",
+        "theory/test_boltzmann.jl",
         "theory/test_objective_health.jl"
     ]),
 
@@ -108,7 +109,8 @@ test_groups = [
         # parallel_actions and the probability of a TRANSITION, on a toy domain with three
         # actions from one state to the same child: the definition against the table, the log
         # of the sum, and the Trajectory Balance residual written out.
-        "core/policies/test_parallel_edges_hook.jl"
+        "core/policies/test_parallel_edges_hook.jl",
+        "core/policies/test_effective_transitions.jl"
     ]),
     ("Training Infrastructure", [
         "integration/test_training.jl",
@@ -119,6 +121,7 @@ test_groups = [
         # dlog_Z 0.010000 at multipliers 1 AND 10 on the replay path against 0.060095 and
         # 0.600954 on the other.
         "training/test_replay_parity.jl",
+        "training/test_training_boundaries.jl",
         # Configuration fields that training does not read. The docstring described an L2
         # term, checkpoints, early stopping, an optimiser choice and a noise level, and
         # none of them is read by any training code: measured, one train_step! with the
@@ -194,6 +197,7 @@ test_groups = [
         # measured by the Sampling Accuracy group.
         "core/multi_start/test_multi_start_union.jl"
     ]),
+    ("Continuous Policies", ["extensions/test_continuous.jl"]),
     ("Information Estimators", [
         # log p_theta(x) by backward sampling, entropy, KL and mutual information against
         # exact enumeration on a tree and on the 3x3 grid. The old log-probability estimate
@@ -253,6 +257,7 @@ test_groups = [
         # not, and it never did (see the file header). Whether the trained sampler then
         # follows R/Z is measured by the Sampling Accuracy group.
         "applications/molecular/test_fragment_dag_is_tree.jl",
+        "applications/molecular/test_fragment_model_context.jl",
         "applications/molecular/test_state_features.jl",
         "applications/molecular/test_fragment_joining.jl",
         "applications/molecular/test_reward_function.jl",
@@ -284,6 +289,8 @@ test_groups = [
         # A registered domain can declare that it cannot train; the listing and the training
         # start endpoint report it. The reaction domain answered "started" and never took a
         # real step before this existed.
+        "visualization/test_pareto.jl",
+        "visualization/test_discrete_domains.jl",
         "visualization/test_domain_availability.jl"
     ]),
 ]
@@ -334,7 +341,7 @@ total_time = Ref(0.0)
                         @test false  # surface as a failure; without this a collected error would pass
                     end
                 else
-                    @warn "Test file not found: $test_file"
+                    error("Registered test file not found: $test_file")
                 end
             end
         end

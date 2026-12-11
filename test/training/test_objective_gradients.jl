@@ -29,10 +29,8 @@ WHAT IS ASSERTED
 2. The gradient of `trajectory_balance_objective` is the gradient: central finite differences
    agree along sampled coordinates, it matches the training loop's gradient for the same
    batch, and a model with a learnable partition function gets a `log_Z` entry.
-3. `detailed_balance_objective` and `flow_matching_objective` hold the recursive flows
-   `flow(model, s)` fixed. Finite differences of the same formulas with the flows passed in
-   as numbers must then agree. Those flows are themselves computed from the backward policy,
-   so recomputing them must NOT agree for that policy's parameters: that pins "fixed".
+3. Detailed balance holds recursive flows fixed. Flow matching differentiates the full
+   incoming-flow conservation residual with respect to the policy and state-flow estimator.
 4. The wrappers skip what they cannot score, with a warning, and return the value of the
    clean batch.
 """
@@ -116,18 +114,21 @@ function objgrad_detailed_balance_frozen(model, pairs, flows)
     total / length(pairs)
 end
 
-function objgrad_flow_matching_frozen(model, states, flows)
+# Independent grid reference: enumerate physical predecessors by coordinates
+# and sum their outgoing edge flows in ordinary probability space.
+function objgrad_flow_matching_reference(model, states)
+    estimate(s) = flow_estimate(model.flow_estimator, s, model.parameters.flow, model.states.flow)
     total = 0.0
     for s in states
-        estimate = flow_estimate(model.flow_estimator, s, model.parameters.flow, model.states.flow)
-        applicable = GFlowNet.get_applicable_actions(s, model.all_actions)
-        probs = GFlowNet.forward_action_probabilities(
-            model.forward_policy, s, model.all_actions, model.parameters.forward, model.states.forward)
-        expected = 0.0
-        for (i, action) in enumerate(model.all_actions)
-            action in applicable && (expected += probs[i] * flows[GFlowNet.apply_action(action, s)])
+        s == model.initial_state && continue
+        parents = if is_terminal_state(s)
+            [GridState(s, s.x, s.y, false)]
+        else
+            [GridState(s, x, y, false) for (x, y) in ((s.x-1, s.y), (s.x, s.y-1)) if x >= 1 && y >= 1]
         end
-        total += (estimate - expected)^2
+        incoming = sum(estimate(p) * forward_transition_probability(model, p, s) for p in parents)
+        required = is_terminal_state(s) ? max(GFlowNet.reward(s), 1e-8) : estimate(s)
+        total += log(incoming / required)^2
     end
     total / length(states)
 end
@@ -179,27 +180,27 @@ end
     end
 end
 
-@testset "detailed balance and flow matching hold the recursive flows fixed" begin
+@testset "detailed balance freezes recursive flows and flow matching differentiates learned flows" begin
     model, trajs, pairs, nonterminal = objgrad_batch(:full)
     flows = objgrad_flows(model, pairs, nonterminal)
 
     live_db = ps -> GFlowNet.detailed_balance_objective(objgrad_with_params(model, ps), pairs)
     frozen_db = ps -> objgrad_detailed_balance_frozen(objgrad_with_params(model, ps), pairs, flows)
     live_fm = ps -> GFlowNet.flow_matching_objective(objgrad_with_params(model, ps), nonterminal)
-    frozen_fm = ps -> objgrad_flow_matching_frozen(objgrad_with_params(model, ps), nonterminal, flows)
+    reference_fm = ps -> objgrad_flow_matching_reference(objgrad_with_params(model, ps), nonterminal)
 
     # the frozen formulas are the objectives' formulas
     @test frozen_db(model.parameters) ≈ GFlowNet.detailed_balance_objective(model, pairs) atol=1e-12
-    @test frozen_fm(model.parameters) ≈ GFlowNet.flow_matching_objective(model, nonterminal) atol=1e-12
+    @test reference_fm(model.parameters) ≈ GFlowNet.flow_matching_objective(model, nonterminal) atol=1e-6
 
     db_gradients = Zygote.gradient(live_db, model.parameters)[1]
     fm_gradients = Zygote.gradient(live_fm, model.parameters)[1]
     @test all(isfinite, Vector(db_gradients)) && objgrad_scale(db_gradients) > 0
     @test all(isfinite, Vector(fm_gradients)) && objgrad_scale(fm_gradients) > 0
 
-    # the gradient is the gradient of the objective with the flows held fixed
+    # Each AD gradient matches finite differences of its independent reference.
     @test objgrad_worst_fd_error(frozen_db, model.parameters, db_gradients) < 1e-3 * objgrad_scale(db_gradients)
-    @test objgrad_worst_fd_error(frozen_fm, model.parameters, fm_gradients) < 1e-3 * objgrad_scale(fm_gradients)
+    @test objgrad_worst_fd_error(reference_fm, model.parameters, fm_gradients) < 1e-3 * objgrad_scale(fm_gradients)
 
     # Detailed balance reaches both policies; flow matching reaches the forward policy and
     # the flow estimator and nothing else.
@@ -210,18 +211,12 @@ end
     @test maximum(abs, Vector(fm_gradients.flow)) > 0
     @test all(iszero, Vector(fm_gradients.backward))
 
-    # The flows are computed from the backward policy, so moving that policy moves the
-    # objectives' VALUES while the gradient says nothing about it. That is what "held
-    # fixed" means, and it is why the backward-policy entries are not its full gradient.
-    # Measured over 48 coordinates of the backward policy, in units of max|g|: detailed
-    # balance 2.4e-2, flow matching 0.57. A full gradient would give below 1e-4.
+    # Detailed balance recomputes the frozen recursive flows when perturbed.
+    # The flow-matching value and gradient are both independent of the backward policy.
     @test objgrad_worst_fd_error(live_db, model.parameters, db_gradients; block=:backward, n=48) >
           5e-3 * objgrad_scale(db_gradients)
-    @test objgrad_worst_fd_error(live_fm, model.parameters, fm_gradients; block=:backward, n=48) >
-          1e-1 * objgrad_scale(fm_gradients)
+    @test objgrad_worst_fd_error(live_fm, model.parameters, fm_gradients; block=:backward, n=48) == 0
 
-    # With no backward policy the flows do not depend on any parameter, and then the
-    # gradient is the plain gradient everywhere. Measured: below 5e-5.
     estimator_model, _, _, estimator_states = objgrad_batch(:estimator)
     estimator_objective = ps -> GFlowNet.flow_matching_objective(objgrad_with_params(estimator_model, ps), estimator_states)
     estimator_gradients = Zygote.gradient(estimator_objective, estimator_model.parameters)[1]
@@ -246,7 +241,7 @@ end
         m = with_params(ps)
         weights.trajectory_weight * trajectory_balance_objective(m, trajs) +
         weights.detailed_weight * objgrad_detailed_balance_frozen(m, pairs, flows) +
-        weights.flow_weight * objgrad_flow_matching_frozen(m, nonterminal, flows) +
+        weights.flow_weight * objgrad_flow_matching_reference(m, nonterminal) +
         weights.regularization_weight * GFlowNet.parameter_regularization_loss(m) +
         weights.entropy_weight * policy_entropy_loss(m, trajs)
     end
@@ -260,7 +255,7 @@ end
 
     for (objective, unified) in ((TRAJECTORY_BALANCE, ps -> trajectory_balance_objective(with_params(ps), trajs)),
                                  (DETAILED_BALANCE, ps -> objgrad_detailed_balance_frozen(with_params(ps), pairs, flows)),
-                                 (FLOW_MATCHING, ps -> objgrad_flow_matching_frozen(with_params(ps), nonterminal, flows)))
+                                 (FLOW_MATCHING, ps -> objgrad_flow_matching_reference(with_params(ps), nonterminal)))
         unified_gradients = Zygote.gradient(
             ps -> GFlowNet.compute_training_objective(objective, with_params(ps), objective == TRAJECTORY_BALANCE ? trajs :
                                                        objective == DETAILED_BALANCE ? pairs : nonterminal), model.parameters)[1]
@@ -293,10 +288,13 @@ end
     @test (@test_logs (:warn, r"not reachable") GFlowNet.detailed_balance_objective(model, [bad])) == 0.0
     @test GFlowNet.detailed_balance_objective(model, eltype(pairs)[]) == 0.0
 
-    clean_fm = GFlowNet.flow_matching_objective(model, nonterminal)
     terminals = [s for s in unique(vcat([t.states for t in trajs]...)) if is_terminal_state(s)]
-    # terminal states are skipped without a warning: conservation holds there by definition
-    @test (@test_logs GFlowNet.flow_matching_objective(model, vcat(nonterminal, terminals))) == clean_fm
+    all_states = vcat(nonterminal, terminals)
+    @test (@test_logs GFlowNet.flow_matching_objective(model, all_states)) ≈
+        objgrad_flow_matching_reference(model, all_states) atol=1e-6
+    @test GFlowNet.flow_matching_objective(model, all_states) ≈
+        GFlowNet.compute_trajectory_loss(model, trajs, model.parameters,
+            TrainingConfig(objective=FLOW_MATCHING, entropy_weight=0.0))
     @test GFlowNet.flow_matching_objective(model, eltype(nonterminal)[]) == 0.0
 end
 

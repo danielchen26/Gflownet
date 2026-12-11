@@ -290,6 +290,8 @@ include("../../src/utils/visualization/domains/grid_world.jl")
         # Validate probability distributions sum to 1
         @test sum(dist["empirical"]) ≈ 1.0 atol=1e-10
         @test sum(dist["target"]) ≈ 1.0 atol=1e-10
+        @test dist["target"][1,1] == 0
+        @test dist["target"][4,4] ≈ 10/33
 
         println("    Distribution structure: PASS")
         println("    Probability normalization: PASS")

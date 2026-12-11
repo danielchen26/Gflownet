@@ -116,7 +116,7 @@ function check_root_initial_state(model::GFlowNetModel; max_action_calls::Int = 
     for a in all_actions
         is_applicable(a, model.initial_state) || continue
         c = apply_action(a, model.initial_state)
-        c == model.initial_state && continue
+        same_trajectory_state(c, model.initial_state) && continue
         first_child = c
         break
     end
@@ -141,9 +141,11 @@ function check_root_initial_state(model::GFlowNetModel; max_action_calls::Int = 
     while head <= length(queue)
         s = queue[head]
         head += 1
-        s in seen && continue
-        push!(seen, s)
+        key = (s, is_terminal_state(s))
+        key in seen && continue
+        push!(seen, key)
         push!(order, s)
+        is_terminal_state(s) && continue
         for a in all_actions
             if out_of_budget()
                 return (budget_exceeded = true,
@@ -155,8 +157,8 @@ function check_root_initial_state(model::GFlowNetModel; max_action_calls::Int = 
             calls_left[] -= 1
             child = apply_action(a, s)
             # A silent self-loop is not a DAG edge and adds no state.
-            child == s && continue
-            child in seen || push!(queue, child)
+            same_trajectory_state(child, s) && continue
+            (child, is_terminal_state(child)) in seen || push!(queue, child)
         end
     end
 
@@ -164,7 +166,7 @@ function check_root_initial_state(model::GFlowNetModel; max_action_calls::Int = 
     # the reached set is the first leaking pair.
     for s in order
         for p in backward_parent_states(s, all_actions)
-            p in seen && continue
+            (p, is_terminal_state(p)) in seen && continue
             return (state = s, parent = p,
                     states_visited = length(seen),
                     action_calls_used = max_action_calls - calls_left[],

@@ -105,8 +105,10 @@ end
         s2 = ReactionMolState(["CC"], [1], 1, false, ones(Float32, 1024))
         s3 = ReactionMolState(["CCO"], [1], 1, false, zeros(Float32, 1024))
 
-        # Equality ignores fingerprint (based on intermediates + n_steps + is_terminated)
-        @test s1 == s2
+        @test s1 == deepcopy(s1)
+        @test hash(s1) == hash(deepcopy(s1))
+        @test s1 != s2
+        @test s1 != ReactionMolState(["CC"], [2], 1, false, copy(s1.fingerprint))
         @test s1 != s3
     end
 
@@ -393,5 +395,24 @@ end
                                          initial_state = GridState(1, 1, false),
                                          all_actions = AbstractAction[Terminate()])
         @test model isa GFlowNet.GFlowNetModel
+    end
+end
+
+if RDKIT_AVAILABLE
+    @testset "Template fixture keeps history, caps and reverse edges consistent" begin
+        RDKitBridge.init_reaction_engine!()
+        templates = [Dict{String,Any}("id"=>1, "smarts"=>"[C:1]>>[C:1]", "yield_estimate"=>1.0)]
+        env = ReactionEnvironment(1, templates)
+        root = ReactionMolState(String[], Int[], 0, false, zeros(Float32,1024), env)
+        add = ReactionAction(1, "C", "")
+        child = GFlowNet.apply_action(add, root)
+        @test child.intermediates == ["C"]
+        @test !GFlowNet.is_applicable(add, child)
+        @test GFlowNet.find_parent_for_action(child, add) == root
+        sink = GFlowNet.apply_action(TERMINATE_REACTION, child)
+        @test GFlowNet.find_parent_for_action(sink, TERMINATE_REACTION) == child
+        @test !GFlowNet.is_applicable(TERMINATE_REACTION, root)
+        @test GFlowNet.apply_action(add, sink) == sink
+        @test GFlowNet.reward(sink) > 0
     end
 end

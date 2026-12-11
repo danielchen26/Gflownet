@@ -33,46 +33,10 @@ where f_θ(s) are the logits from the neural network.
 """
 function forward_probability(policy::ForwardPolicy, state, action,
     parameters, states, actions)
-    # Features are a deterministic function of the state with no dependence on the
-    # parameters, so they are constant inputs and must stay OFF the tape. A domain
-    # whose state_to_features builds its vector by mutation -- `features = zeros(...)`
-    # then `features[i] = ...`, which is the idiomatic way to write it -- otherwise
-    # dies with "Mutating arrays is not supported -- called setindex!". This was
-    # latent until the flow-based objectives started calling these paths inside a
-    # gradient; examples/core_features/direct_flow/direct_flow_demo.jl is the case
-    # that found it.
-    features = ChainRulesCore.@ignore_derivatives state_to_features(state)
-
-    # Compute logits for all actions
-    logits, _ = compute_forward_logits(policy, features, parameters, states)
-
-    # Get applicable actions directly with robust indexing (non-mutating for Zygote)
-    applicable_actions = [a for (i, a) in enumerate(actions) if is_applicable(a, state)]
-    applicable_indices = [i for (i, a) in enumerate(actions) if is_applicable(a, state)]
-
-    # Check if the requested action is applicable
-    if action ∉ applicable_actions
-        return 0.0
-    end
-
-    if isempty(applicable_indices)
-        return 0.0
-    end
-
-    # Extract logits for applicable actions and apply softmax
-    applicable_logits = logits[applicable_indices]
-    max_logit = maximum(applicable_logits)
-    exp_logits = exp.(applicable_logits .- max_logit)
-    probabilities = exp_logits ./ sum(exp_logits)
-
-    # Find the probability for the requested action using direct indexing
-    for (i, a) in enumerate(applicable_actions)
-        if a == action
-            return Float64(probabilities[i])
-        end
-    end
-
-    return 0.0
+    indices = ChainRulesCore.@ignore_derivatives findall(==(action), actions)
+    isempty(indices) && return 0.0
+    probs = forward_action_probabilities(policy, state, actions, parameters, states)
+    return Float64(sum(probs[indices]))
 end
 
 """
@@ -136,50 +100,14 @@ where A(s) are the applicable actions from state s.
 """
 function sample_forward_action(policy::ForwardPolicy, state, actions,
     parameters, states; rng=nothing)
-    if isnothing(rng)
-        rng = Random.default_rng()
-    end
-
-    # Constant input, off the tape. See the note at forward_action_probabilities.
-    features = ChainRulesCore.@ignore_derivatives state_to_features(state)
-
-    # Compute logits
-    logits, _ = compute_forward_logits(policy, features, parameters, states)
-
-    # Get applicable actions directly
-    applicable_actions = [action for action in actions if is_applicable(action, state)]
-
-    # Direct sampling from applicable actions
-    if isempty(applicable_actions)
-        throw(ArgumentError("No applicable actions available for sampling"))
-    end
-
-    # Find indices of applicable actions
-    applicable_indices = [findfirst(a -> a == action, actions) for action in applicable_actions]
-    applicable_indices = filter(!isnothing, applicable_indices)
-
-    if isempty(applicable_indices)
-        throw(ArgumentError("No applicable actions found in action space"))
-    end
-
-    # Extract logits for applicable actions and apply softmax
-    applicable_logits = logits[applicable_indices]
-    max_logit = maximum(applicable_logits)
-    exp_logits = exp.(applicable_logits .- max_logit)
-    probabilities = exp_logits ./ sum(exp_logits)
-
-    # Sample from the probability distribution
-    cumulative_probs = cumsum(probabilities)
-    rand_val = rand(rng)
-    sample_idx = findfirst(p -> p >= rand_val, cumulative_probs)
-    if isnothing(sample_idx)
-        sample_idx = length(cumulative_probs)
-    end
-
-    action = applicable_actions[sample_idx]
-    probability = probabilities[sample_idx]
-
-    return action, probability
+    probs = forward_action_probabilities(policy, state, actions, parameters, states)
+    support = findall(>(0), probs)
+    isempty(support) && throw(ArgumentError("No advancing actions available for sampling"))
+    cdf = cumsum(probs[support])
+    r = rand(isnothing(rng) ? Random.default_rng() : rng) * last(cdf)
+    i = support[min(searchsortedfirst(cdf, r), length(cdf))]
+    action = actions[i]
+    return action, sum(probs[findall(==(action), actions)])
 end
 
 """
@@ -199,21 +127,15 @@ function forward_action_probabilities(policy::ForwardPolicy, state, actions,
     # Compute logits
     logits, _ = compute_forward_logits(policy, features, parameters, states)
 
-    # Get applicable actions directly
-    applicable_actions = [action for action in actions if is_applicable(action, state)]
+    # Only advancing actions contribute to the policy.
+    applicable_actions = ChainRulesCore.@ignore_derivatives get_advancing_actions(state, actions)
 
     # Compute probabilities directly using softmax
     if isempty(applicable_actions)
         return zeros(Float32, length(actions))
     end
 
-    # Find indices of applicable actions and apply softmax
-    applicable_indices = [findfirst(a -> a == action, actions) for action in applicable_actions]
-    applicable_indices = filter(!isnothing, applicable_indices)
-
-    if isempty(applicable_indices)
-        return zeros(Float32, length(actions))
-    end
+    applicable_indices = ChainRulesCore.@ignore_derivatives findall(in(applicable_actions), actions)
 
     # Compute normalized probabilities for applicable actions
     applicable_logits = logits[applicable_indices]
@@ -367,6 +289,18 @@ end
 # Unified Policy Operations
 # =============================================================================
 
+# Log mass of the state transition under the sampling policy. Keep very small
+# edge probabilities representable even when exp(logit) underflows.
+function _forward_transition_logprob(model, source, target, params)
+    indices = ChainRulesCore.@ignore_derivatives findall(
+        in(get_advancing_actions(source, model.all_actions)), model.all_actions)
+    isempty(indices) && return -Inf
+    features = ChainRulesCore.@ignore_derivatives state_to_features(source)
+    logits, _ = compute_forward_logits(model.forward_policy, features, params.forward, model.states.forward)
+    scores = Float64.(logits[indices])
+    return transition_log_probability(scores .- logsumexp(scores), indices, model.all_actions, source, target)
+end
+
 """
     forward_transition_probability(model::GFlowNetModel, source_state::S, target_state::S) where {S}
 
@@ -377,37 +311,35 @@ P_F(s'|s) = Σ_{a: apply_action(a,s)=s'} P_F(a|s)
 
 Sums over all actions that lead from source to target state.
 """
-function forward_transition_probability(model::GFlowNetModel, source_state, target_state)
-    # Get applicable actions from source state
-    applicable_actions = get_applicable_actions(source_state, model.all_actions)
-    if isempty(applicable_actions)
-        return 0.0
+function forward_transition_probability(model::GFlowNetModel, source_state, target_state,
+                                        params=model.parameters)
+    indices = ChainRulesCore.@ignore_derivatives findall(
+        in(parallel_actions(source_state, target_state, model.all_actions)), model.all_actions)
+    isempty(indices) && return 0.0
+    probs = forward_action_probabilities(model.forward_policy, source_state, model.all_actions,
+                                         params.forward, model.states.forward)
+    return sum(probs[indices])
+end
+
+# Preserve the tree fallback for domains without parent enumeration. Once a
+# parent set exists, only its members have probability mass.
+function uniform_backward_probability(child, parent, all_actions)
+    is_terminal_state(parent) && return 0.0
+    return ChainRulesCore.@ignore_derivatives begin
+        parents = backward_parent_states(child, all_actions)
+        isempty(parents) ? _empty_parent_probability(child, parent, all_actions) :
+            (any(p -> same_trajectory_state(p, parent), parents) ? 1.0 / length(parents) : 0.0)
     end
+end
 
-    # Check if any action leads to target state
-    # Use array comprehension instead of push! for Zygote compatibility
-    valid_actions = [action for action in applicable_actions 
-                     if apply_action(action, source_state) == target_state]
-    
-    if isempty(valid_actions)
-        return 0.0  # No action leads to target state
+# When a domain supplies no incoming graph, retain its tree convention for an
+# edge that can actually be replayed. An authoritative empty set has no mass.
+function _empty_parent_probability(child, parent, all_actions)
+    return ChainRulesCore.@ignore_derivatives begin
+        known = parent_enumeration_mode(child, all_actions) == :exact ||
+                _hooked_parent_states(child, all_actions) !== nothing
+        !known && !isempty(parallel_actions(parent, child, all_actions)) ? 1.0 : 0.0
     end
-
-    # Compute action probabilities over all actions
-    probs = forward_action_probabilities(
-        model.forward_policy, source_state, model.all_actions,
-        model.parameters.forward, model.states.forward
-    )
-
-    # Sum probabilities of actions that lead to target
-    total_prob = 0.0
-    for (i, action) in enumerate(model.all_actions)
-        if action in valid_actions
-            total_prob += probs[i]
-        end
-    end
-
-    return total_prob
 end
 
 """
@@ -441,8 +373,7 @@ function backward_transition_probability(model::GFlowNetModel, target_state, sou
         end
     end
     if uniform_over_parents
-        parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, model.all_actions)
-        return isempty(parents) ? 1.0 : 1.0 / length(parents)
+        return uniform_backward_probability(target_state, source_state, model.all_actions)
     end
 
     # Use learned backward policy
@@ -503,24 +434,9 @@ function compute_backward_probability(policy::BackwardPolicy, target_state, sour
     # recompute something the parent enumeration establishes anyway.
     parents = ChainRulesCore.@ignore_derivatives backward_parent_states(target_state, all_actions)
 
-    # An empty parent set is read as "exactly one parent, so P_B = 1". That reading is
-    # right for the initial state (which has no parent and is never the target of a
-    # backward step) and for a state with one parent. For a state with several parents it
-    # is wrong: P_B = 1 does not sum to 1 over them, and the objective it defines
-    # converges to the path-count-weighted law n(x) R(x) / Σ n R instead of R(x) / Z.
-    # Enumerated on the 8-fragment molecular instance: Σ n(x) R(x) = 45.4131 against a
-    # true Σ R(x) = 28.4957, TV 0.1965 between the two laws. The fallback is kept because
-    # a domain that cannot name parents has nothing better to offer, and
-    # `validate_training_config` warns at training entry when it finds that case.
-    # (Returning 0.0 instead injected a constant log(1e-8) = -18.4 per transition.)
-    #
-    # Note what this case CANNOT do: with no parent set there is nothing to test
-    # `source_state` against, so a non-parent gets 1.0 here too. That is why
-    # validate_backward_policy_normalization reports an empty parent set as
-    # :no_parent_enumeration -- unverifiable, not satisfied.
-    isempty(parents) && return 1.0
+    isempty(parents) && return _empty_parent_probability(target_state, source_state, all_actions)
 
-    idx = ChainRulesCore.@ignore_derivatives findfirst(p -> p == source_state, parents)
+    idx = ChainRulesCore.@ignore_derivatives findfirst(p -> same_trajectory_state(p, source_state), parents)
 
     # A state that is not a parent of `target_state` gets exactly 0.0, the answer the
     # multi-parent case has always given (asserted in test/core/test_core_functions.jl:358).
@@ -588,6 +504,9 @@ domain that discovers parents lazily overrides it to append the edge to the tabl
 `enumerated_parents` serves; see the molecular fragment domain.
 """
 record_transition(parent, child, action) = nothing
+record_transition(parent, child, action, all_actions) = record_transition(parent, child, action)
+record_transition(model::GFlowNetModel, parent, child, action) =
+    record_transition(parent, child, action, model.all_actions)
 
 """
     parent_enumeration_mode(model) -> Symbol
@@ -645,9 +564,14 @@ end
 # mutation Zygote refuses to differentiate.
 function _hooked_parent_states(child, all_actions)
     hook = enumerated_parents(child, all_actions)
-    hook === nothing && return nothing
+    if hook === nothing
+        edges = enumerated_in_edges(child, all_actions)
+        edges === nothing && return nothing
+        hook = (first(edge) for edge in edges)
+    end
     parents = Any[]
     for p in hook
+        (is_terminal_state(p) || same_trajectory_state(p, child)) && continue
         any(q -> q == p, parents) || push!(parents, p)
     end
     return parents
@@ -749,6 +673,7 @@ R(x) / Z. With one action per transition the sum is that action's probability, w
 the domains without parallel edges were already exact.
 """
 function parallel_actions(parent, child, all_actions)
+    (is_terminal_state(parent) || (parent == child && !is_terminal_state(child))) && return AbstractAction[]
     edges = ChainRulesCore.@ignore_derivatives enumerated_in_edges(child, all_actions)
     if edges !== nothing
         found = ChainRulesCore.@ignore_derivatives AbstractAction[a for (p, a) in edges if p == parent]
@@ -757,7 +682,7 @@ function parallel_actions(parent, child, all_actions)
     # No table answer, or this edge is not recorded yet: the definition.
     return ChainRulesCore.@ignore_derivatives begin
         applicable = get_applicable_actions(parent, all_actions)
-        AbstractAction[a for a in applicable if apply_action(a, parent) == child]
+        AbstractAction[a for a in applicable if same_trajectory_state(apply_action(a, parent), child)]
     end
 end
 
@@ -768,28 +693,21 @@ end
 `log P_F(target | source)` from the per-action log-probabilities `log_probs`, which are
 indexed like `applicable_indices` (positions in `all_actions`): the sum over the actions that
 take `source` to `target` (see `parallel_actions`), in log space and differentiably. `taken`
-is the position, in the same indexing, of the action a trajectory actually took; it is always
-part of the sum, so a trajectory is never scored below its own probability.
+is the position, in the same indexing, of the action a trajectory actually took; it does not add an edge absent from the domain.
 
 Returns `-Inf` when no applicable action takes `source` to `target`.
 """
 function transition_log_probability(log_probs, applicable_indices, all_actions, source, target;
                                     taken = 0)
     pos = ChainRulesCore.@ignore_derivatives begin
-        p = Int[]
-        for a in parallel_actions(source, target, all_actions)
-            k = findfirst(==(a), all_actions)
-            j = k === nothing ? nothing : findfirst(==(k), applicable_indices)
-            j === nothing || push!(p, j)
-        end
-        taken > 0 && !(taken in p) && push!(p, taken)
-        sort!(p)
-        p
+        edges = parallel_actions(source, target, all_actions)
+        findall(i -> all_actions[applicable_indices[i]] in edges, eachindex(applicable_indices))
     end
-    isempty(pos) && return oftype(float(log_probs[1]), -Inf)
+    (isempty(pos) || (taken != 0 && taken ∉ pos)) && return convert(eltype(log_probs), -Inf)
     length(pos) == 1 && return log_probs[pos[1]]
     lp = log_probs[pos]
     mx = maximum(lp)
+    mx == -Inf && return mx
     return mx + log(sum(exp.(lp .- mx)))
 end
 
@@ -799,13 +717,7 @@ end
 Check if source_state can transition to target_state using any action.
 """
 function is_valid_backward_transition(source_state, target_state, all_actions)
-    applicable_actions = get_applicable_actions(source_state, all_actions)
-    for action in applicable_actions
-        if apply_action(action, source_state) == target_state
-            return true
-        end
-    end
-    return false
+    return !isempty(parallel_actions(source_state, target_state, all_actions))
 end
 
 # =============================================================================
@@ -1177,7 +1089,7 @@ function validate_policy_consistency(model::GFlowNetModel)
         # could have raised was then swallowed by @debug. Use a real edge out of the
         # initial state, require the result to be a probability, and fail loudly, as the
         # forward and flow branches already do.
-        applicable = get_applicable_actions(test_state, model.all_actions)
+        applicable = ChainRulesCore.@ignore_derivatives get_advancing_actions(test_state, model.all_actions)
         if !isempty(applicable)
             child = apply_action(first(applicable), test_state)
             prob = try

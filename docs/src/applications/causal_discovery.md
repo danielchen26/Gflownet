@@ -107,7 +107,7 @@ end
 
 To run the causal discovery example:
 
-```julia
+```sh
 julia examples/causal_discovery/causal_discovery.jl
 ```
 

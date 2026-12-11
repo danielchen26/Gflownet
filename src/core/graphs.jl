@@ -27,6 +27,26 @@ function get_applicable_actions(state::AbstractState, all_actions::Vector{<:Abst
     return [action for action in all_actions if is_applicable(action, state)]
 end
 
+same_trajectory_state(a, b) = a == b && is_terminal_state(a) == is_terminal_state(b)
+
+# Domains can compare against a cached deterministic successor during replay.
+transition_matches(state, action, child, all_actions) =
+    same_trajectory_state(apply_action(action, state), child)
+
+"""
+    get_advancing_actions(state, all_actions)
+
+Applicable actions that yield a DAG edge, in action-space order. A domain can
+cache this discrete support for an expensive deterministic transition function.
+"""
+function get_advancing_actions(state, all_actions)
+    is_terminal_state(state) && return empty(all_actions)
+    return ChainRulesCore.@ignore_derivatives filter(get_applicable_actions(state, all_actions)) do action
+        child = apply_action(action, state)
+        child != state || is_terminal_state(child)
+    end
+end
+
 """
     compute_next_state(action::AbstractAction, state::AbstractState)
 
@@ -60,7 +80,9 @@ Combines applicability check with basic validation.
 - `Bool` - True if transition is valid
 """
 function is_valid_transition(action::AbstractAction, state::AbstractState)
-    return !is_terminal_state(state) && is_applicable(action, state)
+    (!is_terminal_state(state) && is_applicable(action, state)) || return false
+    child = apply_action(action, state)
+    return child != state || is_terminal_state(child)
 end
 
 # =============================================================================
@@ -179,19 +201,17 @@ function get_next_states(dag, state::AbstractState)
         throw(ArgumentError("DAG parameter must have all_actions field (expected GFlowNetModel)"))
     end
     
-    applicable_actions = get_applicable_actions(state, all_actions)
     next_states = AbstractState[]
-    
-    for action in applicable_actions
-        try
-            next_state = compute_next_state(action, state)
-            push!(next_states, next_state)
-        catch e
-            # Skip invalid transitions
+    is_terminal_state(state) && return next_states
+    for action in get_applicable_actions(state, all_actions)
+        child = try
+            compute_next_state(action, state)
+        catch
             continue
         end
+        child != state || is_terminal_state(child) || continue
+        any(s -> same_trajectory_state(s, child), next_states) || push!(next_states, child)
     end
-    
     return next_states
 end
 
@@ -234,7 +254,7 @@ function get_previous_states(dag, state::AbstractState)
         for action in applicable_actions
             try
                 next_state = compute_next_state(action, candidate_state)
-                if next_state == state
+                if same_trajectory_state(next_state, state) && (state != candidate_state || is_terminal_state(state))
                     push!(previous_states, candidate_state)
                     break  # Found one transition, don't need to check other actions
                 end

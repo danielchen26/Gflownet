@@ -217,42 +217,13 @@ end
     flow_matching_objective(model::GFlowNetModel, states::Vector{S};
                            config::ObjectiveConfig = ObjectiveConfig())::Float64 where {S<:AbstractState}
 
-Mean flow matching loss over a batch of states.
+Mean squared log flow-conservation residual over the supplied states. Each
+non-source state compares `Σₚ F(p) P_F(s|p)` with its learned flow, or its
+reward floored at `1e-8` at a terminal. The source contributes zero. States whose loss
+cannot be computed are omitted with a warning. An empty batch returns zero.
 
-# Mathematical Foundation
-The flow matching objective enforces flow conservation via direct estimation:
-
-L_FM = 𝔼_{s~S}[(Z(s) - Σ_{s'} P_F(s'|s) * F(s'))²]
-
-where Z(s) is the direct flow estimate and the sum is recursive flow.
-
-# Arguments
-- `model::GFlowNetModel`: Model with flow estimator
-- `states::Vector{S}`: States to compute flow matching for
-- `config::ObjectiveConfig`: Accepted for a uniform signature; not read
-
-# Returns
-- `Float64`: Mean flow matching loss over the states
-
-# Requirements
-- Model must have flow estimator
-- States should be non-terminal for meaningful loss
-
-# What is skipped
-Terminal states are left out without a warning, as they satisfy conservation by definition,
-and so is a state whose loss cannot be computed, with one. The result is `0.0` when the
-batch is empty or no state is left.
-
-# Which flows
-`F` is `flow(model, s)`, the recursive flow of the model's current backward policy, not the
-flow estimator. The loss `train_gflownet` trains for `FLOW_MATCHING` is a different
-formula, in `compute_trajectory_loss`: it compares log flows over a state's parents.
-
-# Differentiability
-`compute_gradients(m -> flow_matching_objective(m, states), model)` holds the flows fixed.
-The gradient reaches the forward policy and the flow estimator and is zero for the backward
-policy and `log_Z`. The flows are computed from the backward policy, so the value moves
-with it while the gradient does not say so.
+The gradient reaches the forward policy and the flow estimator. Training on
+`FLOW_MATCHING` uses the same residual on each distinct visited state.
 """
 function flow_matching_objective(model::GFlowNetModel, states::Vector{S};
     config::ObjectiveConfig=ObjectiveConfig())::Float64 where {S<:AbstractState}
@@ -308,9 +279,8 @@ function is how that objective is evaluated.
 
 # Differentiability
 `compute_gradients(m -> combined_objective(m, trajectories, state_pairs, states; config),
-model)` works. Its trajectory balance, entropy and regularization parts have their full
-gradient. Its detailed balance and flow matching parts are taken with the recursive flows
-held fixed, as documented on those two functions.
+model)` works. Its trajectory balance, flow matching, entropy and regularization parts have their
+full gradients. The detailed balance component holds recursive flows fixed.
 """
 function combined_objective(model::GFlowNetModel, trajectories::Vector{Trajectory},
     state_pairs::Vector{Tuple{S,S}}, states::Vector{S};
@@ -587,11 +557,9 @@ grads = compute_gradients(m -> trajectory_balance_objective(m, trajectories), mo
 The temporary model carries every field of `model` except `parameters`. `log_Z` is
 mirrored into `model.log_partition_function`, which is what `trajectory_balance_loss`
 reads, so the result has a `log_Z` entry for a model with a learnable partition function.
-`detailed_balance_objective` and `flow_matching_objective` hold the recursive flows
-`flow(model, s)` fixed: their gradients reach the policies and, for flow matching, the
-flow estimator. Those are not the losses `train_gflownet` trains on; its detailed balance
-and flow matching losses are in `compute_trajectory_loss` and use the learned flow
-estimator for the flows.
+`detailed_balance_objective` holds the recursive flows fixed. The flow matching
+component differentiates through learned state flows and the forward policy,
+as does the training loop.
 
 # Requirements
 - `objective_fn` must return a scalar that depends on `model.parameters`. The objective
@@ -617,7 +585,7 @@ function compute_gradients(objective_fn, model::GFlowNetModel)
             model.optimizer,
             model.states,
             model.preference_encoder,
-            model.z_network
+            model.z_network; domain_owner = model
         )
         objective_fn(temp_model)
     end

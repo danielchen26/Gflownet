@@ -21,6 +21,13 @@ using ..GFlowNet: flow, flow_estimate, clear_flow_cache!
 # Main Training Loop
 # =============================================================================
 
+function _training_sampling_config(config::TrainingConfig, iteration::Int; total_iterations=config.n_iterations)
+    epsilon = config.epsilon_decay ?
+        config.epsilon * (1 - (iteration - 1) / total_iterations) : config.epsilon
+    SamplingConfig(strategy = config.temperature == 1.0 ? STOCHASTIC_SAMPLING : TEMPERATURE_SAMPLING,
+                   temperature = config.temperature, epsilon = epsilon)
+end
+
 """
     train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose = false)
 
@@ -118,7 +125,8 @@ function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::B
     history = TrainingHistory()
 
     # Initialize replay buffer if configured (JMLR 2023: Off-policy learning)
-    replay_buffer = if config.use_replay_buffer
+    n_replay = round(Int, config.batch_size * config.replay_ratio)
+    replay_buffer = if config.use_replay_buffer && n_replay > 0
         GFlowNet.ReplayBuffer(config.replay_buffer_size; alpha=config.replay_priority_alpha)
     else
         nothing
@@ -176,23 +184,9 @@ function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::B
     for iteration in 1:config.n_iterations
         start_time = time()
 
+        local loss_val, gradient_norm, training_trajectories
         try
-            # Compute current epsilon (annealed if epsilon_decay is true)
-            # Anneal linearly from epsilon to 0 over training
-            current_epsilon = if config.epsilon_decay
-                config.epsilon * (1.0 - (iteration - 1) / config.n_iterations)
-            else
-                config.epsilon
-            end
-
-            # Create sampling config with ε-uniform exploration
-            # This is the CRITICAL exploration mechanism for mode discovery
-            sampling_config = GFlowNet.SamplingConfig(
-                strategy = config.temperature != 1.0 ? GFlowNet.TEMPERATURE_SAMPLING : GFlowNet.STOCHASTIC_SAMPLING,
-                temperature = config.temperature,
-                epsilon = current_epsilon,
-                max_trajectory_length = 100
-            )
+            sampling_config = _training_sampling_config(config, iteration)
 
             # Sample fresh trajectories with ε-uniform exploration
             #
@@ -252,6 +246,9 @@ function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::B
                 end
             end
 
+            # A capped rollout can stop at a nonterminal state. Its reward is
+            # undefined and it must not become a persistent replay entry.
+            filter!(is_valid_trajectory, fresh_trajectories)
             # Mix fresh and replay samples if using replay buffer
             training_data = if !isnothing(replay_buffer) && length(replay_buffer) >= config.batch_size
                 # Add fresh trajectories to buffer with reward-based priority
@@ -264,7 +261,6 @@ function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::B
                 end
 
                 # Compute number of fresh vs replay samples
-                n_replay = round(Int, config.batch_size * config.replay_ratio)
                 n_fresh = config.batch_size - n_replay
 
                 # Sample from replay buffer with importance weights
@@ -299,26 +295,8 @@ function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::B
                 train_step!(model, training_data.trajectories, config; preference = batch_preference)
             end
 
-            # Record metrics
-            push!(history.losses, loss_val)
-            push!(history.gradient_norms, gradient_norm)
-            push!(history.iteration_times, time() - start_time)
-
-            # Verbose output
-            if verbose && (iteration % config.validation_frequency == 0)
-                avg_loss = mean(filter(!isnan, history.losses[max(1, end-4):end]))
-                println("   Iteration $iteration:")
-                println("     - Loss: $(round(loss_val, digits=4))")
-                println("     - Avg Loss (5): $(isnan(avg_loss) ? "NaN" : round(avg_loss, digits=4))")
-                println("     - Gradient norm: $(round(gradient_norm, digits=4))")
-                println("     - Time: $(round(time() - start_time, digits=3))s")
-                println("     - Trajectories: $(length(training_trajectories))")
-                if !isnothing(replay_buffer)
-                    println("     - Replay buffer size: $(length(replay_buffer))")
-                end
-            end
-
         catch e
+            e isa InterruptException && rethrow()
             # Record failed iteration
             push!(history.losses, NaN)
             push!(history.gradient_norms, NaN)
@@ -327,12 +305,34 @@ function train_gflownet(model::GFlowNetModel, config::TrainingConfig; verbose::B
             if verbose
                 println("   ⚠️  Training error at iteration $iteration: $e")
             end
+            continue
         end
+
+        # Record metrics
+        push!(history.losses, loss_val)
+        push!(history.gradient_norms, gradient_norm)
+        push!(history.iteration_times, time() - start_time)
+
+        # Verbose output
+        if verbose && (iteration % config.validation_frequency == 0)
+            avg_loss = mean(history.losses[max(1, end-4):end])
+            println("   Iteration $iteration:")
+            println("     - Loss: $(round(loss_val, digits=4))")
+            println("     - Avg Loss (5): $(isnan(avg_loss) ? "NaN" : round(avg_loss, digits=4))")
+            println("     - Gradient norm: $(round(gradient_norm, digits=4))")
+            println("     - Time: $(round(time() - start_time, digits=3))s")
+            println("     - Trajectories: $(length(training_trajectories))")
+            if !isnothing(replay_buffer)
+                println("     - Replay buffer size: $(length(replay_buffer))")
+            end
+        end
+
     end
 
     if verbose
-        successful_iterations = count(!isnan, history.losses)
-        final_loss = isempty(filter(!isnan, history.losses)) ? NaN : filter(!isnan, history.losses)[end]
+        successful_iterations = count(isfinite, history.losses)
+        successful_losses = filter(isfinite, history.losses)
+        final_loss = isempty(successful_losses) ? NaN : last(successful_losses)
         total_time = sum(history.iteration_times)
 
         println("   ✅ Training completed:")
@@ -424,7 +424,7 @@ function train_step!(model::GFlowNetModel, trajectories::Vector{Trajectory}, con
     loss_val, grads = Zygote.withgradient(loss_function, model.parameters)
 
     # Check for valid gradients
-    if grads[1] === nothing || any_invalid(grads[1])
+    if !isfinite(loss_val) || grads[1] === nothing || any_invalid(grads[1])
         return Inf, 0.0
     end
 
@@ -537,7 +537,7 @@ function train_step_weighted!(model::GFlowNetModel, trajectories::Vector{Traject
     loss_val, grads = Zygote.withgradient(loss_function, model.parameters)
 
     # Check for valid gradients
-    if grads[1] === nothing || any_invalid(grads[1])
+    if !isfinite(loss_val) || grads[1] === nothing || any_invalid(grads[1])
         return Inf, 0.0
     end
 

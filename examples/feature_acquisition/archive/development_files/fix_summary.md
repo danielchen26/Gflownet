@@ -1,5 +1,7 @@
 # Feature Selection Visualization Fix
 
+Historical notes for the previous implementation. Current entry points, reward definitions and output formats are in [the archive guide](../ARCHIVE_README.md).
+
 ## Issue Summary
 
 The feature selection visualization in the `visualization.jl` file was failing to generate a valid PNG file for both the v2 and v3 models. The specific problems included:

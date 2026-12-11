@@ -1,13 +1,5 @@
 # Understanding the Partition Function Z in GFlowNets
 
-## Table of Contents
-1. [Mathematical Foundation](#Mathematical-Foundation)
-2. [When Z = 1 is Valid](#When-Z-1-is-Valid)
-3. [When Z Must Be Learned](#When-Z-Must-Be-Learned)
-4. [Why Flow Functions Are Needed](#Why-Flow-Functions-Are-Needed)
-5. [Implementation Strategies](#Implementation-Strategies)
-6. [Current State in GFlowNet.jl](#Current-State-in-GFlowNet.jl)
-
 ## Mathematical Foundation
 
 ### What is the Partition Function Z?
@@ -37,264 +29,33 @@ $$Z \cdot P_F(\tau) = R(s_T) \cdot P_B(\tau)$$
 Taking logarithms:
 $$\log Z + \sum \log P_F(s_{i+1}|s_i) = \log R(s_T) + \sum \log P_B(s_i|s_{i+1})$$
 
-## When Z = 1 is Valid
+For state-based trajectories, sum the probabilities of actions that advance to
+the same child. When a nonterminal self-loop is rejected and retried, divide
+by the total probability of advancing. Use this same conditional probability
+in the balance residual. A backward step draws a distinct parent from the
+backward policy; multiple actions between that pair can replay the same edge.
 
-### Fixed Initial State Scenario
+For example, let the root assign probability 1/3 to terminal A and 2/3 to an
+interior state S. At S two equally likely proposals go to terminal B or remain
+at S. Retrying the latter gives B conditional probability 1 and the terminal
+law (1/3, 2/3). For two unit rewards, scoring the unretried probability 1/2
+would give two zero TB residuals at Z=3 despite the unequal sampled masses.
 
-$Z = 1$ is mathematically valid when:
+## Choosing the normalizer
 
-1. **The initial state $s_0$ is fixed and known**
-2. **We define our probability distribution starting from $s_0$**
+A fixed initial state determines which terminal states are reachable. For two
+reachable terminals with rewards 1 and 1, the normalizer is 2 and each has
+probability 1/2. Fixing the initial state does not set the normalizer to 1.
 
-In this case, we're learning $P(\tau|s_0)$ - the distribution over trajectories *given* we start at $s_0$.
+Use `SIMPLE_ESTIMATION` when the rewards already sum to one.
+`LEARNABLE_ESTIMATION` learns log Z from the balance objective. On a small
+finite DAG, independent enumeration of terminal rewards gives a direct check.
+For a conditioned reward R(x; w), repeat this calculation separately for each w.
 
-### Examples Where Z = 1 Works
-
-1. **Grid World**: Always start at position (1,1)
-   ```julia
-   initial_state = GridState(1, 1, false)  # Fixed starting position
-   ```
-
-2. **Molecule Generation from Scratch**: Always start with empty molecule
-   ```julia
-   initial_state = MoleculeState(empty_graph, false)  # Fixed empty start
-   ```
-
-3. **Supply Chain**: Start with empty network
-   ```julia
-   initial_state = SupplyChainState(empty_network, 0, false)  # Fixed empty start
-   ```
-
-### Mathematical Justification
-
-When $s_0$ is fixed, we can define:
-- $P(s_T|s_0) \propto R(s_T)$ (distribution over terminal states given $s_0$)
-- The normalization constant for this conditional distribution can be absorbed into the learning process
-- Setting $Z = 1$ is equivalent to learning unnormalized probabilities
-
-## When Z Must Be Learned
-
-### Multiple Initial States Scenario
-
-$Z \neq 1$ and must be learned when:
-
-1. **Multiple possible starting states**
-2. **The distribution over initial states matters**
-3. **We want $P(\tau)$ not $P(\tau|s_0)$**
-
-### Examples Where Z Must Be Learned
-
-1. **Molecule Editing**: Start from different existing molecules
-   ```julia
-   # Different initial molecules require different Z values
-   initial_states = [
-       MoleculeState(benzene, false),    # Z₁
-       MoleculeState(methane, false),    # Z₂
-       MoleculeState(ethanol, false)     # Z₃
-   ]
-   ```
-
-2. **Causal Discovery with Prior Knowledge**: Start from partially known graphs
-   ```julia
-   # Different prior structures need different normalizations
-   initial_states = [
-       CausalState(partial_dag_1, false),  # Z₁
-       CausalState(partial_dag_2, false)   # Z₂
-   ]
-   ```
-
-3. **Supply Chain Expansion**: Improve existing networks
-   ```julia
-   # Existing networks have different improvement potentials
-   initial_states = [
-       SupplyChainState(existing_network_1, month, false),  # Z₁
-       SupplyChainState(existing_network_2, month, false)   # Z₂
-   ]
-   ```
-
-### Why Different Z Values?
-
-Each initial state has different:
-- Number of reachable terminal states
-- Path lengths to high-reward states  
-- Total reward mass in its reachable set
-
-Therefore, each needs its own normalization constant $Z(s_0)$.
-
-## Why Flow Functions Are Needed
-
-### The Recursive Nature of Z
-
-The partition function is defined recursively:
-
-$$Z = F(s_0) = \sum_{s': s_0 \to s'} P_F(s'|s_0) \cdot F(s')$$
-
-Where $F(s)$ is the flow through state $s$:
-$$F(s) = \begin{cases}
-R(s) & \text{if } s \text{ is terminal} \\
-\sum_{s': s \to s'} P_F(s'|s) \cdot F(s') & \text{otherwise}
-\end{cases}$$
-
-### Why We Can't Learn Z Directly
-
-1. **$Z$ depends on the policy $P_F$**: When $P_F$ changes during training, $Z$ changes
-2. **$Z$ is a sum over exponentially many paths**: Direct computation is intractable
-3. **$Z$ requires knowing $F(s)$ for all reachable states**: This is the flow function
-
-### Connection to Trajectory Balance
-
-Without flow functions, we can only use trajectory balance with:
-- Fixed $Z = 1$ (assumes fixed $s_0$)
-- Or learnable scalar $Z$ (assumes single initial state)
-
-With flow functions, we can:
-- Handle multiple initial states with $Z(s_0) = F(s_0)$
-- Use detailed balance: $P_F(s'|s)F(s) = P_B(s|s')F(s')$
-- Implement flow matching objectives
-
-## Implementation Strategies
-
-### Strategy 1: Fixed Initial State (Current Approach)
-```julia
-# Simple and effective for single s₀
-log_Z = 0.0  # log(1) = 0
-loss = (log_Z + log_P_F - log_R - log_P_B)²
-```
-
-**Pros**: Simple, stable, sufficient for many applications
-**Cons**: Limited to single initial state
-
-### Strategy 2: Learnable Scalar Z (NOW IMPLEMENTED!)
-```julia
-# Learn a single Z value - Available in GFlowNet.jl
-config = TrainingConfig(
-    partition_function_method = LEARNABLE_ESTIMATION,
-    # ... other parameters
-)
-model = create_grid_world_gflownet(
-    grid_size = 4,
-    partition_function_method = LEARNABLE_ESTIMATION
-)
-
-# Z is learned as log_Z parameter
-loss = (log_Z + log_P_F - log_R - log_P_B)²
-```
-
-**Pros**: Can adapt to data, improves exploration, theoretically correct
-**Cons**: Still assumes single initial state (multi-start future work)
-
-### Strategy 3: Flow Network (Full Solution)
-```julia
-# Learn F(s) for all states
-log_flow_s0 = log(flow_network(s₀))
-loss = (log_flow_s0 + log_P_F - log_R - log_P_B)²
-```
-
-**Pros**: Handles multiple initial states, enables all objectives
-**Cons**: Complex, requires more computation
-
-### Strategy 4: Conditional GFlowNet
-```julia
-# Condition on initial state explicitly
-features = [state_features; initial_state_features]
-# Use Z = 1 for conditional distribution P(τ|s₀)
-```
-
-**Pros**: Handles multiple $s_0$ while keeping $Z = 1$
-**Cons**: Larger networks, need $s_0$ at inference time
-
-## Current State in GFlowNet.jl
-
-### What We Have
-```julia
-# Four values exist; two are implemented:
-@enum PartitionFunctionMethod begin
-    SIMPLE_ESTIMATION       # Z = 1; correct only when the rewards sum to 1
-    SAMPLING_ESTIMATION    # not implemented; TrainingConfig refuses it
-    LEARNABLE_ESTIMATION   # Z is learned as a parameter (the default)
-    ADAPTIVE_ESTIMATION    # not implemented; TrainingConfig refuses it
-end
-
-# With LEARNABLE_ESTIMATION:
-model.log_partition_function = 0.0  # Initialized
-model.parameters.log_Z = 0.0        # Trainable parameter
-```
-
-### LEARNABLE_ESTIMATION Implementation (NEW!)
-The package now supports learning Z as a trainable parameter:
-
-```julia
-# Create model with learnable Z
-model = create_grid_world_gflownet(
-    grid_size = 4,
-    partition_function_method = LEARNABLE_ESTIMATION
-)
-
-# Configure training
-config = TrainingConfig(
-    objective = TRAJECTORY_BALANCE,
-    partition_function_method = LEARNABLE_ESTIMATION,
-    n_iterations = 1000
-)
-
-# Train - Z is learned automatically
-history = train_gflownet(model, config)
-
-# Access learned Z
-learned_Z = exp(model.parameters.log_Z)
-```
-
-### Why This Works
-- All examples use fixed initial states
-- The math is valid for both $P(\tau|s_0)$ and proper normalization
-- Training successfully learns both good policies and correct Z values
-- In 2×2 grid with the reward corner at $R = 10$: learns $Z = 12.000$, the exact $\sum_x R(x)$ (0.0% error)
-
-### What's Still Missing
-1. **Flow network implementation** for $F(s)$ computation
-2. **Multi-initial-state support** with different $Z$ values per initial state
-### When to Implement Full Z
-
-You need proper $Z$ computation when:
-1. **Multiple initial states**: Different starting configurations
-2. **Transfer learning**: Adapt trained model to new initial states
-3. **Theoretical guarantees**: Need exact flow conservation
-4. **Advanced objectives**: Want detailed balance or flow matching
-
-## Recommendations
-
-### For Most Applications
-- **Use `LEARNABLE_ESTIMATION`**, the default: one parameter, and the trajectory balance
-  residual can reach zero
-- **Use fixed initial state**: Design your problem with single $s_0$
-- **Use `SIMPLE_ESTIMATION` only when** the rewards of the terminal states sum to 1.
-  Otherwise the objective cannot be satisfied and training barely moves the sampler
-
-### Benefits of LEARNABLE_ESTIMATION
-1. **A satisfiable objective**: with Z pinned to 1 the Trajectory Balance residual cannot
-   reach zero unless the rewards sum to 1, and training barely moves the sampler. (This item
-   used to quote "~42% better mode discovery", a figure with no measurement behind it in this
-   repository.)
-2. **Theoretical Correctness**: Exact trajectory balance equation satisfaction
-3. **Diagnostic Value**: Learned Z reveals problem structure and is checkable against $\sum_x R(x)$ (12.0 on the 2×2 grid at $R = 10$, 19.0 on the 3×3)
-4. **Future-Proofing**: Easy transition to multi-start GFlowNets
-
-### When to Use Each Method
-
-| Scenario | Recommended Method | Reason |
-|----------|-------------------|---------|
-| Rewards that sum to 1 | SIMPLE_ESTIMATION | Z = 1 is exact |
-| Grid worlds and other rewarded domains | LEARNABLE_ESTIMATION | The rewards do not sum to 1, so Z = 1 cannot satisfy the objective |
-| Complex environments | LEARNABLE_ESTIMATION | Better exploration |
-| Research/benchmarking | LEARNABLE_ESTIMATION | Theoretical correctness |
-| Production systems | LEARNABLE_ESTIMATION | Robustness |
-| Quick prototypes | LEARNABLE_ESTIMATION | It is the default; nothing to configure |
-
-### Implementation Priority
-1. **✅ Done**: Learnable scalar $Z$ option implemented
-2. **Future**: Multi-start with per-initial-state Z values
-3. **Future**: Full flow networks for arbitrary DAGs
-4. **Research**: Theoretical analysis of convergence
+For a multi-start model, add a virtual source with an edge to each distinct
+start. Sum the rewards over the union of reachable terminals, counting each
+terminal once. The reverse policy allocates a shared terminal's flow among
+its paths. The flows on the virtual source's outgoing edges sum to Z.
 
 ## Mathematical Example: Z in the 2×2 Grid
 
@@ -332,7 +93,6 @@ GFlowNet.jl now offers two partition function methods:
    - The default of every model factory and of `TrainingConfig`
    - One parameter, and the trajectory balance residual can reach zero
    - The learned Z is checkable against $\sum_x R(x)$
-   - Prepares for multi-start GFlowNets
 
 2. **SIMPLE_ESTIMATION (Z = 1)**:
    - Correct only when the rewards of the terminal states sum to 1

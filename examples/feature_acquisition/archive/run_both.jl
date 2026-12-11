@@ -1,22 +1,9 @@
 #!/usr/bin/env julia
 
-println("=== RUNNING BOTH VERSIONS OF FEATURE ACQUISITION ===")
-
-# Get the directory of the current script
-script_dir = @__DIR__
-
-# First clean up the results directories
-include(joinpath(script_dir, "cleanup.jl"))
-
-# Run Version 2
-println("\n\n=== RUNNING VERSION 2 ===\n")
-include(joinpath(script_dir, "run_v2.jl"))
-
-# Run Version 3
-println("\n\n=== RUNNING VERSION 3 ===\n")
-include(joinpath(script_dir, "run_v3.jl"))
-
-println("\n=== BOTH VERSIONS COMPLETED SUCCESSFULLY ===")
-println("Results are available in:")
-println("- v2_results directory")
-println("- v3_results directory") 
+# Separate processes isolate the version-specific entry points. Failures propagate.
+directory = isempty(ARGS) ? pwd() : abspath(only(ARGS))
+for version in ("v2", "v3")
+    entry = joinpath(@__DIR__, version, "run_" * version * ".jl")
+    project = dirname(Base.active_project())
+    run(`$(Base.julia_cmd()) --project=$project $entry $(joinpath(directory, version * "_results"))`)
+end

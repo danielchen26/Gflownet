@@ -1,5 +1,7 @@
 # Development Files Archive
 
+Historical notes for the previous implementation. Current entry points, reward definitions and output formats are in [the archive guide](../ARCHIVE_README.md).
+
 This directory contains development files that were moved from the main feature_acquisition directory during the consolidation process.
 
 ## Files Archived Here

@@ -64,119 +64,34 @@ const gridWorldSchema: DomainConfigSchema = {
   required: ['grid_size']
 }
 
+const rewardField = (value: number, description: string) => ({
+  type: 'number', minimum: 1, maximum: 100, default: value, description
+})
+
 const dagSchema: DomainConfigSchema = {
-  type: 'object',
-  properties: {
-    node_count: {
-      type: 'integer',
-      description: 'Number of nodes in the DAG',
-      default: 10,
-      minimum: 3,
-      maximum: 100
-    },
-    edge_density: {
-      type: 'number',
-      description: 'Probability of edge creation',
-      default: 0.3,
-      minimum: 0.1,
-      maximum: 0.9
-    },
-    source_node: {
-      type: 'integer',
-      description: 'Starting node ID',
-      default: 0
-    },
-    sink_nodes: {
-      type: 'array',
-      description: 'Terminal node IDs'
-    }
-  },
-  required: ['node_count']
+  type: 'object', properties: { y_reward: rewardField(3, 'Reward of Y (X earns 1)') }
 }
 
 const sequenceSchema: DomainConfigSchema = {
   type: 'object',
   properties: {
-    vocabulary: {
-      type: 'array',
-      description: 'Available tokens/characters',
-      default: ['A', 'B', 'C', 'D']
-    },
-    max_length: {
-      type: 'integer',
-      description: 'Maximum sequence length',
-      default: 10,
-      minimum: 1,
-      maximum: 100
-    },
-    target_sequence: {
-      type: 'string',
-      description: 'Target sequence for reward calculation'
-    },
-    scoring_method: {
-      type: 'string',
-      description: 'How to score generated sequences',
-      enum: ['exact_match', 'partial_match', 'edit_distance', 'custom']
-    }
+    target: { type: 'string', default: 'AB', description: 'Target of 1 to 5 symbols, each A or B' },
+    target_reward: rewardField(4, 'Reward for the target (other sequences earn 1)')
   },
-  required: ['vocabulary', 'max_length']
+  required: ['target']
 }
 
 const moleculeSchema: DomainConfigSchema = {
   type: 'object',
   properties: {
-    allowed_atoms: {
-      type: 'array',
-      description: 'Allowed atom types',
-      default: ['C', 'N', 'O', 'S']
-    },
-    max_atoms: {
-      type: 'integer',
-      description: 'Maximum number of atoms',
-      default: 20,
-      minimum: 2,
-      maximum: 100
-    },
-    target_properties: {
-      type: 'object',
-      description: 'Target molecular properties (MW, logP, etc.)'
-    },
-    scoring_function: {
-      type: 'string',
-      description: 'Scoring function for molecules',
-      enum: ['qed', 'logp', 'binding_affinity', 'custom']
-    }
+    max_fragments: { type: 'integer', default: 8, minimum: 2, maximum: 15 },
+    use_brics_labels: { type: 'boolean', default: false },
+    scoring_function: { type: 'string', default: 'combined', enum: ['combined', 'multi_objective'] },
   },
-  required: ['allowed_atoms', 'max_atoms']
 }
 
 const customSchema: DomainConfigSchema = {
-  type: 'object',
-  properties: {
-    state_type: {
-      type: 'string',
-      description: 'Type of state representation',
-      enum: ['discrete', 'continuous', 'composite']
-    },
-    action_type: {
-      type: 'string',
-      description: 'Type of action space',
-      enum: ['discrete', 'continuous']
-    },
-    state_features: {
-      type: 'array',
-      description: 'Feature definitions for states'
-    },
-    actions: {
-      type: 'array',
-      description: 'Action definitions'
-    },
-    reward_function: {
-      type: 'string',
-      description: 'Custom reward function code'
-    }
-  },
-  required: ['state_type', 'action_type']
+  type: 'object', properties: { blue_reward: rewardField(2, 'Reward of blue (amber earns 1)') }
 }
 
 // Built-in domains
@@ -195,7 +110,7 @@ export const BUILT_IN_DOMAINS: DomainOption[] = [
   {
     id: 'dag',
     name: 'DAG / Graph',
-    description: 'Directed acyclic graph traversal with customizable topology and node rewards.',
+    description: 'Follow a diamond graph with two routes to X and one route to Y.',
     icon: Share2,
     renderer: 'graph3d',
     isBuiltIn: true,
@@ -206,7 +121,7 @@ export const BUILT_IN_DOMAINS: DomainOption[] = [
   {
     id: 'sequence',
     name: 'Sequence Generation',
-    description: 'Token-by-token sequence building with vocabulary constraints and target matching.',
+    description: 'Build sequences of A and B with a reward for the target sequence.',
     icon: Type,
     renderer: 'sequence',
     isBuiltIn: true,
@@ -217,7 +132,7 @@ export const BUILT_IN_DOMAINS: DomainOption[] = [
   {
     id: 'molecule',
     name: 'Molecular Design',
-    description: 'GFlowNet-powered molecular generation with property constraints, ADMET filters, and multiple generation strategies including de novo, scaffold hopping, and fragment linking.',
+    description: 'Generate molecules from fragments with combined or preference-conditioned rewards.',
     icon: Atom,
     renderer: 'molecule3d',
     isBuiltIn: true,
@@ -228,7 +143,7 @@ export const BUILT_IN_DOMAINS: DomainOption[] = [
   {
     id: 'custom',
     name: 'Custom Domain',
-    description: 'Define your own state/action space with custom reward functions and transitions.',
+    description: 'Train the registered weighted-choice adapter with configurable rewards.',
     icon: Settings,
     renderer: 'custom',
     isBuiltIn: false,

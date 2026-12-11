@@ -132,14 +132,15 @@ end
         @test mgr.top_scores[2] == 0.8
         @test length(mgr.top_scores) == 5
 
-        # Record checkpoint
+        # A full 100-call interval ending at this top-ten mean.
+        mgr.calls_used = 100
         _record_auc_checkpoint!(mgr)
         @test length(mgr.auc_checkpoints) == 1
         @test mgr.auc_checkpoints[1] ≈ mean([0.9, 0.8, 0.7, 0.5, 0.3])
 
         # AUC with single checkpoint
         auc = compute_auc_top10(mgr)
-        @test auc > 0.0
+        @test auc ≈ mgr.auc_checkpoints[1] * 50 / mgr.budget
     end
 
     @testset "benchmark_mode reward returns oracle-only objectives" begin

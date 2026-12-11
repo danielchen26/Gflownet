@@ -26,10 +26,10 @@ the same numbers on every run on the same hardware and Julia version.
 
 **The exact posterior.** For the data the script generates, two Markov equivalent graphs
 hold 30% of the posterior mass: the generating graph and one other, at 0.1519 each. The
-complete graph holds 2.5e-8 of it and the empty graph 2.9e-188.
+120 complete DAGs together hold 3.0047e-6 of it, and the empty graph holds 2.9e-188.
 
 **Without the replay buffer the sampler collapses.** A 300-iteration run without the
-buffer puts every one of 2000 drawn graphs on the complete graph. Its training objective
+buffer puts every one of 2000 drawn graphs on complete DAGs. Its training objective
 falls from about `9e4` to 2.1 (the mean over its last ten iterations) and does not show
 that anything is wrong. On-policy
 Trajectory Balance is satisfied exactly by a policy that always takes the same
@@ -56,7 +56,7 @@ up: the class probability was 0.2865-0.4605, the mean number of edges 5.249-5.49
 from the posterior itself. The run prints it and does not assert it.
 
 **The learning rate matters as much as the buffer.** With the buffer on and 3000
-iterations, learning rate 0.001 collapsed onto the complete graph on 4 of 6 seeds and
+iterations, learning rate 0.001 collapsed onto complete DAGs on 4 of 6 seeds and
 0.002 missed the true class on 1 of 6; 0.005, the value used here, collapsed on 0 of 24.
 The example used to ship with 0.001.
 

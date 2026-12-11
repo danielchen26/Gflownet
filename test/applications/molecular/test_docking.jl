@@ -128,20 +128,14 @@ const _rdkit_avail_docking = RDKIT_AVAILABLE
         end
     end
 
-    @testset "proxy dock fallback" begin
+    @testset "absent proxy reports unavailability" begin
         if !_rdkit_avail_docking
             @test_skip "RDKitBridge not available"
         else
-            # proxy_dock returns the neutral 0.5 only while the proxy is
-            # untrained; if one ever IS trained in the test environment, assert
-            # the normalized-score contract instead of skipping silently.
-            score = RDKitBridge.proxy_dock("c1ccccc1")
-            if RDKitBridge.is_proxy_available()
-                @test 0.0 < score < 1.0
-                @info "docking proxy IS trained; asserted range instead of the 0.5 fallback" score
-            else
-                @test score ≈ 0.5 atol=1e-6
-            end
+            @test !RDKitBridge.is_proxy_available("untrained-fixture")
+            @test_throws ArgumentError RDKitBridge.proxy_dock("CCO", "untrained-fixture")
+            @test_throws ArgumentError RDKitBridge.proxy_dock_batch([zeros(Float32, 1024)], "untrained-fixture")
+
         end
     end
 
@@ -201,17 +195,29 @@ const _rdkit_avail_docking = RDKIT_AVAILABLE
                       end for s in smiles]
             # Below the early-stopping threshold of 20 samples and above it.
             for n in (3, 12, length(smiles))
-                result = RDKitBridge.train_proxy!(fps[1:n], scores[1:n])
+                target = n == 3 ? "" : "synthetic-fixture"
+                result = RDKitBridge.train_proxy!(fps[1:n], scores[1:n]; target_id=target)
                 @test Set(keys(result)) == Set(["r2_score", "rmse", "n_samples"])
                 @test result["n_samples"] == n
                 @test isfinite(result["rmse"]) && result["rmse"] >= 0
                 @test isfinite(result["r2_score"])
-                @test RDKitBridge.is_proxy_available()
-                @test 0.0 <= RDKitBridge.proxy_dock("CCO") <= 1.0
+                @test RDKitBridge.is_proxy_available(target)
+                @test RDKitBridge.proxy_target() == target
+                @test !RDKitBridge.is_proxy_available("other")
+                @test_throws ArgumentError RDKitBridge.proxy_dock("CCO", "other")
+                single = RDKitBridge.proxy_dock("CCO", target)
+                @test 0.0 <= single <= 1.0
+                batch = RDKitBridge.proxy_dock_batch(fps[1:2], target)
+                @test batch ≈ [single, RDKitBridge.proxy_dock(smiles[2], target)]
+                @test_throws ArgumentError RDKitBridge.proxy_dock("invalid smiles", target)
+                generation = RDKitBridge.proxy_generation()
+                @test_throws ArgumentError RDKitBridge.train_proxy!(fps[1:2], [Inf, 0.0]; target_id="bad")
+                @test RDKitBridge.proxy_generation() == generation
+                @test RDKitBridge.proxy_dock("CCO", target) == single
             end
             # The rest of the suite reads the proxy as untrained; leave it as it was found.
             RDKitBridge._proxy_available[] = false
-            @test RDKitBridge.proxy_dock("c1ccccc1") ≈ 0.5 atol = 1e-6
+            @test_throws ArgumentError RDKitBridge.proxy_dock("CCO", "synthetic-fixture")
         end
     end
 end

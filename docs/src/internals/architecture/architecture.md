@@ -53,7 +53,7 @@ end
 
 ### Fully Implemented
 - **TRAJECTORY_BALANCE**: ✅ Complete with optional backward policy
-  - Loss: (log Z + log P_F(τ) - log R(s_T))²
+  - Loss: (log Z + log P_F(τ) - log R(s_T) - log P_B(τ|s_T))²
   - Supports learnable partition function Z
   
 - **DETAILED_BALANCE**: ✅ Fully implemented (January 2025)
@@ -62,7 +62,7 @@ end
   - Uses joint state representation for P_B(s|s')
   
 - **Flow Computation**: ✅ Complete implementation
-  - Recursive flow: F(s) = Σ P_F(s'|s) F(s')
+  - Recursive flow: F(s) = Σ over children c of P_B(s|c) F(c)
   - Memoization with Zygote-compatible caching
   - Edge flows: F(s→s') = P_F(s'|s) F(s)
   - Partition function: Z = F(s₀)
@@ -160,8 +160,8 @@ Flow computation is now fully implemented using on-demand computation without re
 ### Key Components
 
 1. **Recursive Flow Computation**
-   ```julia
-   F(s) = Σ_{s'} P_F(s'|s) * F(s')  # Non-terminal states
+   ```text
+   F(s) = Σ_{c∈children(s)} P_B(s|c) * F(c)  # Non-terminal states
    F(s) = R(s)                       # Terminal states
    ```
 

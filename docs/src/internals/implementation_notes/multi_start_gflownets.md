@@ -36,10 +36,10 @@ end
 Keep existing single-start API working:
 ```julia
 # Single initial state (current API)
-model = create_gflownet(initial_state, actions, ...)
+model = create_gflownet(initial_state, actions; state_dim=length(state_to_features(initial_state)))
 
 # Multiple initial states (new API)
-model = create_multi_start_gflownet(initial_states, actions, ...)
+model = create_multi_start_gflownet(initial_states, actions; state_dim=length(state_to_features(first(initial_states))))
 ```
 
 ### 3. Training Modifications
@@ -60,8 +60,8 @@ end
 
 #### Loss Computation
 For trajectory balance with multiple starts:
-```julia
-L_TB(τ) = (log Z(s₀ⁱ) + Σ log P_F - log R(s_T))²
+```text
+L_TB(τ) = (log Z(s₀ⁱ) + Σ log P_F - log R(s_T) - Σ log P_B)²
 ```
 where s₀ⁱ is the initial state of trajectory τ.
 

@@ -36,7 +36,7 @@ Configuration for trajectory sampling algorithms.
 - `max_trajectory_length::Int`: Maximum allowed trajectory length
 - `temperature::Float64`: Temperature for temperature sampling (> 0.0)
 - `epsilon::Float64`: ε-uniform exploration rate (0.0 to 1.0, default 0.0)
-- `enable_early_stopping::Bool`: Stop if stuck in non-terminal state
+- `enable_early_stopping::Bool`: Compatibility field. A state with no advancing action ends the trajectory.
 - `validation_mode::Bool`: Enable additional validation during sampling
 - `acyclic_rate::Float64`: Rate for acyclic trajectory enforcement
 
@@ -68,8 +68,8 @@ struct SamplingConfig
         if max_trajectory_length <= 0
             throw(ArgumentError("max_trajectory_length must be positive"))
         end
-        if temperature <= 0.0
-            throw(ArgumentError("temperature must be positive"))
+        if !isfinite(temperature) || temperature <= 0.0
+            throw(ArgumentError("temperature must be finite and positive"))
         end
         if !(0.0 <= epsilon <= 1.0)
             throw(ArgumentError("epsilon must be in [0.0, 1.0]"))
@@ -80,6 +80,24 @@ struct SamplingConfig
 
         new(strategy, max_trajectory_length, temperature, epsilon, enable_early_stopping, validation_mode, acyclic_rate)
     end
+end
+
+normalize_sampling_config(config::SamplingConfig) = config
+normalize_sampling_config(::Any) = SamplingConfig()
+
+function normalize_sampling_config(options::NamedTuple)
+    strategy = get(options, :strategy, STOCHASTIC_SAMPLING)
+    if strategy isa Symbol
+        strategy = strategy == :greedy ? GREEDY_SAMPLING :
+                   strategy == :temperature ? TEMPERATURE_SAMPLING : STOCHASTIC_SAMPLING
+    end
+    return SamplingConfig(; strategy,
+        temperature = get(options, :temperature, 1.0),
+        epsilon = get(options, :epsilon, 0.0),
+        max_trajectory_length = get(options, :max_trajectory_length, 100),
+        enable_early_stopping = get(options, :enable_early_stopping, true),
+        validation_mode = get(options, :validation_mode, false),
+        acyclic_rate = get(options, :acyclic_rate, 0.0))
 end
 
 # =============================================================================
@@ -99,8 +117,11 @@ function validate_trajectory_step(current_state, action, next_state, applicable_
 
     # Check that the transition is correct
     expected_next_state = apply_action(action, current_state)
-    if expected_next_state != next_state
+    if expected_next_state != next_state || is_terminal_state(expected_next_state) != is_terminal_state(next_state)
         throw(ArgumentError("Expected next state $expected_next_state but got $next_state"))
+    end
+    if current_state == next_state && !is_terminal_state(next_state)
+        throw(ArgumentError("Action $action does not advance the trajectory"))
     end
 
     # Check that we don't apply actions to terminal states
@@ -118,6 +139,7 @@ Compute the log probability of a trajectory under the forward policy.
 Computes log P_F(τ) = Σ_t log P_F(a_t | s_t)
 """
 function compute_trajectory_probability(model::GFlowNetModel, trajectory::Trajectory, params)
+    length(trajectory.states) == length(trajectory.actions) + 1 || return -Inf
     if isempty(trajectory.actions)
         return 0.0
     end
@@ -127,13 +149,11 @@ function compute_trajectory_probability(model::GFlowNetModel, trajectory::Trajec
     for i in 1:length(trajectory.actions)
         state = trajectory.states[i]
         action = trajectory.actions[i]
-
-        # Get applicable actions for this state
-        applicable_actions = get_applicable_actions(state, model.all_actions)
-
-        if isempty(applicable_actions)
-            return -Inf  # Invalid trajectory
+        valid_step = ChainRulesCore.@ignore_derivatives begin
+            !is_terminal_state(state) && action in model.all_actions && is_applicable(action, state) &&
+                transition_matches(state, action, trajectory.states[i+1], model.all_actions)
         end
+        valid_step || return -Inf
 
         # Compute forward probability for this action
         action_prob = forward_probability(

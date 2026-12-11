@@ -140,7 +140,8 @@ the same measurement gives 0.100 at alpha = 0.0 and 0.917 at alpha = 1.0,
 against the closed-form 0.1 and 100/109 = 0.9174.
 """
 function sample_with_weights(buffer::ReplayBuffer, n::Int)
-    if buffer.current_size == 0
+    n >= 0 || throw(ArgumentError("replay sample size cannot be negative"))
+    if n == 0 || buffer.current_size == 0
         return Trajectory[], Float64[], Int[]
     end
 

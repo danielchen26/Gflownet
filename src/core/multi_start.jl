@@ -23,6 +23,9 @@ using Optimisers
 # Multi-Start Model Type
 # =============================================================================
 
+initialize_multistart_domain_context!(first_state::AbstractState, initial_states, actions) =
+    initialize_domain_context!(first_state, actions)
+
 """
     MultiStartGFlowNetModel
 
@@ -54,6 +57,7 @@ mutable struct MultiStartGFlowNetModel
     parameters::ComponentArray
     optimizer
     states::NamedTuple
+    domain_context::Any
 
     function MultiStartGFlowNetModel(
         initial_states::Vector{<:AbstractState},
@@ -75,10 +79,23 @@ mutable struct MultiStartGFlowNetModel
         if length(log_partition_functions) != length(initial_states)
             throw(ArgumentError("Must have one log Z per initial state"))
         end
-        new(initial_states, all_actions, forward_policy, backward_policy,
-            flow_estimator, log_partition_functions, parameters, optimizer, states)
+        indices = Dict{Any,Int}()
+        for (i, state) in pairs(initial_states)
+            key = (state, is_terminal_state(state))
+            previous = get(indices, key, 0)
+            previous == 0 || throw(ArgumentError(
+                "duplicate initial state at positions $previous and $i: $state"))
+            indices[key] = i
+        end
+        starts, actions = copy(initial_states), copy(all_actions)
+        context = initialize_multistart_domain_context!(first(starts), starts, actions)
+        new(starts, actions, forward_policy, backward_policy,
+            flow_estimator, log_partition_functions, parameters, optimizer, states, context)
     end
 end
+
+record_transition(model::MultiStartGFlowNetModel, parent, child, action) =
+    record_transition(parent, child, action, model.all_actions)
 
 """
     log_partition_function(model::MultiStartGFlowNetModel) -> Float64
@@ -154,73 +171,15 @@ Sample a trajectory starting from a sampled initial state.
 
 The initial state is selected based on the learned partition functions.
 
-TRAJECTORY_BALANCE (and every other objective) keeps training on a cyclic state graph --
-the learned log_Z absorbs the cycles, so there is no analytic ground truth for the
-sampled law there and none is claimed. DETAILED_BALANCE and FLOW_MATCHING are refused on
-a cyclic graph before the loop (see train_gflownet), because their flows come from the
-conservation recursion, which has no solution on a cycle.
+TB permits cycles up to the configured trajectory length. DB and FM check the
+reachable graph for cycles at training entry.
 """
-function sample_trajectory(model::MultiStartGFlowNetModel; config::SamplingConfig = SamplingConfig())
-    # Sample initial state
-    initial_state, initial_idx = sample_initial_state(model)
-
-    # Continue with standard trajectory sampling
-    trajectory_states = [initial_state]
-    trajectory_actions = AbstractAction[]
-
-    current_state = initial_state
-    steps = 0
-
-    while !is_terminal_state(current_state) && steps < config.max_trajectory_length
-        steps += 1
-
-        # Get applicable actions
-        applicable_actions = ChainRulesCore.@ignore_derivatives begin
-            [a for a in model.all_actions if is_applicable(a, current_state)]
-        end
-
-        if isempty(applicable_actions)
-            break
-        end
-
-        # Sample an action that ACTUALLY ADVANCES the state, mirroring the single-start
-        # sampler (interface.jl). An action leaving the state unchanged is not a DAG
-        # edge: a domain can approve an action in `is_applicable` and then fail to
-        # perform it, returning the state untouched -- the fragment domain does exactly
-        # that when RDKit rejects a join, measured at 3.1% of applied actions. A
-        # recorded self-loop makes the state its own parent, which inflates the parent
-        # set every P_B here normalises over. Resampling only on a detected self-loop
-        # keeps the common path free; filtering upfront would need one
-        # compute_next_state for EVERY action every step, which in the molecular domain
-        # is 51 RDKit joins per step. Terminating actions are exempt: they legitimately
-        # produce a state that may compare equal on the fields `==` inspects.
-        action = nothing
-        next_state = current_state
-        candidates = applicable_actions
-        while true
-            candidate = sample_action_multi_start(model, current_state, candidates; config = config)
-            proposed = compute_next_state(candidate, current_state)
-            if proposed != current_state || is_terminal_state(proposed)
-                action = candidate
-                next_state = proposed
-                break
-            end
-            candidates = ChainRulesCore.@ignore_derivatives filter(a -> a != candidate, candidates)
-            isempty(candidates) && break
-        end
-
-        # Every applicable action was a self-loop; this state cannot advance.
-        action === nothing && break
-
-        # Update trajectory
-        push!(trajectory_actions, action)
-        push!(trajectory_states, next_state)
-
-        current_state = next_state
+function sample_trajectory(model::MultiStartGFlowNetModel; config = SamplingConfig())
+    config = normalize_sampling_config(config)
+    start, initial_idx = sample_initial_state(model)
+    traj = _sample_forward_trajectory(model, config, start) do state, actions
+        _draw_forward_action(model, state, actions, nothing, config)
     end
-
-    # Return trajectory with initial state index for loss computation
-    traj = Trajectory(trajectory_states, trajectory_actions)
     return traj, initial_idx
 end
 
@@ -232,53 +191,8 @@ Sample action using the forward policy (same as single-start).
 function sample_action_multi_start(model::MultiStartGFlowNetModel, state::AbstractState,
                                   applicable_actions::Vector{<:AbstractAction};
                                   config::SamplingConfig = SamplingConfig())
-    # Get state features
-    features = state_to_features(state)
-
-    # Compute forward logits
-    logits_vec, _ = model.forward_policy.model(features, model.parameters.forward, model.states.forward)
-
-    # Find applicable indices
-    applicable_indices = ChainRulesCore.@ignore_derivatives [i for (i, a) in enumerate(model.all_actions) if a in applicable_actions]
-
-    if isempty(applicable_indices)
-        return applicable_actions[1]
-    end
-
-    # Extract logits for applicable actions
-    applicable_logits = logits_vec[applicable_indices]
-
-    # Apply temperature if needed
-    if config.strategy == TEMPERATURE_SAMPLING
-        applicable_logits = applicable_logits ./ config.temperature
-    end
-
-    # Convert to probabilities
-    max_logit = maximum(applicable_logits)
-    exp_logits = exp.(applicable_logits .- max_logit)
-    probs = exp_logits ./ sum(exp_logits)
-
-    # ε-Uniform Exploration Mixing (Standard GFlowNet practice)
-    # P(a|s) = (1-ε) × P_F(a|s) + ε × Uniform(applicable_actions)
-    if config.epsilon > 0.0
-        n_actions = length(probs)
-        uniform_prob = 1.0 / n_actions
-        probs = (1.0 - config.epsilon) .* probs .+ config.epsilon * uniform_prob
-    end
-
-    # Sample action
-    if config.strategy == GREEDY_SAMPLING
-        action_idx = argmax(probs)
-    else
-        cumulative = cumsum(probs)
-        r = rand()
-        action_idx = findfirst(p -> p >= r, cumulative)
-        if isnothing(action_idx)
-            action_idx = length(probs)
-        end
-    end
-
-    return applicable_actions[action_idx]
+    support = intersect(get_advancing_actions(state, model.all_actions), applicable_actions)
+    return _draw_forward_action(model, state, support, nothing, config)
 end
 
 # =============================================================================
@@ -409,61 +323,76 @@ with the all-zero feature vector, matching the input dimension of a real parent.
 struct SuperSource end
 const SUPER_SOURCE = SuperSource()
 
+# Some domains compare the live and stopped forms of an object as equal. The
+# graph contains both nodes, and callers should iterate over the states themselves.
+struct ReachableStates <: AbstractSet{AbstractState}
+    nodes::Set{Tuple{AbstractState,Bool}}
+end
+Base.length(states::ReachableStates) = length(states.nodes)
+Base.in(s::AbstractState, states::ReachableStates) = (s, is_terminal_state(s)) in states.nodes
+function Base.iterate(states::ReachableStates, args...)
+    item = iterate(states.nodes, args...)
+    isnothing(item) && return nothing
+    node, next = item
+    return first(node), next
+end
+
 """
-    reachable_union(model::MultiStartGFlowNetModel; max_states = 200_000) -> Set
+    reachable_union(model::MultiStartGFlowNetModel; max_states = 200_000) -> AbstractSet
 
 The union U of the cones of ALL starts: every state reachable from any initial state by
-applicable actions, computed by ONE breadth-first pass seeded with all starts together.
+applicable actions, computed by one graph traversal seeded with all starts together.
 
 Depends only on the initial states, the action set and the domain's applicability rules
 -- never on parameters -- so it is safe to compute once per training run and reuse
-across iterations. It is NOT safe to cache across runs: a domain whose configuration
-changes (grid world installs a global `GRID_CONFIG` at model construction) can change
-what is applicable. `clear_reachability_cache!` is called at the top of `train_gflownet`.
+across iterations. The training entry point refreshes it for this model:
+a domain may change its reachability rules between runs.
 
 `max_states` refuses rather than exhausting memory on a domain whose reachable set is
 not enumerable. A domain that trips it cannot use multi-start with a P_B-dependent
 objective.
 """
-const REACHABILITY_CACHE = Dict{UInt64,Tuple{WeakRef,Set{Any}}}()
+const REACHABILITY_CACHE = WeakKeyDict{MultiStartGFlowNetModel,Tuple{ReachableStates,Bool}}()
 
 clear_reachability_cache!() = (empty!(REACHABILITY_CACHE); nothing)
 
-function reachable_union(model::MultiStartGFlowNetModel;
-                         max_states::Int = 200_000)
-    key = objectid(model)
-    cached = get(REACHABILITY_CACHE, key, nothing)
-    if !isnothing(cached)
-        ref, u = cached
-        # The WeakRef check is load-bearing, not belt-and-braces: the cache is keyed by
-        # objectid ALONE, and after a model is garbage-collected Julia may hand its
-        # address to a NEW model, which would silently inherit the dead model's union --
-        # different starts, different action sets, wrong parent sets in every loss. One
-        # identity comparison per call settles it; a live object's address is unique.
-        ref.value === model && return u
-        delete!(REACHABILITY_CACHE, key)
-    end
-
-    seen = Set{Any}()
-    stack = Any[s for s in model.initial_states]
-    while !isempty(stack)
-        s = pop!(stack)
-        s in seen && continue
-        push!(seen, s)
-        if length(seen) > max_states
-            throw(ArgumentError(
-                "the union of the start cones exceeded $max_states states. " *
-                "Multi-start objectives must normalise P_B over the parents of every " *
-                "visited state that lie in that union, which requires enumerating it; " *
-                "this domain's union is too large. Use a single-start model."))
+# Grey states are ancestors on the current DFS path. An edge to a grey state
+# detects a cycle; a black state is shared work in the union of the start cones.
+# This also covers a cycle reachable exclusively from a later start.
+function _reachable_graph(model::MultiStartGFlowNetModel, max_states::Int)
+    seen, acyclic = get!(REACHABILITY_CACHE, model) do
+        seen = Set{Tuple{AbstractState,Bool}}()
+        active = Set{Tuple{AbstractState,Bool}}()
+        acyclic = true
+        stack = Tuple{Any,Bool}[(s, false) for s in model.initial_states]
+        while !isempty(stack)
+            state, leaving = pop!(stack)
+            key = (state, is_terminal_state(state))
+            if leaving
+                delete!(active, key)
+            elseif key in active
+                acyclic = false
+            elseif !(key in seen)
+                push!(seen, key)
+                length(seen) <= max_states || throw(ArgumentError(
+                    "the union of the start cones exceeded $max_states states"))
+                last(key) && continue
+                push!(active, key)
+                push!(stack, (state, true))
+                for a in get_advancing_actions(state, model.all_actions)
+                    push!(stack, (apply_action(a, state), false))
+                end
+            end
         end
-        for a in get_applicable_actions(s, model.all_actions)
-            push!(stack, apply_action(a, s))
-        end
+        (ReachableStates(seen), acyclic)
     end
+    length(seen) <= max_states || throw(ArgumentError(
+        "the union of the start cones exceeded $max_states states"))
+    return seen, acyclic
+end
 
-    REACHABILITY_CACHE[key] = (WeakRef(model), seen)
-    return seen
+function reachable_union(model::MultiStartGFlowNetModel; max_states::Int = 200_000)
+    return first(_reachable_graph(model, max_states))
 end
 
 """
@@ -483,7 +412,7 @@ function union_parent_set(model::MultiStartGFlowNetModel, child)
     # cyclic-TB smoke run, not by the acyclic one: for D every start's A-set is empty of
     # regular parents, so the inferred comprehension is empty and untyped.
     parents = Any[p for p in backward_parent_states(child, model.all_actions) if p in u]
-    if any(s -> s == child, model.initial_states)
+    if any(s -> same_trajectory_state(s, child), model.initial_states)
         push!(parents, SUPER_SOURCE)
     end
     return parents
@@ -510,7 +439,7 @@ function log_backward_probability_union(model::MultiStartGFlowNetModel, params, 
         if parent === SUPER_SOURCE
             findfirst(p -> p === SUPER_SOURCE, A)
         else
-            findfirst(p -> !(p === SUPER_SOURCE) && p == parent, A)
+            findfirst(p -> !(p === SUPER_SOURCE) && same_trajectory_state(p, parent), A)
         end
     end
     isnothing(pos) && return -Inf
@@ -561,7 +490,7 @@ dropped the terminal measure as low as 0.25 of the true value on the 4x4 grid, s
 
 When A(state) is empty (a domain that cannot enumerate parents) the chain ends here and
 m = 1 by the P_B = 1 convention. Throws on a cyclic state graph, like the flow
-recursion: a cycle makes the backward chain never absorb.
+recursion: the DAG recursion does not solve cyclic systems.
 """
 function backward_measure(model::MultiStartGFlowNetModel, state::AbstractState;
                           memo = nothing, in_progress = nothing)
@@ -571,24 +500,25 @@ function backward_measure(model::MultiStartGFlowNetModel, state::AbstractState;
 end
 
 function _backward_measure(model::MultiStartGFlowNetModel, state, memo::Dict, active::Set)
-    haskey(memo, state) && return memo[state]
-    state in active && throw(ArgumentError(
+    key = (state, is_terminal_state(state))
+    haskey(memo, key) && return memo[key]
+    key in active && throw(ArgumentError(
         "cyclic state graph: $state was reached again on its own backward path, so the " *
-        "backward chain never absorbs at the super-source and m has no finite value."))
+        "DAG backward-measure recursion is undefined on a cycle."))
     A = union_parent_set(model, state)
     m = if isempty(A)
         1.0
     else
-        push!(active, state)
+        push!(active, key)
         total = 0.0
         for p in A
             mp = p === SUPER_SOURCE ? 1.0 : _backward_measure(model, p, memo, active)
             total += backward_probability_union(model, model.parameters, state, p) * mp
         end
-        delete!(active, state)
+        delete!(active, key)
         total
     end
-    memo[state] = m
+    memo[key] = m
     return m
 end
 
@@ -613,58 +543,34 @@ end
 # the multi-start code.
 
 function compute_recursive_flow(model::MultiStartGFlowNetModel, state::AbstractState)::Float64
-    _union_flow(model, state, Set{Any}())
+    # Keep numeric values local: policy parameters and domain rewards may change.
+    return _union_flow(model, state, Set{Any}(), Dict{Any,Float64}())
 end
 
-function _union_flow(model::MultiStartGFlowNetModel, state, seen::Set)::Float64
-    # CYCLE DETECTION, same contract as compute_recursive_flow in flows.jl: on a cyclic
-    # state graph the backward chain is never absorbed and no finite F satisfies the
-    # recursion -- measured on the 2x2 allow-all-moves grid, the backward transfer
-    # matrix has spectral radius exactly 1 and the partial sums for sum_tau P_B(tau|x)
-    # diverge as 2.0/12.0/49.5/249.5 at horizons 10/50/200/1000 where the value must
-    # be 1. train_gflownet probes this recursion once for DETAILED_BALANCE and
-    # FLOW_MATCHING and refuses before the loop; TRAJECTORY_BALANCE is not probed
-    # because its learned log_Z absorbs cycles.
-    if state in seen
-        throw(ArgumentError(
-            "cyclic state graph: $state was reached again on its own path, so the backward " *
-            "chain is not absorbed at the super-source and no finite F satisfies " *
-            "F(s) = sum_children F(c) P_B(s|c) on the union DAG. Trajectory balance has no " *
-            "Z on this graph. For grid world this is allow_all_moves=true; train with " *
-            "TRAJECTORY_BALANCE, whose learnable partition function absorbs the cycles, " *
-            "and do not read flow() as a ground truth there."))
+function _union_flow(model::MultiStartGFlowNetModel, state, active, memo)::Float64
+    key = (state, is_terminal_state(state))
+    haskey(memo, key) && return memo[key]
+    key in active && throw(ArgumentError(
+        "cyclic state graph: the DAG flow recursion cannot be used at $state"))
+    if last(key)
+        return memo[key] = terminal_flow(state)
     end
-
-    if is_terminal_state(state)
-        return terminal_flow(state)
+    push!(active, key)
+    total = 0.0
+    actions = get_advancing_actions(state, model.all_actions)
+    for child in distinct_children(state, actions, model.all_actions)
+        pb = backward_probability_union(model, model.parameters, child, state)
+        total += pb * _union_flow(model, child, active, memo)
     end
-
-    applicable_actions = get_applicable_actions(state, model.all_actions)
-    isempty(applicable_actions) && return 0.0
-
-    push!(seen, state)
-    total_flow = 0.0
-    # Over the distinct children, each once, as the flows.jl recursions do.
-    for child in distinct_children(state, applicable_actions, model.all_actions)
-        # P_B(state | child) over A(child) -- the super-source included when child is a
-        # start, unreachable parents excluded. This is the only difference from the
-        # flows.jl recursion, and it is the whole fix.
-        back_prob = backward_probability_union(model, model.parameters, child, state)
-        total_flow += back_prob * _union_flow(model, child, seen)
-    end
-    # Pop on the way out: `seen` tracks the current PATH, not every state ever visited.
-    # A state reachable by two different paths is not a cycle.
-    delete!(seen, state)
-    return total_flow
+    delete!(active, key)
+    return memo[key] = total
 end
 
-# No memoized variant: the grids in use are small, and memoizing a recursion that
-# reads the union cache would need a second invalidation site. Correctness first.
 flow(model::MultiStartGFlowNetModel, state::AbstractState)::Float64 =
     compute_recursive_flow(model, state)
 
 function forward_transition_probability(model::MultiStartGFlowNetModel, source_state, target_state)
-    applicable = get_applicable_actions(source_state, model.all_actions)
+    applicable = get_advancing_actions(source_state, model.all_actions)
     isempty(applicable) && return 0.0
 
     probs = forward_action_probabilities(model.forward_policy, source_state,

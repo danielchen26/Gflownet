@@ -60,21 +60,19 @@ end
 
 ### Parameter Array
 ```julia
-ComponentArray(
-    forward_policy = [...],
-    log_Z = 0.0  # Learnable when using LEARNABLE_ESTIMATION
-)
+model = create_grid_world_gflownet(partition_function_method=LEARNABLE_ESTIMATION)
+log_Z = model.parameters.log_Z
 ```
 
 ### Loss Computation
 ```julia
 # With LEARNABLE_ESTIMATION
 log_Z = params.log_Z  # Trainable
-loss = (log_Z + log_P_F - log_P_B - log_R)²
+loss = (log_Z + log_P_F - log_P_B - log_R)^2
 
 # With SIMPLE_ESTIMATION
 log_Z = 0.0  # Fixed (Z = 1)
-loss = (log_P_F - log_P_B - log_R)²
+loss = (log_P_F - log_P_B - log_R)^2
 ```
 
 The `log_P_B` term is not optional. Dropping it sets $P_B \equiv 1$ unnormalised, which is

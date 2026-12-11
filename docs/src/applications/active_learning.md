@@ -86,7 +86,7 @@ end
 
 To run the active learning example:
 
-```julia
+```sh
 julia examples/active_learning/active_learning.jl
 ```
 

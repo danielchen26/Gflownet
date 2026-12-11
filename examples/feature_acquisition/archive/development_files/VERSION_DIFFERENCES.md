@@ -1,5 +1,7 @@
 # Feature Acquisition: Version Differences
 
+Historical notes for the previous implementation. Current entry points, reward definitions and output formats are in [the archive guide](../ARCHIVE_README.md).
+
 This document outlines the key differences between version 2 and version 3 of the feature acquisition implementation.
 
 ## Key Differences Between Version 3 and Version 2

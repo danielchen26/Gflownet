@@ -26,11 +26,11 @@ This will generate:
 
 The comprehensive demo includes:
 - Basic comparison between SIMPLE and LEARNABLE estimation
-- Perfect learning demonstration with <0.1% error
+- Learned Z at two reward scales, compared against the enumerated target with a 5% acceptance tolerance
 - Convergence analysis with different initializations
 - Advanced monitoring with early stopping
 - Mathematical validation and theoretical insights
-- Optimal hyperparameter recommendations
+- Training settings used for this demonstration
 
 ## Mathematical Background
 
@@ -68,26 +68,19 @@ was restored (measured 22.000 on the 2×2, 77.928 on the 3×3).
 
 ## Key Results
 
-### 1. Performance Improvement
-- **SIMPLE_ESTIMATION**: 75% max reward achievement
-- **LEARNABLE_ESTIMATION**: 95% max reward achievement
+### Comparing the configurations
 
-### 2. Exact Learning
-- Z = 12.000 against an exact 12.0 on the 2×2 grid at R = 10 (0.0% error)
-- Z = 18.955 against an exact 19.0 on the 3×3 grid (0.2% error)
-- The forward-only and learned-backward arms agree (18.955 vs 19.008), the invariance
-  trajectory balance requires of any fixed normalised P_B
-- Robust to initialization
-- Converges in 500-2000 iterations
+The report records sampled terminal rewards, the learned Z and its relative error against the reachable-state enumeration. A higher sampled reward alone does not demonstrate proportional sampling or broader exploration. The 2×2 comparison checks each learned Z to 5%; it also measures the trajectory-balance residual using the actual forward policy, uniform backward probabilities and each sampled terminal reward.
 
-### 3. Optimal Hyperparameters
+One configuration used in Part 2 is:
+
 ```julia
 config = TrainingConfig(
     objective = TRAJECTORY_BALANCE,
     partition_function_method = LEARNABLE_ESTIMATION,
-    batch_size = 128-512,
+    batch_size = 128,
     learning_rate = 0.01 / sqrt(reward_scale),
-    n_iterations = 2000-5000
+    n_iterations = 250
 )
 ```
 
@@ -185,11 +178,7 @@ The comprehensive demo consolidates content from multiple previous files into a 
 
 ## Validation
 
-The implementation has been thoroughly validated:
-- ✅ Mathematical correctness verified
-- ✅ Convergence to true Z demonstrated
-- ✅ Robust across different scales and initializations
-- ✅ Performance improvements confirmed
+The run prints per-configuration errors and writes the measured comparison to its output directory.
 
 ## References
 

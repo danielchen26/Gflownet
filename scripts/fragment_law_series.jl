@@ -10,9 +10,10 @@
 #
 # The instance is enumerated once, and the law of the policy's forward probabilities over the
 # terminal molecules follows by dynamic programming: no trajectories, no sampling noise.
-#   L_loss      forward softmax over every applicable action     (what the loss trains)
-#   L_sampler   the same renormalised over actions that move    (what the sampler draws)
-# plus one empirical law of `sample_trajectory`, to place the noise floor.
+# The current policy excludes non-advancing actions in both loss and sampling.
+# A counterfactual uses the same logits with the legacy mask, which assigned
+# mass to rejected moves. Report its surviving terminal mass before conditioning.
+# Empirical trajectories separately check the current sampling law.
 
 using GFlowNet
 using Random
@@ -84,68 +85,54 @@ const SL_TARGET = begin
     Dict(k => v / z for (k, v) in t)
 end
 
-"The two exact laws of `model`."
+"Compare the current law and the historical applicable-action softmax at identical logits."
 function sl_exact_laws(model)
-    mass_loss = Dict{MolState,Float64}(mol_initial_state() => 1.0)
-    mass_samp = Dict{MolState,Float64}(mol_initial_state() => 1.0)
-    noop_mass = Float64[]
+    mass = Dict{MolState,Float64}(model.initial_state => 1.0)
+    legacy = copy(mass)
+    rejected = Float64[]
     for s in SL_ORDER
         GFlowNet.is_terminal_state(s) && continue
+        edges = SL_SUCC[s]
         probs = GFlowNet.forward_action_probabilities(model.forward_policy, s, model.all_actions,
                                                       model.parameters.forward, model.states.forward)
-        edges = SL_SUCC[s]
-        p = [Float64(probs[i]) for (i, _, _) in edges]
-        nm = sum(p[k] for k in eachindex(p) if edges[k][3]; init = 0.0)
-        push!(noop_mass, nm)
-        ml = get(mass_loss, s, 0.0)
-        ms = get(mass_samp, s, 0.0)
-        for (k, (_, c, noop)) in enumerate(edges)
-            noop && continue
-            mass_loss[c] = get(mass_loss, c, 0.0) + ml * p[k]
-            mass_samp[c] = get(mass_samp, c, 0.0) + ms * p[k] / (1 - nm)
+        logits, _ = GFlowNet.compute_forward_logits(model.forward_policy, GFlowNet.state_to_features(s),
+                                                     model.parameters.forward, model.states.forward)
+        raw = Float64[logits[i] for (i, _, _) in edges]
+        old_probs = exp.(raw .- maximum(raw))
+        old_probs ./= sum(old_probs)
+        push!(rejected, sum(old_probs[k] for k in eachindex(edges) if edges[k][3]; init=0.0))
+        for (k, (i, child, noop)) in enumerate(edges)
+            if noop
+                @assert iszero(probs[i])
+                continue
+            end
+            mass[child] = get(mass, child, 0.0) + get(mass, s, 0.0) * probs[i]
+            legacy[child] = get(legacy, child, 0.0) + get(legacy, s, 0.0) * old_probs[k]
         end
     end
-    law_loss = Dict{String,Float64}()
-    law_samp = Dict{String,Float64}()
-    for s in SL_ORDER
-        GFlowNet.is_terminal_state(s) || continue
-        law_loss[sl_key(s)] = get(law_loss, sl_key(s), 0.0) + get(mass_loss, s, 0.0)
-        law_samp[sl_key(s)] = get(law_samp, sl_key(s), 0.0) + get(mass_samp, s, 0.0)
-    end
-    for d in (law_loss, law_samp)
-        tot = sum(values(d))
-        for k in keys(d)
-            d[k] /= tot
-        end
-    end
-    return law_loss, law_samp, noop_mass
+    terminals = filter(GFlowNet.is_terminal_state, SL_ORDER)
+    law = Dict(s.smiles => mass[s] for s in terminals)
+    @assert isapprox(sum(values(law)), 1; atol=1e-6)
+    survival = sum(legacy[s] for s in terminals)
+    legacy_conditioned = Dict(s.smiles => legacy[s] / survival for s in terminals)
+    return (; law, legacy_conditioned, survival, rejected)
 end
 
 function sl_report(model)
-    law_loss, law_samp, noop_mass = sl_exact_laws(model)
-    println("  exact laws: TV(L_loss, R/Z) = $(round(sl_tv(law_loss, SL_TARGET); digits = 5))  " *
-            "TV(L_sampler, R/Z) = $(round(sl_tv(law_samp, SL_TARGET); digits = 5))  " *
-            "no-op mass mean $(round(mean(noop_mass); digits = 5)) max $(round(maximum(noop_mass); digits = 5))  " *
-            "recorded edges = $(lazy_discovered_edge_count()) / $(SL_N_EDGES)")
+    result = sl_exact_laws(model)
+    println("  current law TV from R/Z = $(round(sl_tv(result.law, SL_TARGET); digits=5)); " *
+            "legacy terminal mass = $(round(result.survival; digits=5)); " *
+            "legacy conditional TV from R/Z = $(round(sl_tv(result.legacy_conditioned, SL_TARGET); digits=5)); " *
+            "legacy rejected probability mean/max = $(round(mean(result.rejected); digits=5))/$(round(maximum(result.rejected); digits=5)); " *
+            "recorded edges = $(lazy_discovered_edge_count(model)) / $SL_N_EDGES")
     flush(stdout)
-    return law_loss, law_samp
+    return result.law
 end
 
 function main()
     fragments = FragmentAction[FRAGMENT_LIBRARY[i] for i in SL_IDS]
-    all_actions = AbstractAction[fragments..., TerminateMolAction()]
     println("instance: fragment ids $(SL_IDS): $(length(SL_ORDER)) states, $SL_N_EDGES edges, " *
             "$SL_N_NOOP rejected (state, action) pairs, $(length(SL_TARGET)) terminal molecules")
-    if get(ENV, "REA_MODE", "exact") == "discovered"
-        disable_parent_enumeration!()
-        enable_lazy_parent_discovery!()
-        println("parents: recorded as trajectories are sampled; training epsilon = $SL_EPSILON")
-    else
-        stats = enable_parent_enumeration!(all_actions)
-        println("parents: complete table ($(stats.nodes) states, $(stats.edges) edges)")
-    end
-    flush(stdout)
-
     schedule = if length(ARGS) >= 5
         [(parse(Int, split(st, ":")[1]), parse(Float64, split(st, ":")[2])) for st in split(ARGS[5], ",")]
     else
@@ -156,10 +143,21 @@ function main()
     model = create_molecular_gflownet(fragment_library = fragments, hidden_dim = SL_HIDDEN,
                                       learning_rate = schedule[1][2],
                                       partition_function_method = LEARNABLE_ESTIMATION)
+    if get(ENV, "REA_MODE", "exact") == "discovered"
+        disable_parent_enumeration!(model)
+        enable_lazy_parent_discovery!(model)
+        println("parents: recorded as trajectories are sampled; training epsilon = $SL_EPSILON")
+    else
+        stats = enable_parent_enumeration!(model)
+        println("parents: complete table ($(stats.nodes) states, $(stats.edges) edges)")
+    end
+    flush(stdout)
+
     sampling = GFlowNet.SamplingConfig(epsilon = SL_EPSILON)
     first_stage = true
     t = @elapsed begin
         for (n_iter, lr) in schedule
+            GFlowNet.set_learning_rate!(model, lr)
             entropy = first_stage ? SL_ENTROPY : SL_ENTROPY_STAGE2
             first_stage = false
             step_config = TrainingConfig(objective = TRAJECTORY_BALANCE,
@@ -179,7 +177,7 @@ function main()
     end
     println("training took $(round(t; digits = 1)) s")
 
-    law_loss, law_samp = sl_report(model)
+    law_samp = sl_report(model)
     counts = Dict{String,Int}()
     for _ in 1:SL_SAMPLES
         s = sample_trajectory(model).states[end]
@@ -189,7 +187,7 @@ function main()
     law_sample = Dict(k => v / SL_SAMPLES for (k, v) in counts)
     println("TV(L_sample, R/Z) = $(round(sl_tv(law_sample, SL_TARGET); digits = 4))   ($(SL_SAMPLES) trajectories; " *
             "noise floor about $(round(sqrt((length(SL_TARGET) - 1) / (2 * pi * SL_SAMPLES)); digits = 4)))")
-    println("TV(L_sample, L_loss) = $(round(sl_tv(law_sample, law_loss); digits = 4))")
+    println("TV(empirical, current policy) = $(round(sl_tv(law_sample, law_samp); digits = 4))")
     enable_lazy_parent_discovery!()
 end
 

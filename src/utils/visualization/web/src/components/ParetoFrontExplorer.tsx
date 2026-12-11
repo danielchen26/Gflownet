@@ -1,64 +1,40 @@
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useMemo, useRef } from 'react'
 import { Target, RefreshCw, Loader2, Info } from 'lucide-react'
-import { molecularApi, ParetoPoint, ParetoFrontResponse } from '../services/api'
+import { ParetoPoint, ParetoFrontResponse } from '../services/api'
 
 interface ParetoFrontExplorerProps {
-  autoRefresh?: boolean
-  refreshInterval?: number
+  data: ParetoFrontResponse
+  onRefresh: () => void
+  loading: boolean
   onSelectMolecule?: (point: ParetoPoint) => void
 }
 
 const OBJECTIVE_LABELS: Record<string, string> = {
   qed: 'QED (Drug-likeness)',
-  sa: 'SA (Synth. Access.)',
-  logp: 'LogP (Lipophilicity)',
-  mw: 'MW (Molecular Weight)',
+  sa_norm: 'SA (Synth. Access.)',
+  logp_score: 'LogP (Lipophilicity)',
+  mw_score: 'MW (Molecular Weight)',
 }
 
 const OBJECTIVE_COLORS: Record<string, string> = {
   qed: '#10B981',
-  sa: '#3B82F6',
-  logp: '#F59E0B',
-  mw: '#EC4899',
+  sa_norm: '#3B82F6',
+  logp_score: '#F59E0B',
+  mw_score: '#EC4899',
 }
 
 export default function ParetoFrontExplorer({
-  autoRefresh = false,
-  refreshInterval = 15000,
+  data, onRefresh, loading,
   onSelectMolecule,
 }: ParetoFrontExplorerProps) {
-  const [data, setData] = useState<ParetoFrontResponse | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [xAxis, setXAxis] = useState<string>('qed')
-  const [yAxis, setYAxis] = useState<string>('sa')
+  const objectiveNames = data.objective_names
+  const [chosenX, setXAxis] = useState('')
+  const [chosenY, setYAxis] = useState('')
+  const xAxis = objectiveNames.includes(chosenX) ? chosenX : objectiveNames[0]
+  const yAxis = objectiveNames.includes(chosenY) ? chosenY : objectiveNames[1] ?? xAxis
   const [hoveredPoint, setHoveredPoint] = useState<ParetoPoint | null>(null)
   const [selectedPoint, setSelectedPoint] = useState<ParetoPoint | null>(null)
   const svgRef = useRef<SVGSVGElement>(null)
-
-  const fetchParetoFront = async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const result = await molecularApi.getParetoFront()
-      setData(result)
-    } catch (err) {
-      setError('Failed to load Pareto front')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    fetchParetoFront()
-    if (autoRefresh) {
-      const interval = setInterval(fetchParetoFront, refreshInterval)
-      return () => clearInterval(interval)
-    }
-  }, [autoRefresh, refreshInterval])
-
-  // Available objectives from data
-  const objectiveNames = data?.objective_names ?? ['qed', 'sa', 'logp', 'mw']
 
   // Compute chart layout
   const margin = { top: 20, right: 20, bottom: 40, left: 50 }
@@ -127,19 +103,6 @@ export default function ParetoFrontExplorer({
     return Array.from({ length: count }, (_, i) => yRange[0] + i * step)
   }, [yRange])
 
-  if (loading && !data) {
-    return (
-      <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#9CA3AF' }}>
-        <Loader2 style={{ width: 20, height: 20, animation: 'spin 1s linear infinite', marginBottom: '8px' }} />
-        Loading Pareto front...
-      </div>
-    )
-  }
-
-  if (error) {
-    return <div style={{ padding: '16px', color: '#EF4444', fontSize: '13px' }}>{error}</div>
-  }
-
   const scaleX = (v: number) => ((v - xRange[0]) / (xRange[1] - xRange[0])) * innerW
   const scaleY = (v: number) => innerH - ((v - yRange[0]) / (yRange[1] - yRange[0])) * innerH
 
@@ -160,7 +123,7 @@ export default function ParetoFrontExplorer({
           )}
         </h3>
         <button
-          onClick={fetchParetoFront}
+          onClick={onRefresh}
           disabled={loading}
           style={{
             padding: '4px 8px', fontSize: '11px', background: '#374151',
@@ -178,6 +141,7 @@ export default function ParetoFrontExplorer({
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           <span style={{ fontSize: '11px', color: '#9CA3AF' }}>X:</span>
           <select
+            aria-label="X objective"
             value={xAxis}
             onChange={e => setXAxis(e.target.value)}
             style={{
@@ -193,6 +157,7 @@ export default function ParetoFrontExplorer({
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           <span style={{ fontSize: '11px', color: '#9CA3AF' }}>Y:</span>
           <select
+            aria-label="Y objective"
             value={yAxis}
             onChange={e => setYAxis(e.target.value)}
             style={{
@@ -369,7 +334,7 @@ export default function ParetoFrontExplorer({
         }}>
           <Info style={{ width: 12, height: 12, color: '#6B7280' }} />
           <span style={{ fontSize: '11px', color: '#9CA3AF' }}>
-            Hypervolume: <span style={{ fontFamily: 'monospace', color: '#8B5CF6', fontWeight: 600 }}>
+            {data.hypervolume_axes.join(" × ")} hypervolume from ({data.hypervolume_reference.join(", ")}): <span style={{ fontFamily: 'monospace', color: '#8B5CF6', fontWeight: 600 }}>
               {data.hypervolume.toFixed(4)}
             </span>
           </span>
