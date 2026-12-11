@@ -27,6 +27,72 @@ are on the branch
 which shares no history with `main`. Its `README.md` is the index, and its
 `NUMBER-INDEX.tsv` lists, for each number quoted below, the files that hold it.
 
+### Behaviour changes made by the second repair
+
+The second repair (tree `1075bad2`, committed as it was received) changed what code written
+against d1f64f4d can rely on, and its own note listed none of it. Each item below was read in
+the code of this branch; the logs of this round are on the same evidence branch, under
+`fix_evidence/review5/`.
+
+- **One support for the sampler and the losses.** `get_advancing_actions(state, actions)` is
+  the set of applicable actions that change the state or end the trajectory. The forward
+  policy is a softmax over that set alone, and every loss scores the same set, so an action
+  that leaves the state unchanged (a join RDKit rejects, a self-loop) has probability 0 in
+  both. At d1f64f4d the sampler rejected such an action and the objectives still carried it.
+- **A trajectory is scored only if it replays from the model's initial state**
+  (`is_complete_trajectory`): it starts there, each of its actions is in the model's action
+  list and applicable, each step reproduces the recorded state, and it ends in a terminal
+  state. `compute_trajectory_loss` and `compute_weighted_trajectory_loss` leave the others
+  out and return `0.0` when nothing is left; the multi-start loss returns `Inf`. They say so
+  once per model, naming the defect (`test/training/test_objective_gradients.jl`).
+- **`apply_action` in the fragment domain applies only an applicable action** and otherwise
+  returns the state unchanged. It used to apply any fragment action, including a starter
+  fragment from a state that already has one.
+- **States carry what scores and bounds them.** A grid state carries its environment (grid
+  size and rewards) and its reward is read from the state; a lattice-design `MoleculeState`
+  carries its limits (maximum atoms and bonds). Changing a global configuration no longer
+  changes the states built before the change.
+- **Flow matching is now the incoming-flow form.** Its residual is the log difference
+  between the incoming flow `sum_p F(p) P_F(s|p)` and the learned flow of the state, with
+  `F(x) = R(x)` at terminals; the initial state has no residual. It therefore needs the
+  parents of every other state, and a domain that does not name them gets an
+  `ArgumentError` (`Flow matching requires parents for non-source state ...`). At d1f64f4d
+  the objective compared the flow estimate with the outgoing expectation
+  `sum_s' P_F(s'|s) F(s')`, which needs no parents and left terminals out.
+- **Fragment parent tables belong to a model.** `enable_parent_enumeration!(model)`,
+  `disable_parent_enumeration!(model)`, `enable_lazy_parent_discovery!(model)` and
+  `lazy_discovered_edge_count(model)` act on the model given and, called without one, on
+  every model alive and on the defaults. Two models with different fragment libraries no
+  longer read one table.
+- **`PMOBenchmarkReport` has a fifth field, `runs`**: every run of every task, which
+  `benchmark_results_to_dict` reads. The four-argument constructor is kept and gives an
+  empty `runs`. `run_pmo_benchmark` has not been run end to end here: it needs the TDC
+  oracles. Its report, its serialiser and `run_pmo_task` with a stand-in scorer are what the
+  tests cover.
+- **`detailed_balance_objective`, `flow_matching_objective` and `combined_objective` take any
+  vector of states** (`AbstractVector{<:AbstractState}`), as the sampler returns one.
+- **`sample_with_weights(buffer, 0)` returns three empty vectors**; a negative size throws an
+  `ArgumentError`.
+- **Multi-start training applies `config.learning_rate`** to the optimiser, and reports a
+  failing callback with a warning instead of swallowing it. An interrupt is still rethrown.
+- **Training entry says when the initial state has parents of its own.** The state graph is
+  then cyclic through the start. Nothing is refused -- `examples/cycle_problem_demo.jl`
+  trains such a grid on purpose -- but on it `flow()` and `partition_function()` throw,
+  `DETAILED_BALANCE` without a flow estimator fails on every iteration, and
+  `TRAJECTORY_BALANCE`, `DETAILED_BALANCE` and `SUB_TRAJECTORY_BALANCE` have no exact
+  solution. The two flow recursions no longer recommend "a LEARNABLE partition function,
+  which absorbs the cycles": it does not. Details are in `docs/src/extensions/non_acyclic.md`.
+- **The fragment domain trains more slowly**, because `P_B` is now exact: the first time a
+  state is met, every applicable action is applied to list its advancing actions (6.7 ms for
+  a state of the full library, 28.5 joins; 72 to 80 such states per iteration at batch 16).
+  Measured over 90 iterations at batch 16 with the same seed: 0.735 s rising to 1.484 s per
+  iteration, against 0.540 s to 0.698 s at d1f64f4d. With the table dropping its oldest
+  quarter instead of being emptied, the same run lists 5,278 states instead of 5,485 (472 of
+  them listed before, against 679) and takes about the same time: over iterations 11 to 90,
+  9.28 s for that change alone and 9.48 s for the whole tree, against 9.63 s before (mean of
+  two rounds; one tree varies by up to 0.08 s per block of ten between rounds). The rest is
+  the price of the exact `P_B`.
+
 ### Added
 
 - Fragment-based molecular generation pipeline (`src/applications/molecular_generation.jl`)
@@ -131,6 +197,62 @@ which shares no history with `main`. Its `README.md` is the index, and its
 
 ### Fixed
 
+- **The second repair's own suite was red in seven files; it is green.** Of its 27 failures
+  two were source defects. `run_pmo_benchmark` built `PMOBenchmarkReport` with five arguments
+  while `benchmark_results_to_dict` read a `runs` field the struct did not have, so the
+  benchmark threw on its last line after every task had run. And
+  `detailed_balance_objective`, `flow_matching_objective` and `combined_objective` took a
+  `Vector` of one state type while the sampler returns `Vector{AbstractState}`. One failure
+  was a contradiction inside a test the repair had just added (it asked a non-terminal state
+  for a terminal-only estimate). The other 24 were tests that had not followed the repair's
+  deliberate changes: grid states now carry their environment, lattice-design states their
+  limits, and the loss leaves out a trajectory that does not replay from the model's initial
+  state. Those tests were rewritten to the new contracts, not relaxed. The grid-reward test
+  builds a second model with the same seed and rewards multiplied by 1000 and reads larger
+  losses from it (5.53 against 12.75 for Trajectory Balance); the lattice-design test
+  rebuilds its root state after changing the limits; the replay test separates a trajectory
+  that replays from the model's initial state, whose edges are recorded, from one that does
+  not, which gives a loss of 0.0 and records nothing. The seven files: 1169 passed. The
+  whole suite on e63671e6 with the chemistry on: 5307 passed, 0 failed, 0 errors, exit 0,
+  64 min 13 s.
+- **The fragment domain no longer forgets every listed state at once.** A model keeps the
+  advancing actions of the states it has listed, because listing one costs an RDKit join per
+  applicable fragment. That table (2,048 states) was emptied whole whenever it filled: at
+  batch 16 on the full library it filled every 27 iterations, and 679 of 5,485 listings in 90
+  iterations (12.4 %) were of a state listed before. It now drops its oldest quarter. No
+  transition set changes: a row that is dropped is recomputed by the function that produced
+  it, from the state and the action list alone. Measured with the same seed on an otherwise
+  idle machine (`rev4_molbreak.jl`, then `rev4_molcost.jl` twice, the second time in the
+  reverse order): the run makes 5,278 listings instead of 5,485 and repeats 472 instead of
+  679; the losses of every block of ten iterations are identical in all six runs; the time
+  per iteration summed over iterations 11 to 90 is 9.28 s against 9.63 s, a difference
+  within the round-to-round variation of one tree (up to 0.08 s per block). It does not
+  recover the d1f64f4d time, and was not meant to.
+- **The two flow recursions no longer send the reader to a learnable Z on a cyclic graph.**
+  Their error said to "train with a LEARNABLE partition function, which absorbs the cycles".
+  It does not: the trajectory balance residual sums `log P_B`, so the forward law would have
+  to equal `R(x)` times the backward measure over `Z`, and on a graph where the backward
+  chain absorbs nowhere that measure has no bound (measured in exact fractions on the 2x2,
+  3x3 and 4x4 grids with every move allowed: `I - W` has rank `n - 1`, and the expected
+  number of backward visits to the start cell grows linearly). The text now says that, and
+  what is a property of the grid is said to be. `docs/src/extensions/non_acyclic.md` and
+  `docs/src/manual/backward_policy.md` also said that the training entry refuses
+  `DETAILED_BALANCE` and `FLOW_MATCHING` on such a graph; the single-start entry refuses
+  nothing (the multi-start entry does). Both pages now state what was measured.
+- **The loss entry says once when it leaves a trajectory out.** `compute_trajectory_loss`
+  and `compute_weighted_trajectory_loss` dropped a trajectory that does not replay from the
+  model's initial state without a word, and returned `0.0` for a batch with nothing left.
+  They now warn once per model, naming the defect (the first state is not the initial state,
+  a step does not replay, an action is not applicable or not in the model's list, the
+  trajectory does not end in a terminal state); the multi-start loss does the same for `Inf`.
+  The warning sits with the filtering, outside the gradient: a model told inside a
+  differentiated call still differentiates.
+- **`test_fragment_law.jl` pins its instance again where no SA scorer is installed.** The
+  repair had replaced two exact assertions by bounds because the installed scorer changes
+  the rewards. With RDKit's `sascorer` absent the rewards are fixed numbers, and the test
+  asserts the sum of them (28.4957) and the distance of the path-count law from `R/Z`
+  (0.1965) to 1e-3 again; with a scorer installed it keeps the bounds. Both numbers are
+  printed either way, with whether the scorer is present.
 - **Every objective's sampling law is now asserted against exact enumeration, and four
   objectives were not drawing it.** Each trainable objective is trained on a domain whose
   `Z` is known and its law is compared with `R(x) / Z` by total variation. These are the slow
@@ -368,11 +490,18 @@ which shares no history with `main`. Its `README.md` is the index, and its
   The index is read as the atom index it is, every failure returns `('', [])`, and
   `apply_action` then returns the state unchanged, which the sampler redraws
   (`test/applications/molecular/test_fragment_join_defects.jl`). Fragments 4 and 12 are
-  rejected from every starter and are left in the library. The objectives do not drive such
-  no-op actions away; at their fixed point the loss law is `R/Z` and the sampler law keeps a
-  small residual, with the learned Z 1.5 % above the sum of the rewards. Measured on an
-  instance that contains the two fragments: the sampler law is 0.0033 from `R/Z` at 500
-  iterations and 0.0016 to 0.0018 once converged.
+  rejected from every starter and are left in the library. At d1f64f4d the sampler rejected
+  such a no-op action and the objectives still carried it: at their fixed point the loss law
+  was `R/Z` while the sampler law kept a small residual and the learned Z sat 1.5 % above the
+  sum of the rewards (measured on an instance that contains the two fragments: the sampler
+  law 0.0033 from `R/Z` at 500 iterations and 0.0016 to 0.0018 once converged). Since the
+  second repair the sampler and the losses use the advancing actions alone, so a rejected
+  join carries no probability and there is no residual. Measured on the same instance with
+  the two fragments, 700 iterations, seed 20260828, no SA scorer installed
+  (`test/applications/molecular/test_fragment_law.jl`): the law of the loss and the law of
+  the sampler coincide and are 0.00033 from `R/Z`, the largest probability the policy keeps
+  on one of the 40 rejected joins is below 0.00001, and the learned Z divided by the sum of
+  the rewards is 1.0 to four digits.
 - **Dashboard sessions trained preference-conditioned models as if they were plain ones.** A
   molecular session with an oracle builds a preference-conditioned model; the training loop
   sampled it with `sample_trajectory`, which does not take a preference. It now draws a
