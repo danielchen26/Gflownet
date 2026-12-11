@@ -703,6 +703,60 @@ function validate_training_config(config::TrainingConfig, model::GFlowNetModel)
                           "true Σ R(x) = 28.50, TV 0.1965"
                 end
             end
+            # A cycle through the initial state. When the initial state has parents of its
+            # own, a trajectory can come back to it. Not refused -- examples/
+            # cycle_problem_demo.jl trains such a grid on purpose -- but said here, once,
+            # where it is visible, because the run looks like any other. Measured on the
+            # 2x2 grid with every move allowed, 3 iterations at batch 4
+            # (fix_evidence/review5/rev5_cycle_objectives_dev_wt.log, on the evidence
+            # branch):
+            #   * flow() and partition_function() refuse this graph (cyclic_graph_error);
+            #   * DETAILED_BALANCE without a flow estimator reads flow() on every
+            #     iteration: its losses were NaN, NaN, NaN and the run completed;
+            #   * TRAJECTORY_BALANCE, DETAILED_BALANCE and SUB_TRAJECTORY_BALANCE train,
+            #     but have no exact solution on it. Trajectory balance: its residual is
+            #     log Z + sum log P_F - log R(x) - sum log P_B, so the forward law would
+            #     have to equal R(x) times the backward measure over Z, and that measure
+            #     has no bound here. Detailed balance: P_B at the initial state is spread
+            #     over its parents alone, so the edges back into it must carry all of its
+            #     flow, leaving nothing for the terminals, which must receive sum_x R(x).
+            #     Sub-trajectory balance reads flows against forward and backward
+            #     probabilities over windows, and a window that starts at the re-entered
+            #     initial state asks for the same return flow.
+            # FLOW_MATCHING does not pass through here (no record either way in the same
+            # measurement); with a flow estimator its residual leaves the initial state's
+            # flow free, and without one it is refused below.
+            #
+            # A self-loop on the initial state alone is not reported: a non-advancing action
+            # is not a backward transition, so backward_parent_states does not list it, and
+            # a parent equal to the initial state is left out here as well (a parent hook
+            # that lists one would otherwise be reported). A domain that discovers parents
+            # lazily is not asked: at training entry it has seen no edge, so every state
+            # would look parentless.
+            if mode != :discovered
+                back_to_start = [p for p in backward_parent_states(model.initial_state, model.all_actions)
+                                 if !same_trajectory_state(p, model.initial_state)]
+                reads_flow = !isempty(back_to_start) && config.objective == DETAILED_BALANCE &&
+                    isnothing(model.flow_estimator)
+                if !isempty(back_to_start)
+                    @warn "The initial state has parents of its own, so the state graph is " *
+                          "cyclic through it: a trajectory that reaches one of them can return " *
+                          "to the start. flow() and partition_function() refuse this graph. " *
+                          "TRAJECTORY_BALANCE, DETAILED_BALANCE and SUB_TRAJECTORY_BALANCE have " *
+                          "no exact solution on it. For trajectory balance the reason is that " *
+                          "its residual, log Z + sum log P_F - log R(x) - sum log P_B, asks the " *
+                          "forward law to equal R(x) times the backward measure over Z, and that " *
+                          "measure has no bound on this graph." * (reads_flow ?
+                          " DETAILED_BALANCE without a flow estimator reads flow() on every " *
+                          "iteration and fails on every iteration here." : "") *
+                          " Training is not refused; examples/cycle_problem_demo.jl trains " *
+                          "such a grid on purpose." initial_state = model.initial_state parents =
+                          back_to_start domain = typeof(model.initial_state) fix = "remove the " *
+                          "actions that lead back to the initial state (grid world: " *
+                          "allow_all_moves = false), or accept that these objectives have no " *
+                          "exact optimum while any probability of returning remains"
+                end
+            end
         end
     end
 

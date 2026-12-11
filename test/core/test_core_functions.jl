@@ -504,6 +504,100 @@ using Optimisers
                     TrainingConfig(objective = FLOW_MATCHING), plain_model)
             end
 
+            @testset "a cycle through the initial state is said once and not refused" begin
+                # Contract (src/training/configuration.jl): when the initial state has a
+                # parent other than itself, training entry warns once per call and returns.
+                # It does not refuse: examples/cycle_problem_demo.jl trains such a grid on
+                # purpose. A self-loop on the initial state alone is not a way back: it is
+                # not even a parent, since only an advancing action is a backward transition.
+                tb = TrainingConfig(objective = TRAJECTORY_BALANCE,
+                                    partition_function_method = LEARNABLE_ESTIMATION)
+                # Grid models set the global grid configuration; these leave it as the
+                # plain_model above set it (2x2, default rewards).
+                acyclic = create_grid_world_gflownet(grid_size = 2, hidden_dim = 8)
+                cyclic = create_grid_world_gflownet(grid_size = 2, hidden_dim = 8,
+                                                    allow_all_moves = true)
+                @test GFlowNet.backward_parent_states(cyclic.initial_state, cyclic.all_actions) ==
+                      GridState[GridState(2, 1, false), GridState(1, 2, false)]
+                # The acyclic grid's initial state has no parent: nothing is logged.
+                @test isempty(GFlowNet.backward_parent_states(acyclic.initial_state, acyclic.all_actions))
+                @test_logs validate_training_config(tb, acyclic)
+                # The cyclic one: one warning, no other record, and it returns.
+                @test_logs (:warn, r"cyclic through it") validate_training_config(tb, cyclic)
+                @test_logs (:warn, r"cyclic through it") (:warn, r"cyclic through it") begin
+                    validate_training_config(tb, cyclic)
+                    validate_training_config(tb, cyclic)
+                end
+                # With a backward policy and no flow estimator, detailed balance reads
+                # flow() on every iteration; the warning says so.
+                cyclic_db = create_grid_world_gflownet(grid_size = 2, hidden_dim = 8,
+                                                        allow_all_moves = true, include_backward = true)
+                @test_logs (:warn, r"fails on every iteration here") validate_training_config(
+                    TrainingConfig(objective = DETAILED_BALANCE,
+                                   partition_function_method = LEARNABLE_ESTIMATION), cyclic_db)
+                # The warning carries what it is about.
+                logs, _ = Test.collect_test_logs() do
+                    validate_training_config(tb, cyclic)
+                end
+                @test length(logs) == 1
+                @test logs[1].kwargs[:initial_state] == cyclic.initial_state
+                @test logs[1].kwargs[:parents] == GridState[GridState(2, 1, false), GridState(1, 2, false)]
+                # Said once for a whole training run, not once per iteration.
+                logs, history = Test.collect_test_logs() do
+                    train_gflownet(cyclic, TrainingConfig(objective = TRAJECTORY_BALANCE,
+                                                          n_iterations = 2, batch_size = 2,
+                                                          partition_function_method = LEARNABLE_ESTIMATION);
+                                   verbose = false)
+                end
+                @test count(l -> l.level == Base.CoreLogging.Warn &&
+                                 occursin("cyclic through it", l.message), logs) == 1
+                @test length(history.losses) == 2
+
+                # A toy domain in local scope: a start with a self-loop action (1), two
+                # terminals (actions 2 and 3), and a way out to a state `away` (action 4)
+                # whose action 5 comes back to the start.
+                struct LoopState <: AbstractState
+                    id::Int
+                end
+                struct LoopAction <: AbstractAction
+                    id::Int
+                end
+                loop_start, away = LoopState(0), LoopState(3)
+                GFlowNet.is_terminal_state(s::LoopState) = s.id == 1 || s.id == 2
+                GFlowNet.state_to_features(s::LoopState) = Float32[s.id == 0, s.id == 1]
+                function GFlowNet.is_applicable(a::LoopAction, s::LoopState)
+                    s.id == 0 && return 1 <= a.id <= 4
+                    return s.id == 3 && a.id == 5
+                end
+                function GFlowNet.apply_action(a::LoopAction, s::LoopState)
+                    GFlowNet.is_applicable(a, s) || return s
+                    s.id == 3 && return loop_start
+                    return a.id == 1 ? loop_start : LoopState(a.id - 1)
+                end
+                GFlowNet.reward(s::LoopState) = s.id == 1 ? 1.0 : s.id == 2 ? 2.0 : 0.0
+                function GFlowNet.find_parent_for_action(target::LoopState, action::LoopAction)
+                    for s in (loop_start, away)
+                        GFlowNet.is_applicable(action, s) &&
+                            GFlowNet.apply_action(action, s) == target && return s
+                    end
+                    return nothing
+                end
+                make_loop(ids) = create_gflownet(loop_start, AbstractAction[LoopAction(i) for i in ids];
+                                            state_dim = 2, hidden_dim = 4, include_backward = true)
+                # Only the self-loop: the sole parent of the start is the start itself.
+                loop_only = make_loop(1:3)
+                @test isempty(GFlowNet.backward_parent_states(loop_start, loop_only.all_actions))
+                @test_logs validate_training_config(tb, loop_only)
+                # With the way back: warned once, and the list of parents is `away` alone.
+                comes_back = make_loop(1:5)
+                @test GFlowNet.backward_parent_states(loop_start, comes_back.all_actions) == Any[away]
+                logs, _ = Test.collect_test_logs() do
+                    validate_training_config(tb, comes_back)
+                end
+                @test length(logs) == 1
+                @test occursin("cyclic through it", logs[1].message)
+                @test logs[1].kwargs[:parents] == [away]
+            end
         end
     end
     

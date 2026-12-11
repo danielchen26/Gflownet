@@ -160,8 +160,13 @@ it takes seconds per iteration where Trajectory Balance takes tens of millisecon
 1. One network evaluation per parent per transition, on the features of the pair.
 2. Normalised over the parent set the domain names, and no other.
 3. On a cyclic state graph a backward walk is never absorbed at the initial state, so no
-   parent-set distribution gives a finite flow: `DETAILED_BALANCE` and `FLOW_MATCHING` are
-   refused at the training entry there. See [Non-acyclic graphs](../extensions/non_acyclic.md).
+   parent-set distribution gives a finite flow, and `flow()` and `partition_function()` throw
+   an `ArgumentError` there. The multi-start training entry refuses `DETAILED_BALANCE` and
+   `FLOW_MATCHING` when a cycle is reachable. The single-start entry refuses nothing: it warns
+   when the initial state has parents of its own, and `DETAILED_BALANCE` without a flow
+   estimator then reads `flow()` on every iteration and records `NaN` for every loss
+   (measured on the 2x2 grid with all four moves). See
+   [Non-acyclic graphs](../extensions/non_acyclic.md).
 
 ## See also
 
