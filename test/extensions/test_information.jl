@@ -140,7 +140,8 @@ end
 struct InfoNoParentAdvance <: GFlowNet.AbstractAction end
 
 GFlowNet.state_to_features(s::InfoNoParentState) = Float32[s.step]
-GFlowNet.is_terminal_state(::InfoNoParentState) = false
+# The last step is terminal, so the estimator's refusal is reached for a terminal endpoint.
+GFlowNet.is_terminal_state(s::InfoNoParentState) = s.step >= 64
 GFlowNet.is_applicable(::InfoNoParentAdvance, s::InfoNoParentState) = s.step < 64
 GFlowNet.apply_action(::InfoNoParentAdvance, s::InfoNoParentState) = InfoNoParentState(s.step + 1)
 GFlowNet.reward(::InfoNoParentState) = 1.0
@@ -238,14 +239,24 @@ end
 
     @testset "refusal on a domain without parent enumeration" begin
         model = info_no_parent_model()
+        # A terminal endpoint, as the estimator requires.
         err = try
-            GFlowNet.estimate_log_terminal_probability(model, InfoNoParentState(1); n_backward = 5)
+            GFlowNet.estimate_log_terminal_probability(model, InfoNoParentState(64); n_backward = 5)
             nothing
         catch e
             e
         end
         @test err isa ArgumentError
         @test occursin("find_parent_for_action", err isa ArgumentError ? err.msg : "")
+        # A non-terminal endpoint is refused before any walk starts, with its own message.
+        err_nt = try
+            GFlowNet.estimate_log_terminal_probability(model, InfoNoParentState(1); n_backward = 5)
+            nothing
+        catch e
+            e
+        end
+        @test err_nt isa ArgumentError
+        @test occursin("terminal endpoint", err_nt isa ArgumentError ? err_nt.msg : "")
     end
 
     @testset "3x3 grid, trained TB" begin

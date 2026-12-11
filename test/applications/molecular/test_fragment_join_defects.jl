@@ -119,7 +119,14 @@ end
 
         parent = MolState(parent_smiles, dummy_idx, Int[], 2, false,
                           zeros(Float32, FINGERPRINT_DIM))
-        hydroxyl = FragmentAction(901, "[*]O", "test_hydroxyl")
+        # An action that is APPLICABLE from this state: apply_action applies only applicable
+        # actions, and a fragment without metadata is a starter when its id is 41 or more, so
+        # such a fragment is refused from a state that already has a fragment -- by
+        # is_applicable, and so by apply_action, which then returns the state.
+        hydroxyl = FragmentAction(5, "[*]O", "test_hydroxyl")
+        @test GFlowNet.is_applicable(hydroxyl, parent)
+        @test !GFlowNet.is_applicable(FragmentAction(901, "[*]O", "test_hydroxyl"), parent)
+        @test GFlowNet.apply_action(FragmentAction(901, "[*]O", "test_hydroxyl"), parent) == parent
 
         # ---- 1. join at the FIRST dummy, by atom index ----
         product = GFlowNet.apply_action(hydroxyl, parent)
@@ -156,7 +163,7 @@ end
         # With the fix, every failure path returns ('', []) and apply_action
         # returns the state itself; before, the same failure produced a phantom
         # that passed the sampler's `proposed != current_state` filter.
-        junk = FragmentAction(902, "this-is-not-a-molecule", "test_junk")
+        junk = FragmentAction(6, "this-is-not-a-molecule", "test_junk")
         junk_product = GFlowNet.apply_action(junk, parent)
         @test junk_product == parent
     end

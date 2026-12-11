@@ -477,8 +477,13 @@ end
         GFlowNet.MOLECULE_CONFIG[] = bond_limits
         try
             bactions = pe_actions(PE_LATTICE; max_atoms = 3, max_bonds = 1)
-            border = pe_states(bactions, root)
-            btarget, bz = pe_target(bactions, root)
+            # A state carries the limits it was built under, so the instance's root and its first
+            # two states are built here, after the limits were set; the root of the tree instance
+            # was built under the tree limits and never gains a bond.
+            broot = create_initial_molecule_state()
+            bone, btwo = pe_atoms(:C), pe_atoms(:C, :O)
+            border = pe_states(bactions, broot)
+            btarget, bz = pe_target(bactions, broot)
             bparents = pe_parents(border, bactions)
             # One two-parent state, by hand: [:C, O, C] with bond (1, 2, 1).
             bonded = pe_atoms(:C, :O; bonds = [(1, 2, 1)])
@@ -497,7 +502,7 @@ end
                 # The distinct transitions are the edges the same instance has at lattice_size = 1.
                 single = pe_actions(1; max_atoms = 3, max_bonds = 1)
                 @test length(unique((s, c) for (s, _, c) in bedges)) ==
-                      length(pe_edges(pe_states(single, root), single))
+                      length(pe_edges(pe_states(single, broot), single))
                 @test length(bedges) - length(unique((s, c) for (s, _, c) in bedges)) == 266
                 two_parent = [c for c in border if length(get(bparents, c, MoleculeState[])) == 2]
                 @test length(two_parent) == 24
@@ -519,11 +524,11 @@ end
                 # root --:C--> [:C] --:O--> [:C, O] --bond(1,2,1)--> [:C, O]+bond --:C--> [:C, O, C]+bond --End--> done
                 # The fourth state has two parents, so P_B([:C, O]+bond | [:C, O, C]+bond) is 1/2,
                 # or the learned softmax over the two.
-                path = MoleculeState[root, one, two, bonded, three,
+                path = MoleculeState[broot, bone, btwo, bonded, three,
                                      pe_atoms(:C, :O, :C; bonds = [(1, 2, 1)], complete = true)]
-                btraj = Trajectory(path, AbstractAction[first(pe_leads_to(bactions, root, one)),
-                                                       first(pe_leads_to(bactions, one, two)),
-                                                       first(pe_leads_to(bactions, two, bonded)),
+                btraj = Trajectory(path, AbstractAction[first(pe_leads_to(bactions, broot, bone)),
+                                                       first(pe_leads_to(bactions, bone, btwo)),
+                                                       first(pe_leads_to(bactions, btwo, bonded)),
                                                        first(pe_leads_to(bactions, bonded, three)),
                                                        TerminateMoleculeAction()])
                 @test btraj.actions[3] isa AddBondAction && btraj.actions[4] isa AddAtomAction

@@ -71,22 +71,54 @@ const REQUIRED_COMPONENTS = Dict(
     end
 end
 
+"A model built from the test's seed with `rewards` at (3, 3): the same parameters as the model
+above, a different reward."
+function build_model_with_reward(n::Int, rewards::Dict{Tuple{Int,Int},Float64})
+    Random.seed!(20260826)
+    return create_grid_world_gflownet(
+        grid_size = n,
+        reward_positions = rewards,
+        hidden_dim = 8,
+        include_backward = true,
+        include_flow_estimator = true,
+        partition_function_method = GFlowNet.LEARNABLE_ESTIMATION,
+    )
+end
+
+"The trajectory with its states' environment replaced by `environment`. A grid state carries its
+environment, so the reward the loss reads is a property of the states, and a trajectory is scored
+only when its first state IS the model's initial state, environment included."
+with_environment(traj::Trajectory, environment) =
+    Trajectory(AbstractState[GFlowNet.GridState(s.x, s.y, s.is_terminal, environment) for s in traj.states],
+               traj.actions)
+
 @testset "every objective responds to the reward" begin
     n = 3
     set_grid!(n, Dict((3, 3) => 10.0))
     model = build_model(n)
+    other = build_model_with_reward(n, Dict((3, 3) => 1000.0))
+    @test other.initial_state.environment.grid_size == n
+    @test model.parameters.forward.layer_1.weight == other.parameters.forward.layer_1.weight
     trajs = [sample_trajectory(model) for _ in 1:8]
+
+    # The reward is a property of a grid state's environment, so the same trajectories are
+    # scored under the other reward only with that environment. They are then trajectories
+    # of `other` -- they replay from its initial state -- and are not dropped by the loss;
+    # a loss of 0.0 here would be every trajectory dropped, not a response to the reward.
+    other_trajs = with_environment.(trajs, Ref(other.initial_state.environment))
+    @test all(t -> GFlowNet.is_complete_trajectory(t, other.initial_state, other.all_actions), other_trajs)
 
     for obj in keys(REQUIRED_COMPONENTS)
         cfg = TrainingConfig(objective = obj, n_iterations = 1, batch_size = 8)
-        set_grid!(n, Dict((3, 3) => 10.0))
         l1 = GFlowNet.compute_trajectory_loss(model, trajs, model.parameters, cfg)
-        set_grid!(n, Dict((3, 3) => 1000.0))
-        l2 = GFlowNet.compute_trajectory_loss(model, trajs, model.parameters, cfg)
-        set_grid!(n, Dict((3, 3) => 10.0))
+        l2 = GFlowNet.compute_trajectory_loss(other, other_trajs, other.parameters, cfg)
         @info "reward sensitivity" objective = obj loss_R10 = l1 loss_R1000 = l2 delta = abs(l1 - l2)
-        # Measured before the repair: SUB_TRAJECTORY_BALANCE gives exactly 0.0,
-        # both losses being 9.990423551228066.
+        # Measured before the first repair: SUB_TRAJECTORY_BALANCE gives exactly 0.0,
+        # both losses being 9.990423551228066. With the reward carried by the states
+        # (fix_evidence/review4/candfix7_candidate_plus_two_source_fixes_and_six_test_edits.log
+        # on the evidence branch): 5.53 against 12.75 under trajectory
+        # balance, 0.876 against 2.86 under detailed balance, 1.29 against 4.80 under
+        # flow matching, 2.11 against 4.26 under sub-trajectory balance.
         @test abs(l1 - l2) > 1e-6
     end
 end

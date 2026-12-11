@@ -16,10 +16,12 @@
 #      Exact 1/2, not approximately: both parents expose the same feature
 #      vector, so the backward policy's logits are identical and the softmax is
 #      exactly even.
-#   3. `compute_trajectory_loss` calls `record_transition` for every edge of
-#      every trajectory it is handed, INCLUDING a hand-built trajectory that
-#      never went through a sampler, so the loss never scores a trajectory's own
-#      edge as "not a parent".
+#   3. `compute_trajectory_loss` replays every trajectory it is handed and hands
+#      each edge of those that replay from the model's initial state to
+#      `record_transition` -- INCLUDING a hand-built trajectory that never went
+#      through a sampler -- so the loss never scores a trajectory's own edge as
+#      "not a parent". A trajectory that does not replay from there is not a
+#      trajectory of that model: the loss drops it and scores nothing for it.
 #
 # Top-level names are prefixed ToyHook to stay unique across test files that run
 # in one session.
@@ -105,13 +107,14 @@ const TOYHOOK_HOOK_AVAILABLE = isdefined(GFlowNet, :enumerated_parents)
     @test pb(model.backward_policy, ToyHookState(9, 0)) == 0.0
 
     # ---- 3. the loss records hand-built edges ----
-    # D is NOT reachable under the domain rules (apply_action maps (id, 0) to
-    # (id, 1) with the same id), so no sampler could ever produce this edge:
-    # that is the point. If compute_trajectory_loss did not feed every edge it
-    # is handed to record_transition, D's parent set would stay empty and the
-    # trajectory would be scored as if its own step were impossible.
-    hand_child = ToyHookState(4, 1)
-    hand_traj = GFlowNet.Trajectory([TOYHOOK_PARENT_B, hand_child],
+    # Built by hand and never through a sampler: the model's initial state and the state
+    # its action leads to. Nothing has put (0, 1) in the table, so its parent set is empty
+    # until the loss replays the trajectory and hands every edge to record_transition; a
+    # trajectory scored without that would read its own step as impossible.
+    hand_child = ToyHookState(0, 1)
+    @test GFlowNet.apply_action(ToyHookAction(), model.initial_state) == hand_child
+    @test isempty(GFlowNet.backward_parent_states(hand_child, TOYHOOK_ALL_ACTIONS))
+    hand_traj = GFlowNet.Trajectory(GFlowNet.AbstractState[model.initial_state, hand_child],
                                     GFlowNet.AbstractAction[ToyHookAction()])
     config = GFlowNet.TrainingConfig(
         objective = GFlowNet.TRAJECTORY_BALANCE,
@@ -121,10 +124,24 @@ const TOYHOOK_HOOK_AVAILABLE = isdefined(GFlowNet, :enumerated_parents)
     @test isfinite(loss)
 
     recorded = GFlowNet.backward_parent_states(hand_child, TOYHOOK_ALL_ACTIONS)
-    @test any(p -> p == TOYHOOK_PARENT_B, recorded)
+    @test any(p -> p == model.initial_state, recorded)
 
     # And the recorded edge feeds a normalised P_B, not a blind spot: with
     # exactly one recorded parent the backward probability through the loss's
     # fallback is 1/n = 1, i.e. the transition is a legal backward step.
     @test length(recorded) == 1
+
+    # A trajectory that does not replay from the model's initial state is not a trajectory
+    # of this model -- (2, 0) -> (4, 1) is not even an edge of the domain (apply_action maps
+    # (id, 0) to (id, 1)). The loss drops it rather than scoring it, and records nothing for
+    # it; alone in a batch it leaves the loss 0.0, and beside the on-root trajectory it does
+    # not change that trajectory's loss. (Before the replay check, the loss recorded the
+    # edges of every structurally valid trajectory, wherever it started, and scored it.)
+    off_root = GFlowNet.Trajectory(GFlowNet.AbstractState[TOYHOOK_PARENT_B, ToyHookState(4, 1)],
+                                   GFlowNet.AbstractAction[ToyHookAction()])
+    @test !GFlowNet.is_complete_trajectory(off_root, model.initial_state, model.all_actions)
+    off_loss = GFlowNet.compute_trajectory_loss(model, [off_root], model.parameters, config)
+    @test off_loss == 0.0
+    @test isempty(GFlowNet.backward_parent_states(ToyHookState(4, 1), TOYHOOK_ALL_ACTIONS))
+    @test GFlowNet.compute_trajectory_loss(model, [off_root, hand_traj], model.parameters, config) ≈ loss
 end
