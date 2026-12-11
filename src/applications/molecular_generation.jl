@@ -646,6 +646,8 @@ mutable struct MolParentContext
     actions::Vector{GFlowNet.AbstractAction}
     discovered::_MolIncoming
     outgoing::_MolOutgoing
+    # The keys of `outgoing`, oldest first: what is dropped when the table is full.
+    outgoing_order::Vector{MolStateKey}
     exact::Union{Nothing,MolExactGraph}
     recording::Bool
     allow_shared::Bool
@@ -674,8 +676,8 @@ function _mol_context(roots, actions)
     all(s -> s isa MolState && s.encode_brics == first(roots).encode_brics, roots) ||
         throw(ArgumentError("All molecular starting states must use the same feature layout"))
     return MolParentContext(actions, Set(mol_key(s) for s in roots), deepcopy(GFlowNet.AbstractAction[actions...]),
-                            _MolIncoming(), _MolOutgoing(), nothing, _MOL_RECORDING_DEFAULT[],
-                            true, _MOL_CAP_DEFAULT[], 0, false, UInt(0))
+                            _MolIncoming(), _MolOutgoing(), MolStateKey[], nothing,
+                            _MOL_RECORDING_DEFAULT[], true, _MOL_CAP_DEFAULT[], 0, false, UInt(0))
 end
 
 function _mol_register!(ctx)
@@ -694,7 +696,7 @@ function Base.deepcopy_internal(ctx::MolParentContext, dict::IdDict)
         actions = Base.deepcopy_internal(ctx.owned_actions, dict)
         snapshot = Base.deepcopy_internal(ctx.actions, dict)
         copy_ctx = MolParentContext(actions, copy(ctx.roots), snapshot,
-            deepcopy(ctx.discovered), _MolOutgoing(), ctx.exact, ctx.recording,
+            deepcopy(ctx.discovered), _MolOutgoing(), MolStateKey[], ctx.exact, ctx.recording,
             ctx.allow_shared, ctx.cap, ctx.count, ctx.warned, ctx.generation)
         dict[ctx] = copy_ctx
         return _mol_register!(copy_ctx)
@@ -739,6 +741,40 @@ function _mol_transitions(state, actions)
     return moves
 end
 
+# Rows of advancing actions, kept for the states whose actions were listed already. A
+# full-library row costs one RDKit join per applicable fragment (6.7 ms for a state met
+# for the first time, 28.5 joins), so a row that is dropped is paid for again. The table
+# is bounded, and when it is full its OLDEST quarter is dropped. It used to be emptied
+# whole: at batch 16 a run on the full library meets about 77 new states per iteration,
+# the table filled every 27 iterations, and 679 of 5,485 listings (12.4 %) in 90
+# iterations were of a state listed before (fix_evidence/review4/
+# rev4_molbreak_candidate_run_90_16.log, on the evidence branch).
+const OUTGOING_ROWS = 2048
+
+"Empty the table of rows. Called with the lock held."
+function _mol_forget_rows!(ctx)
+    empty!(ctx.outgoing)
+    empty!(ctx.outgoing_order)
+    return nothing
+end
+
+"Put `moves` under `key`. A key already present keeps its place. Called with the lock held."
+function _mol_keep_row!(ctx, key, moves)
+    rows = ctx.outgoing
+    if !haskey(rows, key)
+        if length(rows) >= OUTGOING_ROWS
+            gone = max(1, OUTGOING_ROWS ÷ 4)
+            for i in 1:gone
+                delete!(rows, ctx.outgoing_order[i])
+            end
+            deleteat!(ctx.outgoing_order, 1:gone)
+        end
+        push!(ctx.outgoing_order, key)
+    end
+    rows[key] = moves
+    return nothing
+end
+
 function _mol_moves(state::MolState, actions)
     key = mol_key(state)
     ctx, generation, cached = lock(_MOL_LOCK) do
@@ -758,8 +794,7 @@ function _mol_moves(state::MolState, actions)
             # A full-library row can describe dozens of successors. Bound this
             # accelerator separately from the learned graph and its probability law.
             ctx.generation == generation || return
-            length(ctx.outgoing) >= 2048 && empty!(ctx.outgoing)
-            ctx.outgoing[key] = moves
+            _mol_keep_row!(ctx, key, moves)
         end
     end
     return moves
@@ -836,7 +871,7 @@ function enable_parent_enumeration!(actions::Vector{<:GFlowNet.AbstractAction};
         ctx.actions == actions || throw(ArgumentError("Fragment actions changed during enumeration"))
         ctx.generation += 1
         ctx.exact = MolExactGraph(incoming, outgoing)
-        empty!(ctx.outgoing)
+        _mol_forget_rows!(ctx)
         ctx.recording = true
         if standalone
             _MOL_STANDALONE_VERSION[] += 1
@@ -855,7 +890,7 @@ function _mol_disable!(ctx; allow_shared=false)
     ctx.recording = false
     ctx.exact = nothing
     empty!(ctx.discovered)
-    empty!(ctx.outgoing)
+    _mol_forget_rows!(ctx)
     ctx.count = 0
     ctx.warned = false
     ctx.generation += 1

@@ -19,6 +19,80 @@ include(joinpath(@__DIR__, "test_setup.jl"))
     @test GFlowNet.parent_enumeration_mode(b) == :discovered
 end
 
+# A model keeps, for each state whose actions it has listed, the row of its advancing
+# actions, because listing one costs a join per applicable fragment. The table is bounded
+# (2,048 rows). It used to be EMPTIED when full: on the full library at batch 16 a run
+# meets about 77 new states per iteration, so the table filled every 27 iterations and
+# every state met again was listed a second time -- 679 of 5,485 listings (12.4 %) in a
+# measured run of 90 iterations. The oldest quarter is dropped instead.
+@testset "The rows of advancing actions: the oldest are dropped, never all" begin
+    # The table's rule, on hand-made keys: no chemistry is needed.
+    ctx = _mol_context((mol_initial_state(),), GFlowNet.AbstractAction[TerminateMolAction()])
+    @test OUTGOING_ROWS == 2048
+    key(k) = MolStateKey("C"^(k % 5 + 1), false, k, (0,), (), false, MAX_FRAGMENTS)
+    quarter, n = OUTGOING_ROWS ÷ 4, OUTGOING_ROWS + 3 * (OUTGOING_ROWS ÷ 4)   # three fillings
+    sizes, consistent = Int[], true
+    for k in 1:n
+        _mol_keep_row!(ctx, key(k), [(1, key(k))])
+        push!(sizes, length(ctx.outgoing))
+        consistent &= length(ctx.outgoing_order) == length(ctx.outgoing) &&
+                      Set(ctx.outgoing_order) == Set(keys(ctx.outgoing))
+    end
+    # Never above the bound, filled to it, and the order names exactly the keys held.
+    @test maximum(sizes) == OUTGOING_ROWS
+    @test consistent
+    # Full again, and holding the newest rows: the first 3 * quarter keys are gone.
+    @test length(ctx.outgoing) == OUTGOING_ROWS
+    @test ctx.outgoing_order == [key(k) for k in (3 * quarter + 1):n]
+    @test !haskey(ctx.outgoing, key(3 * quarter))
+    @test haskey(ctx.outgoing, key(3 * quarter + 1))
+    # A key already in the table keeps its place (the oldest held one, so that the place
+    # is checkable); its row is replaced, and nothing is dropped.
+    oldest = key(3 * quarter + 1)
+    _mol_keep_row!(ctx, oldest, [(1, key(1))])
+    @test length(ctx.outgoing) == OUTGOING_ROWS
+    @test length(ctx.outgoing_order) == OUTGOING_ROWS
+    @test count(==(oldest), ctx.outgoing_order) == 1
+    @test ctx.outgoing[oldest] == [(1, key(1))]
+    @test ctx.outgoing_order[1] == oldest
+    @test ctx.outgoing_order == [key(k) for k in (3 * quarter + 1):n]
+    # A key that was dropped is a new row again: the oldest quarter goes.
+    _mol_keep_row!(ctx, key(1), [(1, key(1))])
+    @test length(ctx.outgoing) == 1 + OUTGOING_ROWS - quarter
+    @test ctx.outgoing_order == [[key(k) for k in (4 * quarter + 1):n]; key(1)]
+    _mol_forget_rows!(ctx)
+    @test isempty(ctx.outgoing) && isempty(ctx.outgoing_order)
+end
+
+@testset "Through the sampler's own call: a listed state keeps its row until the table is full" begin
+    if !RDKIT_AVAILABLE
+        @test_skip "listing a state's advancing actions requires RDKit"
+    else
+        model = create_molecular_gflownet(fragment_library=FRAGMENT_LIBRARY[[31]], hidden_dim=4)
+        # States that differ only in their fragment count, each at its own limit: no
+        # fragment is applicable, so listing one costs a single RDKit call.
+        state(k) = MolState("*CC", [0], Int[], k, false, Float32[], false, k)
+        n = 2048 + 3 * 512
+        listed = true
+        for k in 1:n
+            listed &= GFlowNet.get_advancing_actions(state(k), model.all_actions) == [TerminateMolAction()]
+        end
+        @test listed
+        rows = model.domain_context.outgoing
+        @test length(rows) == 2048
+        @test !haskey(rows, mol_key(state(1536)))
+        @test haskey(rows, mol_key(state(1537)))
+        @test haskey(rows, mol_key(state(n)))
+        # A copy of the model starts with an empty table of its own, and the original
+        # keeps its rows.
+        clone = deepcopy(model)
+        @test isempty(clone.domain_context.outgoing) && isempty(clone.domain_context.outgoing_order)
+        @test length(rows) == 2048
+        disable_parent_enumeration!(model)
+        @test isempty(rows) && isempty(model.domain_context.outgoing_order)
+    end
+end
+
 @testset "Fragment model ownership, state keys and feature layout" begin
     if !RDKIT_AVAILABLE
         @test_skip "model reachability requires RDKit"
