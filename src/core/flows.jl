@@ -88,6 +88,25 @@ end
 # =============================================================================
 
 """
+    cyclic_graph_error(state) -> ArgumentError
+
+The error both flow recursions throw when `state` is on its own path: what a cycle means
+for the backward measure, and what a learnable log Z does not do about it. One function,
+so that the two sites cannot drift apart (they had the same text, including the advice that
+was wrong).
+"""
+function cyclic_graph_error(state)
+    return ArgumentError(
+        "cyclic state graph: $state was reached again on its own path. The backward " *
+        "recursion F(s) = sum_children F(c) P_B(s|c) does not terminate on a cycle. On " *
+        "grid world with allow_all_moves=true every live cell has live parents, so the " *
+        "backward chain absorbs nowhere and F is not finite: flow() and " *
+        "partition_function() are not a ground truth there. A LEARNABLE partition function " *
+        "does not make this exact either: trajectory balance matches the forward law to " *
+        "that backward measure, and no log Z does it when the measure has no bound.")
+end
+
+"""
     compute_recursive_flow(model::GFlowNetModel, state::AbstractState)::Float64
 
 Compute flow using recursive flow conservation equation.
@@ -149,16 +168,24 @@ function compute_recursive_flow(all_actions, backward_policy, parameters, states
     # whenever include_flow_estimator=false (the default), so before this guard they crashed
     # with StackOverflowError on iteration 1 -- which train_gflownet then caught and recorded
     # as NaN, reporting the run as complete.
+    #
+    # A learnable log Z does not make this exact. The advice given here until 2026-12-11 was
+    # to train with a LEARNABLE partition function, "which absorbs the cycles". With every
+    # move allowed the start cell has parents of its own, like every other live cell, so the
+    # backward chain absorbs nowhere. Computed in exact fractions with the uniform P_B over
+    # the in-grid neighbours (fixscripts/rev4_cycle_measure.py, on the evidence branch):
+    # I - W has rank n - 1 on the 2x2, 3x3 and 4x4 grids, and the expected number of visits
+    # to the start cell within N backward steps is 2.08 / 5.42 / 17.9 for N = 10 / 50 / 200
+    # on 3x3, where 1 would end the recursion. Trajectory balance does not escape this. Its
+    # standard residual is log Z + sum log P_F - log R(x) - sum log P_B, so zero for every
+    # trajectory means P_F(tau) = R(x) P_B(tau) / Z, and summed over the trajectories that
+    # end at x the forward probability of x is R(x) / Z times the backward measure of
+    # those trajectories. That measure has no bound here, and the forward probabilities
+    # sum to 1: no log Z gives every residual zero.
     is_terminal_state(state) && return terminal_flow(state)
     seen = isnothing(in_progress) ? Set{Any}() : in_progress
     if state in seen
-        throw(ArgumentError(
-            "cyclic state graph: $state was reached again on its own path, so the backward " *
-            "chain is not absorbed at the initial state and no finite F satisfies " *
-            "F(s) = sum_children F(c) P_B(s|c). Trajectory balance has no Z on this graph. " *
-            "For grid world this is allow_all_moves=true; train with a LEARNABLE partition " *
-            "function, which absorbs the cycles, and do not read flow() or " *
-            "partition_function() as a ground truth there."))
+        throw(cyclic_graph_error(state))
     end
 
     applicable_actions = ChainRulesCore.@ignore_derivatives get_advancing_actions(state, all_actions)
@@ -242,13 +269,7 @@ function _memoized_flow(model::GFlowNetModel, state::AbstractState,
     # and the cyclic call still overflowed -- which is how this second site was found.
     seen = isnothing(in_progress) ? Set{Any}() : in_progress
     if state in seen
-        throw(ArgumentError(
-            "cyclic state graph: $state was reached again on its own path, so the backward " *
-            "chain is not absorbed at the initial state and no finite F satisfies " *
-            "F(s) = sum_children F(c) P_B(s|c). Trajectory balance has no Z on this graph. " *
-            "For grid world this is allow_all_moves=true; train with a LEARNABLE partition " *
-            "function, which absorbs the cycles, and do not read flow() or " *
-            "partition_function() as a ground truth there."))
+        throw(cyclic_graph_error(state))
     end
 
     push!(seen, state)

@@ -384,6 +384,29 @@ using Optimisers
             @test_throws ArgumentError GFlowNet.compute_recursive_flow(
                 cyclic, cyclic.initial_state)
             @test_throws ArgumentError flow(cyclic, cyclic.initial_state)
+            # Both messages say what a learnable log Z does NOT do. Until 2026-12-11 they
+            # sent the reader to "a LEARNABLE partition function, which absorbs the cycles".
+            # It does not: on this grid the backward chain absorbs nowhere, and trajectory
+            # balance, which matches the forward law to that backward measure, has no log Z
+            # that gives every residual zero. Each piece is said with its condition:
+            # "absorbs nowhere" is a property of this grid, not of every graph with a cycle.
+            for bad in (GFlowNet.compute_recursive_flow, flow)
+                err = try
+                    bad(cyclic, cyclic.initial_state)
+                    nothing
+                catch e
+                    e
+                end
+                @test err isa ArgumentError
+                @test occursin("does not terminate on a cycle", err.msg)
+                @test occursin("every live cell has live parents, so the backward chain " *
+                               "absorbs nowhere and F is not finite", err.msg)
+                @test occursin("trajectory balance matches the forward law to that " *
+                               "backward measure", err.msg)
+                @test occursin("no log Z does it when the measure has no bound", err.msg)
+                @test !occursin("absorbs the cycles", err.msg)
+                @test !occursin("train with", err.msg)
+            end
         end
     end
     
@@ -480,6 +503,7 @@ using Optimisers
                 @test_throws ArgumentError validate_training_config(
                     TrainingConfig(objective = FLOW_MATCHING), plain_model)
             end
+
         end
     end
     
